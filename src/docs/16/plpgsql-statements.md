@@ -2,7 +2,7 @@
 title: "43.5. Instructions de base"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Instructions de base</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-statements.html">18</a> / <a href="../17/plpgsql-statements.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-statements.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-expressions.html" title="43.4. Expressions">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.4. Expressions </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.6. Structures de contrôle</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Instructions de base</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-statements.html">18</a> / <a href="../17/plpgsql-statements.html">17</a> / <strong>16</strong> / <a href="../15/plpgsql-statements.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="plpgsql-expressions.html" title="43.4. Expressions"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 43.4. Expressions</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/plpgsql-statements.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">43.6. Structures de contrôle <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 43\.5\. Instructions de base { id="PLPGSQL-STATEMENTS" }
 
@@ -62,8 +62,14 @@ complex_array[n].realpart = 12.3;
     en écrivant simplement la commande. Par exemple, vous pouvez créer et
     remplir une table en écrivant :
 
-    </p><pre class="programlisting">CREATE TABLE mytable (id int primary key, data text);
-INSERT INTO mytable VALUES (1,'one'), (2,'two');</pre><p>
+    </p></div>
+
+```sql
+CREATE TABLE mytable (id int primary key, data text);
+INSERT INTO mytable VALUES (1,'one'), (2,'two');
+```
+
+<div class="pgContent"><p>
    </p><p>
     Si la commande renvoie des lignes (par exemple <code class="command">SELECT</code>,
     ou
@@ -213,11 +219,17 @@ DELETE ... RETURNING <em class="replaceable"><code>expressions</code></em> INTO 
     <a class="xref" href="plpgsql-statements.html#PLPGSQL-STATEMENTS-DIAGNOSTICS" title="43.5.5. Obtention du statut du résultat">Section 43.5.5</a>) pour déterminer si une
     ligne a été renvoyée :
 
-    </p><pre class="programlisting">SELECT * INTO monrec FROM emp WHERE nom = mon_nom;
+    </p></div>
+
+```sql
+SELECT * INTO monrec FROM emp WHERE nom = mon_nom;
 IF NOT FOUND THEN
     RAISE EXCEPTION 'employé % introuvable', mon_nom;
 END IF;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Si l'option <code class="literal">STRICT</code> est indiquée, la commande doit
     renvoyer exactement une ligne. Dans le cas contraire, une erreur sera rapportée à
@@ -225,7 +237,10 @@ END IF;
     <code class="literal">TOO_MANY_ROWS</code> (plus d'une ligne). Vous pouvez utiliser
     un bloc d'exception si vous souhaitez récupérer l'erreur, par exemple :
 
-    </p><pre class="programlisting">BEGIN
+    </p></div>
+
+```sql
+BEGIN
     SELECT * INTO STRICT monrec FROM emp WHERE nom = mon_nom;
     EXCEPTION
         WHEN NO_DATA_FOUND THEN
@@ -233,7 +248,10 @@ END IF;
         WHEN TOO_MANY_ROWS THEN
             RAISE EXCEPTION 'employé % non unique', mon_nom;
 END;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     Une exécution réussie de la commande avec <code class="literal">STRICT</code> renvoie
     toujours true pour <code class="literal">FOUND</code>.
    </p><p>
@@ -255,7 +273,9 @@ END;
     bien que seules les compilations suivantes des fonctions seront affectées.
     Vous pouvez aussi l'activer fonction par fonction en utilisant une option
     du compilateur, par exemple :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION get_userid(username text) RETURNS int
 AS $$
 #print_strict_params on
@@ -267,7 +287,10 @@ BEGIN
     RETURN userid;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     En cas d'échec, cette fonction pourrait renvoyer un message d'erreur tel
     que :
     </p><pre class="programlisting">
@@ -340,11 +363,16 @@ CONTEXT:  PL/pgSQL function get_userid(text) line 6 at SQL statement
     et vice-versa. C'est aussi moins sensible aux attaques par injection SQL
     car il n'est pas nécessaire de mettre entre guillemets ou d'échapper les
     valeurs. Voici un exemple :
-    </p><pre class="programlisting">
-EXECUTE 'SELECT count(*) FROM matable WHERE insere_par = $1 AND insere &lt;= $2'
+    </p></div>
+
+```sql
+EXECUTE 'SELECT count(*) FROM matable WHERE insere_par = $1 AND insere <= $2'
    INTO c
    USING utilisateur_verifie, date_verifiee;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Notez que les symboles de paramètres peuvent seulement être utilisés pour
     des valeurs de données  --  si vous voulez utiliser des noms de tables
@@ -352,23 +380,33 @@ EXECUTE 'SELECT count(*) FROM matable WHERE insere_par = $1 AND insere &lt;= $2'
     chaîne de commande en texte. Par exemple, si la requête précédente devait
     se faire avec une table sélectionnée dynamiquement, vous devriez faire
     ceci :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 EXECUTE 'SELECT count(*) FROM '
     || quote_ident(tabname)
-    || ' WHERE insere_par = $1 AND insere &lt;= $2'
+    || ' WHERE insere_par = $1 AND insere <= $2'
    INTO c
    USING utilisateur_verifie, date_verifiee;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     Une meilleure solution est d'utiliser la spécification de formatage
     <code class="literal">%I</code> de la fonction <code class="function">format()</code>
     pour insérer les noms de table ou de colonne avec des guillemets
     automatiques :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
          EXECUTE format('SELECT count(*) FROM %I '
-            'WHERE insere_par = $1 AND insere &lt;= $2', matable)
+            'WHERE insere_par = $1 AND insere <= $2', matable)
             INTO c
             USING utilisateur_verifie, date_verifiee;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     (Cet exemple se base sur la règle SQL qui dit que les constantes de
     chaînes séparées par un retour à la ligne sont implicitement
     concaténées.)
@@ -620,18 +658,30 @@ EXECUTE format('UPDATE tbl SET %I = $1 WHERE cle = $2', nom_colonne)
     </p><pre class="synopsis">NULL;</pre><p>
      </p><p>
        Par exemple, les deux fragments de code suivants sont équivalents :
-       </p><pre class="programlisting">BEGIN
+       </p></div>
+
+```sql
+BEGIN
   y := x / 0;
   EXCEPTION
   WHEN division_by_zero THEN
     NULL;  -- ignore l'erreur
-  END;</pre><p>
+  END;
+```
 
-       </p><pre class="programlisting">BEGIN
+<div class="pgContent"><p>
+
+       </p></div>
+
+```sql
+BEGIN
   y := x / 0;
   EXCEPTION
   WHEN division_by_zero THEN  -- ignore l'erreur
-  END;</pre><p>
+  END;
+```
+
+<div class="pgContent"><p>
        Ce qui est préférable est une question de goût.
      </p><div class="note"><h3 class="title">Note</h3><p>
          Dans le PL/SQL d'Oracle, les listes d'instructions vides ne sont pas
@@ -639,4 +689,4 @@ EXECUTE format('UPDATE tbl SET %I = $1 WHERE cle = $2', nom_colonne)
 	 <span class="emphasis"><em>requises</em></span> dans les situations telles que celles-ci.
 	<span class="application">PL/pgSQL</span> vous permet d'écrire simplement
 	rien.
-   </p></div></div>
+   </p></div><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="plpgsql-expressions.html" title="43.4. Expressions"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 43.4. Expressions</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/plpgsql-statements.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-control-structures.html" title="43.6. Structures de contrôle">43.6. Structures de contrôle <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/plpgsql-statements.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/plpgsql.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

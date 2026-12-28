@@ -1,0 +1,147 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/rollback.sgml:8 ref/rollback.sgml:12
+msgid "ROLLBACK"
+msgstr "ROLLBACK"
+
+#. refentry/refmeta
+#: ref/rollback.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/rollback.sgml:18
+msgid "<refname>ROLLBACK</refname>"
+msgstr "<refname>ROLLBACK</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/rollback.sgml:19
+msgid "abort the current transaction"
+msgstr "Interrompre la transaction en cours"
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/rollback.sgml:32
+msgid ""
+"<command>ROLLBACK</command> rolls back the current transaction and causes all"
+" the updates made by the transaction to be discarded."
+msgstr ""
+"<command>ROLLBACK</command> annule la transaction en cours et toutes les "
+"modifications effectuées lors de cette transaction."
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:38
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/indexterm/primary
+#: ref/rollback.sgml:41
+msgid "chained transactions"
+msgstr "transactions chaînées"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/rollback.sgml:46
+msgid "<literal>WORK</literal>"
+msgstr "<literal>WORK</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/rollback.sgml:47
+msgid "<literal>TRANSACTION</literal>"
+msgstr "<literal>TRANSACTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/rollback.sgml:50
+msgid "Optional key words. They have no effect."
+msgstr "Mots-clé optionnels. Ils n'ont aucun effet."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/rollback.sgml:56
+msgid "<literal>AND CHAIN</literal>"
+msgstr "<literal>AND CHAIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/rollback.sgml:59
+msgid ""
+"If <literal>AND CHAIN</literal> is specified, a new (not aborted) transaction"
+" is immediately started with the same transaction characteristics (see <xref "
+"linkend=\"sql-set-transaction\"/>) as the just finished one. Otherwise, no "
+"new transaction is started."
+msgstr ""
+"Si <literal>AND CHAIN</literal> est précisé, une nouvelle transaction (non "
+"annulée) est immédiatement commencée avec les mêmes caractéristiques (voir "
+"<xref linkend=\"sql-set-transaction\"/>) que celle qui vient de se terminer. "
+"Sinon, aucune nouvelle transaction n'est démarrée."
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:70
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/rollback.sgml:73
+msgid ""
+"Use <link linkend=\"sql-commit\"><command>COMMIT</command></link> to "
+"successfully terminate a transaction."
+msgstr ""
+"<link linkend=\"sql-commit\"><command>COMMIT</command></link> est utilisé "
+"pour terminer avec succès une transaction."
+
+#. refentry/refsect1/para
+#: ref/rollback.sgml:78
+msgid ""
+"Issuing <command>ROLLBACK</command> outside of a transaction block emits a "
+"warning and otherwise has no effect. <command>ROLLBACK AND CHAIN</command> "
+"outside of a transaction block is an error."
+msgstr ""
+"Exécuter <command>ROLLBACK</command> en dehors d'un bloc de transaction cause"
+" l'émission d'un message d'avertissement mais n'a pas d'autres effets. "
+"<command>ROLLBACK AND CHAIN</command> renvoie une erreur quand il est exécuté"
+" en dehors d'un bloc de transaction."
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:85
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/rollback.sgml:88
+msgid "To abort all changes:"
+msgstr "Annuler toutes les modifications&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:95
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/rollback.sgml:98
+msgid ""
+"The command <command>ROLLBACK</command> conforms to the SQL standard. The "
+"form <literal>ROLLBACK TRANSACTION</literal> is a PostgreSQL extension."
+msgstr ""
+"La commande <command>ROLLBACK</command> est conforme au standard SQL. La "
+"syntaxe <literal>ROLLBACK TRANSACTION</literal> est une extension PostgreSQL."
+
+#. refentry/refsect1/title
+#: ref/rollback.sgml:104
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,91 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 8 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: tcn.sgml:4
+msgid ""
+"tcn &mdash; a trigger function to notify listeners of changes to table "
+"content"
+msgstr ""
+"tcn &mdash; une fonction trigger pour notifier les processus en écoute de "
+"modifications sur le contenu de la table"
+
+#. sect1/indexterm/primary
+#: tcn.sgml:7
+msgid "tcn"
+msgstr "tcn"
+
+#. sect1/indexterm/primary
+#: tcn.sgml:11
+msgid "triggered_change_notification"
+msgstr "triggered_change_notification"
+
+#. sect1/para
+#: tcn.sgml:15
+msgid ""
+"The <filename>tcn</filename> module provides a trigger function that notifies"
+" listeners of changes to any table on which it is attached. It must be used "
+"as an <literal>AFTER</literal> trigger <literal>FOR EACH ROW</literal>."
+msgstr ""
+"Le module <filename>tcn</filename> fournit une fonction trigger qui notifie "
+"les processus à l'écoute de changement sur toutes les tables sur lesquelles "
+"elle est attachée. Elle doit être utilisée dans un trigger "
+"<literal>AFTER</literal> et <literal>FOR EACH ROW</literal>."
+
+#. sect1/para
+#: tcn.sgml:21
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/para
+#: tcn.sgml:27
+msgid ""
+"Only one parameter may be supplied to the function in a <literal>CREATE "
+"TRIGGER</literal> statement, and that is optional. If supplied it will be "
+"used for the channel name for the notifications. If omitted "
+"<literal>tcn</literal> will be used for the channel name."
+msgstr ""
+"Un seul paramètre peut être fourni à la fonction dans une instruction "
+"<literal>CREATE TRIGGER</literal> et il est optionnel. S'il est fourni, il "
+"sera utilisé comme nom de canal pour les notifications. S'il est omis, "
+"<literal>tcn</literal> sera utilisé comme nom de canal."
+
+#. sect1/para
+#: tcn.sgml:34
+msgid ""
+"The payload of the notifications consists of the table name, a letter to "
+"indicate which type of operation was performed, and column name/value pairs "
+"for primary key columns. Each part is separated from the next by a comma. For"
+" ease of parsing using regular expressions, table and column names are always"
+" wrapped in double quotes, and data values are always wrapped in single "
+"quotes. Embedded quotes are doubled."
+msgstr ""
+"Le contenu des notifications consiste en le nom de la table, une lettre pour "
+"indiquer le type d'opération réalisée, et des paires nom de colonne/valeur "
+"pour les colonnes de la clé primaire. Chaque partie est séparée de la "
+"suivante par une virgule. Pour faciliter l'analyse en utilisant des "
+"expressions régulières, les noms de tables et de colonnes sont toujours "
+"entourés de guillemets doubles et les valeurs sont toujours entourées de "
+"guillemets simples. Les guillemets à l'intérieur sont doublés."
+
+#. sect1/para
+#: tcn.sgml:43
+msgid "A brief example of using the extension follows."
+msgstr "Voici un bref exemple d'utilisation de cette extension&nbsp;:"

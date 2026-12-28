@@ -1,0 +1,145 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_opclass.sgml:8 ref/alter_opclass.sgml:12
+msgid "ALTER OPERATOR CLASS"
+msgstr "ALTER OPERATOR CLASS"
+
+#. refentry/refmeta
+#: ref/alter_opclass.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_opclass.sgml:18
+msgid "<refname>ALTER OPERATOR CLASS</refname>"
+msgstr "<refname>ALTER OPERATOR CLASS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_opclass.sgml:19
+msgid "change the definition of an operator class"
+msgstr "Modifier la définition d'une classe d'opérateurs"
+
+#. refentry/refsect1/title
+#: ref/alter_opclass.sgml:36
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_opclass.sgml:39
+msgid ""
+"<command>ALTER OPERATOR CLASS</command> changes the definition of an operator"
+" class."
+msgstr ""
+"<command>ALTER OPERATOR CLASS</command> modifie la définition d'une classe "
+"d'opérateur."
+
+#. refentry/refsect1/para
+#: ref/alter_opclass.sgml:44
+msgid ""
+"You must own the operator class to use <command>ALTER OPERATOR "
+"CLASS</command>. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the operator class's schema. (These "
+"restrictions enforce that altering the owner doesn't do anything you couldn't"
+" do by dropping and recreating the operator class. However, a superuser can "
+"alter ownership of any operator class anyway.)"
+msgstr ""
+"Seul le propriétaire de la classe d'opérateurs peut utiliser <command>ALTER "
+"OPERATOR CLASS</command>. Pour modifier le propriétaire, vous devez être "
+"capable d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle "
+"propriétaire, et ce rôle doit avoir le droit <literal>CREATE</literal> sur le"
+" schéma de la classe d'opérateur. Ces restrictions assurent que la "
+"modification du propriétaire produise le même effet que celui obtenu par la "
+"suppression et la re-création de la classe d'opérateurs&nbsp;; néanmoins, un "
+"superutilisateur peut modifier le propriétaire de n'importe quelle classe "
+"d'opérateurs."
+
+#. refentry/refsect1/title
+#: ref/alter_opclass.sgml:56
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opclass.sgml:60
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opclass.sgml:63
+msgid "The name (optionally schema-qualified) of an existing operator class."
+msgstr "Le nom d'une classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opclass.sgml:70
+msgid "<replaceable class=\"parameter\">index_method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode_indexage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opclass.sgml:73
+msgid "The name of the index method this operator class is for."
+msgstr ""
+"Le nom de la méthode d'indexage à laquelle associer la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opclass.sgml:79
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opclass.sgml:82
+msgid "The new name of the operator class."
+msgstr "Le nouveau nom de la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opclass.sgml:88
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opclass.sgml:91
+msgid "The new owner of the operator class."
+msgstr "Le nouveau propriétaire de la classe d'opérateurs."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_opclass.sgml:97
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_opclass.sgml:100
+msgid "The new schema for the operator class."
+msgstr "Le nouveau schéma de la classe d'opérateurs."
+
+#. refentry/refsect1/title
+#: ref/alter_opclass.sgml:108
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_opclass.sgml:111
+msgid ""
+"There is no <command>ALTER OPERATOR CLASS</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>ALTER OPERATOR CLASS</command> dans le"
+" standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_opclass.sgml:117
+msgid "See Also"
+msgstr "Voir aussi"

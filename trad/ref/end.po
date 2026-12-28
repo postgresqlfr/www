@@ -1,0 +1,152 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/end.sgml:8 ref/end.sgml:12
+msgid "END"
+msgstr "END"
+
+#. refentry/refmeta
+#: ref/end.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/end.sgml:18
+msgid "<refname>END</refname>"
+msgstr "<refname>END</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/end.sgml:19
+msgid "commit the current transaction"
+msgstr "Valider la transaction en cours"
+
+#. refentry/refsect1/title
+#: ref/end.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/end.sgml:32
+msgid ""
+"<command>END</command> commits the current transaction. All changes made by "
+"the transaction become visible to others and are guaranteed to be durable if "
+"a crash occurs. This command is a <productname>PostgreSQL</productname> "
+"extension that is equivalent to <link linkend=\"sql-"
+"commit\"><command>COMMIT</command></link>."
+msgstr ""
+"<command>END</command> valide la transaction en cours. Toutes les "
+"modifications réalisées lors de la transaction deviennent visibles pour les "
+"autres utilisateurs et il est garanti que les données ne seront pas perdues "
+"si un arrêt brutal survient. Cette commande est une extension "
+"<productname>PostgreSQL</productname> équivalente à <link linkend=\"sql-"
+"commit\"><command>COMMIT</command></link>."
+
+#. refentry/refsect1/title
+#: ref/end.sgml:41
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/end.sgml:45
+msgid "<literal>WORK</literal>"
+msgstr "<literal>WORK</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/end.sgml:46
+msgid "<literal>TRANSACTION</literal>"
+msgstr "<literal>TRANSACTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/end.sgml:49
+msgid "Optional key words. They have no effect."
+msgstr "Mots-clé optionnels. Ils n'ont aucun effet."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/end.sgml:55
+msgid "<literal>AND CHAIN</literal>"
+msgstr "<literal>AND CHAIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/end.sgml:58
+msgid ""
+"If <literal>AND CHAIN</literal> is specified, a new transaction is "
+"immediately started with the same transaction characteristics (see <xref "
+"linkend=\"sql-set-transaction\"/>) as the just finished one. Otherwise, no "
+"new transaction is started."
+msgstr ""
+"Si <literal>AND CHAIN</literal> est précisé, une nouvelle transaction est "
+"immédiatement commencée avec les mêmes caractéristiques (voir <xref "
+"linkend=\"sql-set-transaction\"/>) que celle qui vient de se terminer. Sinon,"
+" aucune nouvelle transaction n'est démarrée."
+
+#. refentry/refsect1/title
+#: ref/end.sgml:69
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/end.sgml:72
+msgid ""
+"Use <link linkend=\"sql-rollback\"><command>ROLLBACK</command></link> to "
+"abort a transaction."
+msgstr ""
+"<link linkend=\"sql-rollback\"><command>ROLLBACK</command></link> est utilisé"
+" pour annuler une transaction."
+
+#. refentry/refsect1/para
+#: ref/end.sgml:77
+msgid ""
+"Issuing <command>END</command> when not inside a transaction does no harm, "
+"but it will provoke a warning message."
+msgstr ""
+"Lancer <command>END</command> à l'extérieur d'une transaction n'a aucun effet"
+" mais provoque un message d'avertissement."
+
+#. refentry/refsect1/title
+#: ref/end.sgml:83
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/end.sgml:86
+msgid "To commit the current transaction and make all changes permanent:"
+msgstr ""
+"Valider la transaction courante et rendre toutes les modifications "
+"persistantes&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/end.sgml:93
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/end.sgml:96
+msgid ""
+"<command>END</command> is a <productname>PostgreSQL</productname> extension "
+"that provides functionality equivalent to <link linkend=\"sql-"
+"commit\"><command>COMMIT</command></link>, which is specified in the SQL "
+"standard."
+msgstr ""
+"<command>END</command> est une extension "
+"<productname>PostgreSQL</productname> fournissant une fonctionnalité "
+"équivalente à <link linkend=\"sql-commit\"><command>COMMIT</command></link>, "
+"spécifiée dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/end.sgml:104
+msgid "See Also"
+msgstr "Voir aussi"

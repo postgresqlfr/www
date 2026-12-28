@@ -1,0 +1,405 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 56 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_extension.sgml:8 ref/alter_extension.sgml:12
+msgid "ALTER EXTENSION"
+msgstr "ALTER EXTENSION"
+
+#. refentry/refmeta
+#: ref/alter_extension.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_extension.sgml:18
+msgid "<refname>ALTER EXTENSION</refname>"
+msgstr "<refname>ALTER EXTENSION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_extension.sgml:20
+msgid "change the definition of an extension"
+msgstr "modifie la définition d'une extension"
+
+#. refentry/refsect1/title
+#: ref/alter_extension.sgml:71
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:74
+msgid ""
+"<command>ALTER EXTENSION</command> changes the definition of an installed "
+"extension. There are several subforms:"
+msgstr ""
+"<command>ALTER EXTENSION</command> modifie la définition d'une extension. Il "
+"existe plusieurs variantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:79
+msgid "<literal>UPDATE</literal>"
+msgstr "<literal>UPDATE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:82
+msgid ""
+"This form updates the extension to a newer version. The extension must supply"
+" a suitable update script (or series of scripts) that can modify the "
+"currently-installed version into the requested version."
+msgstr ""
+"Met à jour l'extension avec une nouvelle version. L'extension doit fournir le"
+" script de mise à jour adéquat (voire un ensemble de scripts) qui peut "
+"modifier la version en cours vers la version demandée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:90
+msgid "<literal>SET SCHEMA</literal>"
+msgstr "<literal>SET SCHEMA</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:93
+msgid ""
+"This form moves the extension's objects into another schema. The extension "
+"has to be <firstterm>relocatable</firstterm> for this command to succeed."
+msgstr ""
+"Déplace les objets de l'extension vers un autre schéma. L'extension doit "
+"permettre que ses objets soient déplacés pour que cette commande fonctionne."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:101
+msgid ""
+"<literal>ADD <replaceable "
+"class=\"parameter\">member_object</replaceable></literal>"
+msgstr ""
+"<literal>ADD <replaceable "
+"class=\"parameter\">objet_membre</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:104
+msgid ""
+"This form adds an existing object to the extension. This is mainly useful in "
+"extension update scripts. The object will subsequently be treated as a member"
+" of the extension; notably, it can only be dropped by dropping the extension."
+msgstr ""
+"Ajoute un objet existant à l'extension. Cette commande est utilisée "
+"principalement dans les scripts de mise à jour d'extensions. L'objet concerné"
+" sera alors considéré comme appartenant à l'extension. Cela signifie "
+"principalement que l'objet ne pourra être supprimé qu'en supprimant "
+"l'extension."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:113
+msgid ""
+"<literal>DROP <replaceable "
+"class=\"parameter\">member_object</replaceable></literal>"
+msgstr ""
+"<literal>DROP <replaceable "
+"class=\"parameter\">objet_membre</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:116
+msgid ""
+"This form removes a member object from the extension. This is mainly useful "
+"in extension update scripts. The object is not dropped, only disassociated "
+"from the extension."
+msgstr ""
+"Supprime un objet de l'extension. Cette commande est utilisée principalement "
+"dans les scripts de mise à jour d'extensions. L'objet n'est pas "
+"supprimé&nbsp;: il n'appartient simplement plus à l'extension."
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:124
+msgid ""
+"See <xref linkend=\"extend-extensions\"/> for more information about these "
+"operations."
+msgstr ""
+"Voir aussi <xref linkend=\"extend-extensions\"/> pour des informations "
+"complémentaires sur les extensions."
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:129
+msgid ""
+"You must own the extension to use <command>ALTER EXTENSION</command>. The "
+"<literal>ADD</literal>/<literal>DROP</literal> forms require ownership of the"
+" added/dropped object as well."
+msgstr ""
+"Seul le propriétaire de l'extension peut utiliser la commande <command>ALTER "
+"EXTENSION</command> pour supprimer l'extension. Les options "
+"<literal>ADD</literal> ou <literal>DROP</literal> nécessitent en complément "
+"d'être le propriétaire de l'objet concerné par l'ajout ou la suppression."
+
+#. refentry/refsect1/title
+#: ref/alter_extension.sgml:136
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:141
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:144
+msgid "The name of an installed extension."
+msgstr "Le nom de l'extension concernée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:150
+msgid "<replaceable class=\"parameter\">new_version</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouvelle_version</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:153
+msgid ""
+"The desired new version of the extension. This can be written as either an "
+"identifier or a string literal. If not specified, <command>ALTER EXTENSION "
+"UPDATE</command> attempts to update to whatever is shown as the default "
+"version in the extension's control file."
+msgstr ""
+"La nouvelle version de l'extension à installer. Il peut autant s'agir d'un "
+"identifiant que d'une chaîne de caractère. Si cette version n'est pas "
+"spécifiée, la commande <command>ALTER EXTENSION UPDATE</command> va utiliser "
+"tous les éléments de la version par défaut mentionnés dans le fichier de "
+"contrôle de l'extension."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:162
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:165
+msgid "The new schema for the extension."
+msgstr "Le nouveau schéma vers lequel déplacer l'extension."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:171
+msgid "<replaceable class=\"parameter\">object_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_objet</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:172
+msgid "<replaceable class=\"parameter\">aggregate_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_agregat</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:173
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:174
+msgid "<replaceable class=\"parameter\">operator_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_opérateur</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:175
+msgid "<replaceable class=\"parameter\">procedure_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_procédure</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:176
+msgid "<replaceable class=\"parameter\">routine_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_routine</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:179
+msgid ""
+"The name of an object to be added to or removed from the extension. Names of "
+"tables, aggregates, domains, foreign tables, functions, operators, operator "
+"classes, operator families, procedures, routines, sequences, text search "
+"objects, types, and views can be schema-qualified."
+msgstr ""
+"Le nom d'un objet qui sera ajouté ou retiré de l'extension. Les noms de "
+"tables, agrégats, domaines, tables distantes, fonctions, opérateurs, classes "
+"d'opérateurs, familles d'opérateurs, procédures, routines, séquences, objets "
+"de recherche de texte, types et vues peuvent être qualifiés du nom du schéma."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:189
+msgid "<replaceable>source_type</replaceable>"
+msgstr "<replaceable>type_source</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:192
+msgid "The name of the source data type of the cast."
+msgstr "Le nom d'un type de données source d'un transtypage."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:198
+msgid "<replaceable>target_type</replaceable>"
+msgstr "<replaceable>type_cible</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:201
+msgid "The name of the target data type of the cast."
+msgstr "Le nom du type de donnée cible d'un transtypage."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:207
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:211
+msgid ""
+"The mode of a function, procedure, or aggregate argument: "
+"<literal>IN</literal>, <literal>OUT</literal>, <literal>INOUT</literal>, or "
+"<literal>VARIADIC</literal>. If omitted, the default is "
+"<literal>IN</literal>. Note that <command>ALTER EXTENSION</command> does not "
+"actually pay any attention to <literal>OUT</literal> arguments, since only "
+"the input arguments are needed to determine the function's identity. So it is"
+" sufficient to list the <literal>IN</literal>, <literal>INOUT</literal>, and "
+"<literal>VARIADIC</literal> arguments."
+msgstr ""
+"Le mode du paramètre d'une fonction, d'une procédure ou d'un agrégat&nbsp;: "
+"<literal>IN</literal>, <literal>OUT</literal>, <literal>INOUT</literal> ou "
+"<literal>VARIADIC</literal>. La valeur par défaut est <literal>IN</literal>. "
+"Notez que la commande <command>ALTER EXTENSION</command> ne tient en réalité "
+"pas compte des paramètres dont le mode est <literal>OUT</literal> car les "
+"paramètres en entrée sont suffisants pour déterminer la signature de la "
+"fonction. Il est ainsi possible de ne spécifier que les paramètres de mode "
+"<literal>IN</literal>, <literal>INOUT</literal> et "
+"<literal>VARIADIC</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:225
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:229
+msgid ""
+"The name of a function, procedure, or aggregate argument. Note that "
+"<command>ALTER EXTENSION</command> does not actually pay any attention to "
+"argument names, since only the argument data types are needed to determine "
+"the function's identity."
+msgstr ""
+"Le nom du paramètre de la fonction, de la procédure, ou de l'agrégat "
+"concerné. Notez que la commande <command>ALTER EXTENSION</command> ne tient "
+"pas compte en réalité des noms de paramètre, car les types de données sont "
+"suffisants pour déterminer la signature de la méthode."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:238
+msgid "<replaceable class=\"parameter\">argtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_arg</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:242
+msgid "The data type of a function, procedure, or aggregate argument."
+msgstr ""
+"Le(s) type(s) de donnée des paramètres de la fonction, de la procédure ou de "
+"l'agrégat concerné (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:248
+msgid "<replaceable class=\"parameter\">left_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_gauche</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:249
+msgid "<replaceable class=\"parameter\">right_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_droit</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:252
+msgid ""
+"The data type(s) of the operator's arguments (optionally schema-qualified). "
+"Write <literal>NONE</literal> for the missing argument of a prefix operator."
+msgstr ""
+"Le type de données des arguments (éventuellement qualifié du nom du schéma) "
+"d'une fonction, d'une procédure ou d'un agrégat. Écrire "
+"<literal>NONE</literal> pour l'argument manquant d'un opérateur préfixé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:260
+msgid "<literal>PROCEDURAL</literal>"
+msgstr "<literal>PROCEDURAL</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:264
+msgid "This is a noise word."
+msgstr ""
+"Le mot clé <literal>PROCEDURAL</literal> n'est pas nécessaire. Il peut être "
+"omis."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:270
+msgid "<replaceable>type_name</replaceable>"
+msgstr "<replaceable>nom_type</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:274
+msgid "The name of the data type of the transform."
+msgstr "Le nom du type de données pour la transformation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_extension.sgml:280
+msgid "<replaceable>lang_name</replaceable>"
+msgstr "<replaceable>nom_language</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_extension.sgml:284
+msgid "The name of the language of the transform."
+msgstr "Le nom du langage pour la transformation."
+
+#. refentry/refsect1/title
+#: ref/alter_extension.sgml:293
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:296
+msgid "To update the <literal>hstore</literal> extension to version 2.0:"
+msgstr ""
+"Pour mettre à jour l'extension <literal>hstore</literal> à la version "
+"2.0&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:303
+msgid ""
+"To change the schema of the <literal>hstore</literal> extension to "
+"<literal>utils</literal>:"
+msgstr ""
+"Pour modifier le schéma de l'extension <literal>hstore</literal> par "
+"<literal>utils</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:311
+msgid "To add an existing function to the <literal>hstore</literal> extension:"
+msgstr ""
+"Pour ajouter une procédure stockée existante à l'extension "
+"<literal>hstore</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_extension.sgml:318
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_extension.sgml:321
+msgid ""
+"<command>ALTER EXTENSION</command> is a <productname>PostgreSQL</productname>"
+" extension."
+msgstr ""
+"<command>ALTER EXTENSION</command> est une extension de "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_extension.sgml:327
+msgid "See Also"
+msgstr "Voir aussi"

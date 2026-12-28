@@ -1,0 +1,2918 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:370
+msgid ""
+"<command>INSERT</command> with an <literal>ON CONFLICT DO SELECT</literal> "
+"clause behaves similarly to <literal>ON CONFLICT DO UPDATE</literal>. In Read"
+" Committed mode, each row proposed for insertion is guaranteed to either "
+"insert or return the conflicting row (unless there are unrelated errors). If "
+"a conflict originates in another transaction whose effects are not yet "
+"visible to the <command>INSERT</command>, the command will wait for that "
+"transaction to commit or roll back, then return the conflicting row if it was"
+" committed (even though that row was not visible when the command started)."
+msgstr ""
+
+#. chapter/sect1/sect2/note/para
+#: mvcc.sgml:604
+msgid ""
+"Prior to <productname>PostgreSQL</productname> version 9.1, a request for the"
+" Serializable transaction isolation level provided exactly the same behavior "
+"described here. To retain the legacy Serializable behavior, Repeatable Read "
+"should now be requested."
+msgstr ""
+
+#. chapter/sect1/para
+#: mvcc.sgml:1852
+msgid ""
+"Some commands, currently only <link linkend=\"sql-"
+"truncate\"><command>TRUNCATE</command></link>, the table-rewriting forms of "
+"<link linkend=\"sql-altertable\"><command>ALTER TABLE</command></link>, and "
+"<command>REPACK</command> with the <literal>CONCURRENTLY</literal> option, "
+"are not MVCC-safe. This means that after the truncation, rewrite, or repack "
+"commits, the table will appear empty to concurrent transactions, if they are "
+"using a snapshot taken before the command committed. This will only be an "
+"issue for a transaction that did not access the table in question before the "
+"command started &mdash; any transaction that has done so would hold at least "
+"an <literal>ACCESS SHARE</literal> table lock, which would block the "
+"truncating or rewriting command until that transaction completes. So these "
+"commands will not cause any apparent inconsistency in the table contents for "
+"successive queries on the target table, but they could cause visible "
+"inconsistency between the contents of the target table and other tables in "
+"the database."
+msgstr ""
+
+#. chapter/sect1/para
+#: mvcc.sgml:1870
+msgid ""
+"(<command>REPACK (CONCURRENTLY)</command> differs in that it holds only "
+"<literal>SHARE UPDATE EXCLUSIVE</literal> for most of its run, so other "
+"transactions can still access the table's original contents until it requests"
+" <literal>ACCESS EXCLUSIVE</literal> at the end. <command>REPACK</command> "
+"then has to wait for any such transaction to complete before it can finish.)"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1096
+#, fuzzy
+#| msgid ""
+#| "Acquired by the <command>DROP TABLE</command>, <command>TRUNCATE</command>, "
+#| "<command>REINDEX</command>, <command>CLUSTER</command>, <command>VACUUM "
+#| "FULL</command>, and <command>REFRESH MATERIALIZED VIEW</command> (without "
+#| "<option>CONCURRENTLY</option>) commands. Many forms of <command>ALTER "
+#| "INDEX</command> and <command>ALTER TABLE</command> also acquire a lock at "
+#| "this level. This is also the default lock mode for <command>LOCK "
+#| "TABLE</command> statements that do not specify a mode explicitly."
+msgid ""
+"Acquired by the <command>DROP TABLE</command>, <command>TRUNCATE</command>, "
+"<command>REINDEX</command>, <command>CLUSTER</command>, <command>VACUUM "
+"FULL</command>, and <command>REFRESH MATERIALIZED VIEW</command> (without "
+"<option>CONCURRENTLY</option>) commands. <command>REPACK</command> also "
+"acquires this lock mode. When run with <option>CONCURRENTLY</option>, "
+"<command>REPACK</command> acquires it only while swapping the table and index"
+" files. Many forms of <command>ALTER INDEX</command> and <command>ALTER "
+"TABLE</command> also acquire a lock at this level. This is also the default "
+"lock mode for <command>LOCK TABLE</command> statements that do not specify a "
+"mode explicitly."
+msgstr ""
+"Acquis par les commandes <command>DROP TABLE</command>, "
+"<command>TRUNCATE</command>, <command>REINDEX</command>, "
+"<command>CLUSTER</command>, <command>VACUUM FULL</command>, <command>REFRESH "
+"MATERIALIZED VIEW</command> (sans l'option <option>CONCURRENTLY</option>). De"
+" nombreuses formes d'<command>ALTER INDEX</command> et d'<command>ALTER "
+"TABLE</command> acquièrent également un verrou de ce niveau. C'est aussi le "
+"mode de verrou par défaut des instructions <command>LOCK TABLE</command> qui "
+"ne spécifient pas explicitement de mode de verrouillage."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 211 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: mvcc.sgml:4
+msgid "Concurrency Control"
+msgstr "Contrôle d'accès simultané"
+
+#. chapter/indexterm/primary
+#: mvcc.sgml:7
+msgid "concurrency"
+msgstr "concurrence"
+
+#. chapter/para
+#: mvcc.sgml:11
+msgid ""
+"This chapter describes the behavior of the "
+"<productname>PostgreSQL</productname> database system when two or more "
+"sessions try to access the same data at the same time. The goals in that "
+"situation are to allow efficient access for all sessions while maintaining "
+"strict data integrity. Every developer of database applications should be "
+"familiar with the topics covered in this chapter."
+msgstr ""
+"Ce chapitre décrit le comportement de <productname>PostgreSQL</productname> "
+"lorsque deux sessions, ou plus essaient d'accéder aux mêmes données au même "
+"moment. Le but dans cette situation est de permettre un accès efficace pour "
+"toutes les sessions tout en maintenant une intégrité stricte des données. "
+"Chaque développeur d'applications utilisant des bases de données doit avoir "
+"une bonne compréhension des thèmes couverts dans ce chapitre."
+
+#. chapter/sect1/title
+#: mvcc.sgml:21
+msgid "Introduction"
+msgstr "Introduction"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:24
+msgid "Multiversion Concurrency Control"
+msgstr "Multiversion Concurrency Control"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:28
+msgid "MVCC"
+msgstr "MVCC"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:32
+msgid "Serializable Snapshot Isolation"
+msgstr "Serializable Snapshot Isolation"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:36
+msgid "SSI"
+msgstr "SSI"
+
+#. chapter/sect1/para
+#: mvcc.sgml:40
+msgid ""
+"<productname>PostgreSQL</productname> provides a rich set of tools for "
+"developers to manage concurrent access to data. Internally, data consistency "
+"is maintained by using a multiversion model (Multiversion Concurrency "
+"Control, <acronym>MVCC</acronym>). This means that each SQL statement sees a "
+"snapshot of data (a <firstterm>database version</firstterm>) as it was some "
+"time ago, regardless of the current state of the underlying data. This "
+"prevents statements from viewing inconsistent data produced by concurrent "
+"transactions performing updates on the same data rows, providing "
+"<firstterm>transaction isolation</firstterm> for each database session. "
+"<acronym>MVCC</acronym>, by eschewing the locking methodologies of "
+"traditional database systems, minimizes lock contention in order to allow for"
+" reasonable performance in multiuser environments."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit un ensemble d'outils pour les "
+"développeurs qui souhaitent gérer des accès simultanés aux données. En "
+"interne, la cohérence des données est obtenue avec l'utilisation d'un modèle "
+"multiversion (Multiversion Concurrency Control, <acronym>MVCC</acronym>). "
+"Cela signifie que chaque requête SQL voit une image des données (une "
+"<firstterm>version de la base de données</firstterm>) telle qu'elles étaient "
+"quelques temps auparavant, quel que soit l'état actuel des données sous-"
+"jacentes. Cela évite que les requêtes puissent voir des données non "
+"cohérentes produites par des transactions concurrentes effectuant des mises à"
+" jour sur les mêmes lignes de données, fournissant ainsi une "
+"<firstterm>isolation des transactions</firstterm> pour chaque session de la "
+"base de données. <acronym>MVCC</acronym>, en évitant les méthodes des verrous"
+" des systèmes de bases de données traditionnels, minimise la durée des "
+"verrous pour permettre des performances raisonnables dans des environnements "
+"multiutilisateurs."
+
+#. chapter/sect1/para
+#: mvcc.sgml:58
+msgid ""
+"The main advantage of using the <acronym>MVCC</acronym> model of concurrency "
+"control rather than locking is that in <acronym>MVCC</acronym> locks acquired"
+" for querying (reading) data do not conflict with locks acquired for writing "
+"data, and so reading never blocks writing and writing never blocks reading. "
+"<productname>PostgreSQL</productname> maintains this guarantee even when "
+"providing the strictest level of transaction isolation through the use of an "
+"innovative <firstterm>Serializable Snapshot Isolation</firstterm> "
+"(<acronym>SSI</acronym>) level."
+msgstr ""
+"Le principal avantage de l'utilisation du modèle <acronym>MVCC</acronym> pour"
+" le contrôle des accès simultanés, contrairement au verrouillage, est que, "
+"dans les verrous acquis par <acronym>MVCC</acronym> pour récupérer (en "
+"lecture) des données, aucun conflit n'intervient avec les verrous acquis pour"
+" écrire des données. Du coup, lire ne bloque jamais l'écriture et écrire ne "
+"bloque jamais la lecture. <productname>PostgreSQL</productname> maintient "
+"cette garantie même quand il fournit le niveau d'isolation le plus strict au "
+"moyen d'un niveau <firstterm>Serializable Snapshot Isolation</firstterm> "
+"(<acronym>SSI</acronym>) innovant."
+
+#. chapter/sect1/para
+#: mvcc.sgml:70
+msgid ""
+"Table- and row-level locking facilities are also available in "
+"<productname>PostgreSQL</productname> for applications which don't generally "
+"need full transaction isolation and prefer to explicitly manage particular "
+"points of conflict. However, proper use of <acronym>MVCC</acronym> will "
+"generally provide better performance than locks. In addition, application-"
+"defined advisory locks provide a mechanism for acquiring locks that are not "
+"tied to a single transaction."
+msgstr ""
+"Des possibilités de verrouillage des tables ou des lignes sont aussi "
+"disponibles dans <productname>PostgreSQL</productname> pour les applications "
+"qui n'ont pas besoin en général d'une isolation complète des transactions et "
+"préfèrent gérer explicitement les points de conflits particuliers. Néanmoins,"
+" un bon usage de <acronym>MVCC</acronym> fournira généralement de meilleures "
+"performances que les verrous. De plus, les verrous informatifs définis par "
+"l'utilisateur fournissent un mécanisme d'acquisition de verrous qui n'est pas"
+" lié à une transaction."
+
+#. chapter/sect1/title
+#: mvcc.sgml:82
+msgid "Transaction Isolation"
+msgstr "Isolation des transactions"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:85
+msgid "transaction isolation"
+msgstr "isolation des transactions"
+
+#. chapter/sect1/para
+#: mvcc.sgml:89
+msgid ""
+"The <acronym>SQL</acronym> standard defines four levels of transaction "
+"isolation. The most strict is Serializable, which is defined by the standard "
+"in a paragraph which says that any concurrent execution of a set of "
+"Serializable transactions is guaranteed to produce the same effect as running"
+" them one at a time in some order. The other three levels are defined in "
+"terms of phenomena, resulting from interaction between concurrent "
+"transactions, which must not occur at each level. The standard notes that due"
+" to the definition of Serializable, none of these phenomena are possible at "
+"that level. (This is hardly surprising -- if the effect of the transactions "
+"must be consistent with having been run one at a time, how could you see any "
+"phenomena caused by interactions?)"
+msgstr ""
+"Le standard <acronym>SQL</acronym> définit quatre niveaux d'isolation de "
+"transaction. Le plus strict est Serializable, qui est défini par le standard "
+"dans un paragraphe qui déclare que toute exécution concurrente d'un jeu de "
+"transactions sérialisables doit apporter la garantie de produire le même "
+"effet que l'exécution consécutive de chacune d'entre elles dans un certain "
+"ordre. Les trois autres niveaux sont définis en termes de phénomènes "
+"résultant de l'interaction entre les transactions concurrentes, qui ne "
+"doivent pas se produire à chaque niveau. Le standard note qu'en raison de la "
+"définition de Serializable, aucun de ces phénomènes n'est possible à ce "
+"niveau. (Cela n'a rien de surprenant -- si l'effet des transactions doit être"
+" cohérent avec l'exécution consécutive de chacune d'entre elles, comment "
+"pourriez-vous voir un phénomène causé par des interactions?)."
+
+#. chapter/sect1/para
+#: mvcc.sgml:104
+msgid "The phenomena which are prohibited at various levels are:"
+msgstr "Les phénomènes qui sont interdits à chaque niveau sont:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:109 mvcc.sgml:110
+msgid "dirty read"
+msgstr "lecture sale"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:114
+msgid ""
+"A transaction reads data written by a concurrent uncommitted transaction."
+msgstr ""
+"Une transaction lit des données écrites par une transaction concurrente non "
+"validée (dirty read)."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:121 mvcc.sgml:122
+msgid "nonrepeatable read"
+msgstr "lecture non reproductible"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:126
+msgid ""
+"A transaction re-reads data it has previously read and finds that data has "
+"been modified by another transaction (that committed since the initial read)."
+msgstr ""
+"Une transaction relit des données qu'elle a lues précédemment et trouve que "
+"les données ont été modifiées par une autre transaction (validée depuis la "
+"lecture initiale) (non repeatable read)."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:135 mvcc.sgml:136
+msgid "phantom read"
+msgstr "lecture fantôme"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:140
+msgid ""
+"A transaction re-executes a query returning a set of rows that satisfy a "
+"search condition and finds that the set of rows satisfying the condition has "
+"changed due to another recently-committed transaction."
+msgstr ""
+"Une transaction réexécute une requête renvoyant un ensemble de lignes "
+"satisfaisant une condition de recherche et trouve que l'ensemble des lignes "
+"satisfaisant la condition a changé du fait d'une autre transaction récemment "
+"validée (phantom read)."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:149 mvcc.sgml:150 mvcc.sgml:629
+msgid "serialization anomaly"
+msgstr "anomalie de sérialisation"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:154
+msgid ""
+"The result of successfully committing a group of transactions is inconsistent"
+" with all possible orderings of running those transactions one at a time."
+msgstr ""
+"Le résultat de la validation réussie d'un groupe de transactions est "
+"incohérent avec tous les ordres possibles d'exécutions de ces transactions, "
+"une par une."
+
+#. chapter/sect1/para/indexterm/primary
+#: mvcc.sgml:165 mvcc.sgml:309 mvcc.sgml:496 mvcc.sgml:616
+msgid "transaction isolation level"
+msgstr "transaction isolation level"
+
+#. chapter/sect1/para
+#: mvcc.sgml:167
+msgid ""
+"The SQL standard and PostgreSQL-implemented transaction isolation levels are "
+"described in <xref linkend=\"mvcc-isolevel-table\"/>."
+msgstr ""
+"Les niveaux d'isolation des transactions proposés par le standard SQL et "
+"implémentés par PostgreSQL sont décrits dans le <xref linkend=\"mvcc-"
+"isolevel-table\"/>."
+
+#. chapter/sect1/table/title
+#: mvcc.sgml:172
+msgid "Transaction Isolation Levels"
+msgstr "Niveaux d'isolation des transactions"
+
+#. chapter/sect1/table/tgroup/thead/row/entry
+#: mvcc.sgml:177
+msgid "Isolation Level"
+msgstr "Niveau d'isolation"
+
+#. chapter/sect1/table/tgroup/thead/row/entry
+#: mvcc.sgml:180
+msgid "Dirty Read"
+msgstr "Lecture sale"
+
+#. chapter/sect1/table/tgroup/thead/row/entry
+#: mvcc.sgml:183
+msgid "Nonrepeatable Read"
+msgstr "Lecture non reproductible"
+
+#. chapter/sect1/table/tgroup/thead/row/entry
+#: mvcc.sgml:186
+msgid "Phantom Read"
+msgstr "Lecture fantôme"
+
+#. chapter/sect1/table/tgroup/thead/row/entry
+#: mvcc.sgml:189
+msgid "Serialization Anomaly"
+msgstr "Anomalie de sérialisation"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:196
+msgid "Read uncommitted"
+msgstr ""
+"Read Uncommited (en français, <quote>Lecture de données non validées</quote>)"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:199 mvcc.sgml:241
+msgid "Allowed, but not in PG"
+msgstr "Autorisé, mais pas dans PostgreSQL"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:202 mvcc.sgml:205 mvcc.sgml:208 mvcc.sgml:220 mvcc.sgml:223
+#: mvcc.sgml:226 mvcc.sgml:244
+msgid "Possible"
+msgstr "Possible"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:214
+msgid "Read committed"
+msgstr ""
+"Read Commited (en français, <quote>Lecture de données validées</quote>)"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:217 mvcc.sgml:235 mvcc.sgml:238 mvcc.sgml:253 mvcc.sgml:256
+#: mvcc.sgml:259 mvcc.sgml:262
+msgid "Not possible"
+msgstr "Impossible"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:232
+msgid "Repeatable read"
+msgstr "Repeatable Read (en français, <quote>Lecture répétée</quote>)"
+
+#. chapter/sect1/table/tgroup/tbody/row/entry
+#: mvcc.sgml:250
+msgid "Serializable"
+msgstr "Serializable (en français, <quote>Sérialisable</quote>)"
+
+#. chapter/sect1/para
+#: mvcc.sgml:270
+msgid ""
+"In <productname>PostgreSQL</productname>, you can request any of the four "
+"standard transaction isolation levels, but internally only three distinct "
+"isolation levels are implemented, i.e., PostgreSQL's Read Uncommitted mode "
+"behaves like Read Committed. This is because it is the only sensible way to "
+"map the standard isolation levels to PostgreSQL's multiversion concurrency "
+"control architecture."
+msgstr ""
+"Dans <productname>PostgreSQL</productname>, vous pouvez demander un des "
+"quatre niveaux standards d'isolation des transactions, mais seuls trois "
+"niveaux distincts sont implémentés (le mode Read Uncommited de PostgreSQL se "
+"comporte comme le mode Read Commited). Ceci est dû au fait qu'il s'agit de la"
+" seule façon logique de faire correspondre les niveaux d'isolation standards "
+"à l'architecture de contrôle de la concurrence de PostgreSQL."
+
+#. chapter/sect1/para
+#: mvcc.sgml:279
+msgid ""
+"The table also shows that PostgreSQL's Repeatable Read implementation does "
+"not allow phantom reads. This is acceptable under the SQL standard because "
+"the standard specifies which anomalies must <emphasis>not</emphasis> occur at"
+" certain isolation levels; higher guarantees are acceptable. The behavior of "
+"the available isolation levels is detailed in the following subsections."
+msgstr ""
+"Le tableau montre aussi que l'implémentation Repeatable Read de PostgreSQL "
+"n'autorise pas les lectures fantômes. C'est acceptable d'après le standard "
+"SQL car le standard SQL indique les anomalies qui ne doivent "
+"<emphasis>pas</emphasis> survenir à certains niveaux d'isolation&nbsp;; des "
+"garanties plus fortes sont acceptables. Le comportement des niveaux "
+"d'isolation disponibles est détaillé dans les sous-sections suivantes."
+
+#. chapter/sect1/para
+#: mvcc.sgml:289
+msgid ""
+"To set the transaction isolation level of a transaction, use the command "
+"<xref linkend=\"sql-set-transaction\"/>."
+msgstr ""
+"Pour initialiser le niveau d'isolation d'une transaction, utilisez la "
+"commande <xref linkend=\"sql-set-transaction\"/>."
+
+#. chapter/sect1/important/para
+#: mvcc.sgml:295
+msgid ""
+"Some <productname>PostgreSQL</productname> data types and functions have "
+"special rules regarding transactional behavior. In particular, changes made "
+"to a sequence (and therefore the counter of a column declared using "
+"<type>serial</type>) are immediately visible to all other transactions and "
+"are not rolled back if the transaction that made the changes aborts. See "
+"<xref linkend=\"functions-sequence\"/> and <xref linkend=\"datatype-"
+"serial\"/>."
+msgstr ""
+"Certains types de données et certaines fonctions de "
+"<productname>PostgreSQL</productname> ont des règles spéciales sur le "
+"comportement des transactions. En particulier, les modifications réalisées "
+"sur une séquence (et du coup sur le compteur d'une colonne déclarée "
+"<type>serial</type>) sont immédiatement visibles de toutes les autres "
+"transactions et ne sont pas annulées si la transaction qui a fait la "
+"modification est annulée. Voir <xref linkend=\"functions-sequence\"/> et "
+"<xref linkend=\"datatype-serial\"/>."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:306
+msgid "Read Committed Isolation Level"
+msgstr ""
+"Niveau d'isolation Read committed (lecture uniquement des données validées)"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: mvcc.sgml:310 mvcc.sgml:314
+msgid "read committed"
+msgstr "lecture validée"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:318
+msgid ""
+"<firstterm>Read Committed</firstterm> is the default isolation level in "
+"<productname>PostgreSQL</productname>. When a transaction uses this isolation"
+" level, a <command>SELECT</command> query (without a <literal>FOR "
+"UPDATE/SHARE</literal> clause) sees only data committed before the query "
+"began; it never sees either uncommitted data or changes committed by "
+"concurrent transactions during the query's execution. In effect, a "
+"<command>SELECT</command> query sees a snapshot of the database as of the "
+"instant the query begins to run. However, <command>SELECT</command> does see "
+"the effects of previous updates executed within its own transaction, even "
+"though they are not yet committed. Also note that two successive "
+"<command>SELECT</command> commands can see different data, even though they "
+"are within a single transaction, if other transactions commit changes after "
+"the first <command>SELECT</command> starts and before the second "
+"<command>SELECT</command> starts."
+msgstr ""
+"<firstterm>Read Committed</firstterm> est le niveau d'isolation par défaut "
+"dans <productname>PostgreSQL</productname>. Quand une transaction utilise ce "
+"niveau d'isolation, une requête <command>SELECT</command> (sans clause "
+"<literal>FOR UPDATE/SHARE</literal>) voit seulement les données validées "
+"avant le début de la requête&nbsp;; il ne voit jamais les données non "
+"validées et les modifications validées par les transactions concurrentes "
+"pendant l'exécution de la requête. En effet, une requête "
+"<command>SELECT</command> voit une image de la base de données datant du "
+"moment où l'exécution de la requête commence. Néanmoins, "
+"<command>SELECT</command> voit les effets de mises à jour précédentes "
+"exécutées dans sa propre transaction, même si celles-ci n'ont pas encore été "
+"validées. De plus, notez que deux commandes <command>SELECT</command> "
+"successives peuvent voir des données différentes, même si elles sont "
+"exécutées dans la même transaction si d'autres transactions valident des "
+"modifications après que le premier <command>SELECT</command> a démarré et "
+"avant que le second <command>SELECT</command> ne commence."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:336
+msgid ""
+"<command>UPDATE</command>, <command>DELETE</command>, <command>SELECT FOR "
+"UPDATE</command>, and <command>SELECT FOR SHARE</command> commands behave the"
+" same as <command>SELECT</command> in terms of searching for target rows: "
+"they will only find target rows that were committed as of the command start "
+"time. However, such a target row might have already been updated (or deleted "
+"or locked) by another concurrent transaction by the time it is found. In this"
+" case, the would-be updater will wait for the first updating transaction to "
+"commit or roll back (if it is still in progress). If the first updater rolls "
+"back, then its effects are negated and the second updater can proceed with "
+"updating the originally found row. If the first updater commits, the second "
+"updater will ignore the row if the first updater deleted it, otherwise it "
+"will attempt to apply its operation to the updated version of the row. The "
+"search condition of the command (the <literal>WHERE</literal> clause) is re-"
+"evaluated to see if the updated version of the row still matches the search "
+"condition. If so, the second updater proceeds with its operation using the "
+"updated version of the row. In the case of <command>SELECT FOR "
+"UPDATE</command> and <command>SELECT FOR SHARE</command>, this means it is "
+"the updated version of the row that is locked and returned to the client."
+msgstr ""
+"Les commandes <command>UPDATE</command>, <command>DELETE</command>, "
+"<command>SELECT FOR UPDATE</command> et <command>SELECT FOR SHARE</command> "
+"se comportent de la même façon que <command>SELECT</command> en ce qui "
+"concerne la recherche des lignes cibles&nbsp;: elles ne trouveront que les "
+"lignes cibles qui ont été validées avant le début de la commande. Néanmoins, "
+"une telle ligne cible pourrait avoir déjà été mise à jour (ou supprimée ou "
+"verrouillée) par une autre transaction concurrente au moment où elle est "
+"découverte. Dans ce cas, le processus de mise à jour attendra que la première"
+" transaction soit validée ou annulée (si elle est toujours en cours). Si la "
+"première mise à jour est annulée, alors ses effets sont niés et le deuxième "
+"processus peut exécuter la mise à jour des lignes originellement trouvées. Si"
+" la première mise à jour est validée, la deuxième mise à jour ignorera la "
+"ligne si la première mise à jour l'a supprimée, sinon elle essaiera "
+"d'appliquer son opération à la version mise à jour de la ligne. La condition "
+"de la recherche de la commande (la clause <literal>WHERE</literal>) est "
+"réévaluée pour savoir si la version mise à jour de la ligne correspond "
+"toujours à la condition de recherche. Dans ce cas, la deuxième mise à jour "
+"continue son opération en utilisant la version mise à jour de la ligne. Dans "
+"le cas des commandes <command>SELECT FOR UPDATE</command> et <command>SELECT "
+"FOR SHARE</command>, cela signifie que la version mise à jour de la ligne est"
+" verrouillée et renvoyée au client."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:359
+msgid ""
+"<command>INSERT</command> with an <literal>ON CONFLICT DO UPDATE</literal> "
+"clause behaves similarly. In Read Committed mode, each row proposed for "
+"insertion will either insert or update. Unless there are unrelated errors, "
+"one of those two outcomes is guaranteed. If a conflict originates in another "
+"transaction whose effects are not yet visible to the "
+"<command>INSERT</command>, the <command>UPDATE</command> clause will affect "
+"that row, even though possibly <emphasis>no</emphasis> version of that row is"
+" conventionally visible to the command."
+msgstr ""
+"<command>INSERT</command> avec une clause <literal>ON CONFLICT DO "
+"UPDATE</literal> se comporte de la même façon. Dans le mode Read Committed, "
+"chaque ligne proposée à l'insertion sera soit insérée soit mise à jour. Sauf "
+"s'il y a des erreurs sans rapport, une des deux solutions est garantie. Si un"
+" conflit survient d'une autre transaction dont les effets ne sont pas encore "
+"visibles à <command>INSERT</command>, la clause <command>UPDATE</command> "
+"affectera cette ligne, même s'il est possible qu'il n'existe "
+"<emphasis>pas</emphasis> de version de cette ligne visible à cette commande."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:382
+msgid ""
+"<command>INSERT</command> with an <literal>ON CONFLICT DO NOTHING</literal> "
+"clause may have insertion not proceed for a row due to the outcome of another"
+" transaction whose effects are not visible to the <command>INSERT</command> "
+"snapshot. Again, this is only the case in Read Committed mode."
+msgstr ""
+"<command>INSERT</command> avec une clause <literal>ON CONFLICT DO "
+"NOTHING</literal> pourrait avoir une insertion non terminée pour une ligne à "
+"cause du résultat d'une autre transaction dont les effets ne sont pas "
+"visibles à l'image de base de la commande <command>INSERT</command>. Là "
+"encore, c'est seulement le cas du mode Read Committed."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:390
+msgid ""
+"<command>MERGE</command> allows the user to specify various combinations of "
+"<command>INSERT</command>, <command>UPDATE</command> and "
+"<command>DELETE</command> subcommands. A <command>MERGE</command> command "
+"with both <command>INSERT</command> and <command>UPDATE</command> subcommands"
+" looks similar to <command>INSERT</command> with an <literal>ON CONFLICT DO "
+"UPDATE</literal> clause but does not guarantee that either "
+"<command>INSERT</command> or <command>UPDATE</command> will occur. If "
+"<command>MERGE</command> attempts an <command>UPDATE</command> or "
+"<command>DELETE</command> and the row is concurrently updated but the join "
+"condition still passes for the current target and the current source tuple, "
+"then <command>MERGE</command> will behave the same as the "
+"<command>UPDATE</command> or <command>DELETE</command> commands and perform "
+"its action on the updated version of the row. However, because "
+"<command>MERGE</command> can specify several actions and they can be "
+"conditional, the conditions for each action are re-evaluated on the updated "
+"version of the row, starting from the first action, even if the action that "
+"had originally matched appears later in the list of actions. On the other "
+"hand, if the row is concurrently updated so that the join condition fails, "
+"then <command>MERGE</command> will evaluate the command's <literal>NOT "
+"MATCHED BY SOURCE</literal> and <literal>NOT MATCHED [BY TARGET]</literal> "
+"actions next, and execute the first one of each kind that succeeds. If the "
+"row is concurrently deleted, then <command>MERGE</command> will evaluate the "
+"command's <literal>NOT MATCHED [BY TARGET]</literal> actions, and execute the"
+" first one that succeeds. If <command>MERGE</command> attempts an "
+"<command>INSERT</command> and a unique index is present and a duplicate row "
+"is concurrently inserted, then a uniqueness violation error is raised; "
+"<command>MERGE</command> does not attempt to avoid such errors by restarting "
+"evaluation of <literal>MATCHED</literal> conditions."
+msgstr ""
+"<command>MERGE</command> permet à l'utilisateur d'indiquer plusieurs "
+"combinaisons de sous-commandes <command>INSERT</command>, "
+"<command>UPDATE</command> et <command>DELETE</command>. Une commande "
+"<command>MERGE</command> avec à fois des sous-commandes "
+"<command>INSERT</command> et <command>UPDATE</command> ressemble à un "
+"<command>INSERT</command> avec une clause <literal>ON CONFLICT DO "
+"UPDATE</literal> mais ne garantie pas que soit un <command>INSERT</command> "
+"soit un <command>UPDATE</command> arrivera. Si un <command>MERGE</command> "
+"tente un <command>UPDATE</command> ou un <command>DELETE</command> et que la "
+"ligne est mise à jour en même temps mais que la condition de jointure passe "
+"toujours pour la cible en cours et pour la ligne source en cours, alors "
+"<command>MERGE</command> se comportera de la même façon que les commandes "
+"<command>UPDATE</command> ou <command>DELETE</command> et réalisera son "
+"action sur la version mise à jour de la ligne. Néanmoins, comme "
+"<command>MERGE</command> peut indiquer plusieurs actions et qu'elles peuvent "
+"être conditionnelles, les conditions de chaque action sont ré-évaluées sur la"
+" version mise à jour de la ligne, dès la première action, même si l'action "
+"qui a initialement été comparée apparaît plus tard dans la liste des actions."
+" D'un autre côté, si la ligne est mise à jour parallèlement d'une façon qui "
+"fait échouer la condition de jointure, alors <command>MERGE</command> "
+"évaluera les actions <literal>NOT MATCHED BY SOURCE</literal> et <literal>NOT"
+" MATCHED [BY TARGET]</literal> de la commande après, et exécutera la première"
+" de chaque type qui réussit. Si la ligne est mise à jour en parallèle, alors "
+"<command>MERGE</command> évaluera les actions <literal>NOT MATCHED [BY "
+"TARGET]</literal> de la commande et exécutera la première qui réussit. Si "
+"<command>MERGE</command> tente un <command>INSERT</command> et qu'un index "
+"d'unicité est présent, et qu'une ligne dupliquée est insérée en même temps, "
+"alors une erreur de violation de l'unicité est levée&nbsp;; "
+"<command>MERGE</command> ne tente pas d'éviter de telles erreurs en "
+"recommençant l'évaluation des conditions du <literal>MATCHED</literal>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:426
+msgid ""
+"Because of the above rules, it is possible for an updating command to see an "
+"inconsistent snapshot: it can see the effects of concurrent updating commands"
+" on the same rows it is trying to update, but it does not see effects of "
+"those commands on other rows in the database. This behavior makes Read "
+"Committed mode unsuitable for commands that involve complex search "
+"conditions; however, it is just right for simpler cases. For example, "
+"consider transferring $100 from one account to another:"
+msgstr ""
+"À cause des règles ci-dessus, une commande de mise à jour a la possibilité de"
+" voir une image non cohérente&nbsp;: elle peut voir les effets de commandes "
+"de mises à jour concurrentes sur les mêmes lignes que celles qu'elle essaie "
+"de mettre à jour, mais elle ne voit pas les effets de ces commandes sur les "
+"autres lignes de la base de données. Ce comportement rend le mode de lecture "
+"validée non convenable pour les commandes qui impliquent des conditions de "
+"recherche complexes&nbsp;; néanmoins, il est intéressant pour les cas "
+"simples. Par exemple, considérons le transfert de 100 $ d'un compte vers un "
+"autre&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:442
+msgid ""
+"If another transaction concurrently tries to change the balance of account "
+"7534, we clearly want the second statement to start with the updated version "
+"of the account's row. Because each command is affecting only a predetermined "
+"row, letting it see the updated version of the row does not create any "
+"troublesome inconsistency."
+msgstr ""
+"Si une autre transaction essaie de changer en même temps la balance du compte"
+" 7534, nous voulons clairement que la deuxième transaction commence à partir "
+"de la version mise à jour de la ligne du compte. Comme chaque commande "
+"n'affecte qu'une ligne prédéterminée, la laisser voir la version mise à jour "
+"de la ligne ne crée pas de soucis de cohérence."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:450
+msgid ""
+"More complex usage can produce undesirable results in Read Committed mode. "
+"For example, consider a <command>DELETE</command> command operating on data "
+"that is being both added and removed from its restriction criteria by another"
+" command, e.g., assume <literal>website</literal> is a two-row table with "
+"<literal>website.hits</literal> equaling <literal>9</literal> and "
+"<literal>10</literal>:"
+msgstr ""
+"Des utilisations plus complexes peuvent produire des résultats non désirés "
+"dans le mode Read Committed. Par exemple, considérez une commande "
+"<command>DELETE</command> opérant sur des données qui sont à la fois ajoutées"
+" et supprimées du critère de restriction par une autre commande. Supposons "
+"que <literal>website</literal> est une table sur deux lignes avec "
+"<literal>website.hits</literal> valant <literal>9</literal> et "
+"<literal>10</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:465
+msgid ""
+"The <command>DELETE</command> will have no effect even though there is a "
+"<literal>website.hits = 10</literal> row before and after the "
+"<command>UPDATE</command>. This occurs because the pre-update row value "
+"<literal>9</literal> is skipped, and when the <command>UPDATE</command> "
+"completes and <command>DELETE</command> obtains a lock, the new row value is "
+"no longer <literal>10</literal> but <literal>11</literal>, which no longer "
+"matches the criteria."
+msgstr ""
+"La commande <command>DELETE</command> n'aura pas d'effet même s'il existe une"
+" ligne <literal>website.hits = 10</literal> avant et après la commande "
+"<command>UPDATE</command>. Cela survient parce que la valeur "
+"<literal>9</literal> de la ligne avant mise à jour est ignorée et que lorsque"
+" l'<command>UPDATE</command> termine et que <command>DELETE</command> obtient"
+" un verrou, la nouvelle valeur de la ligne n'est plus <literal>10</literal>, "
+"mais <literal>11</literal>, ce qui ne correspond plus au critère."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:475
+msgid ""
+"Because Read Committed mode starts each command with a new snapshot that "
+"includes all transactions committed up to that instant, subsequent commands "
+"in the same transaction will see the effects of the committed concurrent "
+"transaction in any case. The point at issue above is whether or not a "
+"<emphasis>single</emphasis> command sees an absolutely consistent view of the"
+" database."
+msgstr ""
+"Comme le mode Read Committed commence chaque commande avec une nouvelle image"
+" qui inclut toutes les transactions validées jusqu'à cet instant, les "
+"commandes suivantes dans la même transaction verront les effets de la "
+"transaction validée en parallèle dans tous les cas. Le problème en question "
+"est de savoir si une <emphasis>seule</emphasis> commande voit une vue "
+"absolument cohérente ou non de la base de données."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:484
+msgid ""
+"The partial transaction isolation provided by Read Committed mode is adequate"
+" for many applications, and this mode is fast and simple to use; however, it "
+"is not sufficient for all cases. Applications that do complex queries and "
+"updates might require a more rigorously consistent view of the database than "
+"Read Committed mode provides."
+msgstr ""
+"L'isolation partielle des transactions fournie par le mode Read Committed est"
+" adéquate pour de nombreuses applications, et ce mode est rapide et simple à "
+"utiliser. Néanmoins, il n'est pas suffisant dans tous les cas. Les "
+"applications qui exécutent des requêtes et des mises à jour complexes "
+"pourraient avoir besoin d'une vue plus rigoureusement cohérente de la base de"
+" données, une vue que le mode Read Committed ne fournit pas."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:493
+msgid "Repeatable Read Isolation Level"
+msgstr "Niveau d'isolation Repeatable Read"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: mvcc.sgml:497 mvcc.sgml:501
+msgid "repeatable read"
+msgstr "repeatable read"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:505
+msgid ""
+"The <firstterm>Repeatable Read</firstterm> isolation level only sees data "
+"committed before the transaction began; it never sees either uncommitted data"
+" or changes committed by concurrent transactions during the transaction's "
+"execution. (However, each query does see the effects of previous updates "
+"executed within its own transaction, even though they are not yet committed.)"
+" This is a stronger guarantee than is required by the <acronym>SQL</acronym> "
+"standard for this isolation level, and prevents all of the phenomena "
+"described in <xref linkend=\"mvcc-isolevel-table\"/> except for serialization"
+" anomalies. As mentioned above, this is specifically allowed by the standard,"
+" which only describes the <emphasis>minimum</emphasis> protections each "
+"isolation level must provide."
+msgstr ""
+"Le niveau d'isolation <firstterm>Repeatable Read</firstterm> ne voit que les "
+"données validées avant que la transaction ait démarré; il ne voit jamais ni "
+"les données non validées, ni les données validées par les transactions "
+"concurrentes pendant l'exécution de la requête. (Toutefois, la requête voit "
+"les effets de mises à jour précédentes effectuées dans sa propre transaction,"
+" bien qu'elles ne soient pas encore validées). C'est une garantie plus élevée"
+" que celle requise par le standard <acronym>SQL</acronym> pour ce niveau "
+"d'isolation, et elle évite le phénomène décrit dans <xref linkend=\"mvcc-"
+"isolevel-table\"/> sauf pour les anomalies de sérialisation. Comme mentionné "
+"plus haut, c'est permis par le standard, qui ne définit que la protection "
+"<emphasis>minimale</emphasis> que chaque niveau d'isolation doit fournir."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:521
+msgid ""
+"This level is different from Read Committed in that a query in a repeatable "
+"read transaction sees a snapshot as of the start of the first non-"
+"transaction-control statement in the <emphasis>transaction</emphasis>, not as"
+" of the start of the current statement within the transaction. Thus, "
+"successive <command>SELECT</command> commands within a "
+"<emphasis>single</emphasis> transaction see the same data, i.e., they do not "
+"see changes made by other transactions that committed after their own "
+"transaction started."
+msgstr ""
+"Ce niveau est différent de Read Committed parce qu'une requête dans une "
+"transaction repeatable read voit un instantané au début de la "
+"<emphasis>transaction</emphasis>, et non pas du début de la requête en cours "
+"à l'intérieur de la transaction. Du coup, les commandes "
+"<command>SELECT</command> successives à l'intérieur d'une "
+"<emphasis>seule</emphasis> transaction voient toujours les mêmes données, "
+"c'est-à-dire qu'elles ne voient jamais les modifications faites par les "
+"autres transactions qui ont été validées après le début de leur propre "
+"transaction."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:532
+msgid ""
+"Applications using this level must be prepared to retry transactions due to "
+"serialization failures."
+msgstr ""
+"Les applications utilisant ce niveau d'isolation doivent être préparées à "
+"retenter des transactions à cause d'échecs de sérialisation."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:537
+msgid ""
+"<command>UPDATE</command>, <command>DELETE</command>, "
+"<command>MERGE</command>, <command>SELECT FOR UPDATE</command>, and "
+"<command>SELECT FOR SHARE</command> commands behave the same as "
+"<command>SELECT</command> in terms of searching for target rows: they will "
+"only find target rows that were committed as of the transaction start time. "
+"However, such a target row might have already been updated (or deleted or "
+"locked) by another concurrent transaction by the time it is found. In this "
+"case, the repeatable read transaction will wait for the first updating "
+"transaction to commit or roll back (if it is still in progress). If the first"
+" updater rolls back, then its effects are negated and the repeatable read "
+"transaction can proceed with updating the originally found row. But if the "
+"first updater commits (and actually updated or deleted the row, not just "
+"locked it) then the repeatable read transaction will be rolled back with the "
+"message"
+msgstr ""
+"Les commandes <command>UPDATE</command>, <command>DELETE</command>, "
+"<command>MERGE</command>, <command>SELECT FOR UPDATE</command> et "
+"<command>SELECT FOR SHARE</command> se comportent de la même façon que "
+"<command>SELECT</command> en ce qui concerne la recherche de lignes "
+"cibles&nbsp;: elles trouveront seulement les lignes cibles qui ont été "
+"validées avant le début de la transaction. Néanmoins, une telle ligne cible "
+"pourrait avoir été mise à jour (ou supprimée ou verrouillée) par une autre "
+"transaction concurrente au moment où elle est utilisée. Dans ce cas, la "
+"transaction repeatable read attendra que la première transaction de mise à "
+"jour soit validée ou annulée (si celle-ci est toujours en cours). Si la "
+"première mise à jour est annulée, les effets sont inversés et la transaction "
+"repeatable read peut continuer avec la mise à jour de la ligne trouvée à "
+"l'origine. Mais si la mise à jour est validée (et que la ligne est mise à "
+"jour ou supprimée, pas simplement verrouillée), alors la transaction "
+"repeatable read sera annulée avec le message"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:556
+msgid ""
+"because a repeatable read transaction cannot modify or lock rows changed by "
+"other transactions after the repeatable read transaction began."
+msgstr ""
+"parce qu'une transaction sérialisable ne peut pas modifier ou verrouiller les"
+" lignes changées par d'autres transactions après que la transaction "
+"sérialisable a commencé."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:561
+msgid ""
+"When an application receives this error message, it should abort the current "
+"transaction and retry the whole transaction from the beginning. The second "
+"time through, the transaction will see the previously-committed change as "
+"part of its initial view of the database, so there is no logical conflict in "
+"using the new version of the row as the starting point for the new "
+"transaction's update."
+msgstr ""
+"Quand une application reçoit ce message d'erreurs, elle devrait annuler la "
+"transaction actuelle et réessayer la transaction complète. La seconde fois, "
+"la transaction voit les modifications déjà validées comme faisant partie de "
+"sa vue initiale de la base de données, donc il n'y a pas de conflit logique "
+"en utilisant la nouvelle version de la ligne comme point de départ pour la "
+"mise à jour de la nouvelle transaction."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:570
+msgid ""
+"Note that only updating transactions might need to be retried; read-only "
+"transactions will never have serialization conflicts."
+msgstr ""
+"Notez que seules les transactions de modifications ont besoin d'être tentées "
+"de nouveau&nbsp;; les transactions en lecture seule n'auront jamais de "
+"conflits de sérialisation."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:575
+msgid ""
+"The Repeatable Read mode provides a rigorous guarantee that each transaction "
+"sees a completely stable view of the database. However, this view will not "
+"necessarily always be consistent with some serial (one at a time) execution "
+"of concurrent transactions of the same level. For example, even a read-only "
+"transaction at this level may see a control record updated to show that a "
+"batch has been completed but <emphasis>not</emphasis> see one of the detail "
+"records which is logically part of the batch because it read an earlier "
+"revision of the control record. Attempts to enforce business rules by "
+"transactions running at this isolation level are not likely to work correctly"
+" without careful use of explicit locks to block conflicting transactions."
+msgstr ""
+"Le mode Repeatable Read fournit une garantie rigoureuse que chaque "
+"transaction voit un état complètement stable de la base de données. Toutefois"
+" cette vue ne sera pas nécessairement toujours cohérente avec l'exécution "
+"sérielle (un à la fois) de transactions concurrentes du même niveau "
+"d'isolation. Par exemple, même une transaction en lecture seule à ce niveau "
+"pourrait voir un enregistrement de contrôle mis à jour pour indiquer qu'un "
+"traitement par lot a été terminé, mais <emphasis>ne pas</emphasis> voir un "
+"des enregistrements de détail qui est une partie logique du traitement par "
+"lot parce qu'il a lu une ancienne version de l'enregistrement de contrôle. "
+"L'implémentation correcte de règles de gestion par des transactions "
+"s'exécutant à ce niveau d'isolation risque de ne pas marcher correctement "
+"sans une utilisation prudente de verrouillages explicites qui bloquent les "
+"transactions en conflit."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:589
+msgid ""
+"The Repeatable Read isolation level is implemented using a technique known in"
+" academic database literature and in some other database products as "
+"<firstterm>Snapshot Isolation</firstterm>. Differences in behavior and "
+"performance may be observed when compared with systems that use a traditional"
+" locking technique that reduces concurrency. Some other systems may even "
+"offer Repeatable Read and Snapshot Isolation as distinct isolation levels "
+"with different behavior. The permitted phenomena that distinguish the two "
+"techniques were not formalized by database researchers until after the SQL "
+"standard was developed, and are outside the scope of this manual. For a full "
+"treatment, please see <xref linkend=\"berenson95\"/>."
+msgstr ""
+"Le niveau d'isolation Repeatable Read est implémenté en utilisant une "
+"technique connue dans la littérature académique des bases de données et dans "
+"certains autres produits de bases de données comme l'<firstterm>isolation de "
+"snapshots</firstterm> (<foreignphrase>Snapshot Isolation</foreignphrase>). "
+"Les différences en comportement et performance peuvent être observées en "
+"comparant avec les systèmes utilisant une technique traditionnelle de "
+"verrouillage qui réduit la concurrence. Certains autres systèmes offrent même"
+" les niveaux Repeatable Read et Snapshot Isolation comme des niveaux "
+"d'isolation distinct avec des comportements différents. Le phénomène qui "
+"permet cette distinction des deux techniques n'a pas été formalisé par les "
+"chercheurs en base de données jusqu'au développement du standard SQL et sont "
+"en dehors du périmètre de ce manuel. Pour un traitement complet, merci de "
+"lire <xref linkend=\"berenson95\"/>."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:613
+msgid "Serializable Isolation Level"
+msgstr "Niveau d'Isolation Serializable"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: mvcc.sgml:617 mvcc.sgml:621
+msgid "serializable"
+msgstr "serializable"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: mvcc.sgml:625
+msgid "predicate locking"
+msgstr "verrouillage de prédicat"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:633
+msgid ""
+"The <firstterm>Serializable</firstterm> isolation level provides the "
+"strictest transaction isolation. This level emulates serial transaction "
+"execution for all committed transactions; as if transactions had been "
+"executed one after another, serially, rather than concurrently. However, like"
+" the Repeatable Read level, applications using this level must be prepared to"
+" retry transactions due to serialization failures. In fact, this isolation "
+"level works exactly the same as Repeatable Read except that it also monitors "
+"for conditions which could make execution of a concurrent set of serializable"
+" transactions behave in a manner inconsistent with all possible serial (one "
+"at a time) executions of those transactions. This monitoring does not "
+"introduce any blocking beyond that present in repeatable read, but there is "
+"some overhead to the monitoring, and detection of the conditions which could "
+"cause a <firstterm>serialization anomaly</firstterm> will trigger a "
+"<firstterm>serialization failure</firstterm>."
+msgstr ""
+"Le niveau d'isolation <firstterm>Serializable</firstterm> fournit le niveau "
+"d'isolation le plus strict. Ce niveau émule l'exécution sérielle de "
+"transactions pour toutes les transactions validées, comme si les transactions"
+" avaient été exécutées les unes après les autres, séquentiellement, plutôt "
+"que simultanément. Toutefois, comme pour le niveau Repeatable Read, les "
+"applications utilisant ce niveau d'isolation doivent être prêtes à répéter "
+"leurs transactions en cas d'échec de sérialisation. En fait, ce niveau "
+"d'isolation fonctionne exactement comme Repeatable Read, excepté qu'il "
+"surveille aussi les conditions qui pourraient amener l'exécution d'un jeu de "
+"transactions concurrentes à se comporter d'une manière incompatible avec les "
+"exécutions séquentielles (une à la fois) de toutes ces transactions. Cette "
+"surveillance n'introduit aucun blocage supplémentaire par rapport à "
+"repeatable read, mais il y a un coût à cette surveillance, et la détection "
+"des conditions pouvant amener une <firstterm>anomalie de "
+"sérialisation</firstterm> déclenchera un <firstterm>échec de "
+"sérialisation</firstterm>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:653
+msgid ""
+"As an example, consider a table <structname>mytab</structname>, initially "
+"containing:"
+msgstr ""
+"Comme exemple, considérons la table <structname>ma_table</structname>, "
+"contenant initialement&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:663
+msgid "Suppose that serializable transaction A computes:"
+msgstr "Supposons que la transaction sérialisable A calcule&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:667
+msgid ""
+"and then inserts the result (30) as the <structfield>value</structfield> in a"
+" new row with <structfield>class</structfield><literal> = 2</literal>. "
+"Concurrently, serializable transaction B computes:"
+msgstr ""
+"puis insère le résultat (30) comme <structfield>valeur</structfield> dans une"
+" nouvelle ligne avec <structfield>classe</structfield> <literal>= "
+"2</literal>. En même temps, la transaction sérialisable B calcule&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:673
+msgid ""
+"and obtains the result 300, which it inserts in a new row with "
+"<structfield>class</structfield><literal> = 1</literal>. Then both "
+"transactions try to commit. If either transaction were running at the "
+"Repeatable Read isolation level, both would be allowed to commit; but since "
+"there is no serial order of execution consistent with the result, using "
+"Serializable transactions will allow one transaction to commit and will roll "
+"the other back with this message:"
+msgstr ""
+"et obtient le résultat 300, qu'elle insère dans une nouvelle ligne avec "
+"<structfield>classe</structfield> <literal>= 1</literal>. Puis, les deux "
+"transactions essaient de valider. Si l'une des transactions fonctionnait au "
+"niveau d'isolation Repeatable Read, les deux seraient autorisées à "
+"valider&nbsp;; mais puisqu'il n'y a pas d'ordre d'exécution séquentiel "
+"cohérent avec le résultat, l'utilisation de transactions Serializable "
+"permettra à une des deux transactions de valider, et annulera l'autre avec ce"
+" message&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:684
+msgid ""
+"This is because if A had executed before B, B would have computed the sum "
+"330, not 300, and similarly the other order would have resulted in a "
+"different sum computed by A."
+msgstr ""
+"En effet, si A avait été exécuté avant B, B aurait trouvé la somme 330, et "
+"non pas 300. De façon similaire, l'autre ordre aurait eu comme résultat une "
+"somme différente pour le calcul par A."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:691
+msgid ""
+"When relying on Serializable transactions to prevent anomalies, it is "
+"important that any data read from a permanent user table not be considered "
+"valid until the transaction which read it has successfully committed. This is"
+" true even for read-only transactions, except that data read within a "
+"<firstterm>deferrable</firstterm> read-only transaction is known to be valid "
+"as soon as it is read, because such a transaction waits until it can acquire "
+"a snapshot guaranteed to be free from such problems before starting to read "
+"any data. In all other cases applications must not depend on results read "
+"during a transaction that later aborted; instead, they should retry the "
+"transaction until it succeeds."
+msgstr ""
+"Si on se fie aux transactions sérialisées pour empêcher les anomalies, il est"
+" important que toute donnée lue depuis une table utilisateur permanente ne "
+"soit pas considérée comme valide, et ce jusqu'à ce que la transaction qui l'a"
+" lue soit validée avec succès. Ceci est vrai même pour les transactions en "
+"lecture, sauf pour les données lues dans une transaction en lecture seule et "
+"<firstterm>déferrable</firstterm>, dont les données sont considérées valides "
+"dès leur lecture. En effet, une telle transaction, avant de lire quoi que ce "
+"soit, attend jusqu'à l'obtention d'une image garantie libre de tout problème."
+" Dans tous les autres cas, les applications ne doivent pas dépendre des "
+"lectures d'une transaction annulée par la suite. Elles doivent plutôt "
+"retenter la transaction jusqu'à ce qu'elle réussisse."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:705
+msgid ""
+"To guarantee true serializability <productname>PostgreSQL</productname> uses "
+"<firstterm>predicate locking</firstterm>, which means that it keeps locks "
+"which allow it to determine when a write would have had an impact on the "
+"result of a previous read from a concurrent transaction, had it run first. In"
+" <productname>PostgreSQL</productname> these locks do not cause any blocking "
+"and therefore can <emphasis>not</emphasis> play any part in causing a "
+"deadlock. They are used to identify and flag dependencies among concurrent "
+"Serializable transactions which in certain combinations can lead to "
+"serialization anomalies. In contrast, a Read Committed or Repeatable Read "
+"transaction which wants to ensure data consistency may need to take out a "
+"lock on an entire table, which could block other users attempting to use that"
+" table, or it may use <literal>SELECT FOR UPDATE</literal> or <literal>SELECT"
+" FOR SHARE</literal> which not only can block other transactions but cause "
+"disk access."
+msgstr ""
+"Pour garantir une vraie sérialisation <productname>PostgreSQL</productname> "
+"utilise le <firstterm>verrouillage de prédicats</firstterm>, ce qui signifie "
+"qu'il conserve des verrous qui lui permettent de déterminer si une écriture "
+"aurait eu un impact sur le résultat d'une lecture antérieure par une "
+"transaction concurrente, si elle s'était exécutée d'abord. Dans "
+"<productname>PostgreSQL</productname>, ces verrous ne causent pas de blocage,"
+" et ne peuvent donc <emphasis>pas</emphasis> jouer un rôle dans un verrou "
+"mortel (deadlock). Ces verrous sont utilisés pour identifier et marquer les "
+"dépendances entre des transactions sérialisables concurrentes qui, dans "
+"certaines combinaisons, peuvent entraîner des anomalies de sérialisation. Par"
+" contraste, une transaction Read Committed ou Repeatable Read qui voudrait "
+"garantir la cohérence des données devra prendre un verrou sur la table "
+"entière, ce qui pourrait bloquer d'autres utilisateurs voulant utiliser cette"
+" table, ou pourrait utiliser <literal>SELECT FOR UPDATE</literal> ou "
+"<literal>SELECT FOR SHARE</literal> qui non seulement peut bloquer d'autres "
+"transactions, mais entraîne un accès au disque."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:722
+msgid ""
+"Predicate locks in <productname>PostgreSQL</productname>, like in most other "
+"database systems, are based on data actually accessed by a transaction. These"
+" will show up in the <link linkend=\"view-pg-"
+"locks\"><structname>pg_locks</structname></link> system view with a "
+"<literal>mode</literal> of <literal>SIReadLock</literal>. The particular "
+"locks acquired during execution of a query will depend on the plan used by "
+"the query, and multiple finer-grained locks (e.g., tuple locks) may be "
+"combined into fewer coarser-grained locks (e.g., page locks) during the "
+"course of the transaction to prevent exhaustion of the memory used to track "
+"the locks. A <literal>READ ONLY</literal> transaction may be able to release "
+"its SIRead locks before completion, if it detects that no conflicts can still"
+" occur which could lead to a serialization anomaly. In fact, <literal>READ "
+"ONLY</literal> transactions will often be able to establish that fact at "
+"startup and avoid taking any predicate locks. If you explicitly request a "
+"<literal>SERIALIZABLE READ ONLY DEFERRABLE</literal> transaction, it will "
+"block until it can establish this fact. (This is the "
+"<emphasis>only</emphasis> case where Serializable transactions block but "
+"Repeatable Read transactions don't.) On the other hand, SIRead locks often "
+"need to be kept past transaction commit, until overlapping read write "
+"transactions complete."
+msgstr ""
+"Les verrous de prédicats dans <productname>PostgreSQL</productname>, comme "
+"dans la plupart des autres systèmes de bases de données, s'appuient sur les "
+"données réellement accédées par une transaction. Ils seront visibles dans la "
+"vue système <link linkend=\"view-pg-"
+"locks\"><structname>pg_locks</structname></link> avec un "
+"<literal>mode</literal> de <literal>SIReadLock</literal>. Les verrous acquis "
+"pendant l'exécution d'une requête dépendront du plan utilisé par la requête, "
+"et plusieurs verrous fins (par exemple des verrous d'enregistrement) peuvent "
+"être combinés en verrous plus grossiers (comme des verrous de page) pendant "
+"le déroulement de la transaction, pour éviter d'épuiser la mémoire utilisée "
+"par le suivi des verrous. Une transaction <literal>READ ONLY</literal> peut "
+"libérer ses verrous SIRead avant sa fin, si elle détecte que ne peut plus se "
+"produire un conflit qui entraînerait une anomalie de sérialisation. En fait, "
+"les transactions <literal>READ ONLY</literal> seront souvent capables "
+"d'établir ce fait dès leur démarrage, et ainsi éviteront de prendre des "
+"verrous de prédicat. Si vous demandez explicitement une transaction "
+"<literal>SERIALIZABLE READ ONLY DEFERRABLE</literal>, elle bloquera jusqu'à "
+"ce qu'elle puisse établir ce fait. (C'est le <emphasis>seul</emphasis> cas où"
+" une transaction Serializable bloque, mais pas une transaction Repeatable "
+"Read.) D'autre part, les verrous SIRead doivent souvent être gardés après la "
+"fin d'une transaction, jusqu'à ce que toutes les lectures-écritures s'étant "
+"déroulées simultanément soient terminées."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:746
+msgid ""
+"Consistent use of Serializable transactions can simplify development. The "
+"guarantee that any set of successfully committed concurrent Serializable "
+"transactions will have the same effect as if they were run one at a time "
+"means that if you can demonstrate that a single transaction, as written, will"
+" do the right thing when run by itself, you can have confidence that it will "
+"do the right thing in any mix of Serializable transactions, even without any "
+"information about what those other transactions might do, or it will not "
+"successfully commit. It is important that an environment which uses this "
+"technique have a generalized way of handling serialization failures (which "
+"always return with an SQLSTATE value of '40001'), because it will be very "
+"hard to predict exactly which transactions might contribute to the read/write"
+" dependencies and need to be rolled back to prevent serialization anomalies. "
+"The monitoring of read/write dependencies has a cost, as does the restart of "
+"transactions which are terminated with a serialization failure, but balanced "
+"against the cost and blocking involved in use of explicit locks and "
+"<literal>SELECT FOR UPDATE</literal> or <literal>SELECT FOR SHARE</literal>, "
+"Serializable transactions are the best performance choice for some "
+"environments."
+msgstr ""
+"L'utilisation systématique de transactions Serializable peut simplifier le "
+"développement. La garantie que tout ensemble de transactions sérialisées, "
+"concurrentes, et validées avec succès, aura le même effet que si elles "
+"avaient été exécutées une par une signifie que, si vous pouvez démontrer "
+"qu'une transaction exécutée seule est correcte, alors vous pouvez être "
+"certain qu'elle le restera dans tout mélange de transactions sérialisées, "
+"même sans informations sur ce que font les autres transactions, ou qu'elle ne"
+" sera pas validée. Il est important qu'un environnement qui utilise cette "
+"technique ait une méthode générale pour traiter les erreurs de sérialisation "
+"(qui retournent toujours un SQLSTATE valant '40001'). En effet, il sera très "
+"difficile de prédire correctement quelles transactions pourront contribuer à "
+"des dépendances lecture/écriture, et auront besoin d'être annulées pour "
+"éviter les anomalies de sérialisation. La surveillance des dépendances "
+"lecture/écriture a un coût, tout comme la répétition des transactions "
+"annulées pour un échec de sérialisation. Mais les transactions sérialisables "
+"sont le meilleur choix en termes de performances pour certains "
+"environnements, en regard du coût et du blocage de verrous explicites, de "
+"<literal>SELECT FOR UPDATE</literal> ou de <literal>SELECT FOR "
+"SHARE</literal>, ."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:768
+msgid ""
+"While <productname>PostgreSQL</productname>'s Serializable transaction "
+"isolation level only allows concurrent transactions to commit if it can prove"
+" there is a serial order of execution that would produce the same effect, it "
+"doesn't always prevent errors from being raised that would not occur in true "
+"serial execution. In particular, it is possible to see unique constraint "
+"violations caused by conflicts with overlapping Serializable transactions "
+"even after explicitly checking that the key isn't present before attempting "
+"to insert it. This can be avoided by making sure that "
+"<emphasis>all</emphasis> Serializable transactions that insert potentially "
+"conflicting keys explicitly check if they can do so first. For example, "
+"imagine an application that asks the user for a new key and then checks that "
+"it doesn't exist already by trying to select it first, or generates a new key"
+" by selecting the maximum existing key and adding one. If some Serializable "
+"transactions insert new keys directly without following this protocol, unique"
+" constraints violations might be reported even in cases where they could not "
+"occur in a serial execution of the concurrent transactions."
+msgstr ""
+"Bien que le niveau d'isolation Serializable de "
+"<productname>PostgreSQL</productname> ne permette à des transactions "
+"parallèles de valider leurs modifications que s'il est prouvé qu'une "
+"exécution dans l'ordre produirait le même résultat, il n'empêche pas toujours"
+" la levée d'erreurs qui ne surviendraient pas dans une véritable exécution en"
+" série. En particulier, il est possible de voir des violations de contraintes"
+" uniques suite à des conflits entre transactions Serializable qui se "
+"surchargent, même vérification explicite que la clé n'est pas présente avant "
+"de tenter de l'insérer. Ceci peut s'éviter en s'assurant que "
+"<emphasis>toutes</emphasis> les transactions Serializable qui peuvent insérer"
+" des clés en conflit vérifient explicitement avant si elles peuvent "
+"l'insérer. Par exemple, imaginez une application qui demande à un utilisateur"
+" une nouvelle clé, puis vérifie si elle n'existe pas déjà en cherchant à la "
+"lire d'abord, ou génère une nouvelle clé en sélectionnant la clé pré-"
+"existante la plus grande puis en ajoutant un. Si certaines transactions "
+"Serializable insèrent de nouvelles clés directement sans suivre ce protocole,"
+" des violations de contraintes uniques peuvent être rapportées, même dans des"
+" cas où elles ne pourraient pas survenir dans le cas d'une exécution en série"
+" de transactions concurrentes."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:788
+msgid ""
+"For optimal performance when relying on Serializable transactions for "
+"concurrency control, these issues should be considered:"
+msgstr ""
+"Pour une performance optimale quand on s'appuie sur les transactions "
+"Serializable pour le contrôle de la concurrence, ces points doivent être pris"
+" en considération&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:794
+msgid "Declare transactions as <literal>READ ONLY</literal> when possible."
+msgstr ""
+"Déclarer les transactions comme <literal>READ ONLY</literal> quand c'est "
+"possible."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:799
+msgid ""
+"Control the number of active connections, using a connection pool if needed. "
+"This is always an important performance consideration, but it can be "
+"particularly important in a busy system using Serializable transactions."
+msgstr ""
+"Contrôler le nombre de connexions actives, au besoin en utilisant un pool de "
+"connexions. C'est toujours un point important pour les performances, mais "
+"cela peut être particulièrement important pour un système chargé qui utilise "
+"des transactions Serializable."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:807
+msgid ""
+"Don't put more into a single transaction than needed for integrity purposes."
+msgstr ""
+"Ne mettez pas plus dans une transaction seule qu'il n'est nécessaire pour "
+"l'intégrité."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:813
+msgid ""
+"Don't leave connections dangling <quote>idle in transaction</quote> longer "
+"than necessary. The configuration parameter <xref linkend=\"guc-idle-in-"
+"transaction-session-timeout\"/> may be used to automatically disconnect "
+"lingering sessions."
+msgstr ""
+"Ne laissez pas des connexions traîner en <quote>idle in transaction</quote> "
+"plus longtemps que nécessaire. Le paramètre de configuration <xref "
+"linkend=\"guc-idle-in-transaction-session-timeout\"/> peut être utilisé pour "
+"déconnecter automatiquement les sessions persistantes."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:821
+msgid ""
+"Eliminate explicit locks, <literal>SELECT FOR UPDATE</literal>, and "
+"<literal>SELECT FOR SHARE</literal> where no longer needed due to the "
+"protections automatically provided by Serializable transactions."
+msgstr ""
+"Supprimez les verrous explicites, <literal>SELECT FOR UPDATE</literal>, et "
+"<literal>SELECT FOR SHARE</literal>, quand ils ne sont plus nécessaires grâce"
+" aux protections fournies automatiquement par les transactions Serializable."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:828
+msgid ""
+"When the system is forced to combine multiple page-level predicate locks into"
+" a single relation-level predicate lock because the predicate lock table is "
+"short of memory, an increase in the rate of serialization failures may occur."
+" You can avoid this by increasing <xref linkend=\"guc-max-pred-locks-per-"
+"transaction\"/>, <xref linkend=\"guc-max-pred-locks-per-relation\"/>, and/or "
+"<xref linkend=\"guc-max-pred-locks-per-page\"/>."
+msgstr ""
+"Quand le système est forcé à combiner plusieurs verrous de prédicat de niveau"
+" page en un seul verrou de niveau relation (parce que la table des verrous de"
+" prédicat est à court de mémoire), une augmentation du taux d'échecs de "
+"sérialisation peut survenir. Vous pouvez éviter ceci en augmentant <xref "
+"linkend=\"guc-max-pred-locks-per-transaction\"/>, <xref linkend=\"guc-max-"
+"pred-locks-per-relation\"/>, et/ou <xref linkend=\"guc-max-pred-locks-per-"
+"page\"/>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: mvcc.sgml:839
+msgid ""
+"A sequential scan will always necessitate a relation-level predicate lock. "
+"This can result in an increased rate of serialization failures. It may be "
+"helpful to encourage the use of index scans by reducing <xref linkend=\"guc-"
+"random-page-cost\"/> and/or increasing <xref linkend=\"guc-cpu-tuple-"
+"cost\"/>. Be sure to weigh any decrease in transaction rollbacks and restarts"
+" against any overall change in query execution time."
+msgstr ""
+"Un parcours séquentiel nécessitera toujours un verrou de prédicat au niveau "
+"relation. Ceci peut résulter en un taux plus important d'échecs de "
+"sérialisation. Il peut être utile d'encourager l'utilisation de parcours "
+"d'index en diminuant <xref linkend=\"guc-random-page-cost\"/> et/ou en "
+"augmentant <xref linkend=\"guc-cpu-tuple-cost\"/>. Assurez-vous de bien "
+"mettre en balance toute diminution du nombre d'annulations et de redémarrages"
+" de transactions et l'évolution globale du temps d'exécution des requêtes."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:852
+msgid ""
+"The Serializable isolation level is implemented using a technique known in "
+"academic database literature as Serializable Snapshot Isolation, which builds"
+" on Snapshot Isolation by adding checks for serialization anomalies. Some "
+"differences in behavior and performance may be observed when compared with "
+"other systems that use a traditional locking technique. Please see <xref "
+"linkend=\"ports12\"/> for detailed information."
+msgstr ""
+"Le niveau d'isolation Serializable est implémenté en utilisant une technique "
+"connue sous le nom de <foreignphrase> Serializable Snapshot "
+"Isolation</foreignphrase> dans la littérature académique des bases de "
+"données. Elle se base sur l'isolation par snapshot et ajoute des "
+"vérifications pour les anomalies de sérialisation. Quelques différences de "
+"comportement et de performance peuvent être observées lors de la comparaison "
+"avec d'autres systèmes qui utilisent une technique de verrouillage "
+"traditionnelle. Merci de lire <xref linkend=\"ports12\"/> pour des "
+"informations détaillées."
+
+#. chapter/sect1/title
+#: mvcc.sgml:863
+msgid "Explicit Locking"
+msgstr "Verrouillage explicite"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:866 mvcc.sgml:1537
+msgid "lock"
+msgstr "verrou"
+
+#. chapter/sect1/para
+#: mvcc.sgml:870
+msgid ""
+"<productname>PostgreSQL</productname> provides various lock modes to control "
+"concurrent access to data in tables. These modes can be used for application-"
+"controlled locking in situations where <acronym>MVCC</acronym> does not give "
+"the desired behavior. Also, most <productname>PostgreSQL</productname> "
+"commands automatically acquire locks of appropriate modes to ensure that "
+"referenced tables are not dropped or modified in incompatible ways while the "
+"command executes. (For example, <command>TRUNCATE</command> cannot safely be "
+"executed concurrently with other operations on the same table, so it obtains "
+"an <literal>ACCESS EXCLUSIVE</literal> lock on the table to enforce that.)"
+msgstr ""
+"<productname>PostgreSQL</productname> fournit de nombreux modes de verrous "
+"pour contrôler les accès simultanés aux données des tables. Ces modes peuvent"
+" être utilisés pour contrôler le verrouillage par l'application dans des "
+"situations où <acronym>MVCC</acronym> n'a pas le comportement désiré. De "
+"plus, la plupart des commandes <productname>PostgreSQL</productname> "
+"acquièrent automatiquement des verrous avec les modes appropriés pour "
+"s'assurer que les tables référencées ne sont pas supprimées ou modifiées de "
+"façon incompatible lorsque la commande s'exécute (par exemple, "
+"<command>TRUNCATE</command> ne peut pas être exécuté de façon sûre en même "
+"temps que d'autres opérations sur la même table, donc il obtient un verrou de"
+" type <literal>ACCESS EXCLUSIVE</literal> sur la table pour s'assurer d'une "
+"bonne exécution)."
+
+#. chapter/sect1/para
+#: mvcc.sgml:884
+msgid ""
+"To examine a list of the currently outstanding locks in a database server, "
+"use the <link linkend=\"view-pg-"
+"locks\"><structname>pg_locks</structname></link> system view. For more "
+"information on monitoring the status of the lock manager subsystem, refer to "
+"<xref linkend=\"monitoring\"/>."
+msgstr ""
+"Pour examiner une liste des verrous en cours, utilisez la vue système <link "
+"linkend=\"view-pg-locks\"><structname>pg_locks</structname></link>. Pour plus"
+" d'informations sur la surveillance du statut du sous-système de gestion des "
+"verrous, référez-vous au <xref linkend=\"monitoring\"/>."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:892
+msgid "Table-Level Locks"
+msgstr "Verrous de niveau table"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: mvcc.sgml:895
+msgid "LOCK"
+msgstr "LOCK"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:899
+msgid ""
+"The list below shows the available lock modes and the contexts in which they "
+"are used automatically by <productname>PostgreSQL</productname>. You can also"
+" acquire any of these locks explicitly with the command <xref linkend=\"sql-"
+"lock\"/>. Remember that all of these lock modes are table-level locks, even "
+"if the name contains the word <quote>row</quote>; the names of the lock modes"
+" are historical. To some extent the names reflect the typical usage of each "
+"lock mode &mdash; but the semantics are all the same. The only real "
+"difference between one lock mode and another is the set of lock modes with "
+"which each conflicts (see <xref linkend=\"table-lock-compatibility\"/>). Two "
+"transactions cannot hold locks of conflicting modes on the same table at the "
+"same time. (However, a transaction never conflicts with itself. For example, "
+"it might acquire <literal>ACCESS EXCLUSIVE</literal> lock and later acquire "
+"<literal>ACCESS SHARE</literal> lock on the same table.) Non-conflicting lock"
+" modes can be held concurrently by many transactions. Notice in particular "
+"that some lock modes are self-conflicting (for example, an <literal>ACCESS "
+"EXCLUSIVE</literal> lock cannot be held by more than one transaction at a "
+"time) while others are not self-conflicting (for example, an <literal>ACCESS "
+"SHARE</literal> lock can be held by multiple transactions)."
+msgstr ""
+"La liste ci-dessous affiche les modes de verrous disponibles et les contextes"
+" dans lesquels ils sont automatiquement utilisés par "
+"<productname>PostgreSQL</productname>. Vous pouvez aussi acquérir "
+"explicitement n'importe lequel de ces verrous avec la commande <xref "
+"linkend=\"sql-lock\"/>. Rappelez-vous que tous ces modes de verrous sont des "
+"verrous au niveau table, même si le nom contient le mot <quote>row</quote> "
+"(NdT&nbsp;: ligne)&nbsp;; les noms des modes de verrous sont historiques. "
+"Dans une certaine mesure, les noms reflètent l'utilisation typique de chaque "
+"mode de verrou &mdash; mais la sémantique est identique. La seule vraie "
+"différence entre un mode verrou et un autre est l'ensemble des modes verrous "
+"avec lesquels ils rentrent en conflit (voir <xref linkend=\"table-lock-"
+"compatibility\"/>). Deux transactions ne peuvent pas conserver des verrous de"
+" modes en conflit sur la même table au même moment (néanmoins, une "
+"transaction n'entre jamais en conflit avec elle-même. Par exemple, elle "
+"pourrait acquérir un verrou <literal>ACCESS EXCLUSIVE</literal> et acquérir "
+"plus tard un verrou <literal>ACCESS SHARE</literal> sur la même table). Des "
+"modes de verrou sans conflit peuvent être détenus en même temps par plusieurs"
+" transactions. Notez, en particulier, que certains modes de verrous sont en "
+"conflit avec eux-mêmes (par exemple, un verrou <literal>ACCESS "
+"EXCLUSIVE</literal> ne peut pas être détenu par plus d'une transaction à la "
+"fois) alors que d'autres n'entrent pas en conflit avec eux-mêmes (par "
+"exemple, un verrou <literal>ACCESS SHARE</literal> peut être détenu par "
+"plusieurs transactions)."
+
+#. chapter/sect1/sect2/variablelist/title
+#: mvcc.sgml:924
+msgid "Table-Level Lock Modes"
+msgstr "Modes de verrous au niveau table"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:927
+msgid "<literal>ACCESS SHARE</literal> (<literal>AccessShareLock</literal>)"
+msgstr "<literal>ACCESS SHARE</literal> (<literal>AccessShareLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:931
+msgid "Conflicts with the <literal>ACCESS EXCLUSIVE</literal> lock mode only."
+msgstr "En conflit avec le mode verrou <literal>ACCESS EXCLUSIVE</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:936
+msgid ""
+"The <command>SELECT</command> command acquires a lock of this mode on "
+"referenced tables. In general, any query that only <emphasis>reads</emphasis>"
+" a table and does not modify it will acquire this lock mode."
+msgstr ""
+"Les commandes <command>SELECT</command> acquièrent un verrou de ce mode avec "
+"les tables référencées. En général, toute requête <emphasis>lisant</emphasis>"
+" seulement une table et ne la modifiant pas obtient ce mode de verrou."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:945
+msgid "<literal>ROW SHARE</literal> (<literal>RowShareLock</literal>)"
+msgstr "<literal>ROW SHARE</literal> (<literal>RowShareLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:949
+msgid ""
+"Conflicts with the <literal>EXCLUSIVE</literal> and <literal>ACCESS "
+"EXCLUSIVE</literal> lock modes."
+msgstr ""
+"En conflit avec les modes de verrous <literal>EXCLUSIVE</literal> et "
+"<literal>ACCESS EXCLUSIVE</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:954
+msgid ""
+"The <command>SELECT</command> command acquires a lock of this mode on all "
+"tables on which one of the <option>FOR UPDATE</option>, <option>FOR NO KEY "
+"UPDATE</option>, <option>FOR SHARE</option>, or <option>FOR KEY "
+"SHARE</option> options is specified (in addition to <literal>ACCESS "
+"SHARE</literal> locks on any other tables that are referenced without any "
+"explicit <option>FOR ...</option> locking option)."
+msgstr ""
+"La commande <command>SELECT</command> acquiert un verrou de ce mode sur "
+"toutes les tables pour lesquelles l'une des options <option>FOR "
+"UPDATE</option>, <option>FOR NO KEY UPDATE</option>, <option>FOR "
+"SHARE</option>, ou <option>FOR KEY SHARE</option> est spécifiée (en plus des "
+"verrous <literal>ACCESS SHARE</literal> sur toutes les autres tables "
+"référencées sans une option de verrouillage <option>FOR ...</option> "
+"explicite)."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:968
+msgid "<literal>ROW EXCLUSIVE</literal> (<literal>RowExclusiveLock</literal>)"
+msgstr "<literal>ROW EXCLUSIVE</literal> (<literal>RowExclusiveLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:972
+msgid ""
+"Conflicts with the <literal>SHARE</literal>, <literal>SHARE ROW "
+"EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal>, and <literal>ACCESS "
+"EXCLUSIVE</literal> lock modes."
+msgstr ""
+"En conflit avec les modes de verrous <literal>SHARE</literal>, <literal>SHARE"
+" ROW EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal> et <literal>ACCESS "
+"EXCLUSIVE</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:978
+msgid ""
+"The commands <command>UPDATE</command>, <command>DELETE</command>, "
+"<command>INSERT</command>, and <command>MERGE</command> acquire this lock "
+"mode on the target table (in addition to <literal>ACCESS SHARE</literal> "
+"locks on any other referenced tables). In general, this lock mode will be "
+"acquired by any command that <emphasis>modifies data</emphasis> in a table."
+msgstr ""
+"Les commandes <command>UPDATE</command>, <command>DELETE</command>, "
+"<command>INSERT</command> et <command>MERGE</command> acquièrent ce mode de "
+"verrou sur la table cible (en plus des verrous <literal>ACCESS "
+"SHARE</literal> sur toutes les autres tables référencées). En général, ce "
+"mode de verrouillage sera acquis par toute commande "
+"<emphasis>modifiant</emphasis> des données de la table."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:991
+msgid ""
+"<literal>SHARE UPDATE EXCLUSIVE</literal> "
+"(<literal>ShareUpdateExclusiveLock</literal>)"
+msgstr ""
+"<literal>SHARE UPDATE EXCLUSIVE</literal> "
+"(<literal>ShareUpdateExclusiveLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:995
+msgid ""
+"Conflicts with the <literal>SHARE UPDATE EXCLUSIVE</literal>, "
+"<literal>SHARE</literal>, <literal>SHARE ROW EXCLUSIVE</literal>, "
+"<literal>EXCLUSIVE</literal>, and <literal>ACCESS EXCLUSIVE</literal> lock "
+"modes. This mode protects a table against concurrent schema changes and "
+"<command>VACUUM</command> runs."
+msgstr ""
+"En conflit avec les modes de verrous <literal>SHARE UPDATE "
+"EXCLUSIVE</literal>, <literal>SHARE</literal>, <literal>SHARE ROW "
+"EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal> et <literal>ACCESS "
+"EXCLUSIVE</literal>. Ce mode protège une table contre les modifications "
+"simultanées de schéma et l'exécution d'un <command>VACUUM</command>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1004
+msgid ""
+"Acquired by <command>VACUUM</command> (without <option>FULL</option>), "
+"<command>ANALYZE</command>, <command>CREATE INDEX CONCURRENTLY</command>, "
+"<command>CREATE STATISTICS</command>, <command>COMMENT ON</command>, "
+"<command>REINDEX CONCURRENTLY</command>, and certain <link linkend=\"sql-"
+"alterindex\"><command>ALTER INDEX</command></link> and <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link> variants (for full details"
+" see the documentation of these commands)."
+msgstr ""
+"Acquis par <command>VACUUM</command> (sans <option>FULL</option>), "
+"<command>ANALYZE</command>, <command>CREATE INDEX CONCURRENTLY</command>, "
+"<command>CREATE STATISTICS</command>, <command>COMMENT ON</command>, "
+"<command>REINDEX CONCURRENTLY</command>, et certaines variantes de <link "
+"linkend=\"sql-alterindex\"><command>ALTER INDEX</command></link> et <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> (pour plus "
+"de détails, voir la documentation de ces commandes)."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1017
+msgid "<literal>SHARE</literal> (<literal>ShareLock</literal>)"
+msgstr "<literal>SHARE</literal> (<literal>ShareLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1021
+msgid ""
+"Conflicts with the <literal>ROW EXCLUSIVE</literal>, <literal>SHARE UPDATE "
+"EXCLUSIVE</literal>, <literal>SHARE ROW EXCLUSIVE</literal>, "
+"<literal>EXCLUSIVE</literal>, and <literal>ACCESS EXCLUSIVE</literal> lock "
+"modes. This mode protects a table against concurrent data changes."
+msgstr ""
+"En conflit avec les modes de verrous <literal>ROW EXCLUSIVE</literal>, "
+"<literal>SHARE UPDATE EXCLUSIVE</literal>, <literal>SHARE ROW "
+"EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal> et <literal>ACCESS "
+"EXCLUSIVE</literal>. Ce mode protège une table contre les modifications "
+"simultanées des données."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1029
+msgid ""
+"Acquired by <command>CREATE INDEX</command> (without "
+"<option>CONCURRENTLY</option>)."
+msgstr ""
+"Acquis par <command>CREATE INDEX</command> (sans "
+"<option>CONCURRENTLY</option>)."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1037
+msgid ""
+"<literal>SHARE ROW EXCLUSIVE</literal> "
+"(<literal>ShareRowExclusiveLock</literal>)"
+msgstr ""
+"<literal>SHARE ROW EXCLUSIVE</literal> "
+"(<literal>ShareRowExclusiveLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1041
+msgid ""
+"Conflicts with the <literal>ROW EXCLUSIVE</literal>, <literal>SHARE UPDATE "
+"EXCLUSIVE</literal>, <literal>SHARE</literal>, <literal>SHARE ROW "
+"EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal>, and <literal>ACCESS "
+"EXCLUSIVE</literal> lock modes. This mode protects a table against concurrent"
+" data changes, and is self-exclusive so that only one session can hold it at "
+"a time."
+msgstr ""
+"En conflit avec les modes de verrous <literal>ROW EXCLUSIVE</literal>, "
+"<literal>SHARE UPDATE EXCLUSIVE</literal>, <literal>SHARE</literal>, "
+"<literal>SHARE ROW EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal> et "
+"<literal>ACCESS EXCLUSIVE</literal>. Ce mode protège une table contre les "
+"modifications concurrentes de données, et est en conflit avec elle-même, afin"
+" qu'une seule session puisse le posséder à un moment donné."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1051
+msgid ""
+"Acquired by <command>CREATE TRIGGER</command> and some forms of <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link>."
+msgstr ""
+"Acquis par <command>CREATE TRIGGER</command> et différentes formes de <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1059
+msgid "<literal>EXCLUSIVE</literal> (<literal>ExclusiveLock</literal>)"
+msgstr "<literal>EXCLUSIVE</literal> (<literal>ExclusiveLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1063
+msgid ""
+"Conflicts with the <literal>ROW SHARE</literal>, <literal>ROW "
+"EXCLUSIVE</literal>, <literal>SHARE UPDATE EXCLUSIVE</literal>, "
+"<literal>SHARE</literal>, <literal>SHARE ROW EXCLUSIVE</literal>, "
+"<literal>EXCLUSIVE</literal>, and <literal>ACCESS EXCLUSIVE</literal> lock "
+"modes. This mode allows only concurrent <literal>ACCESS SHARE</literal> "
+"locks, i.e., only reads from the table can proceed in parallel with a "
+"transaction holding this lock mode."
+msgstr ""
+"En conflit avec les modes de verrous <literal>ROW SHARE</literal>, "
+"<literal>ROW EXCLUSIVE</literal>, <literal>SHARE UPDATE EXCLUSIVE</literal>, "
+"<literal>SHARE</literal>, <literal>SHARE ROW EXCLUSIVE</literal>, "
+"<literal>EXCLUSIVE</literal> et <literal>ACCESS EXCLUSIVE</literal>. Ce mode "
+"autorise uniquement les verrous <literal>ACCESS SHARE</literal> concurrents, "
+"c'est-à-dire que seules les lectures à partir de la table peuvent être "
+"effectuées en parallèle avec une transaction contenant ce mode de "
+"verrouillage."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1074
+msgid "Acquired by <command>REFRESH MATERIALIZED VIEW CONCURRENTLY</command>."
+msgstr "Acquis par <command>REFRESH MATERIALIZED VIEW CONCURRENTLY</command>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1081
+msgid ""
+"<literal>ACCESS EXCLUSIVE</literal> (<literal>AccessExclusiveLock</literal>)"
+msgstr ""
+"<literal>ACCESS EXCLUSIVE</literal> (<literal>AccessExclusiveLock</literal>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1085
+msgid ""
+"Conflicts with locks of all modes (<literal>ACCESS SHARE</literal>, "
+"<literal>ROW SHARE</literal>, <literal>ROW EXCLUSIVE</literal>, "
+"<literal>SHARE UPDATE EXCLUSIVE</literal>, <literal>SHARE</literal>, "
+"<literal>SHARE ROW EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal>, and "
+"<literal>ACCESS EXCLUSIVE</literal>). This mode guarantees that the holder is"
+" the only transaction accessing the table in any way."
+msgstr ""
+"Entre en conflit avec tous les modes (<literal>ACCESS SHARE</literal>, "
+"<literal>ROW SHARE</literal>, <literal>ROW EXCLUSIVE</literal>, "
+"<literal>SHARE UPDATE EXCLUSIVE</literal>, <literal>SHARE</literal>, "
+"<literal>SHARE ROW EXCLUSIVE</literal>, <literal>EXCLUSIVE</literal> et "
+"<literal>ACCESS EXCLUSIVE</literal>). Ce mode garantit que le détenteur est "
+"la seule transaction à accéder à la table de quelque façon que ce soit."
+
+#. chapter/sect1/sect2/tip/para
+#: mvcc.sgml:1116
+msgid ""
+"Only an <literal>ACCESS EXCLUSIVE</literal> lock blocks a "
+"<command>SELECT</command> (without <option>FOR UPDATE/SHARE</option>) "
+"statement."
+msgstr ""
+"Seul un verrou <literal>ACCESS EXCLUSIVE</literal> bloque une instruction "
+"<command>SELECT</command> (sans <option>FOR UPDATE/SHARE</option>)."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1123
+msgid ""
+"Once acquired, a lock is normally held until the end of the transaction. But "
+"if a lock is acquired after establishing a savepoint, the lock is released "
+"immediately if the savepoint is rolled back to. This is consistent with the "
+"principle that <command>ROLLBACK</command> cancels all effects of the "
+"commands since the savepoint. The same holds for locks acquired within a "
+"<application>PL/pgSQL</application> exception block: an error escape from the"
+" block releases locks acquired within it."
+msgstr ""
+"Une fois acquis, un verrou est normalement détenu jusqu'à la fin de la "
+"transaction. Mais si un verrou est acquis après l'établissement d'un point de"
+" sauvegarde, le verrou est relâché immédiatement si le point de sauvegarde "
+"est annulé. Ceci est cohérent avec le principe du <command>ROLLBACK</command>"
+" annulant tous les effets des commandes depuis le dernier point de "
+"sauvegarde. Il se passe la même chose pour les verrous acquis à l'intérieur "
+"d'un bloc d'exception <application>PL/pgSQL</application>&nbsp;: un "
+"échappement d'erreur à partir du bloc lâche les verrous acquis dans le bloc."
+
+#. chapter/sect1/sect2/table/title
+#: mvcc.sgml:1135
+msgid "Conflicting Lock Modes"
+msgstr "Modes de verrou conflictuels"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1149 mvcc.sgml:1388
+msgid "Requested Lock Mode"
+msgstr "Verrou demandé"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1150
+msgid "Existing Lock Mode"
+msgstr "Mode verrou existant"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1153 mvcc.sgml:1165
+msgid "<literal>ACCESS SHARE</literal>"
+msgstr "<literal>ACCESS SHARE</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1154 mvcc.sgml:1176
+msgid "<literal>ROW SHARE</literal>"
+msgstr "<literal>ROW SHARE</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1155 mvcc.sgml:1187
+msgid "<literal>ROW EXCL.</literal>"
+msgstr "<literal>ROW EXCL.</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1156 mvcc.sgml:1198
+msgid "<literal>SHARE UPDATE EXCL.</literal>"
+msgstr "<literal>SHARE UPDATE EXCL.</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1157 mvcc.sgml:1209
+msgid "<literal>SHARE</literal>"
+msgstr "<literal>SHARE</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1158 mvcc.sgml:1220
+msgid "<literal>SHARE ROW EXCL.</literal>"
+msgstr "<literal>SHARE ROW EXCL.</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1159 mvcc.sgml:1231
+msgid "<literal>EXCL.</literal>"
+msgstr "<literal>EXCL.</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1160 mvcc.sgml:1242
+msgid "<literal>ACCESS EXCL.</literal>"
+msgstr "<literal>ACCESS EXCL.</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: mvcc.sgml:1173 mvcc.sgml:1183 mvcc.sgml:1184 mvcc.sgml:1192 mvcc.sgml:1193
+#: mvcc.sgml:1194 mvcc.sgml:1195 mvcc.sgml:1202 mvcc.sgml:1203 mvcc.sgml:1204
+#: mvcc.sgml:1205 mvcc.sgml:1206 mvcc.sgml:1212 mvcc.sgml:1213 mvcc.sgml:1215
+#: mvcc.sgml:1216 mvcc.sgml:1217 mvcc.sgml:1223 mvcc.sgml:1224 mvcc.sgml:1225
+#: mvcc.sgml:1226 mvcc.sgml:1227 mvcc.sgml:1228 mvcc.sgml:1233 mvcc.sgml:1234
+#: mvcc.sgml:1235 mvcc.sgml:1236 mvcc.sgml:1237 mvcc.sgml:1238 mvcc.sgml:1239
+#: mvcc.sgml:1243 mvcc.sgml:1244 mvcc.sgml:1245 mvcc.sgml:1246 mvcc.sgml:1247
+#: mvcc.sgml:1248 mvcc.sgml:1249 mvcc.sgml:1250 mvcc.sgml:1404 mvcc.sgml:1410
+#: mvcc.sgml:1411 mvcc.sgml:1416 mvcc.sgml:1417 mvcc.sgml:1418 mvcc.sgml:1422
+#: mvcc.sgml:1423 mvcc.sgml:1424 mvcc.sgml:1425
+msgid "X"
+msgstr "X"
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1258
+msgid "Row-Level Locks"
+msgstr "Verrous au niveau ligne"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1261
+msgid ""
+"In addition to table-level locks, there are row-level locks, which are listed"
+" as below with the contexts in which they are used automatically by "
+"<productname>PostgreSQL</productname>. See <xref linkend=\"row-lock-"
+"compatibility\"/> for a complete table of row-level lock conflicts. Note that"
+" a transaction can hold conflicting locks on the same row, even in different "
+"subtransactions; but other than that, two transactions can never hold "
+"conflicting locks on the same row. Row-level locks do not affect data "
+"querying; they block only <emphasis>writers and lockers</emphasis> to the "
+"same row. Row-level locks are released at transaction end or during savepoint"
+" rollback, just like table-level locks."
+msgstr ""
+"En plus des verrous au niveau table, il existe des verrous au niveau ligne. "
+"Ils sont listés ci-dessous, avec les contextes de leur utilisation "
+"automatique par <productname>PostgreSQL</productname>. Voir <xref "
+"linkend=\"row-lock-compatibility\"/> pour une table complète des conflits de "
+"verrou niveau ligne. Notez qu'une transaction peut détenir des verrous en "
+"conflit sur la même ligne, y compris sur des sous-transactions "
+"différentes&nbsp;; mais en dehors de cela, deux transactions ne peuvent "
+"jamais détenir des verrous en conflit pour la même ligne. Les verrous au "
+"niveau ligne n'affectent pas les lectures des données&nbsp;; elles bloquent "
+"seulement les <emphasis>écrivains et verrouilleurs</emphasis> sur la même "
+"ligne. Les verrous au niveau ligne sont relachés à la fin de la transaction "
+"ou lors de l'annulation du savepoint, tout comme les verrous de niveau table."
+
+#. chapter/sect1/sect2/variablelist/title
+#: mvcc.sgml:1276
+msgid "Row-Level Lock Modes"
+msgstr "Modes des verrous au niveau ligne"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1279
+msgid "<literal>FOR UPDATE</literal>"
+msgstr "<literal>FOR UPDATE</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1283
+msgid ""
+"<literal>FOR UPDATE</literal> causes the rows retrieved by the "
+"<command>SELECT</command> statement to be locked as though for update. This "
+"prevents them from being locked, modified or deleted by other transactions "
+"until the current transaction ends. That is, other transactions that attempt "
+"<command>UPDATE</command>, <command>DELETE</command>, <command>SELECT FOR "
+"UPDATE</command>, <command>SELECT FOR NO KEY UPDATE</command>, "
+"<command>SELECT FOR SHARE</command> or <command>SELECT FOR KEY "
+"SHARE</command> of these rows will be blocked until the current transaction "
+"ends; conversely, <command>SELECT FOR UPDATE</command> will wait for a "
+"concurrent transaction that has run any of those commands on the same row, "
+"and will then lock and return the updated row (or no row, if the row was "
+"deleted). Within a <literal>REPEATABLE READ</literal> or "
+"<literal>SERIALIZABLE</literal> transaction, however, an error will be thrown"
+" if a row to be locked has changed since the transaction started. For further"
+" discussion see <xref linkend=\"applevel-consistency\"/>."
+msgstr ""
+"<literal>FOR UPDATE</literal> verrouille pour modification les lignes "
+"récupérées par l'instruction <command>SELECT</command>. Cela les empêche "
+"d'être modifiées ou supprimées par les autres transactions jusqu'à la fin de "
+"la transaction en cours. Les autres transactions qui tentent des "
+"<command>UPDATE</command>, <command>DELETE</command>, <command>SELECT FOR "
+"UPDATE</command>, <command>SELECT FOR NO KEY UPDATE</command>, "
+"<command>SELECT FOR SHARE</command> ou <command>SELECT FOR KEY "
+"SHARE</command> sur ces lignes sont bloquées jusqu'à la fin de la transaction"
+" courante&nbsp;; et inversement, <command>SELECT FOR UPDATE</command> "
+"attendra après une transaction concurrente qui a exécuté une de ces commandes"
+" sur la même ligne et qui verrouillera et renverra la ligne mise à jour (ou "
+"aucune ligne si elle a été supprimée). Néanmoins, à l'intérieur d'une "
+"transaction <literal>REPEATABLE READ</literal> ou "
+"<literal>SERIALIZABLE</literal>, une erreur sera renvoyée si une ligne à "
+"verrouiller a changé depuis que la transaction a commencé. Pour plus de "
+"détails, voir <xref linkend=\"applevel-consistency\"/>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1305
+msgid ""
+"The <literal>FOR UPDATE</literal> lock mode is also acquired by any "
+"<command>DELETE</command> on a row, and also by an <command>UPDATE</command> "
+"that modifies the values of certain columns. Currently, the set of columns "
+"considered for the <command>UPDATE</command> case are those that have a "
+"unique index on them that can be used in a foreign key (so partial indexes "
+"and expressional indexes are not considered), but this may change in the "
+"future."
+msgstr ""
+"Le mode de verrouillage <literal>FOR UPDATE</literal> est aussi acquis par "
+"toute commande <command>DELETE</command> sur une ligne ainsi que par un "
+"<command>UPDATE</command> qui modifie les valeurs de certaines colonnes. "
+"Actuellement, l'ensemble de colonnes considéré par le cas "
+"<command>UPDATE</command> est celui qui a un index unique lors de son "
+"utilisation par une clé étrangère (donc les index partiels et fonctionnels ne"
+" sont pas considérés), mais cela pourra être modifié dans le futur."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1318
+msgid "<literal>FOR NO KEY UPDATE</literal>"
+msgstr "<literal>FOR NO KEY UPDATE</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1322
+msgid ""
+"Behaves similarly to <literal>FOR UPDATE</literal>, except that the lock "
+"acquired is weaker: this lock will not block <literal>SELECT FOR KEY "
+"SHARE</literal> commands that attempt to acquire a lock on the same rows. "
+"This lock mode is also acquired by any <command>UPDATE</command> that does "
+"not acquire a <literal>FOR UPDATE</literal> lock."
+msgstr ""
+"<literal>FOR NO KEY UPDATE</literal> se comporte de la même façon que "
+"<literal>FOR UPDATE</literal> sauf que le verrou acquis est moins fort&nbsp;:"
+" ce verrou ne bloquera pas les commandes <literal>SELECT FOR KEY "
+"SHARE</literal> qui tenteraient d'acquérir un verrou sur les mêmes lignes. Ce"
+" mode de verrou est aussi acquis par tout <command>UPDATE</command> qui ne "
+"nécessite pas un verrou <literal>FOR UPDATE</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1333
+msgid "<literal>FOR SHARE</literal>"
+msgstr "<literal>FOR SHARE</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1337
+msgid ""
+"Behaves similarly to <literal>FOR NO KEY UPDATE</literal>, except that it "
+"acquires a shared lock rather than exclusive lock on each retrieved row. A "
+"shared lock blocks other transactions from performing "
+"<command>UPDATE</command>, <command>DELETE</command>, <command>SELECT FOR "
+"UPDATE</command> or <command>SELECT FOR NO KEY UPDATE</command> on these "
+"rows, but it does not prevent them from performing <command>SELECT FOR "
+"SHARE</command> or <command>SELECT FOR KEY SHARE</command>."
+msgstr ""
+"<literal>FOR SHARE</literal> a un comportement similaire à <literal>FOR NO "
+"KEY UPDATE</literal>, sauf qu'il obtient un verrou partagé plutôt qu'un "
+"verrou exclusif sur chaque ligne récupérée. Un verrou partagé bloque les "
+"autres transactions réalisant des <command>UPDATE</command>, "
+"<command>DELETE</command>, <command>SELECT FOR UPDATE</command> et "
+"<command>SELECT FOR NO KEY UPDATE</command> sur ces lignes, mais il n'empêche"
+" pas les <command>SELECT FOR SHARE</command> et <command>SELECT FOR KEY "
+"SHARE</command>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: mvcc.sgml:1351
+msgid "<literal>FOR KEY SHARE</literal>"
+msgstr "<literal>FOR KEY SHARE</literal>"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1355
+msgid ""
+"Behaves similarly to <literal>FOR SHARE</literal>, except that the lock is "
+"weaker: <literal>SELECT FOR UPDATE</literal> is blocked, but not "
+"<literal>SELECT FOR NO KEY UPDATE</literal>. A key-shared lock blocks other "
+"transactions from performing <command>DELETE</command> or any "
+"<command>UPDATE</command> that changes the key values, but not other "
+"<command>UPDATE</command>, and neither does it prevent <command>SELECT FOR NO"
+" KEY UPDATE</command>, <command>SELECT FOR SHARE</command>, or "
+"<command>SELECT FOR KEY SHARE</command>."
+msgstr ""
+"<literal>FOR KEY SHARE</literal> a un comportement similaire à <literal>FOR "
+"SHARE</literal>, sauf que le verrou est plus faible&nbsp;: <literal>SELECT "
+"FOR UPDATE</literal> est bloqué alors que <literal>SELECT FOR NO KEY "
+"UPDATE</literal> ne l'est pas. Un verrou à clé partagée bloque les autres "
+"transactions lors de l'exécution d'un <command>DELETE</command> ou d'un "
+"<command>UPDATE</command> qui modifie les valeurs clés, mais pas les autres "
+"<command>UPDATE</command>. Il n'empêche pas non plus les <command>SELECT FOR "
+"NO KEY UPDATE</command>, <command>SELECT FOR SHARE</command> et "
+"<command>SELECT FOR KEY SHARE</command>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1369
+msgid ""
+"<productname>PostgreSQL</productname> doesn't remember any information about "
+"modified rows in memory, so there is no limit on the number of rows locked at"
+" one time. However, locking a row might cause a disk write, e.g., "
+"<command>SELECT FOR UPDATE</command> modifies selected rows to mark them "
+"locked, and so will result in disk writes."
+msgstr ""
+"<productname>PostgreSQL</productname> ne garde en mémoire aucune information "
+"sur les lignes modifiées, il n'y a donc aucune limite sur le nombre de lignes"
+" verrouillées à un moment donné. Néanmoins, verrouiller une ligne peut causer"
+" une écriture disque&nbsp;; ainsi, <command>SELECT FOR UPDATE</command> "
+"modifie les lignes sélectionnées pour les marquer verrouillées et cela "
+"aboutit à des écritures disques."
+
+#. chapter/sect1/sect2/table/title
+#: mvcc.sgml:1378
+msgid "Conflicting Row-Level Locks"
+msgstr "Verrous en conflit au niveau ligne"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1389
+msgid "Current Lock Mode"
+msgstr "Verrou en cours"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1392 mvcc.sgml:1400
+msgid "FOR KEY SHARE"
+msgstr "FOR KEY SHARE"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1393 mvcc.sgml:1407
+msgid "FOR SHARE"
+msgstr "FOR SHARE"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1394 mvcc.sgml:1414
+msgid "FOR NO KEY UPDATE"
+msgstr "FOR NO KEY UPDATE"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: mvcc.sgml:1395 mvcc.sgml:1421
+msgid "FOR UPDATE"
+msgstr "FOR UPDATE"
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1433
+msgid "Page-Level Locks"
+msgstr "Verrous au niveau page"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1436
+msgid ""
+"In addition to table and row locks, page-level share/exclusive locks are used"
+" to control read/write access to table pages in the shared buffer pool. These"
+" locks are released immediately after a row is fetched or updated. "
+"Application developers normally need not be concerned with page-level locks, "
+"but they are mentioned here for completeness."
+msgstr ""
+"En plus des verrous tables et lignes, les verrous partagés/exclusifs sur les "
+"pages sont utilisés pour contrôler la lecture et l'écriture des pages de "
+"table dans l'ensemble des tampons partagées. Ces verrous sont immédiatement "
+"relâchés une fois la ligne récupérée ou mise à jour. Les développeurs "
+"d'applications ne sont normalement pas concernés par les verrous au niveau "
+"page, mais nous les mentionnons dans un souci d'exhaustivité."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1446
+msgid "Deadlocks"
+msgstr "Verrous morts (blocage)"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: mvcc.sgml:1449
+msgid "deadlock"
+msgstr "verrou mort"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1453
+msgid ""
+"The use of explicit locking can increase the likelihood of "
+"<firstterm>deadlocks</firstterm>, wherein two (or more) transactions each "
+"hold locks that the other wants. For example, if transaction 1 acquires an "
+"exclusive lock on table A and then tries to acquire an exclusive lock on "
+"table B, while transaction 2 has already exclusive-locked table B and now "
+"wants an exclusive lock on table A, then neither one can proceed. "
+"<productname>PostgreSQL</productname> automatically detects deadlock "
+"situations and resolves them by aborting one of the transactions involved, "
+"allowing the other(s) to complete. (Exactly which transaction will be aborted"
+" is difficult to predict and should not be relied upon.)"
+msgstr ""
+"Notez que les verrous morts peuvent aussi se produire suite à des verrous de "
+"niveau ligne (et du coup, ils peuvent se produire même si le verrouillage "
+"explicite n'est pas utilisé). Considérons le cas où il existe deux "
+"transactions concurrentes modifiant une table. La première transaction "
+"exécute&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1468
+msgid ""
+"Note that deadlocks can also occur as the result of row-level locks (and "
+"thus, they can occur even if explicit locking is not used). Consider the case"
+" in which two concurrent transactions modify a table. The first transaction "
+"executes:"
+msgstr ""
+"Elle acquiert un verrou au niveau ligne sur la ligne spécifiée par le numéro "
+"de compte (no_compte). Ensuite, la deuxième transaction exécute&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1477
+msgid ""
+"This acquires a row-level lock on the row with the specified account number. "
+"Then, the second transaction executes:"
+msgstr ""
+"La première instruction <command>UPDATE</command> acquiert avec succès un "
+"verrou au niveau ligne sur la ligne spécifiée, donc elle réussit à mettre à "
+"jour la ligne. Néanmoins, la deuxième instruction <command>UPDATE</command> "
+"trouve que la ligne qu'elle essaie de mettre à jour a déjà été verrouillée, "
+"alors elle attend la fin de la transaction ayant acquis le verrou. "
+"Maintenant, la première transaction exécute&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1485
+msgid ""
+"The first <command>UPDATE</command> statement successfully acquires a row-"
+"level lock on the specified row, so it succeeds in updating that row. "
+"However, the second <command>UPDATE</command> statement finds that the row it"
+" is attempting to update has already been locked, so it waits for the "
+"transaction that acquired the lock to complete. Transaction two is now "
+"waiting on transaction one to complete before it continues execution. Now, "
+"transaction one executes:"
+msgstr ""
+"La première transaction essaie d'acquérir un verrou au niveau ligne sur la "
+"ligne spécifiée, mais ne le peut pas&nbsp;: la deuxième transaction détient "
+"déjà un verrou. Donc, elle attend la fin de la transaction deux. Du coup, la "
+"première transaction est bloquée par la deuxième et la deuxième est bloquée "
+"par la première&nbsp;: une condition de blocage, un verrou mort. "
+"<productname>PostgreSQL</productname> détectera cette situation et annulera "
+"une des transactions."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1498
+msgid ""
+"Transaction one attempts to acquire a row-level lock on the specified row, "
+"but it cannot: transaction two already holds such a lock. So it waits for "
+"transaction two to complete. Thus, transaction one is blocked on transaction "
+"two, and transaction two is blocked on transaction one: a deadlock condition."
+" <productname>PostgreSQL</productname> will detect this situation and abort "
+"one of the transactions."
+msgstr ""
+"Le niveau d'isolation Repeatable Read est implémenté en utilisant une "
+"technique connue dans la littérature académique sur les bases de données et "
+"dans certains produits de bases de données sous le nom de <firstterm>Snapshot"
+" Isolation</firstterm>. Des différences en comportement et en performance "
+"peuvent être observées lors de comparaisons avec des systèmes qui utilisent "
+"une technique de verrouillage traditionnelle qui réduit la concurrence. "
+"Quelques autres systèmes peuvent même proposer Repeatable Read et Snapshot "
+"Isolation sous la forme de niveaux d'isolation distincts avec des "
+"comportements différents. Les phénomènes qui distinguent les deux techniques "
+"n'ont pas été formalisés par les chercheurs en bases de données jusqu'à ce "
+"que le standard SQL ne soit écrit. Pour un traitement complet, voir <xref "
+"linkend=\"berenson95\"/>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1508
+msgid ""
+"The best defense against deadlocks is generally to avoid them by being "
+"certain that all applications using a database acquire locks on multiple "
+"objects in a consistent order. In the example above, if both transactions had"
+" updated the rows in the same order, no deadlock would have occurred. One "
+"should also ensure that the first lock acquired on an object in a transaction"
+" is the most restrictive mode that will be needed for that object. If it is "
+"not feasible to verify this in advance, then deadlocks can be handled on-the-"
+"fly by retrying transactions that abort due to deadlocks."
+msgstr ""
+"La meilleure défense contre les verrous morts est généralement de les éviter "
+"en s'assurant que toutes les applications utilisant une base de données "
+"acquièrent des verrous sur des objets multiples dans un ordre cohérent. Dans "
+"l'exemple ci-dessus, si les deux transactions avaient mis à jour les lignes "
+"dans le même ordre, aucun blocage n'aurait eu lieu. Vous devez vous assurer "
+"que le premier verrou acquis sur un objet dans une transaction est dans le "
+"mode le plus restrictif pour cet objet. S'il n'est pas possible de vérifier "
+"ceci à l'avance, alors les blocages doivent être gérés à l'exécution en "
+"réessayant les transactions annulées à cause du blocage."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1521
+msgid ""
+"So long as no deadlock situation is detected, a transaction seeking either a "
+"table-level or row-level lock will wait indefinitely for conflicting locks to"
+" be released. This means it is a bad idea for applications to hold "
+"transactions open for long periods of time (e.g., while waiting for user "
+"input)."
+msgstr ""
+"Tant qu'aucune situation de blocage n'est détectée, une transaction cherchant"
+" soit un verrou de niveau table soit un verrou de niveau ligne attend "
+"indéfiniment que les verrous en conflit soient relâchés. Ceci signifie que "
+"maintenir des transactions ouvertes sur une longue période de temps (par "
+"exemple en attendant une saisie de l'utilisateur) est parfois une mauvaise "
+"idée."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1530
+msgid "Advisory Locks"
+msgstr "Verrous informatifs"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: mvcc.sgml:1533
+msgid "advisory lock"
+msgstr "verrou informatif"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: mvcc.sgml:1538
+msgid "advisory"
+msgstr "informatif"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1542
+msgid ""
+"<productname>PostgreSQL</productname> provides a means for creating locks "
+"that have application-defined meanings. These are called <firstterm>advisory "
+"locks</firstterm>, because the system does not enforce their use &mdash; it "
+"is up to the application to use them correctly. Advisory locks can be useful "
+"for locking strategies that are an awkward fit for the MVCC model. For "
+"example, a common use of advisory locks is to emulate pessimistic locking "
+"strategies typical of so-called <quote>flat file</quote> data management "
+"systems. While a flag stored in a table could be used for the same purpose, "
+"advisory locks are faster, avoid table bloat, and are automatically cleaned "
+"up by the server at the end of the session."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit un moyen pour créer des verrous"
+" qui ont une signification définie par l'application. Ils sont qualifiés "
+"d'<firstterm>informatifs</firstterm>, car le système ne force pas leur "
+"utilisation &mdash; c'est à l'application de les utiliser correctement. Les "
+"verrous informatifs peuvent être utiles pour des manières d'utiliser le "
+"verrouillage qui ne sont pas en phase avec le modèle MVCC. Par exemple, une "
+"utilisation habituelle des verrous informatifs est l'émulation de stratégie "
+"de verrouillage pessimiste typique des systèmes de gestion de données à "
+"partir de <quote>fichiers à plat</quote>. Bien qu'un drapeau stocké dans une "
+"table puisse être utilisé pour la même raison, les verrous informatifs sont "
+"plus rapides, évitent la fragmentation de la table et sont nettoyés "
+"automatiquement par le serveur à la fin de la session."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1557
+msgid ""
+"There are two ways to acquire an advisory lock in "
+"<productname>PostgreSQL</productname>: at session level or at transaction "
+"level. Once acquired at session level, an advisory lock is held until "
+"explicitly released or the session ends. Unlike standard lock requests, "
+"session-level advisory lock requests do not honor transaction semantics: a "
+"lock acquired during a transaction that is later rolled back will still be "
+"held following the rollback, and likewise an unlock is effective even if the "
+"calling transaction fails later. A lock can be acquired multiple times by its"
+" owning process; for each completed lock request there must be a "
+"corresponding unlock request before the lock is actually released. "
+"Transaction-level lock requests, on the other hand, behave more like regular "
+"lock requests: they are automatically released at the end of the transaction,"
+" and there is no explicit unlock operation. This behavior is often more "
+"convenient than the session-level behavior for short-term usage of an "
+"advisory lock. Session-level and transaction-level lock requests for the same"
+" advisory lock identifier will block each other in the expected way. If a "
+"session already holds a given advisory lock, additional requests by it will "
+"always succeed, even if other sessions are awaiting the lock; this statement "
+"is true regardless of whether the existing lock hold and new request are at "
+"session level or transaction level."
+msgstr ""
+"Il existe deux façons pour acquérir un verrou informatif dans "
+"<productname>PostgreSQL</productname>&nbsp;: au niveau de la session ou au "
+"niveau de la transaction. Une fois acquis au niveau de la session, un verrou "
+"informatif est détenu jusqu'à ce que le verrou soit explicitement relâché ou "
+"à la fin de la session. Contrairement aux demandes de verrou standard, les "
+"demandes de verrous informatifs au niveau session n'honorent pas la "
+"sémantique de la transaction&nbsp;: un verrou acquis lors d'une transaction "
+"qui est annulée plus tard sera toujours acquis après le ROLLBACK, et de la "
+"même façon, un verrou relâché reste valide même si la transaction appelante a"
+" échoué après. Un verrou peut être acquis plusieurs fois par le processus qui"
+" le détient&nbsp;; pour chaque demande de verrou terminée, il doit y avoir "
+"une demande de relâche du verrou correspondant avant que ce dernier ne soit "
+"réellement relâché. D'un autre côté, les demandes de verrou au niveau "
+"transaction se comportent plutôt comme des demandes de verrous "
+"standards&nbsp;: les verrous sont automatiquement relâchés à la fin de la "
+"transaction, et il n'y a pas d'opération explicite de déverrouillage. Ce "
+"comportement est souvent plus intéressant que le comportement au niveau "
+"session pour un usage rapide d'un verrou informatif. Les demandes de verrou "
+"au niveau session et transaction pour le même identifiant de verrou "
+"informatif se bloqueront de la façon attendue. Si une session détient déjà un"
+" verrou informatif donné, les demandes supplémentaires par le même processus "
+"réussiront toujours, même si d'autres sessions sont en attente&nbsp;; ceci "
+"est vrai, quel que soit le niveau (session ou transaction) du verrou détenu "
+"et des verrous demandés."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1582
+msgid ""
+"Like all locks in <productname>PostgreSQL</productname>, a complete list of "
+"advisory locks currently held by any session can be found in the <link "
+"linkend=\"view-pg-locks\"><structname>pg_locks</structname></link> system "
+"view."
+msgstr ""
+"Comme tous les verrous dans <productname>PostgreSQL</productname>, une liste "
+"complète des verrous informatifs détenus actuellement par toute session est "
+"disponible dans la vue système <link linkend=\"view-pg-"
+"locks\"><structname>pg_locks</structname></link>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1590
+msgid ""
+"Both advisory locks and regular locks are stored in a shared memory pool "
+"whose size is defined by the configuration variables <xref linkend=\"guc-max-"
+"locks-per-transaction\"/> and <xref linkend=\"guc-max-connections\"/>. Care "
+"must be taken not to exhaust this memory or the server will be unable to "
+"grant any locks at all. This imposes an upper limit on the number of advisory"
+" locks grantable by the server, typically in the tens to hundreds of "
+"thousands depending on how the server is configured."
+msgstr ""
+"Les verrous informatifs et les verrous standards sont stockés dans une partie"
+" de la mémoire partagée, dont la taille est définie par les variables de "
+"configuration <xref linkend=\"guc-max-locks-per-transaction\"/> et <xref "
+"linkend=\"guc-max-connections\"/>. Attention à ne pas vider cette mémoire, "
+"sinon le serveur ne serait plus capable d'accorder des verrous. Ceci impose "
+"une limite supérieure au nombre de verrous informatifs que le serveur peut "
+"accorder, typiquement entre des dizaines et des centaines de milliers suivant"
+" la façon dont le serveur est configuré."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1602
+msgid ""
+"In certain cases using advisory locking methods, especially in queries "
+"involving explicit ordering and <literal>LIMIT</literal> clauses, care must "
+"be taken to control the locks acquired because of the order in which SQL "
+"expressions are evaluated. For example:"
+msgstr ""
+"Dans certains cas utilisant cette méthode, tout spécialement les requêtes "
+"impliquant un tri explicite et des clauses <literal>LIMIT</literal>, une "
+"grande attention doit être portée au contrôle des verrous acquis, à cause de "
+"l'ordre dans lequel les expressions SQL sont évaluées. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1614
+msgid ""
+"In the above queries, the second form is dangerous because the "
+"<literal>LIMIT</literal> is not guaranteed to be applied before the locking "
+"function is executed. This might cause some locks to be acquired that the "
+"application was not expecting, and hence would fail to release (until it ends"
+" the session). From the point of view of the application, such locks would be"
+" dangling, although still viewable in <structname>pg_locks</structname>."
+msgstr ""
+"Dans les requêtes ci-dessus, la deuxième forme est dangereuse parce qu'il "
+"n'est pas garanti que l'application de <literal>LIMIT</literal> ait lieu "
+"avant que la fonction du verrou soit exécutée. Ceci pourrait entraîner "
+"l'acquisition de certains verrous que l'application n'attendait pas, donc "
+"qu'elle ne pourrait, du coup, pas relâcher (sauf à la fin de la session). Du "
+"point de vue de l'application, de tels verrous sont en attente, bien qu'ils "
+"soient visibles dans <structname>pg_locks</structname>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1625
+msgid ""
+"The functions provided to manipulate advisory locks are described in <xref "
+"linkend=\"functions-advisory-locks\"/>."
+msgstr ""
+"Les fonctions fournies pour manipuler les verrous informatifs sont décrites "
+"dans <xref linkend=\"functions-advisory-locks\"/>."
+
+#. chapter/sect1/title
+#: mvcc.sgml:1633
+msgid "Data Consistency Checks at the Application Level"
+msgstr "Vérification de cohérence des données au niveau de l'application"
+
+#. chapter/sect1/para
+#: mvcc.sgml:1636
+msgid ""
+"It is very difficult to enforce business rules regarding data integrity using"
+" Read Committed transactions because the view of the data is shifting with "
+"each statement, and even a single statement may not restrict itself to the "
+"statement's snapshot if a write conflict occurs."
+msgstr ""
+"Il est très difficile d'implémenter des règles de gestion sur l'intégrité des"
+" données en utilisant des transactions Read Committed parce que la vue des "
+"données est changeante avec chaque ordre, et même un seul ordre peut ne pas "
+"se cantonner à son propre instantané si un conflit en écriture se produit."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1643
+msgid ""
+"While a Repeatable Read transaction has a stable view of the data throughout "
+"its execution, there is a subtle issue with using <acronym>MVCC</acronym> "
+"snapshots for data consistency checks, involving something known as "
+"<firstterm>read/write conflicts</firstterm>. If one transaction writes data "
+"and a concurrent transaction attempts to read the same data (whether before "
+"or after the write), it cannot see the work of the other transaction. The "
+"reader then appears to have executed first regardless of which started first "
+"or which committed first. If that is as far as it goes, there is no problem, "
+"but if the reader also writes data which is read by a concurrent transaction "
+"there is now a transaction which appears to have run before either of the "
+"previously mentioned transactions. If the transaction which appears to have "
+"executed last actually commits first, it is very easy for a cycle to appear "
+"in a graph of the order of execution of the transactions. When such a cycle "
+"appears, integrity checks will not work correctly without some help."
+msgstr ""
+"Bien qu'une transaction Repeatable Read ait une vue stable des données dans "
+"toute la durée de son exécution, il y a un problème subtil quand on utilise "
+"les instantanés <acronym>MVCC</acronym> pour vérifier la cohérence des "
+"données, impliquant quelque chose connu sous le nom de <firstterm>conflits "
+"lecture/écriture</firstterm>. Si une transaction écrit des données et qu'une "
+"transaction concurrente essaie de lire la même donnée (que ce soit avant ou "
+"après l'écriture), elle ne peut pas voir le travail de l'autre transaction. "
+"Le lecteur donne donc l'impression de s'être exécuté le premier, quel que "
+"soit celui qui a commencé le premier ou qui a validé le premier. Si on s'en "
+"tient là, ce n'est pas un problème, mais si le lecteur écrit aussi des "
+"données qui sont lues par une transaction concurrente, il y a maintenant une "
+"transaction qui semble s'être exécutée avant les transactions précédemment "
+"mentionnées. Si la transaction qui semble s'être exécutée en dernier valide "
+"en premier, il est très facile qu'un cycle apparaisse dans l'ordre "
+"d'exécution des transactions. Quand un cycle de ce genre apparaît, les "
+"contrôles d'intégrité ne fonctionneront pas correctement sans aide."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1662
+msgid ""
+"As mentioned in <xref linkend=\"xact-serializable\"/>, Serializable "
+"transactions are just Repeatable Read transactions which add nonblocking "
+"monitoring for dangerous patterns of read/write conflicts. When a pattern is "
+"detected which could cause a cycle in the apparent order of execution, one of"
+" the transactions involved is rolled back to break the cycle."
+msgstr ""
+"Comme mentionné dans <xref linkend=\"xact-serializable\"/>, les transactions "
+"Serializable ne sont que des transactions Repeatable Read qui ajoutent une "
+"supervision non bloquante de formes dangereuses de conflits lecture/écriture."
+" Quand une de ces formes est détectée qui pourrait entraîner un cycle dans "
+"l'ordre apparent d'exécution, une des transactions impliquées est annulée "
+"pour casser le cycle."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1671
+msgid "Enforcing Consistency with Serializable Transactions"
+msgstr "Garantir la Cohérence avec des Transactions Serializable"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1674
+msgid ""
+"If the Serializable transaction isolation level is used for all writes and "
+"for all reads which need a consistent view of the data, no other effort is "
+"required to ensure consistency. Software from other environments which is "
+"written to use serializable transactions to ensure consistency should "
+"<quote>just work</quote> in this regard in "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Si le niveau d'isolation de transactions Serializable est utilisé pour toutes"
+" les écritures et toutes les lectures qui ont besoin d'une vue cohérente des "
+"données, aucun autre effort n'est requis pour garantir la cohérence. Un "
+"logiciel d'un autre environnement écrit pour utiliser des transactions "
+"Serializable pour garantir la cohérence devrait <quote>fonctionner sans "
+"modification</quote> de ce point de vue dans "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1683
+msgid ""
+"When using this technique, it will avoid creating an unnecessary burden for "
+"application programmers if the application software goes through a framework "
+"which automatically retries transactions which are rolled back with a "
+"serialization failure. It may be a good idea to set "
+"<literal>default_transaction_isolation</literal> to "
+"<literal>serializable</literal>. It would also be wise to take some action to"
+" ensure that no other transaction isolation level is used, either "
+"inadvertently or to subvert integrity checks, through checks of the "
+"transaction isolation level in triggers."
+msgstr ""
+"L'utilisation de cette technique évitera de créer une charge de travail "
+"inutile aux développeurs d'applications si le logiciel utilise un framework "
+"qui réessaie automatiquement les transactions annulées pour échec de "
+"sérialisation. Cela pourrait être une bonne idée de positionner "
+"<literal>default_transaction_isolation</literal> à "
+"<literal>serializable</literal>. Il serait sage, par ailleurs, de vous "
+"assurer qu'aucun autre niveau d'isolation n'est utilisé, soit par "
+"inadvertance, soit pour contourner les contrôles d'intégrité, en vérifiant "
+"les niveaux d'isolations dans les triggers."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1695
+msgid "See <xref linkend=\"xact-serializable\"/> for performance suggestions."
+msgstr ""
+"Voyez <xref linkend=\"xact-serializable\"/> pour des suggestions sur les "
+"performances."
+
+#. chapter/sect1/sect2/warning/title
+#: mvcc.sgml:1699
+msgid "Warning: Serializable Transactions and Data Replication"
+msgstr "Attention&nbsp;: transactions sérialisables et réplication de données"
+
+#. chapter/sect1/sect2/warning/para
+#: mvcc.sgml:1701
+msgid ""
+"This level of integrity protection using Serializable transactions does not "
+"yet extend to hot standby mode (<xref linkend=\"hot-standby\"/>) or logical "
+"replicas. Because of that, those using hot standby or logical replication may"
+" want to use Repeatable Read and explicit locking on the primary."
+msgstr ""
+"Ce niveau de protection de l'intégrité en utilisant des transactions "
+"Serializable ne s'étend pour le moment pas jusqu'au mode standby (<xref "
+"linkend=\"hot-standby\"/>) ou aux réplicas logiques. Pour cette raison, les "
+"utilisateurs du hot standby ou de réplication logique voudront peut-être "
+"utiliser le niveau Repeatable Read et un verrouillage explicite sur le "
+"primaire."
+
+#. chapter/sect1/sect2/title
+#: mvcc.sgml:1711
+msgid "Enforcing Consistency with Explicit Blocking Locks"
+msgstr "Garantir la Cohérence avec des Verrous Bloquants Explicites"
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1714
+msgid ""
+"When non-serializable writes are possible, to ensure the current validity of "
+"a row and protect it against concurrent updates one must use <command>SELECT "
+"FOR UPDATE</command>, <command>SELECT FOR SHARE</command>, or an appropriate "
+"<command>LOCK TABLE</command> statement. (<command>SELECT FOR "
+"UPDATE</command> and <command>SELECT FOR SHARE</command> lock just the "
+"returned rows against concurrent updates, while <command>LOCK TABLE</command>"
+" locks the whole table.) This should be taken into account when porting "
+"applications to <productname>PostgreSQL</productname> from other "
+"environments."
+msgstr ""
+"Quand des écritures non sérialisables sont possibles, pour garantir la "
+"validité courante d'un enregistrement et le protéger contre des mises à jour "
+"concurrentes, on doit utiliser <command>SELECT FOR UPDATE</command>, "
+"<command>SELECT FOR SHARE</command>, ou un ordre <command>LOCK "
+"TABLE</command> approprié. (<command>SELECT FOR UPDATE</command> et "
+"<command>SELECT FOR SELECT</command> ne verrouillent que les lignes "
+"retournées contre les mises à jour concurrentes, tandis que <command>LOCK "
+"TABLE</command> verrouille toute la table.) Cela doit être pris en "
+"considération quand vous portez des applications "
+"<productname>PostgreSQL</productname> à partir d'autres environnements."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1727
+msgid ""
+"Also of note to those converting from other environments is the fact that "
+"<command>SELECT FOR UPDATE</command> does not ensure that a concurrent "
+"transaction will not update or delete a selected row. To do that in "
+"<productname>PostgreSQL</productname> you must actually update the row, even "
+"if no values need to be changed. <command>SELECT FOR UPDATE</command> "
+"<emphasis>temporarily blocks</emphasis> other transactions from acquiring the"
+" same lock or executing an <command>UPDATE</command> or "
+"<command>DELETE</command> which would affect the locked row, but once the "
+"transaction holding this lock commits or rolls back, a blocked transaction "
+"will proceed with the conflicting operation unless an actual "
+"<command>UPDATE</command> of the row was performed while the lock was held."
+msgstr ""
+"Il est aussi important de noter pour ceux qui convertissent à partir d'autres"
+" environnements le fait que <command>SELECT FOR UPDATE</command> ne garantit "
+"pas qu'une transaction concurrente ne mettra pas à jour ou n'effacera pas "
+"l'enregistrement sélectionné. Pour faire cela dans "
+"<productname>PostgreSQL</productname>, vous devez réellement modifier "
+"l'enregistrement, même si vous n'avez pas besoin de modifier une valeur. "
+"<command>SELECT FOR UPDATE</command> <emphasis>empêche "
+"temporairement</emphasis> les autres transactions d'acquérir le même verrou "
+"ou d'exécuter un <command>UPDATE</command> ou <command>DELETE</command> qui "
+"modifierait l'enregistrement verrouillé, mais une fois que la transaction "
+"possédant ce verrou valide ou annule, une transaction bloquée pourra "
+"continuer avec son opération en conflit, sauf si un réel "
+"<command>UPDATE</command> de l'enregistrement a été effectué pendant que le "
+"verrou était possédé."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1742
+msgid ""
+"Global validity checks require extra thought under non-serializable "
+"<acronym>MVCC</acronym>. For example, a banking application might wish to "
+"check that the sum of all credits in one table equals the sum of debits in "
+"another table, when both tables are being actively updated. Comparing the "
+"results of two successive <literal>SELECT sum(...)</literal> commands will "
+"not work reliably in Read Committed mode, since the second query will likely "
+"include the results of transactions not counted by the first. Doing the two "
+"sums in a single repeatable read transaction will give an accurate picture of"
+" only the effects of transactions that committed before the repeatable read "
+"transaction started &mdash; but one might legitimately wonder whether the "
+"answer is still relevant by the time it is delivered. If the repeatable read "
+"transaction itself applied some changes before trying to make the consistency"
+" check, the usefulness of the check becomes even more debatable, since now it"
+" includes some but not all post-transaction-start changes. In such cases a "
+"careful person might wish to lock all tables needed for the check, in order "
+"to get an indisputable picture of current reality. A <literal>SHARE</literal>"
+" mode (or higher) lock guarantees that there are no uncommitted changes in "
+"the locked table, other than those of the current transaction."
+msgstr ""
+"Les vérifications globales de validité demandent davantage de réflexion sous "
+"un <acronym>MVCC</acronym> non sérialisable. Par exemple, une application "
+"bancaire pourrait vouloir vérifier que la somme de tous les crédits d'une "
+"table est égale à la somme de tous les débits d'une autre, alors que les deux"
+" tables sont en cours de mise à jour. La comparaison des résultats de deux "
+"<literal>SELECT sum(...)</literal> successifs ne fonctionnera pas "
+"correctement en mode Read Committed, puisque la seconde requête inclura "
+"probablement les résultats de transactions non prises en compte dans la "
+"première. Effectuer les deux sommes dans une seule transaction repeatable "
+"read donnera uniquement une image précise des effets des transactions qui ont"
+" validé avant le début de la transaction repeatable read — mais on pourrait "
+"légitimement se demander si la réponse est toujours valide au moment où elle "
+"est fournie. Si la transaction repeatable read a elle-même effectué des "
+"modifications avant d'effectuer le test de cohérence, l'utilité de la "
+"vérification devient encore plus sujette à caution, puisque maintenant elle "
+"inclut des modifications depuis le début de la transaction, mais pas toutes. "
+"Dans ce genre de cas, une personne prudente pourra vouloir verrouiller toutes"
+" les tables nécessaires à la vérification, afin d'avoir une vision "
+"incontestable de la réalité courante. Un mode <literal>SHARE</literal> (ou "
+"plus élevé) garantit qu'il n'y a pas de changements non validés dans la table"
+" verrouillée, autres que ceux de la transaction courante."
+
+#. chapter/sect1/sect2/para
+#: mvcc.sgml:1765
+msgid ""
+"Note also that if one is relying on explicit locking to prevent concurrent "
+"changes, one should either use Read Committed mode, or in Repeatable Read "
+"mode be careful to obtain locks before performing queries. A lock obtained by"
+" a repeatable read transaction guarantees that no other transactions "
+"modifying the table are still running, but if the snapshot seen by the "
+"transaction predates obtaining the lock, it might predate some now-committed "
+"changes in the table. A repeatable read transaction's snapshot is actually "
+"frozen at the start of its first query or data-modification command "
+"(<literal>SELECT</literal>, <literal>INSERT</literal>, "
+"<literal>UPDATE</literal>, <literal>DELETE</literal>, or "
+"<literal>MERGE</literal>), so it is possible to obtain locks explicitly "
+"before the snapshot is frozen."
+msgstr ""
+"Notez aussi que si on se fie au verrouillage explicite pour empêcher les "
+"mises à jour concurrentes, on devrait soit utiliser Read Committed, soit "
+"utiliser Repeatable Read et faire attention à obtenir les verrous avant "
+"d'effectuer les requêtes. Un verrou obtenu par une transaction repeatable "
+"read garantit qu'aucune autre transaction modifiant la table n'est en cours "
+"d'exécution, mais si l'instantané vu par la transaction est antérieur à "
+"l'obtention du verrou, il pourrait aussi précéder des modifications "
+"maintenant validées dans la table. Un instantané de transaction repeatable "
+"read est en fait figé à l'exécution de sa première requête ou commande de "
+"modification de données (<literal>SELECT</literal>, "
+"<literal>INSERT</literal>, <literal>UPDATE</literal>, ou "
+"<literal>DELETE</literal>), il est donc possible d'obtenir les verrous "
+"explicitement avant que l'instantané ne soit figé."
+
+#. chapter/sect1/title
+#: mvcc.sgml:1783
+msgid "Serialization Failure Handling"
+msgstr "Gestion des échecs de sérialisation"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:1786
+msgid "serialization failure"
+msgstr "échec de sérialisation"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:1789
+msgid "retryable error"
+msgstr "erreur réessayable"
+
+#. chapter/sect1/para
+#: mvcc.sgml:1793
+msgid ""
+"Both Repeatable Read and Serializable isolation levels can produce errors "
+"that are designed to prevent serialization anomalies. As previously stated, "
+"applications using these levels must be prepared to retry transactions that "
+"fail due to serialization errors. Such an error's message text will vary "
+"according to the precise circumstances, but it will always have the SQLSTATE "
+"code <literal>40001</literal> (<literal>serialization_failure</literal>)."
+msgstr ""
+"Les niveaux d'isolation Repeatable Read et Serializable peuvent produire des "
+"erreurs conçues pour empêcher des anomalies de sérialisation. Comme indiqué "
+"précédemment, les applications utilisant ces niveaux doivent être préparées "
+"pour tenter de nouveau les transactions qui échouent suite à des erreurs de "
+"sérialisation. Ce type de message d'erreur variera suivant les circonstances "
+"précises, mais il y aura toujours le code SQLSTATE <literal>40001</literal> "
+"(<literal>serialization_failure</literal>)."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1803
+msgid ""
+"It may also be advisable to retry deadlock failures. These have the SQLSTATE "
+"code <literal>40P01</literal> (<literal>deadlock_detected</literal>)."
+msgstr ""
+"Il pourrait aussi être conseillé de reprendre les échecs de deadlock. Ils ont"
+" le code SQLSTATE <literal>40P01</literal> "
+"(<literal>deadlock_detected</literal>)."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1809
+msgid ""
+"In some cases it is also appropriate to retry unique-key failures, which have"
+" SQLSTATE code <literal>23505</literal> "
+"(<literal>unique_violation</literal>), and exclusion constraint failures, "
+"which have SQLSTATE code <literal>23P01</literal> "
+"(<literal>exclusion_violation</literal>). For example, if the application "
+"selects a new value for a primary key column after inspecting the currently "
+"stored keys, it could get a unique-key failure because another application "
+"instance selected the same new key concurrently. This is effectively a "
+"serialization failure, but the server will not detect it as such because it "
+"cannot <quote>see</quote> the connection between the inserted value and the "
+"previous reads. There are also some corner cases in which the server will "
+"issue a unique-key or exclusion constraint error even though in principle it "
+"has enough information to determine that a serialization problem is the "
+"underlying cause. While it's recommendable to just retry "
+"<literal>serialization_failure</literal> errors unconditionally, more care is"
+" needed when retrying these other error codes, since they might represent "
+"persistent error conditions rather than transient failures."
+msgstr ""
+"Dans certains cas, il est aussi approprié de tenter de nouveau après des "
+"échecs d'unicité, qui ont le code SQLSTATE <literal>23505</literal> "
+"(<literal>unique_violation</literal>), et des échecs de contrainte "
+"d'exclusion qui ont le code SQLSTATE <literal>23P01</literal> "
+"(<literal>exclusion_violation</literal>). Par exemple, si l'application "
+"sélectionne une nouvelle valeur pour une clé primaire après l'inspection les "
+"clés stockées enregistrées, elle pourrait obtenir un échec d'unicité parce "
+"qu'une autre application a sélectionné la même nouvelle clé en même temps. "
+"Ceci est en réalité un échec de sérialisation mais le serveur ne le détectera"
+" pas ainsi parce qu'il ne peut pas <quote>voir</quote> la connexion entre la "
+"valeur insérée et les lectures précédentes. Il existe aussi quelques cas "
+"spécifiques pour lesquels le serveur renverra une erreur d'unicité ou de "
+"contrainte d'exclusion même si, en principe, il a suffisamment d'informations"
+" pour déterminer qu'un problème de sérialisation en est la cause sous-"
+"jacente. Alors qu'il est recommendable de seulement tester de nouveau les "
+"erreurs <literal>serialization_failure</literal> de façon inconditionnelle, "
+"plus d'attention est nécessaire lors de nouvelles tentatives avec ces autres "
+"codes d'erreur car ils pourraient représenter des conditions d'erreur "
+"persistentes plutôt que des échecs temporaires."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1831
+msgid ""
+"It is important to retry the complete transaction, including all logic that "
+"decides which SQL to issue and/or which values to use. Therefore, "
+"<productname>PostgreSQL</productname> does not offer an automatic retry "
+"facility, since it cannot do so with any guarantee of correctness."
+msgstr ""
+"Il est important de ré-essayer la transaction complète, incluant toute la "
+"logique qui décide quel SQL envoyer et/ou quelles valeurs utiliser. De ce "
+"fait, <productname>PostgreSQL</productname> n'offre pas une capacité de "
+"tentatives automatiques car il ne peut le faire sans garantie d'exactitude."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1839
+msgid ""
+"Transaction retry does not guarantee that the retried transaction will "
+"complete; multiple retries may be needed. In cases with very high contention,"
+" it is possible that completion of a transaction may take many attempts. In "
+"cases involving a conflicting prepared transaction, it may not be possible to"
+" make progress until the prepared transaction commits or rolls back."
+msgstr ""
+"Une nouvelle tentative ne garantit pas que la transaction nouvellement "
+"essayée se termine&nbsp;; plusieurs essais pourraient se révéler nécessaires."
+" Dans les cas avec une contention très haute, il est possible que la fin "
+"d'une transaction demande de nombreuses tentatives. Dans les cas impliquant "
+"une transaction préparée en conflit, il pourrait être impossible de "
+"progresser jusqu'à ce que la transaction préparée soit validée ou annulée."
+
+#. chapter/sect1/title
+#: mvcc.sgml:1849
+msgid "Caveats"
+msgstr "Restrictions"
+
+#. chapter/sect1/para
+#: mvcc.sgml:1879
+msgid ""
+"Support for the Serializable transaction isolation level has not yet been "
+"added to hot standby replication targets (described in <xref linkend=\"hot-"
+"standby\"/>). The strictest isolation level currently supported in hot "
+"standby mode is Repeatable Read. While performing all permanent database "
+"writes within Serializable transactions on the primary will ensure that all "
+"standbys will eventually reach a consistent state, a Repeatable Read "
+"transaction run on the standby can sometimes see a transient state that is "
+"inconsistent with any serial execution of the transactions on the primary."
+msgstr ""
+"Certaines commandes DDL, actuellement seulement <link linkend=\"sql-"
+"truncate\"><command>TRUNCATE</command></link> et les formes d'<link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> qui "
+"réécrivent la table, ne sont pas sûres au niveau MVCC. Ceci signifie que, "
+"après la validation d'une troncature ou d'une réécriture, la table apparaîtra"
+" vide aux transactions concurrentes si elles utilisaient une image de la base"
+" datant d'avant la validation de la commande DDL. Ceci ne sera un problème "
+"que pour une transaction qui n'a pas encore accédé à la table en question "
+"avant le lancement de la commande DDL &mdash; toute transaction qui a fait "
+"cela détiendra au moins un verrou de type <literal>ACCESS SHARE</literal> sur"
+" la table, ce qui bloquera la commande DDL jusqu'à la fin de la transaction. "
+"Donc ces commandes ne causeront pas d'incohérence apparente dans le contenu "
+"de la table pour des requêtes successives sur la table cible, mais elles "
+"seront la cause d'incohérence visible entre le contenu de la table cible et "
+"les autres tables de la base."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1891
+msgid ""
+"Internal access to the system catalogs is not done using the isolation level "
+"of the current transaction. This means that newly created database objects "
+"such as tables are visible to concurrent Repeatable Read and Serializable "
+"transactions, even though the rows they contain are not. In contrast, queries"
+" that explicitly examine the system catalogs don't see rows representing "
+"concurrently created database objects, in the higher isolation levels."
+msgstr ""
+"L'accès interne aux catalogues système n'est pas faite en utilisant le niveau"
+" d'isolation de la transaction actuelle. Ceci signifie que les objets de base"
+" nouvellement créés, comme des tables, sont visibles aux transactions "
+"concurrentes en Repeatable Read et en Serializable, même si les lignes "
+"qu'elles contiennent ne le sont pas. À l'inverse les requêtes qui examinent "
+"les catalogues systèmes ne voient pas les lignes représentant les objets "
+"créés en concurrence dans les plus haut niveaux d'isolation."
+
+#. chapter/sect1/title
+#: mvcc.sgml:1902
+msgid "Locking and Indexes"
+msgstr "Verrous et index"
+
+#. chapter/sect1/indexterm/primary
+#: mvcc.sgml:1905
+msgid "index"
+msgstr "index"
+
+#. chapter/sect1/indexterm/secondary
+#: mvcc.sgml:1906
+msgid "locks"
+msgstr "verrous"
+
+#. chapter/sect1/para
+#: mvcc.sgml:1910
+msgid ""
+"Though <productname>PostgreSQL</productname> provides nonblocking read/write "
+"access to table data, nonblocking read/write access is not currently offered "
+"for every index access method implemented in "
+"<productname>PostgreSQL</productname>. The various index types are handled as"
+" follows:"
+msgstr ""
+"Bien que <productname>PostgreSQL</productname> fournisse un accès en "
+"lecture/écriture non bloquant aux données de la table, l'accès en "
+"lecture/écriture non bloquant n'est pas proposé pour chaque méthode d'accès "
+"aux index implémentés dans <productname>PostgreSQL</productname>. Les "
+"différents types d'index sont gérés ainsi&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:1920
+msgid "B-tree, <acronym>GiST</acronym> and <acronym>SP-GiST</acronym> indexes"
+msgstr "Index B-tree, <acronym>GiST</acronym> et <acronym>SP-GiST</acronym>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1924
+msgid ""
+"Short-term share/exclusive page-level locks are used for read/write access. "
+"Locks are released immediately after each index row is fetched or inserted. "
+"These index types provide the highest concurrency without deadlock "
+"conditions."
+msgstr ""
+"Des verrous partagés/exclusifs au niveau page à court terme sont utilisés "
+"pour les accès en lecture/écriture. Les verrous sont relâchés immédiatement "
+"après que chaque ligne d'index est lue ou insérée. Ces types d'index "
+"fournissent la plus grande concurrence d'accès, sans condition de verrous "
+"mortels."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:1934
+msgid "Hash indexes"
+msgstr "Index hash"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1938
+msgid ""
+"Share/exclusive hash-bucket-level locks are used for read/write access. Locks"
+" are released after the whole bucket is processed. Bucket-level locks provide"
+" better concurrency than index-level ones, but deadlock is possible since the"
+" locks are held longer than one index operation."
+msgstr ""
+"Des verrous partagés/exclusifs au niveau des blocs de hachage sont utilisés "
+"pour l'accès en lecture/écriture. Les verrous sont relâchés après qu'un bloc "
+"a été traité entièrement. Les verrous au niveau bloc fournissent une meilleur"
+" concurrence d'accès que les verrous au niveau index, mais les verrous "
+"mortels sont possibles, car les verrous sont détenus plus longtemps que "
+"l'opération sur l'index."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: mvcc.sgml:1949
+msgid "<acronym>GIN</acronym> indexes"
+msgstr "Index <acronym>GIN</acronym>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: mvcc.sgml:1953
+msgid ""
+"Short-term share/exclusive page-level locks are used for read/write access. "
+"Locks are released immediately after each index row is fetched or inserted. "
+"But note that insertion of a GIN-indexed value usually produces several index"
+" key insertions per row, so GIN might do substantial work for a single "
+"value's insertion."
+msgstr ""
+"Des verrous partagés/exclusifs au niveau page à court terme sont utilisés "
+"pour les accès en lecture/écriture. Les verrous sont relâchés immédiatement "
+"après que chaque ligne d'index est lue ou insérée. Cependant, notez que "
+"l'insertion d'une valeur indexée par GIN produit généralement plusieurs "
+"insertions de clés d'index par ligne, donc GIN peut avoir un travail "
+"important à réaliser pour l'insertion d'une seule valeur."
+
+#. chapter/sect1/para
+#: mvcc.sgml:1966
+msgid ""
+"Currently, B-tree indexes offer the best performance for concurrent "
+"applications; since they also have more features than hash indexes, they are "
+"the recommended index type for concurrent applications that need to index "
+"scalar data. When dealing with non-scalar data, B-trees are not useful, and "
+"GiST, SP-GiST or GIN indexes should be used instead."
+msgstr ""
+"Actuellement, les index B-tree offrent les meilleures performances pour les "
+"applications concurrentes. Comme ils ont plus de fonctionnalités que les "
+"index hash, ils sont le type d'index recommandé pour les applications "
+"concurrentes qui ont besoin d'indexer des données scalaires. Lors du "
+"traitement de données non scalaires, les index B-tree ne sont pas utiles. Les"
+" index GiST, SP-GiST ou GIN doivent être utilisés à la place."

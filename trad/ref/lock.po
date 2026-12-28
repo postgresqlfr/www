@@ -1,0 +1,410 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 31 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/lock.sgml:8 ref/lock.sgml:12
+msgid "LOCK"
+msgstr "LOCK"
+
+#. refentry/refmeta
+#: ref/lock.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/lock.sgml:18
+msgid "<refname>LOCK</refname>"
+msgstr "<refname>LOCK</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/lock.sgml:19
+msgid "lock a table"
+msgstr "verrouiller une table"
+
+#. refentry/refsect1/title
+#: ref/lock.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:37
+msgid ""
+"<command>LOCK TABLE</command> obtains a table-level lock, waiting if "
+"necessary for any conflicting locks to be released. If "
+"<literal>NOWAIT</literal> is specified, <command>LOCK TABLE</command> does "
+"not wait to acquire the desired lock: if it cannot be acquired immediately, "
+"the command is aborted and an error is emitted. Once obtained, the lock is "
+"held for the remainder of the current transaction. (There is no "
+"<command>UNLOCK TABLE</command> command; locks are always released at "
+"transaction end.)"
+msgstr ""
+"Quand une vue est verrouillée, toutes les relations apparaissant dans la "
+"requête de définition de la vue sont aussi verrouillée récursivement avec le "
+"même mode de verrou."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:49
+msgid ""
+"When a view is locked, all relations appearing in the view definition query "
+"are also locked recursively with the same lock mode."
+msgstr ""
+"Lors de l'acquisition automatique de verrous pour les commandes qui "
+"référencent des tables, <productname>PostgreSQL</productname> utilise "
+"toujours le mode de verrou le moins restrictif possible. <command>LOCK "
+"TABLE</command> est utilisable lorsqu'il est nécessaire d'obtenir des verrous"
+" plus restrictifs."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:54
+msgid ""
+"When acquiring locks automatically for commands that reference tables, "
+"<productname>PostgreSQL</productname> always uses the least restrictive lock "
+"mode possible. <command>LOCK TABLE</command> provides for cases when you "
+"might need more restrictive locking. For example, suppose an application runs"
+" a transaction at the <literal>READ COMMITTED</literal> isolation level and "
+"needs to ensure that data in a table remains stable for the duration of the "
+"transaction. To achieve this you could obtain <literal>SHARE</literal> lock "
+"mode over the table before querying. This will prevent concurrent data "
+"changes and ensure subsequent reads of the table see a stable view of "
+"committed data, because <literal>SHARE</literal> lock mode conflicts with the"
+" <literal>ROW EXCLUSIVE</literal> lock acquired by writers, and your "
+"<command>LOCK TABLE <replaceable class=\"parameter\">name</replaceable> IN "
+"SHARE MODE</command> statement will wait until any concurrent holders of "
+"<literal>ROW EXCLUSIVE</literal> mode locks commit or roll back. Thus, once "
+"you obtain the lock, there are no uncommitted writes outstanding; furthermore"
+" none can begin until you release the lock."
+msgstr ""
+"Soit, par exemple, une application qui exécute une transaction de niveau "
+"d'isolation <literal>READ COMMITTED</literal>. Pour s'assurer que les données"
+" de la table sont immuables pendant toute la durée de la transaction, un "
+"verrou <literal>SHARE</literal> de niveau table peut être obtenu avant "
+"d'effectuer la requête. Cela empêche toute modification concurrente des "
+"données. Cela assure également que toute lecture intervenant ensuite sur la "
+"table accède à la même vue des données validées. En effet, un verrou "
+"<literal>SHARE</literal> entre en conflit avec le verrou <literal>ROW "
+"EXCLUSIVE</literal> pris par les modificateurs et l'instruction <command>LOCK"
+" TABLE <replaceable class=\"parameter\">nom</replaceable> IN SHARE "
+"MODE</command> attend que tout détenteur concurrent de verrous de mode "
+"<literal>ROW EXCLUSIVE</literal> valide ou annule. De ce fait, une fois le "
+"verrou obtenu, il ne reste aucune écriture non validée en attente&nbsp;; de "
+"plus, aucune ne peut commencer tant que le verrou acquis n'est pas relâché."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:75
+msgid ""
+"To achieve a similar effect when running a transaction at the "
+"<literal>REPEATABLE READ</literal> or <literal>SERIALIZABLE</literal> "
+"isolation level, you have to execute the <command>LOCK TABLE</command> "
+"statement before executing any <command>SELECT</command> or data modification"
+" statement. A <literal>REPEATABLE READ</literal> or "
+"<literal>SERIALIZABLE</literal> transaction's view of data will be frozen "
+"when its first <command>SELECT</command> or data modification statement "
+"begins. A <command>LOCK TABLE</command> later in the transaction will still "
+"prevent concurrent writes &mdash; but it won't ensure that what the "
+"transaction reads corresponds to the latest committed values."
+msgstr ""
+"Pour obtenir un effet similaire lors de l'exécution d'une transaction de "
+"niveau d'isolation <literal>REPEATABLE READ</literal> ou "
+"<literal>SERIALIZABLE</literal>, il est nécessaire d'exécuter l'instruction "
+"<command>LOCK TABLE</command> avant toute instruction "
+"<command>SELECT</command> ou de modification de données. La vue des données "
+"utilisée par une transaction <literal>REPEATABLE READ</literal> or "
+"<literal>SERIALIZABLE</literal> est figée au moment où débute la première "
+"instruction <command>SELECT</command> ou de modification des données. Un "
+"<command>LOCK TABLE</command> ultérieur empêche encore les écritures "
+"concurrentes &mdash; mais il n'assure pas que la transaction lit les "
+"dernières données validées."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:88
+msgid ""
+"If a transaction of this sort is going to change the data in the table, then "
+"it should use <literal>SHARE ROW EXCLUSIVE</literal> lock mode instead of "
+"<literal>SHARE</literal> mode. This ensures that only one transaction of this"
+" type runs at a time. Without this, a deadlock is possible: two transactions "
+"might both acquire <literal>SHARE</literal> mode, and then be unable to also "
+"acquire <literal>ROW EXCLUSIVE</literal> mode to actually perform their "
+"updates. (Note that a transaction's own locks never conflict, so a "
+"transaction can acquire <literal>ROW EXCLUSIVE</literal> mode when it holds "
+"<literal>SHARE</literal> mode &mdash; but not if anyone else holds "
+"<literal>SHARE</literal> mode.) To avoid deadlocks, make sure all "
+"transactions acquire locks on the same objects in the same order, and if "
+"multiple lock modes are involved for a single object, then transactions "
+"should always acquire the most restrictive mode first."
+msgstr ""
+"Si une telle transaction modifie les données de la table, elle doit utiliser "
+"le mode de verrou <literal>SHARE ROW EXCLUSIVE</literal> au lieu du mode "
+"<literal>SHARE</literal>. Cela assure l'exécution d'une seule transaction de "
+"ce type à la fois. Sans cela, une situation de verrou mort est "
+"possible&nbsp;: deux transactions peuvent acquérir le mode "
+"<literal>SHARE</literal> et être ensuite incapables d'acquérir aussi le mode "
+"<literal>ROW EXCLUSIVE</literal> pour réellement effectuer leurs mises à "
+"jour. (Les verrous d'une transaction ne sont jamais en conflit. Une "
+"transaction peut de ce fait acquérir le mode <literal>ROW EXCLUSIVE</literal>"
+" alors qu'elle détient le mode <literal>SHARE</literal> &mdash; mais pas si "
+"une autre transaction détient le mode <literal>SHARE</literal>.) Pour éviter "
+"les verrous bloquants, il est préférable que toutes les transactions qui "
+"acquièrent des verrous sur les mêmes objets le fassent dans le même ordre. De"
+" plus si de multiples modes de verrous sont impliqués pour un même objet, le "
+"verrou de mode le plus restrictif doit être acquis le premier."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:105
+msgid ""
+"More information about the lock modes and locking strategies can be found in "
+"<xref linkend=\"explicit-locking\"/>."
+msgstr ""
+"Plus d'informations sur les modes de verrou et les stratégies de verrouillage"
+" sont disponibles dans <xref linkend=\"explicit-locking\"/>."
+
+#. refentry/refsect1/title
+#: ref/lock.sgml:111
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/lock.sgml:115
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/lock.sgml:118
+msgid ""
+"The name (optionally schema-qualified) of an existing table to lock. If "
+"<literal>ONLY</literal> is specified before the table name, only that table "
+"is locked. If <literal>ONLY</literal> is not specified, the table and all its"
+" descendant tables (if any) are locked. Optionally, <literal>*</literal> can "
+"be specified after the table name to explicitly indicate that descendant "
+"tables are included."
+msgstr ""
+"Le nom d'une table à verrouiller (éventuellement qualifié du nom du schéma). "
+"Si <literal>ONLY</literal> est précisé avant le nom de la table, seule cette "
+"table est verrouillée. Dans le cas contraire, la table et toutes ses tables "
+"filles (si elle en a) sont verrouillées. En option, <literal>*</literal> peut"
+" être placé après le nom de la table pour indiquer explicitement que les "
+"tables filles sont inclues."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/lock.sgml:127
+msgid ""
+"The command <literal>LOCK TABLE a, b;</literal> is equivalent to "
+"<literal>LOCK TABLE a; LOCK TABLE b;</literal>. The tables are locked one-by-"
+"one in the order specified in the <command>LOCK TABLE</command> command."
+msgstr ""
+"La commande <literal>LOCK a, b;</literal> est équivalente à <literal>LOCK a; "
+"LOCK b;</literal>. Les tables sont verrouillées une par une dans l'ordre "
+"précisé par la commande <command>LOCK TABLE</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/lock.sgml:136
+msgid "<replaceable class=\"parameter\">lockmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">modeverrou</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/lock.sgml:139
+msgid ""
+"The lock mode specifies which locks this lock conflicts with. Lock modes are "
+"described in <xref linkend=\"explicit-locking\"/>."
+msgstr ""
+"Le mode de verrou précise les verrous avec lesquels ce verrou entre en "
+"conflit. Les modes de verrou sont décrits dans <xref linkend=\"explicit-"
+"locking\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/lock.sgml:144
+msgid ""
+"If no lock mode is specified, then <literal>ACCESS EXCLUSIVE</literal>, the "
+"most restrictive mode, is used."
+msgstr ""
+"Si aucun mode de verrou n'est précisé, <literal>ACCESS EXCLUSIVE</literal>, "
+"mode le plus restrictif, est utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/lock.sgml:151
+msgid "<literal>NOWAIT</literal>"
+msgstr "<literal>NOWAIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/lock.sgml:154
+msgid ""
+"Specifies that <command>LOCK TABLE</command> should not wait for any "
+"conflicting locks to be released: if the specified lock(s) cannot be acquired"
+" immediately without waiting, the transaction is aborted."
+msgstr ""
+"<command>LOCK TABLE</command> n'attend pas que les verrous conflictuels "
+"soient relâchés&nbsp;: si le verrou indiqué ne peut être acquis immédiatement"
+" sans attente, la transaction est annulée."
+
+#. refentry/refsect1/title
+#: ref/lock.sgml:165
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:168
+msgid ""
+"To lock a table, the user must have the right privilege for the specified "
+"<replaceable class=\"parameter\">lockmode</replaceable>. If the user has "
+"<literal>MAINTAIN</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal>, or <literal>TRUNCATE</literal> privileges on the "
+"table, any <replaceable class=\"parameter\">lockmode</replaceable> is "
+"permitted. If the user has <literal>INSERT</literal> privileges on the table,"
+" <literal>ROW EXCLUSIVE MODE</literal> (or a less-conflicting mode as "
+"described in <xref linkend=\"explicit-locking\"/>) is permitted. If a user "
+"has <literal>SELECT</literal> privileges on the table, <literal>ACCESS SHARE "
+"MODE</literal> is permitted."
+msgstr ""
+"Pour verrouiller une table, l'utilisateur doit avoir le bon droit pour le "
+"<replaceable class=\"parameter\">mode_verrou</replaceable> indiqué. Si "
+"l'utilisateur a les droits <literal>MAINTAIN</literal>, "
+"<literal>UPDATE</literal>, <literal>DELETE</literal> ou "
+"<literal>TRUNCATE</literal> sur la table, tout <replaceable "
+"class=\"parameter\">mode_verrou</replaceable> est autorisé. Si l'utilisateur "
+"a le droit <literal>INSERT</literal> sur la table, <literal>ROW EXCLUSIVE "
+"MODE</literal> (ou un mode plus fiable comme décrit dans <xref "
+"linkend=\"explicit-locking\"/>) est autorisé. Si un utilisateur a le droit "
+"<literal>SELECT</literal> sur la table, <literal>ACCESS SHARE MODE</literal> "
+"est autorisé."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:182
+msgid ""
+"The user performing the lock on the view must have the corresponding "
+"privilege on the view. In addition, by default, the view's owner must have "
+"the relevant privileges on the underlying base relations, whereas the user "
+"performing the lock does not need any permissions on the underlying base "
+"relations. However, if the view has <literal>security_invoker</literal> set "
+"to <literal>true</literal> (see <link linkend=\"sql-"
+"createview\"><command>CREATE VIEW</command></link>), the user performing the "
+"lock, rather than the view owner, must have the relevant privileges on the "
+"underlying base relations."
+msgstr ""
+"L'utilisateur réalisant un verrou sur la vue doit avoir le droit "
+"correspondant sur la vue. De plus, par défaut, le propriétaire de la vue doit"
+" avoir les droits correspondants sur les relations de base sous-jacentes mais"
+" l'utilisateur réalisant le verrou n'a pas besoin de ces droits. Néanmoins, "
+"si la vue a l'option <literal>security_invoker</literal> configurée à "
+"<literal>true</literal> (voir <link linkend=\"sql-"
+"createview\"><command>CREATE VIEW</command></link>), l'utilisateur réalisant "
+"le verrou, plutôt que le propriétaire de la vue, doit avoir les droits "
+"adéquats pour les relations sous-jacentes."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:194
+msgid ""
+"<command>LOCK TABLE</command> is useless outside a transaction block: the "
+"lock would remain held only to the completion of the statement. Therefore "
+"<productname>PostgreSQL</productname> reports an error if "
+"<command>LOCK</command> is used outside a transaction block. Use <link "
+"linkend=\"sql-begin\"><command>BEGIN</command></link> and <link "
+"linkend=\"sql-commit\"><command>COMMIT</command></link> (or <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link>) to define a "
+"transaction block."
+msgstr ""
+"<command>LOCK TABLE</command> est inutile à l'extérieur d'un bloc de "
+"transaction&nbsp;: le verrou est détenu jusqu'à la fin de l'instruction. Du "
+"coup, <productname>PostgreSQL</productname> renvoie une erreur si "
+"<command>LOCK</command> est utilisé en dehors d'un bloc de transaction. "
+"Utilisez <link linkend=\"sql-begin\"><command>BEGIN</command></link> et <link"
+" linkend=\"sql-commit\"><command>COMMIT</command></link> (ou <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link>) pour définir un "
+"bloc de transaction."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:206
+msgid ""
+"<command>LOCK TABLE</command> only deals with table-level locks, and so the "
+"mode names involving <literal>ROW</literal> are all misnomers. These mode "
+"names should generally be read as indicating the intention of the user to "
+"acquire row-level locks within the locked table. Also, <literal>ROW "
+"EXCLUSIVE</literal> mode is a shareable table lock. Keep in mind that all the"
+" lock modes have identical semantics so far as <command>LOCK TABLE</command> "
+"is concerned, differing only in the rules about which modes conflict with "
+"which. For information on how to acquire an actual row-level lock, see <xref "
+"linkend=\"locking-rows\"/> and <xref linkend=\"sql-for-update-share\"/> in "
+"the <xref linkend=\"sql-select\"/> documentation."
+msgstr ""
+"<command>LOCK TABLE</command> ne concernent que les verrous de niveau table. "
+"Les noms de mode contenant <literal>ROW</literal> sont donc tous mal nommés. "
+"Ces noms de modes doivent généralement être compris comme indiquant "
+"l'intention de l'utilisateur d'acquérir des verrous de niveau ligne à "
+"l'intérieur de la table verrouillée. Le mode <literal>ROW EXCLUSIVE</literal>"
+" est également un verrou de table partageable. Tous les modes de verrou ont "
+"des sémantiques identiques en ce qui concerne <command>LOCK "
+"TABLE</command>&nbsp;; ils ne diffèrent que dans les règles de conflit entre "
+"les modes. Pour des informations sur la façon d'acquérir un vrai verrou de "
+"niveau ligne, voir <xref linkend=\"locking-rows\"/> et <xref linkend=\"sql-"
+"for-update-share\"/> dans la documentation de référence de <xref "
+"linkend=\"sql-select\"/>."
+
+#. refentry/refsect1/title
+#: ref/lock.sgml:221
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:224
+msgid ""
+"Obtain a <literal>SHARE</literal> lock on a primary key table when going to "
+"perform inserts into a foreign key table:"
+msgstr ""
+"Obtenir un verrou <literal>SHARE</literal> sur une table avec clé primaire "
+"avant de réaliser des insertions dans une table disposant de la clé "
+"étrangère&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:240
+msgid ""
+"Take a <literal>SHARE ROW EXCLUSIVE</literal> lock on a primary key table "
+"when going to perform a delete operation:"
+msgstr ""
+"Prendre un verrou <literal>SHARE ROW EXCLUSIVE</literal> sur une table avec "
+"clé primaire lors du début des opérations de suppression&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/lock.sgml:254
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:257
+msgid ""
+"There is no <command>LOCK TABLE</command> in the SQL standard, which instead "
+"uses <command>SET TRANSACTION</command> to specify concurrency levels on "
+"transactions. <productname>PostgreSQL</productname> supports that too; see "
+"<xref linkend=\"sql-set-transaction\"/> for details."
+msgstr ""
+"<command>LOCK TABLE</command> n'existe pas dans le standard SQL. À la place, "
+"il utilise <command>SET TRANSACTION</command> pour spécifier les niveaux de "
+"concurrence entre transactions. <productname>PostgreSQL</productname> en "
+"dispose également&nbsp;; voir <xref linkend=\"sql-set-transaction\"/> pour "
+"les détails."
+
+#. refentry/refsect1/para
+#: ref/lock.sgml:264
+msgid ""
+"Except for <literal>ACCESS SHARE</literal>, <literal>ACCESS "
+"EXCLUSIVE</literal>, and <literal>SHARE UPDATE EXCLUSIVE</literal> lock "
+"modes, the <productname>PostgreSQL</productname> lock modes and the "
+"<command>LOCK TABLE</command> syntax are compatible with those present in "
+"<productname>Oracle</productname>."
+msgstr ""
+"À l'exception des modes de verrous <literal>ACCESS SHARE</literal>, "
+"<literal>ACCESS EXCLUSIVE</literal> et <literal>SHARE UPDATE "
+"EXCLUSIVE</literal>, les modes de verrou "
+"<productname>PostgreSQL</productname> et la syntaxe <command>LOCK "
+"TABLE</command> sont compatibles avec ceux présents dans "
+"<productname>Oracle</productname>."

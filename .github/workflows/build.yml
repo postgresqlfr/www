@@ -1,5 +1,5 @@
 ---
-name: Convert, Build and Deploy Documentation
+name: Build and Deploy Site
 
 "on":
   push:
@@ -31,16 +31,10 @@ jobs:
       - name: Install uv
         uses: astral-sh/setup-uv@v3
 
-      - name: Install Pandoc
+      - name: Install xsltproc
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc git
-
-      - name: Fetch the documentation XML files
-        run: make checkout
-
-      - name: Convert XML to Markdown with Pandoc
-        run: make docs
+          sudo apt-get install -y xsltproc
 
       - name: Build site
         run: make site

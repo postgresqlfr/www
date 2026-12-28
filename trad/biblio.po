@@ -1,0 +1,736 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 79 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. bibliography/title
+#: biblio.sgml:4
+msgid "Bibliography"
+msgstr "Bibliographie"
+
+#. bibliography/para
+#: biblio.sgml:7
+msgid ""
+"Selected references and readings for <acronym>SQL</acronym> and "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Références sélectionnées et lectures autour du <acronym>SQL</acronym> et de "
+"<productname>PostgreSQL</productname>."
+
+#. bibliography/para
+#: biblio.sgml:12
+msgid ""
+"Some white papers and technical reports from the original "
+"<productname>POSTGRES</productname> development team are available at the "
+"University of California, Berkeley, Computer Science Department <ulink "
+"url=\"https://dsf.berkeley.edu/papers/\">web site</ulink>."
+msgstr ""
+"Quelques livres blancs et rapports techniques réalisés par l'équipe d'origine"
+" de développement de <productname>POSTGRES</productname> sont disponibles sur"
+" le <ulink url=\"http://dsf.berkeley.edu/papers/\">site web</ulink> du "
+"département des sciences informatiques de l'université de Californie."
+
+#. bibliography/bibliodiv/title
+#: biblio.sgml:19
+msgid "<acronym>SQL</acronym> Reference Books"
+msgstr "Livres de référence sur <acronym>SQL</acronym>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:22
+msgid "The Practical <acronym>SQL</acronym> Handbook"
+msgstr "The Practical <acronym>SQL</acronym> Handbook"
+
+#. bibliography/bibliodiv/biblioentry/subtitle
+#: biblio.sgml:23
+msgid "Using SQL Variants"
+msgstr "Using SQL Variants"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:24
+msgid ""
+"<edition>Fourth Edition</edition> <authorgroup> <author> "
+"<firstname>Judith</firstname> <surname>Bowman</surname> </author> <author> "
+"<firstname>Sandra</firstname> <surname>Emerson</surname> </author> <author> "
+"<firstname>Marcy</firstname> <surname>Darnovsky</surname> </author> "
+"</authorgroup> <isbn>0-201-70309-2</isbn> <publisher> <publishername>Addison-"
+"Wesley Professional</publishername> </publisher> <pubdate>2001</pubdate>"
+msgstr ""
+"<edition>Quatrième édition</edition> <authorgroup> <author> "
+"<firstname>Judith</firstname> <surname>Bowman</surname> </author> <author> "
+"<firstname>Sandra</firstname> <surname>Emerson</surname> </author> <author> "
+"<firstname>Marcy</firstname> <surname>Darnovsky</surname> </author> "
+"</authorgroup> <isbn>0-201-70309-2</isbn> <publisher> <publishername>Addison-"
+"Wesley Professional</publishername> </publisher> <pubdate>2001</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:47
+msgid "A Guide to the <acronym>SQL</acronym> Standard"
+msgstr "A Guide to the <acronym>SQL</acronym> Standard"
+
+#. bibliography/bibliodiv/biblioentry/subtitle
+#: biblio.sgml:48
+msgid "A user's guide to the standard database language <acronym>SQL</acronym>"
+msgstr ""
+"A user's guide to the standard database language <acronym>SQL</acronym>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:49
+msgid ""
+"<edition>Fourth Edition</edition> <authorgroup> <author> <firstname>C. "
+"J.</firstname> <surname>Date</surname> </author> <author> "
+"<firstname>Hugh</firstname> <surname>Darwen</surname> </author> "
+"</authorgroup> <isbn>0-201-96426-0</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>1997</pubdate>"
+msgstr ""
+"<edition>Quatrième édition</edition> <authorgroup> <author> <firstname>C. "
+"J.</firstname> <surname>Date</surname> </author> <author> "
+"<firstname>Hugh</firstname> <surname>Darwen</surname> </author> "
+"</authorgroup> <isbn>0-201-96426-0</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>1997</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:68
+msgid "An Introduction to Database Systems"
+msgstr "An Introduction to Database Systems"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:69
+msgid ""
+"<edition>Eighth Edition</edition> <authorgroup> <author> <firstname>C. "
+"J.</firstname> <surname>Date</surname> </author> </authorgroup> "
+"<isbn>0-321-19784-4</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>2003</pubdate>"
+msgstr ""
+"<edition>Huitième édition</edition> <authorgroup> <author> <firstname>C. "
+"J.</firstname> <surname>Date</surname> </author> </authorgroup> "
+"<isbn>0-321-19784-4</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>2003</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:84
+msgid "Fundamentals of Database Systems"
+msgstr "Fundamentals of Database Systems"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:85
+msgid ""
+"<edition>Fourth Edition</edition> <authorgroup> <author> "
+"<firstname>Ramez</firstname> <surname>Elmasri</surname> </author> <author> "
+"<firstname>Shamkant</firstname> <surname>Navathe</surname> </author> "
+"</authorgroup> <isbn>0-321-12226-7</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>2003</pubdate>"
+msgstr ""
+"<edition>Quatrième édition</edition> <authorgroup> <author> "
+"<firstname>Ramez</firstname> <surname>Elmasri</surname> </author> <author> "
+"<firstname>Shamkant</firstname> <surname>Navathe</surname> </author> "
+"</authorgroup> <isbn>0-321-12226-7</isbn> <publisher> <publishername>Addison-"
+"Wesley</publishername> </publisher> <pubdate>2003</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:104
+msgid "Understanding the New <acronym>SQL</acronym>"
+msgstr "Understanding the New <acronym>SQL</acronym>"
+
+#. bibliography/bibliodiv/biblioentry/subtitle
+#: biblio.sgml:105
+msgid "A complete guide"
+msgstr "A complete guide"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:106
+msgid ""
+"<authorgroup> <author> <firstname>Jim</firstname> <surname>Melton</surname> "
+"</author> <author> <firstname>Alan R.</firstname> <surname>Simon</surname> "
+"</author> </authorgroup> <isbn>1-55860-245-3</isbn> <publisher> "
+"<publishername>Morgan Kaufmann</publishername> </publisher> "
+"<pubdate>1993</pubdate>"
+msgstr ""
+"<authorgroup> <author> <firstname>Jim</firstname> <surname>Melton</surname> "
+"</author> <author> <firstname>Alan R.</firstname> <surname>Simon</surname> "
+"</author> </authorgroup> <isbn>1-55860-245-3</isbn> <publisher> "
+"<publishername>Morgan Kaufmann</publishername> </publisher> "
+"<pubdate>1993</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:124
+msgid "Principles of Database and Knowledge-Base Systems"
+msgstr "Principles of Database and Knowledge-Base Systems"
+
+#. bibliography/bibliodiv/biblioentry/subtitle
+#: biblio.sgml:125
+msgid "Classical Database Systems"
+msgstr "Classical Database Systems"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:126
+msgid ""
+"<authorgroup> <author> <firstname>Jeffrey D.</firstname> "
+"<surname>Ullman</surname> </author> </authorgroup> <volumenum>Volume "
+"1</volumenum> <publisher> <publishername>Computer Science "
+"Press</publishername> </publisher> <pubdate>1988</pubdate>"
+msgstr ""
+"<authorgroup> <author> <firstname>Jeffrey D.</firstname> "
+"<surname>Ullman</surname> </author> </authorgroup> <volumenum>Volume "
+"1</volumenum> <publisher> <publishername>Computer Science "
+"Press</publishername> </publisher> <pubdate>1988</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:140
+msgid "SQL Technical Report"
+msgstr "SQL Technical Report"
+
+#. bibliography/bibliodiv/biblioentry/subtitle
+#: biblio.sgml:141
+msgid "Part 6: SQL support for JavaScript Object Notation (JSON)"
+msgstr "Part 6: SQL support for JavaScript Object Notation (JSON)"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:143
+msgid "<edition>First Edition</edition> <pubdate>2017</pubdate>"
+msgstr "<edition>Première édition</edition> <pubdate>2017</pubdate>"
+
+#. bibliography/bibliodiv/title
+#: biblio.sgml:150
+msgid "PostgreSQL-specific Documentation"
+msgstr "Documentation spécifique sur PostgreSQL"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:153
+msgid "Enhancement of the ANSI SQL Implementation of PostgreSQL"
+msgstr "Enhancement of the ANSI SQL Implementation of PostgreSQL"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:154
+msgid ""
+"<authorgroup> <author> <firstname>Stefan</firstname> "
+"<surname>Simkovics</surname>"
+msgstr ""
+"<authorgroup> <author> <firstname>Stefan</firstname> "
+"<surname>Simkovics</surname>"
+
+#. bibliography/bibliodiv/biblioentry/abstract/para
+#: biblio.sgml:181
+msgid ""
+"Discusses SQL history and syntax, and describes the addition of "
+"<literal>INTERSECT</literal> and <literal>EXCEPT</literal> constructs into "
+"<productname>PostgreSQL</productname>. Prepared as a Master's Thesis with the"
+" support of O. Univ. Prof. Dr. Georg Gottlob and Univ. Ass. Mag. Katrin Seyr "
+"at Vienna University of Technology."
+msgstr ""
+"Discute de l'histoire et de la syntaxe de SQL, et décrit les ajouts des "
+"constructions <literal>INTERSECT</literal> et <literal>EXCEPT</literal> dans "
+"<productname>PostgreSQL</productname>. Rapport de thèse de mastère écrit avec"
+" le concours du professeur des universités Georg Gottlob et de son assistante"
+" Katrin Seyr à l'université de technologie de Vienne."
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:189
+msgid ""
+"<publisher> <publishername>Department of Information Systems, Vienna "
+"University of Technology</publishername> <address>Vienna, Austria</address> "
+"</publisher> <pubdate>November 29, 1998</pubdate>"
+msgstr ""
+"<publisher> <publishername>Département des systèmes d'informations, "
+"université de technologie de Vienne</publishername> <address>Vienne, "
+"Autriche</address> </publisher> <pubdate>29 novembre 1998</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:197
+msgid "The <productname>Postgres95</productname> User Manual"
+msgstr "The <productname>Postgres95</productname> User Manual"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:198
+msgid ""
+"<authorgroup> <author> <firstname>A.</firstname> <surname>Yu</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Chen</surname> "
+"</author> </authorgroup> <publisher> <publishername>University of "
+"California</publishername> <address>Berkeley, California</address> "
+"</publisher> <pubdate>Sept. 5, 1995</pubdate>"
+msgstr ""
+"<authorgroup> <author> <firstname>A.</firstname> <surname>Yu</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Chen</surname> "
+"</author> </authorgroup> <publisher> <publishername>Université de "
+"Californie</publishername> <address>Berkeley, Californie</address> "
+"</publisher> <pubdate>5 septembre 1995</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:216
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/UCB-MS-zfong.pdf\">The design "
+"and implementation of the <productname>POSTGRES</productname> query "
+"optimizer</ulink>"
+msgstr ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/UCB-MS-zfong.pdf\">The design "
+"and implementation of the <productname>POSTGRES</productname> query "
+"optimizer</ulink>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:219
+msgid ""
+"<author> <firstname>Zelaine</firstname> <surname>Fong</surname> </author> "
+"<publisher> <publishername>University of California, Berkeley, Computer "
+"Science Department</publishername> </publisher>"
+msgstr ""
+"<author> <firstname>Zelaine</firstname> <surname>Fong</surname> </author> "
+"<publisher> <publishername>Université de Californie, Berkeley, département "
+"des sciences informatiques</publishername> </publisher>"
+
+#. bibliography/bibliodiv/title
+#: biblio.sgml:231
+msgid "Proceedings and Articles"
+msgstr "Procédures et articles"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:235
+msgid ""
+"<ulink url=\"https://www.microsoft.com/en-us/research/wp-"
+"content/uploads/2016/02/tr-95-51.pdf\">A Critique of ANSI SQL Isolation "
+"Levels</ulink>"
+msgstr ""
+"<ulink url=\"https://www.microsoft.com/en-us/research/wp-"
+"content/uploads/2016/02/tr-95-51.pdf\">A Critique of ANSI SQL Isolation "
+"Levels</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:236
+msgid ""
+"<authorgroup> <author> <firstname>H.</firstname> <surname>Berenson</surname> "
+"</author> <author> <firstname>P.</firstname> <surname>Bernstein</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Gray</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Melton</surname> "
+"</author> <author> <firstname>E.</firstname> <surname>O'Neil</surname> "
+"</author> <author> <firstname>P.</firstname> <surname>O'Neil</surname> "
+"</author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>H.</firstname> <surname>Berenson</surname> "
+"</author> <author> <firstname>P.</firstname> <surname>Bernstein</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Gray</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Melton</surname> "
+"</author> <author> <firstname>E.</firstname> <surname>O'Neil</surname> "
+"</author> <author> <firstname>P.</firstname> <surname>O'Neil</surname> "
+"</author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:263
+msgid ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>June 1995</confdates> <address>San Jose, "
+"California</address> </confgroup>"
+msgstr ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>Juin 1995</confdates> <address>San Jose, "
+"Californie</address> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:272
+msgid ""
+"<ulink url=\"https://arxiv.org/pdf/1901.01973\">Looking Back at "
+"Postgres</ulink>"
+msgstr ""
+"<ulink url=\"https://arxiv.org/pdf/1901.01973\">Looking Back at "
+"Postgres</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:273
+msgid ""
+"<author> <firstname>J.</firstname> <surname>Hellerstein</surname> </author>"
+msgstr ""
+"<author> <firstname>J.</firstname> <surname>Hellerstein</surname> </author>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:279
+msgid "Making Databases Work"
+msgstr "Making Databases Work"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:280
+msgid ""
+"<isbn>978-1-947487-19-2</isbn> <publisher> <publishername>Association for "
+"Computing Machinery and Morgan &amp; Claypool</publishername> </publisher> "
+"<pubdate>2018</pubdate>"
+msgstr ""
+"<isbn>978-1-947487-19-2</isbn> <publisher> <publishername>Association for "
+"Computing Machinery and Morgan &amp; Claypool</publishername> </publisher> "
+"<pubdate>2018</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/title
+#: biblio.sgml:289
+msgid ""
+"<ulink "
+"url=\"https://search.library.berkeley.edu/permalink/01UCS_BER/iqob43/alma991082339239706532\">Partial"
+" indexing in POSTGRES: research project</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://search.library.berkeley.edu/permalink/01UCS_BER/iqob43/alma991082339239706532\">Partial"
+" indexing in POSTGRES: research project</ulink>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:290
+msgid ""
+"<authorgroup> <author> <firstname>Nels</firstname> <surname>Olson</surname> "
+"</author> </authorgroup> <pubsnumber>UCB Engin T7.49.1993 O676</pubsnumber> "
+"<publisher> <publishername>University of California</publishername> "
+"<address>Berkeley, California</address> </publisher> <pubdate>1993</pubdate>"
+msgstr ""
+"<authorgroup> <author> <firstname>Nels</firstname> <surname>Olson</surname> "
+"</author> </authorgroup> <pubsnumber>UCB Engin T7.49.1993 O676</pubsnumber> "
+"<publisher> <publishername>Université de Californie</publishername> "
+"<address>Berkeley, Californie</address> </publisher> <pubdate>1993</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:306
+msgid ""
+"<ulink url=\"https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/1466.html\">A "
+"Unified Framework for Version Modeling Using Production Rules in a Database "
+"System</ulink>"
+msgstr ""
+"<ulink url=\"https://www2.eecs.berkeley.edu/Pubs/TechRpts/1990/1466.html\">A "
+"Unified Framework for Version Modeling Using Production Rules in a Database "
+"System</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:307
+msgid ""
+"<authorgroup> <author> <firstname>L.</firstname> <surname>Ong</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Goh</surname> </author>"
+" </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>L.</firstname> <surname>Ong</surname> "
+"</author> <author> <firstname>J.</firstname> <surname>Goh</surname> </author>"
+" </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:319
+msgid "ERL Technical Memorandum M90/33"
+msgstr "ERL Technical Memorandum M90/33"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:320
+msgid ""
+"<publisher> <publishername>University of California</publishername> "
+"<address>Berkeley, California</address> </publisher> <pubdate>April, "
+"1990</pubdate>"
+msgstr ""
+"<publisher> <publishername>Université de Californie</publishername> "
+"<address>Berkeley, Californie</address> </publisher> <pubdate>Avril "
+"1990</pubdate>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:330
+msgid ""
+"<ulink url=\"https://arxiv.org/pdf/1208.4179\">Serializable Snapshot "
+"Isolation in PostgreSQL</ulink>"
+msgstr ""
+"<ulink url=\"https://arxiv.org/pdf/1208.4179\">Serializable Snapshot "
+"Isolation in PostgreSQL</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:331
+msgid ""
+"<authorgroup> <author> <firstname>D.</firstname> <surname>Ports</surname> "
+"</author> <author> <firstname>K.</firstname> <surname>Grittner</surname> "
+"</author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>D.</firstname> <surname>Ports</surname> "
+"</author> <author> <firstname>K.</firstname> <surname>Grittner</surname> "
+"</author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:342
+msgid ""
+"<confgroup> <conftitle>VLDB Conference</conftitle> <confdates>August "
+"2012</confdates> <address>Istanbul, Turkey</address> </confgroup>"
+msgstr ""
+"<confgroup> <conftitle>VLDB Conference</conftitle> <confdates>Août "
+"2012</confdates> <address>Istanbul, Turquie</address> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:351
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M87-13.pdf\">The "
+"<productname>POSTGRES</productname> data model</ulink>"
+msgstr ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M87-13.pdf\">The "
+"<productname>POSTGRES</productname> data model</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:353
+msgid ""
+"<authorgroup> <author> <firstname>L.</firstname> <surname>Rowe</surname> "
+"</author> <author> <firstname>M.</firstname> <surname>Stonebraker</surname> "
+"</author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>L.</firstname> <surname>Rowe</surname> "
+"</author> <author> <firstname>M.</firstname> <surname>Stonebraker</surname> "
+"</author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:364 biblio.sgml:459
+msgid ""
+"<confgroup> <conftitle>VLDB Conference</conftitle> <confdates>Sept. "
+"1987</confdates> <address>Brighton, England</address> </confgroup>"
+msgstr ""
+"<confgroup> <conftitle>VLDB Conference</conftitle> <confdates>Septembre "
+"1987</confdates> <address>Brighton, Angleterre</address> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:373
+msgid ""
+"<ulink "
+"url=\"https://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.40.5740\">Generalized"
+" Partial Indexes</ulink>"
+msgstr ""
+"<ulink "
+"url=\"https://citeseer.ist.psu.edu/viewdoc/summary?doi=10.1.1.40.5740\">Generalized"
+" Partial Indexes</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:375
+msgid ""
+"<authorgroup> <author> <firstname>P.</firstname> <surname>Seshadri</surname> "
+"</author> <author> <firstname>A.</firstname> <surname>Swami</surname> "
+"</author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>P.</firstname> <surname>Seshadri</surname> "
+"</author> <author> <firstname>A.</firstname> <surname>Swami</surname> "
+"</author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:386
+msgid ""
+"<confgroup> <conftitle>Eleventh International Conference on Data "
+"Engineering</conftitle> <confdates>6&ndash;10 March 1995</confdates> "
+"<address>Taipeh, Taiwan</address> </confgroup> <pubsnumber>Cat. "
+"No.95CH35724</pubsnumber> <publisher> <publishername>IEEE Computer Society "
+"Press</publishername> <address>Los Alamitos, California</address> "
+"</publisher> <pubdate>1995</pubdate> <pagenums>420&ndash;7</pagenums>"
+msgstr ""
+"<confgroup> <conftitle>Eleventh International Conference on Data "
+"Engineering</conftitle> <confdates>6&ndash;10 mars 1995</confdates> "
+"<address>Taipeh, Taiwan</address> </confgroup> <pubsnumber>Cat. "
+"No.95CH35724</pubsnumber> <publisher> <publishername>IEEE Computer Society "
+"Press</publishername> <address>Los Alamitos, Californie</address> "
+"</publisher> <pubdate>1995</pubdate> <pagenums>420&ndash;7</pagenums>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:402
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M85-95.pdf\">The design of "
+"<productname>POSTGRES</productname></ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M85-95.pdf\">The design of "
+"<productname>POSTGRES</productname></ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:404
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>L.</firstname> "
+"<surname>Rowe</surname> </author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>L.</firstname> "
+"<surname>Rowe</surname> </author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:415
+msgid ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>May 1986</confdates> <address>Washington, "
+"DC</address> </confgroup>"
+msgstr ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>Mai 1986</confdates> <address>Washington, "
+"DC</address> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:424
+msgid "The design of the <productname>POSTGRES</productname> rules system"
+msgstr "The design of the <productname>POSTGRES</productname> rules system"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:425
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>E.</firstname> "
+"<surname>Hanson</surname> </author> <author> <firstname>C. H.</firstname> "
+"<surname>Hong</surname> </author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>E.</firstname> "
+"<surname>Hanson</surname> </author> <author> <firstname>C. H.</firstname> "
+"<surname>Hong</surname> </author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:440
+msgid ""
+"<confgroup> <conftitle>IEEE Conference on Data Engineering</conftitle> "
+"<confdates>Feb. 1987</confdates> <address>Los Angeles, California</address> "
+"</confgroup>"
+msgstr ""
+"<confgroup> <conftitle>IEEE Conference on Data Engineering</conftitle> "
+"<confdates>Février 1987</confdates> <address>Los Angeles, "
+"Californie</address> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:449
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M87-06.pdf\">The design of "
+"the <productname>POSTGRES</productname> storage system</ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M87-06.pdf\">The design of "
+"the <productname>POSTGRES</productname> storage system</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:452 biblio.sgml:496 biblio.sgml:572
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:468
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M89-82.pdf\">A commentary on"
+" the <productname>POSTGRES</productname> rules system</ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M89-82.pdf\">A commentary on "
+"the <productname>POSTGRES</productname> rules system</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:471
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>M.</firstname> "
+"<surname>Hearst</surname> </author> <author> <firstname>S.</firstname> "
+"<surname>Potamianos</surname> </author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>M.</firstname> "
+"<surname>Hearst</surname> </author> <author> <firstname>S.</firstname> "
+"<surname>Potamianos</surname> </author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:487
+msgid "SIGMOD Record 18(3)"
+msgstr "SIGMOD Record 18(3)"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:488
+msgid "<date>Sept. 1989</date>"
+msgstr "<date>Septembre 1989</date>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:494
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M89-17.pdf\">The case for "
+"partial indexes</ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M89-17.pdf\">The case for "
+"partial indexes</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:504
+msgid "SIGMOD Record 18(4)"
+msgstr "SIGMOD Record 18(4)"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:505
+msgid "<date>Dec. 1989</date> <pagenums>4&ndash;11</pagenums>"
+msgstr "<date>Décembre 1989</date> <pagenums>4&ndash;11</pagenums>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:512
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M90-34.pdf\">The "
+"implementation of <productname>POSTGRES</productname></ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M90-34.pdf\">The "
+"implementation of <productname>POSTGRES</productname></ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:514
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>L. "
+"A.</firstname> <surname>Rowe</surname> </author> <author> "
+"<firstname>M.</firstname> <surname>Hirohama</surname> </author> "
+"</authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>L. "
+"A.</firstname> <surname>Rowe</surname> </author> <author> "
+"<firstname>M.</firstname> <surname>Hirohama</surname> </author> "
+"</authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:530
+msgid "Transactions on Knowledge and Data Engineering 2(1)"
+msgstr "Transactions on Knowledge and Data Engineering 2(1)"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:531
+msgid ""
+"<publisher> <publishername>IEEE</publishername> </publisher> <date>March "
+"1990</date>"
+msgstr ""
+"<publisher> <publishername>IEEE</publishername> </publisher> <date>Mars "
+"1990</date>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:540
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/ERL-M90-36.pdf\">On Rules, "
+"Procedures, Caching and Views in Database Systems</ulink>"
+msgstr ""
+"<ulink url=\"http://dsf.berkeley.edu/papers/ERL-M90-36.pdf\">On Rules, "
+"Procedures, Caching and Views in Database Systems</ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset
+#: biblio.sgml:542
+msgid ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>A.</firstname> "
+"<surname>Jhingran</surname> </author> <author> <firstname>J.</firstname> "
+"<surname>Goh</surname> </author> <author> <firstname>S.</firstname> "
+"<surname>Potamianos</surname> </author> </authorgroup>"
+msgstr ""
+"<authorgroup> <author> <firstname>M.</firstname> "
+"<surname>Stonebraker</surname> </author> <author> <firstname>A.</firstname> "
+"<surname>Jhingran</surname> </author> <author> <firstname>J.</firstname> "
+"<surname>Goh</surname> </author> <author> <firstname>S.</firstname> "
+"<surname>Potamianos</surname> </author> </authorgroup>"
+
+#. bibliography/bibliodiv/biblioentry
+#: biblio.sgml:561
+msgid ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>June 1990</confdates> </confgroup>"
+msgstr ""
+"<confgroup> <conftitle>ACM-SIGMOD Conference on Management of "
+"Data</conftitle> <confdates>Juin 1990</confdates> </confgroup>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:569
+msgid ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/S2K-91-05.pdf\"> An overview of "
+"the Sequoia 2000 project </ulink>"
+msgstr ""
+"<ulink url=\"https://dsf.berkeley.edu/papers/S2K-91-05.pdf\"> Un aperçu du "
+"projet Sequoia 2000 </ulink>"
+
+#. bibliography/bibliodiv/biblioentry/biblioset/title
+#: biblio.sgml:580
+msgid "Digest of Papers COMPCON Spring 1992"
+msgstr "Résumé des articles COMPCON printemps 1992"

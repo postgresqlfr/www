@@ -1,0 +1,919 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 78 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: array.sgml:4
+msgid "Arrays"
+msgstr "Tableaux"
+
+#. sect1/indexterm/primary
+#: array.sgml:7 array.sgml:21 array.sgml:91 array.sgml:204 array.sgml:384
+#: array.sgml:602 array.sgml:701
+msgid "array"
+msgstr "tableau"
+
+#. sect1/para
+#: array.sgml:11
+msgid ""
+"<productname>PostgreSQL</productname> allows columns of a table to be defined"
+" as variable-length multidimensional arrays. Arrays of any built-in or user-"
+"defined base type, enum type, composite type, range type, or domain can be "
+"created."
+msgstr ""
+"<productname>PostgreSQL</productname> permet de définir des colonnes de table"
+" comme des tableaux multidimensionnels de longueur variable. Il est possible "
+"de créer des tableaux de n'importe quel type utilisateur&nbsp;: de base, "
+"énuméré, composé, intervalle, domaine."
+
+#. sect1/sect2/title
+#: array.sgml:18
+msgid "Declaration of Array Types"
+msgstr "Déclaration des types tableaux"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:22
+msgid "declaration"
+msgstr "déclaration"
+
+#. sect1/sect2/para
+#: array.sgml:26
+msgid "To illustrate the use of array types, we create this table:"
+msgstr ""
+"La création de la table suivante permet d'illustrer l'utilisation des types "
+"tableaux&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:34
+msgid ""
+"As shown, an array data type is named by appending square brackets "
+"(<literal>[]</literal>) to the data type name of the array elements. The "
+"above command will create a table named <structname>sal_emp</structname> with"
+" a column of type <type>text</type> (<structfield>name</structfield>), a one-"
+"dimensional array of type <type>integer</type> "
+"(<structfield>pay_by_quarter</structfield>), which represents the employee's "
+"salary by quarter, and a two-dimensional array of <type>text</type> "
+"(<structfield>schedule</structfield>), which represents the employee's weekly"
+" schedule."
+msgstr ""
+"Comme indiqué ci-dessus, un type de données tableau est nommé en ajoutant des"
+" crochets (<literal>[]</literal>) au type de données des éléments du tableau."
+" La commande ci-dessus crée une table nommée <structname>sal_emp</structname>"
+" avec une colonne de type <type>text</type> (<structfield>nom</structfield>),"
+" un tableau à une dimension de type <type>integer</type> "
+"(<structfield>paye_par_semaine</structfield>), représentant le salaire d'un "
+"employé par semaine et un tableau à deux dimensions de type <type>text</type>"
+" (<structfield>planning</structfield>), représentant le planning hebdomadaire"
+" de l'employé."
+
+#. sect1/sect2/para
+#: array.sgml:47
+msgid ""
+"The syntax for <command>CREATE TABLE</command> allows the exact size of "
+"arrays to be specified, for example:"
+msgstr ""
+"La syntaxe de <command>CREATE TABLE</command> permet de préciser la taille "
+"exacte des tableaux, par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:56
+msgid ""
+"However, the current implementation ignores any supplied array size limits, "
+"i.e., the behavior is the same as for arrays of unspecified length."
+msgstr ""
+"Néanmoins, l'implantation actuelle ignore toute limite fournie pour la taille"
+" du tableau, c'est-à-dire que le comportement est identique à celui des "
+"tableaux dont la longueur n'est pas précisée."
+
+#. sect1/sect2/para
+#: array.sgml:62
+msgid ""
+"The current implementation does not enforce the declared number of dimensions"
+" either. Arrays of a particular element type are all considered to be of the "
+"same type, regardless of size or number of dimensions. So, declaring the "
+"array size or number of dimensions in <command>CREATE TABLE</command> is "
+"simply documentation; it does not affect run-time behavior."
+msgstr ""
+"De plus, l'implantation actuelle n'oblige pas non plus à déclarer le nombre "
+"de dimensions. Les tableaux d'un type d'élément particulier sont tous "
+"considérés comme étant du même type, quelles que soient leur taille et leur "
+"nombre de dimensions. Déclarer la taille du tableau ou le nombre de "
+"dimensions dans <command>CREATE TABLE</command> n'a qu'un but documentaire. "
+"Le comportement de l'application n'en est pas affecté."
+
+#. sect1/sect2/para
+#: array.sgml:71
+msgid ""
+"An alternative syntax, which conforms to the SQL standard by using the "
+"keyword <literal>ARRAY</literal>, can be used for one-dimensional arrays. "
+"<structfield>pay_by_quarter</structfield> could have been defined as:"
+msgstr ""
+"Une autre syntaxe, conforme au standard SQL via l'utilisation du mot-clé "
+"<literal>ARRAY</literal>, peut être employée pour les tableaux à une "
+"dimension. <structfield>paye_par_semaine</structfield> peut être défini "
+"ainsi&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:78
+msgid "Or, if no array size is to be specified:"
+msgstr "ou si aucune taille du tableau n'est spécifiée&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:82
+msgid ""
+"As before, however, <productname>PostgreSQL</productname> does not enforce "
+"the size restriction in any case."
+msgstr ""
+"Néanmoins, comme indiqué précédemment, <productname>PostgreSQL</productname> "
+"n'impose aucune restriction sur la taille dans tous les cas."
+
+#. sect1/sect2/title
+#: array.sgml:88
+msgid "Array Value Input"
+msgstr "Saisie de valeurs de type tableau"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:92
+msgid "constant"
+msgstr "constante"
+
+#. sect1/sect2/para
+#: array.sgml:96
+msgid ""
+"To write an array value as a literal constant, enclose the element values "
+"within curly braces and separate them by commas. (If you know C, this is not "
+"unlike the C syntax for initializing structures.) You can put double quotes "
+"around any element value, and must do so if it contains commas or curly "
+"braces. (More details appear below.) Thus, the general format of an array "
+"constant is the following:"
+msgstr ""
+"où <replaceable>delim</replaceable> est le caractère de délimitation pour ce "
+"type, tel qu'il est enregistré dans son entrée <literal>pg_type</literal>. "
+"Parmi les types de données standards fournis par la distribution "
+"<productname>PostgreSQL</productname>, tous utilisent une virgule "
+"(<literal>,</literal>), sauf pour le type <type>box</type> qui utilise un "
+"point-virgule (<literal>;</literal>). Chaque <replaceable>val</replaceable> "
+"est soit une constante du type des éléments du tableau soit un sous-tableau."
+
+#. sect1/sect2/para
+#: array.sgml:106
+msgid ""
+"where <replaceable>delim</replaceable> is the delimiter character for the "
+"type, as recorded in its <literal>pg_type</literal> entry. Among the standard"
+" data types provided in the <productname>PostgreSQL</productname> "
+"distribution, all use a comma (<literal>,</literal>), except for type "
+"<type>box</type> which uses a semicolon (<literal>;</literal>). Each "
+"<replaceable>val</replaceable> is either a constant of the array element "
+"type, or a subarray. An example of an array constant is:"
+msgstr "Exemple de constante tableau&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:117
+msgid ""
+"This constant is a two-dimensional, 3-by-3 array consisting of three "
+"subarrays of integers."
+msgstr ""
+"Cette constante a deux dimensions, un tableau 3 par 3 consistant en trois "
+"sous-tableaux d'entiers."
+
+#. sect1/sect2/para
+#: array.sgml:122
+msgid ""
+"To set an element of an array constant to NULL, write <literal>NULL</literal>"
+" for the element value. (Any upper- or lower-case variant of "
+"<literal>NULL</literal> will do.) If you want an actual string value "
+"<quote>NULL</quote>, you must put double quotes around it."
+msgstr ""
+"Pour initialiser un élément d'un tableau à NULL, on écrit "
+"<literal>NULL</literal> pour la valeur de cet élément. (Toute variante "
+"majuscule et/ou minuscule de <literal>NULL</literal> est acceptée.) Si "
+"<quote>NULL</quote> doit être utilisé comme valeur de chaîne, on place des "
+"guillemets doubles autour."
+
+#. sect1/sect2/para
+#: array.sgml:129
+msgid ""
+"(These kinds of array constants are actually only a special case of the "
+"generic type constants discussed in <xref linkend=\"sql-syntax-constants-"
+"generic\"/>. The constant is initially treated as a string and passed to the "
+"array input conversion routine. An explicit type specification might be "
+"necessary.)"
+msgstr ""
+"Ces types de constantes tableau sont en fait un cas particulier des "
+"constantes de type générique abordées dans la <xref linkend=\"sql-syntax-"
+"constants-generic\"/>. La constante est traitée initialement comme une chaîne"
+" et passée à la routine de conversion d'entrées de tableau. Une spécification"
+" explicite du type peut être nécessaire."
+
+#. sect1/sect2/para
+#: array.sgml:137
+msgid "Now we can show some <command>INSERT</command> statements:"
+msgstr "Quelques instructions <command>INSERT</command>&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:153
+msgid "The result of the previous two inserts looks like this:"
+msgstr "Le résultat des deux insertions précédentes ressemble à&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:166
+msgid ""
+"Multidimensional arrays must have matching extents for each dimension. A "
+"mismatch causes an error, for example:"
+msgstr ""
+"Les tableaux multidimensionnels doivent avoir des échelles correspondantes "
+"pour chaque dimension. Une différence cause la levée d'une erreur. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:180
+msgid "The <literal>ARRAY</literal> constructor syntax can also be used:"
+msgstr ""
+"La syntaxe du constructeur <literal>ARRAY</literal> peut aussi être "
+"utilisée&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:192
+msgid ""
+"Notice that the array elements are ordinary SQL constants or expressions; for"
+" instance, string literals are single quoted, instead of double quoted as "
+"they would be in an array literal. The <literal>ARRAY</literal> constructor "
+"syntax is discussed in more detail in <xref linkend=\"sql-syntax-array-"
+"constructors\"/>."
+msgstr ""
+"Les éléments du tableau sont des constantes SQL ordinaires ou des "
+"expressions&nbsp;; par exemple, les chaînes de caractères littérales sont "
+"encadrées par des guillemets simples au lieu de guillemets doubles comme cela"
+" est le cas dans un tableau littéral. La syntaxe du constructeur "
+"<literal>ARRAY</literal> est discutée plus en profondeur dans la <xref "
+"linkend=\"sql-syntax-array-constructors\"/>."
+
+#. sect1/sect2/title
+#: array.sgml:201
+msgid "Accessing Arrays"
+msgstr "Accès aux tableaux"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:205
+msgid "accessing"
+msgstr "accès"
+
+#. sect1/sect2/para
+#: array.sgml:209
+msgid ""
+"Now, we can run some queries on the table. First, we show how to access a "
+"single element of an array. This query retrieves the names of the employees "
+"whose pay changed in the second quarter:"
+msgstr ""
+"Quelques requêtes lancées sur la table permettent d'éclairer le propos "
+"précédent. Tout d'abord, l'accès à un seul élément du tableau. Cette requête "
+"retrouve le nom des employés dont la paye a changé au cours de la deuxième "
+"semaine&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:223
+msgid ""
+"The array subscript numbers are written within square brackets. By default "
+"<productname>PostgreSQL</productname> uses a one-based numbering convention "
+"for arrays, that is, an array of <replaceable>n</replaceable> elements starts"
+" with <literal>array[1]</literal> and ends with "
+"<literal>array[<replaceable>n</replaceable>]</literal>."
+msgstr ""
+"Les indices du tableau sont écrits entre crochets. Par défaut, "
+"<productname>PostgreSQL</productname> utilise la convention des indices "
+"commençant à 1 pour les tableaux, c'est-à-dire un tableau à "
+"<replaceable>n</replaceable> éléments commence avec "
+"<literal>array[1]</literal> et finit avec "
+"<literal>array[<replaceable>n</replaceable>]</literal>."
+
+#. sect1/sect2/para
+#: array.sgml:231
+msgid "This query retrieves the third quarter pay of all employees:"
+msgstr "Récupérer la paye de la troisième semaine de tous les employés&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:245
+msgid ""
+"We can also access arbitrary rectangular slices of an array, or subarrays. An"
+" array slice is denoted by writing <literal><replaceable>lower-"
+"bound</replaceable>:<replaceable>upper-bound</replaceable></literal> for one "
+"or more array dimensions. For example, this query retrieves the first item on"
+" Bill's schedule for the first two days of the week:"
+msgstr ""
+"Il est également possible d'accéder à des parties rectangulaires arbitraires "
+"ou à des sous-tableaux. Une partie de tableau est indiquée par l'écriture "
+"<literal><replaceable>extrémité basse</replaceable>:<replaceable>extrémité "
+"haute</replaceable></literal> sur n'importe quelle dimension. Ainsi, la "
+"requête suivante retourne le premier élément du planning de Bill pour les "
+"deux premiers jours de la semaine&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:260
+msgid ""
+"If any dimension is written as a slice, i.e., contains a colon, then all "
+"dimensions are treated as slices. Any dimension that has only a single number"
+" (no colon) is treated as being from 1 to the number specified. For example, "
+"<literal>[2]</literal> is treated as <literal>[1:2]</literal>, as in this "
+"example:"
+msgstr ""
+"Si l'une des dimensions est écrite comme une partie, c'est-à-dire si elle "
+"contient le caractère deux-points, alors toutes les dimensions sont traitées "
+"comme des parties. Toute dimension qui n'a qu'un numéro (pas de deux-points),"
+" est traitée comme allant de 1 au nombre indiqué. Par exemple, "
+"<literal>[2]</literal> est traitée comme <literal>[1:2]</literal>, comme le "
+"montre cet exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:275
+msgid ""
+"To avoid confusion with the non-slice case, it's best to use slice syntax for"
+" all dimensions, e.g., <literal>[1:2][1:1]</literal>, not "
+"<literal>[2][1:1]</literal>."
+msgstr ""
+"Pour éviter toute confusion avec le cas sans indice, il est préférable "
+"d'utiliser la syntaxe avec indice pour toutes les dimensions, c'est-à-dire "
+"<literal>[1:2][1:1]</literal> et non pas <literal>[2][1:1]</literal>."
+
+#. sect1/sect2/para
+#: array.sgml:280
+msgid ""
+"It is possible to omit the <replaceable>lower-bound</replaceable> and/or "
+"<replaceable>upper-bound</replaceable> of a slice specifier; the missing "
+"bound is replaced by the lower or upper limit of the array's subscripts. For "
+"example:"
+msgstr ""
+"Il est possible d'omettre la <replaceable>limite basse</replaceable> et/ou la"
+" <replaceable>limite haute</replaceable> dans les indices. La limite "
+"manquante est remplacée par la limite basse ou haute des dimensions du "
+"tableau. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:303
+msgid ""
+"An array subscript expression will return null if either the array itself or "
+"any of the subscript expressions are null. Also, null is returned if a "
+"subscript is outside the array bounds (this case does not raise an error). "
+"For example, if <literal>schedule</literal> currently has the dimensions "
+"<literal>[1:3][1:2]</literal> then referencing "
+"<literal>schedule[3][3]</literal> yields NULL. Similarly, an array reference "
+"with the wrong number of subscripts yields a null rather than an error."
+msgstr ""
+"Une expression indicée de tableau retourne NULL si le tableau ou une des "
+"expressions est NULL. De plus, NULL est renvoyé si un indice se trouve en "
+"dehors de la plage du tableau (ce cas n'amène pas d'erreur). Par exemple, si "
+"<literal>planning</literal> a les dimensions <literal>[1:3][1:2]</literal>, "
+"faire référence à <literal>planning[3][3]</literal> donne un résultat NULL. "
+"De la même façon, une référence sur un tableau avec une valeur d'indices "
+"incorrecte retourne une valeur NULL plutôt qu'une erreur."
+
+#. sect1/sect2/para
+#: array.sgml:313
+msgid ""
+"An array slice expression likewise yields null if the array itself or any of "
+"the subscript expressions are null. However, in other cases such as selecting"
+" an array slice that is completely outside the current array bounds, a slice "
+"expression yields an empty (zero-dimensional) array instead of null. (This "
+"does not match non-slice behavior and is done for historical reasons.) If the"
+" requested slice partially overlaps the array bounds, then it is silently "
+"reduced to just the overlapping region instead of returning null."
+msgstr ""
+"Une expression de découpage d'un tableau est aussi NULL si, soit le tableau, "
+"soit une des expressions indicées est NULL. Néanmoins, dans certains cas "
+"particuliers comme la sélection d'une partie d'un tableau complètement en "
+"dehors de la plage de ce dernier, l'expression de cette partie est un tableau"
+" vide (zéro dimension) et non pas un tableau NULL. (Ceci ne correspond pas au"
+" comportement sans indice, et est fait pour des raisons historiques.) Si la "
+"partie demandée surcharge partiellement les limites du tableau, alors elle "
+"est réduite silencieusement à la partie surchargée au lieu de renvoyer NULL."
+
+#. sect1/sect2/para
+#: array.sgml:325
+msgid ""
+"The current dimensions of any array value can be retrieved with the "
+"<function>array_dims</function> function:"
+msgstr ""
+"Les dimensions actuelles de toute valeur de type tableau sont disponibles "
+"avec la fonction <function>array_dims</function>&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:337
+msgid ""
+"<function>array_dims</function> produces a <type>text</type> result, which is"
+" convenient for people to read but perhaps inconvenient for programs. "
+"Dimensions can also be retrieved with <function>array_upper</function> and "
+"<function>array_lower</function>, which return the upper and lower bound of a"
+" specified array dimension, respectively:"
+msgstr ""
+"<function>array_dims</function> donne un résultat de type <type>text</type>, "
+"ce qui est pratique à lire, mais peut s'avérer plus difficile à interpréter "
+"par les programmes. Les dimensions sont aussi récupérables avec "
+"<function>array_upper</function> et <function>array_lower</function>, qui "
+"renvoient respectivement la limite haute et la limite basse du tableau "
+"précisé&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:353
+msgid ""
+"<function>array_length</function> will return the length of a specified array"
+" dimension:"
+msgstr ""
+"<function>array_length</function> renverra la longueur de la dimension "
+"indiquée pour le tableau&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:365
+msgid ""
+"<function>cardinality</function> returns the total number of elements in an "
+"array across all dimensions. It is effectively the number of rows a call to "
+"<function>unnest</function> would yield:"
+msgstr ""
+"<function>cardinality</function> renvoie le nombre total d'éléments d'un "
+"tableau sur toutes ses dimensions. Autrement dit, c'est le nombre de lignes "
+"que renverrait un appel à la fonction <function>unnest</function>&nbsp;:"
+
+#. sect1/sect2/title
+#: array.sgml:381
+msgid "Modifying Arrays"
+msgstr "Modification de tableaux"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:385
+msgid "modifying"
+msgstr "modification"
+
+#. sect1/sect2/para
+#: array.sgml:389
+msgid "An array value can be replaced completely:"
+msgstr "La valeur d'un tableau peut être complètement remplacée&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:396
+msgid "or using the <literal>ARRAY</literal> expression syntax:"
+msgstr ""
+"ou en utilisant la syntaxe de l'expression <literal>ARRAY</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:403
+msgid "An array can also be updated at a single element:"
+msgstr "On peut aussi mettre à jour un seul élément d'un tableau&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:410
+msgid "or updated in a slice:"
+msgstr "ou faire une mise à jour par tranche&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:417
+msgid ""
+"The slice syntaxes with omitted <replaceable>lower-bound</replaceable> and/or"
+" <replaceable>upper-bound</replaceable> can be used too, but only when "
+"updating an array value that is not NULL or zero-dimensional (otherwise, "
+"there is no existing subscript limit to substitute)."
+msgstr ""
+"Les syntaxes des indices avec la <replaceable>limite basse</replaceable> "
+"et/ou la limite <replaceable>upper-bound</replaceable> omise peuvent aussi "
+"être utilisées lors de la mise à jour d'une valeur d'un tableau qui est "
+"différent de NULL ou à plus de zéro dimension (sinon, il n'existe pas de "
+"limite à substituer)."
+
+#. sect1/sect2/para
+#: array.sgml:424
+msgid ""
+"A stored array value can be enlarged by assigning to elements not already "
+"present. Any positions between those previously present and the newly "
+"assigned elements will be filled with nulls. For example, if array "
+"<literal>myarray</literal> currently has 4 elements, it will have six "
+"elements after an update that assigns to <literal>myarray[6]</literal>; "
+"<literal>myarray[5]</literal> will contain null. Currently, enlargement in "
+"this fashion is only allowed for one-dimensional arrays, not multidimensional"
+" arrays."
+msgstr ""
+"Un tableau peut être agrandi en y stockant des éléments qui n'y sont pas déjà"
+" présents. Toute position entre ceux déjà présents et les nouveaux éléments "
+"est remplie avec la valeur NULL. Par exemple, si le tableau "
+"<literal>mon_tableau</literal> a actuellement quatre éléments, il en aura six"
+" après une mise à jour qui affecte <literal>mon_tableau[6]</literal>, car "
+"<literal>mon_tableau[5]</literal> est alors rempli avec une valeur NULL. "
+"Actuellement, l'agrandissement de cette façon n'est autorisé que pour les "
+"tableaux à une dimension, pas pour les tableaux multidimensionnels."
+
+#. sect1/sect2/para
+#: array.sgml:435
+msgid ""
+"Subscripted assignment allows creation of arrays that do not use one-based "
+"subscripts. For example one might assign to <literal>myarray[-2:7]</literal> "
+"to create an array with subscript values from -2 to 7."
+msgstr ""
+"L'affectation par parties d'un tableau permet la création de tableaux dont "
+"l'indice de départ n'est pas 1. On peut ainsi affecter, par exemple, "
+"<literal>mon_tableau[-2:7]</literal> pour créer un tableau avec des valeurs "
+"d'indices allant de -2 à 7."
+
+#. sect1/sect2/para
+#: array.sgml:441
+msgid ""
+"New array values can also be constructed using the concatenation operator, "
+"<literal>||</literal>:"
+msgstr ""
+"Les valeurs de nouveaux tableaux peuvent aussi être construites en utilisant "
+"l'opérateur de concaténation, <literal>||</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:459
+msgid ""
+"The concatenation operator allows a single element to be pushed onto the "
+"beginning or end of a one-dimensional array. It also accepts two "
+"<replaceable>N</replaceable>-dimensional arrays, or an "
+"<replaceable>N</replaceable>-dimensional and an "
+"<replaceable>N+1</replaceable>-dimensional array."
+msgstr ""
+"L'opérateur de concaténation autorise un élément à être placé au début ou à "
+"la fin d'un tableau à une dimension. Il accepte aussi deux tableaux à "
+"<replaceable>N</replaceable> dimensions, ou un tableau à "
+"<replaceable>N</replaceable> dimensions et un à "
+"<replaceable>N+1</replaceable> dimensions."
+
+#. sect1/sect2/para
+#: array.sgml:466
+msgid ""
+"When a single element is pushed onto either the beginning or end of a one-"
+"dimensional array, the result is an array with the same lower bound subscript"
+" as the array operand. For example:"
+msgstr ""
+"Quand un élément seul est poussé soit au début soit à la fin d'un tableau à "
+"une dimension, le résultat est un tableau avec le même indice bas que "
+"l'opérande du tableau. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:485
+msgid ""
+"When two arrays with an equal number of dimensions are concatenated, the "
+"result retains the lower bound subscript of the left-hand operand's outer "
+"dimension. The result is an array comprising every element of the left-hand "
+"operand followed by every element of the right-hand operand. For example:"
+msgstr ""
+"Lorsque deux tableaux ayant un même nombre de dimensions sont concaténés, le "
+"résultat conserve la limite inférieure de l'opérande gauche. Le résultat est "
+"un tableau comprenant chaque élément de l'opérande gauche suivi de chaque "
+"élément de l'opérande droit. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:505
+msgid ""
+"When an <replaceable>N</replaceable>-dimensional array is pushed onto the "
+"beginning or end of an <replaceable>N+1</replaceable>-dimensional array, the "
+"result is analogous to the element-array case above. Each "
+"<replaceable>N</replaceable>-dimensional sub-array is essentially an element "
+"of the <replaceable>N+1</replaceable>-dimensional array's outer dimension. "
+"For example:"
+msgstr ""
+"Lorsqu'un tableau à <replaceable>N</replaceable> dimensions est placé au "
+"début ou à la fin d'un tableau à <replaceable>N+1</replaceable> dimensions, "
+"le résultat est analogue au cas ci-dessus. Chaque sous-tableau de dimension "
+"<replaceable>N</replaceable> est en quelque sorte un élément de la dimension "
+"externe d'un tableau à <replaceable>N+1</replaceable> dimensions. Par "
+"exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:520
+msgid ""
+"An array can also be constructed by using the functions "
+"<function>array_prepend</function>, <function>array_append</function>, or "
+"<function>array_cat</function>. The first two only support one-dimensional "
+"arrays, but <function>array_cat</function> supports multidimensional arrays. "
+"Some examples:"
+msgstr ""
+"Un tableau peut aussi être construit en utilisant les fonctions "
+"<function>array_prepend</function>, <function>array_append</function> ou "
+"<function>array_cat</function>. Les deux premières ne supportent que les "
+"tableaux à une dimension alors que <function>array_cat</function> supporte "
+"les tableaux multidimensionnels. Quelques exemples&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:559
+msgid ""
+"In simple cases, the concatenation operator discussed above is preferred over"
+" direct use of these functions. However, because the concatenation operator "
+"is overloaded to serve all three cases, there are situations where use of one"
+" of the functions is helpful to avoid ambiguity. For example consider:"
+msgstr ""
+"Dans les cas simples, l'opération de concaténation discutée ci-dessus est "
+"préférée à l'utilisation directe de ces fonctions. Néanmoins, comme "
+"l'opérateur de concaténation est surchargé pour servir les trois cas, "
+"certaines utilisations peuvent bénéficier de l'utilisation d'une fonction "
+"pour éviter toute ambiguïté. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:586
+msgid ""
+"In the examples above, the parser sees an integer array on one side of the "
+"concatenation operator, and a constant of undetermined type on the other. The"
+" heuristic it uses to resolve the constant's type is to assume it's of the "
+"same type as the operator's other input &mdash; in this case, integer array. "
+"So the concatenation operator is presumed to represent "
+"<function>array_cat</function>, not <function>array_append</function>. When "
+"that's the wrong choice, it could be fixed by casting the constant to the "
+"array's element type; but explicit use of <function>array_append</function> "
+"might be a preferable solution."
+msgstr ""
+"Dans l'exemple ci-dessus, l'analyseur voit un tableau d'entiers d'un côté de "
+"l'opérateur de concaténation et une constante de type indéterminé de l'autre."
+" L'heuristique utilisée pour résoudre le type de la constante revient à "
+"assumer qu'elle est de même type que l'autre entrée de l'opérateur &mdash; "
+"dans ce cas, un tableau d'entiers. Donc, l'opérateur de concaténation est "
+"supposé représenter <function>array_cat</function>, et non pas "
+"<function>array_append</function>. Quand le choix est erroné, cela peut se "
+"corriger en convertissant la constante dans le type de données d'un élément "
+"du tableau. L'utilisation de la fonction <function>array_append</function> "
+"peut être préférable."
+
+#. sect1/sect2/title
+#: array.sgml:599
+msgid "Searching in Arrays"
+msgstr "Recherche dans les tableaux"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:603
+msgid "searching"
+msgstr "recherche"
+
+#. sect1/sect2/para
+#: array.sgml:607
+msgid ""
+"To search for a value in an array, each value must be checked. This can be "
+"done manually, if you know the size of the array. For example:"
+msgstr ""
+"Pour rechercher une valeur dans un tableau, il faut vérifier chaque valeur "
+"dans le tableau. Ceci peut se faire à la main lorsque la taille du tableau "
+"est connue. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:618
+msgid ""
+"However, this quickly becomes tedious for large arrays, and is not helpful if"
+" the size of the array is unknown. An alternative method is described in "
+"<xref linkend=\"functions-comparisons\"/>. The above query could be replaced "
+"by:"
+msgstr ""
+"Ceci devient toutefois rapidement fastidieux pour les gros tableaux et n'est "
+"pas très utile si la taille du tableau n'est pas connue. Une autre méthode "
+"est décrite dans la <xref linkend=\"functions-comparisons\"/>. La requête ci-"
+"dessus est remplaçable par&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:627
+msgid ""
+"In addition, you can find rows where the array has all values equal to 10000 "
+"with:"
+msgstr ""
+"De la même façon, on trouve les lignes où le tableau n'a que des valeurs "
+"égales à 10000 avec&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:637
+msgid ""
+"Alternatively, the <function>generate_subscripts</function> function can be "
+"used. For example:"
+msgstr ""
+"Sinon, la fonction <function>generate_subscripts</function> peut être "
+"utilisée. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:648
+msgid "This function is described in <xref linkend=\"functions-srf-subscripts\"/>."
+msgstr ""
+"Cette fonction est décrite dans <xref linkend=\"functions-srf-subscripts\"/>."
+
+#. sect1/sect2/para
+#: array.sgml:652
+msgid ""
+"You can also search an array using the <literal>&amp;&amp;</literal> "
+"operator, which checks whether the left operand overlaps with the right "
+"operand. For instance:"
+msgstr ""
+"Vous pouvez aussi chercher dans un tableau en utilisant l'opérateur "
+"<literal>&amp;&amp;</literal>, qui vérifie si l'opérande gauche a des "
+"éléments communs avec l'opérande droit. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:660
+msgid ""
+"This and other array operators are further described in <xref "
+"linkend=\"functions-array\"/>. It can be accelerated by an appropriate index,"
+" as described in <xref linkend=\"indexes-types\"/>."
+msgstr ""
+"Les opérateurs sur les tableaux sont décrits plus en profondeur dans <xref "
+"linkend=\"functions-array\"/>. Leurs performances peuvent profiter d'un index"
+" approprié, comme décrit dans <xref linkend=\"indexes-types\"/>."
+
+#. sect1/sect2/para
+#: array.sgml:666
+msgid ""
+"You can also search for specific values in an array using the "
+"<function>array_position</function> and <function>array_positions</function> "
+"functions. The former returns the subscript of the first occurrence of a "
+"value in an array; the latter returns an array with the subscripts of all "
+"occurrences of the value in the array. For example:"
+msgstr ""
+"Vous pouvez aussi rechercher des valeurs spécifiques dans un tableau en "
+"utilisant les fonctions <function>array_position</function> et "
+"<function>array_positions</function>. La première renvoie l'indice de la "
+"première occurrence d'une valeur dans un tableau. La seconde renvoie un "
+"tableau avec les indices de toutes les occurrences de la valeur dans le "
+"tableau. Par exemple&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: array.sgml:688
+msgid ""
+"Arrays are not sets; searching for specific array elements can be a sign of "
+"database misdesign. Consider using a separate table with a row for each item "
+"that would be an array element. This will be easier to search, and is likely "
+"to scale better for a large number of elements."
+msgstr ""
+"Les tableaux ne sont pas des ensembles&nbsp;; rechercher des éléments "
+"spécifiques dans un tableau peut être un signe d'une mauvaise conception de "
+"la base de données. On utilise plutôt une table séparée avec une ligne pour "
+"chaque élément faisant partie du tableau. Cela simplifie la recherche et "
+"fonctionne mieux dans le cas d'un grand nombre d'éléments."
+
+#. sect1/sect2/title
+#: array.sgml:698
+msgid "Array Input and Output Syntax"
+msgstr "Syntaxe d'entrée et de sortie des tableaux"
+
+#. sect1/sect2/indexterm/secondary
+#: array.sgml:702
+msgid "I/O"
+msgstr "entrée/sortie"
+
+#. sect1/sect2/para
+#: array.sgml:706
+msgid ""
+"The external text representation of an array value consists of items that are"
+" interpreted according to the I/O conversion rules for the array's element "
+"type, plus decoration that indicates the array structure. The decoration "
+"consists of curly braces (<literal>{</literal> and <literal>}</literal>) "
+"around the array value plus delimiter characters between adjacent items. The "
+"delimiter character is usually a comma (<literal>,</literal>) but can be "
+"something else: it is determined by the <literal>typdelim</literal> setting "
+"for the array's element type. Among the standard data types provided in the "
+"<productname>PostgreSQL</productname> distribution, all use a comma, except "
+"for type <type>box</type>, which uses a semicolon (<literal>;</literal>). In "
+"a multidimensional array, each dimension (row, plane, cube, etc.) gets its "
+"own level of curly braces, and delimiters must be written between adjacent "
+"curly-braced entities of the same level."
+msgstr ""
+"La représentation externe du type texte d'une valeur de type tableau consiste"
+" en des éléments interprétés suivant les règles de conversion "
+"d'entrées/sorties pour le type de l'élément du tableau, plus des décorations "
+"indiquant la structure du tableau. L'affichage est constitué d'accolades "
+"(<literal>{</literal> et <literal>}</literal>) autour des valeurs du tableau "
+"et de caractères de délimitation entre éléments adjacents. Le caractère "
+"délimiteur est habituellement une virgule (<literal>,</literal>) mais peut "
+"différer&nbsp;: il est déterminé par le paramètre <literal>typdelim</literal>"
+" du type de l'élément tableau. Parmi les types de données standards supportés"
+" par l'implantation de <productname>PostgreSQL</productname>, seul le type "
+"<type>box</type> utilise un point-virgule (<literal>;</literal>), tous les "
+"autres utilisant la virgule. Dans un tableau multidimensionnel, chaque "
+"dimension (row, plane, cube, etc.) utilise son propre niveau d'accolades et "
+"les délimiteurs doivent être utilisés entre des entités adjacentes au sein "
+"d'accolades de même niveau."
+
+#. sect1/sect2/para
+#: array.sgml:722
+msgid ""
+"The array output routine will put double quotes around element values if they"
+" are empty strings, contain curly braces, delimiter characters, double "
+"quotes, backslashes, or white space, or match the word "
+"<literal>NULL</literal>. Double quotes and backslashes embedded in element "
+"values will be backslash-escaped. For numeric data types it is safe to assume"
+" that double quotes will never appear, but for textual data types one should "
+"be prepared to cope with either the presence or absence of quotes."
+msgstr ""
+"La routine de sortie du tableau place des guillemets doubles autour des "
+"valeurs des éléments si ce sont des chaînes vides, si elles contiennent des "
+"accolades, des caractères délimiteurs, des guillemets doubles, des antislashs"
+" ou des espaces ou si elles correspondent à <literal>NULL</literal>. Les "
+"guillemets doubles et les antislashs intégrés aux valeurs des éléments sont "
+"échappés à l'aide d'un antislash. Pour les types de données numériques, on "
+"peut supposer sans risque que les doubles guillemets n'apparaissent jamais, "
+"mais pour les types de données texte, il faut être préparé à gérer la "
+"présence et l'absence de guillemets."
+
+#. sect1/sect2/para
+#: array.sgml:733
+msgid ""
+"By default, the lower bound index value of an array's dimensions is set to "
+"one. To represent arrays with other lower bounds, the array subscript ranges "
+"can be specified explicitly before writing the array contents. This "
+"decoration consists of square brackets (<literal>[]</literal>) around each "
+"array dimension's lower and upper bounds, with a colon (<literal>:</literal>)"
+" delimiter character in between. The array dimension decoration is followed "
+"by an equal sign (<literal>=</literal>). For example:"
+msgstr ""
+"Par défaut, la valeur de la limite basse d'un tableau est initialisée à 1. "
+"Pour représenter des tableaux avec des limites basses différentes, les "
+"indices du tableau doivent être indiqués explicitement avant d'écrire le "
+"contenu du tableau. Cet affichage est constitué de crochets "
+"(<literal>[]</literal>) autour de chaque limite basse et haute d'une "
+"dimension avec un délimiteur deux-points (<literal>:</literal>) entre les "
+"deux. L'affichage des dimensions du tableau est suivi par un signe d'égalité "
+"(<literal>=</literal>). Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: array.sgml:751
+msgid ""
+"The array output routine will include explicit dimensions in its result only "
+"when there are one or more lower bounds different from one."
+msgstr ""
+"La routine de sortie du tableau inclut les dimensions explicites dans le "
+"résultat uniquement lorsqu'au moins une limite basse est différente de 1."
+
+#. sect1/sect2/para
+#: array.sgml:756
+msgid ""
+"If the value written for an element is <literal>NULL</literal> (in any case "
+"variant), the element is taken to be NULL. The presence of any quotes or "
+"backslashes disables this and allows the literal string value "
+"<quote>NULL</quote> to be entered. Also, for backward compatibility with "
+"pre-8.2 versions of <productname>PostgreSQL</productname>, the <xref "
+"linkend=\"guc-array-nulls\"/> configuration parameter can be turned "
+"<literal>off</literal> to suppress recognition of <literal>NULL</literal> as "
+"a NULL."
+msgstr ""
+"Si la valeur écrite pour un élément est <literal>NULL</literal> (toute "
+"variante), l'élément est considéré NULL. La présence de guillemets ou "
+"d'antislashs désactive ce fonctionnement et autorise la saisie de la valeur "
+"littérale de la chaîne <quote>NULL</quote>. De plus, pour une compatibilité "
+"ascendante avec les versions antérieures à la version 8.2 de "
+"<productname>PostgreSQL</productname>, le paramètre de configuration <xref "
+"linkend=\"guc-array-nulls\"/> doit être désactivé (<literal>off</literal>) "
+"pour supprimer la reconnaissance de <literal>NULL</literal> comme un NULL."
+
+#. sect1/sect2/para
+#: array.sgml:766
+msgid ""
+"As shown previously, when writing an array value you can use double quotes "
+"around any individual array element. You <emphasis>must</emphasis> do so if "
+"the element value would otherwise confuse the array-value parser. For "
+"example, elements containing curly braces, commas (or the data type's "
+"delimiter character), double quotes, backslashes, or leading or trailing "
+"whitespace must be double-quoted. Empty strings and strings matching the word"
+" <literal>NULL</literal> must be quoted, too. To put a double quote or "
+"backslash in a quoted array element value, precede it with a backslash. "
+"Alternatively, you can avoid quotes and use backslash-escaping to protect all"
+" data characters that would otherwise be taken as array syntax."
+msgstr ""
+"Comme indiqué précédemment, lors de l'écriture d'une valeur de tableau, des "
+"guillemets doubles peuvent être utilisés autour de chaque élément individuel "
+"du tableau. Il <emphasis>faut</emphasis> le faire si leur absence autour d'un"
+" élément induit en erreur l'analyseur de tableau. Par exemple, les éléments "
+"contenant des crochets, virgules (ou tout type de données pour le caractère "
+"délimiteur correspondant), guillemets doubles, antislashs ou espace (en début"
+" comme en fin) doivent avoir des guillemets doubles. Les chaînes vides et les"
+" chaînes <literal>NULL</literal> doivent aussi être entre guillemets. Pour "
+"placer un guillemet double ou un antislash dans une valeur d'élément d'un "
+"tableau, faites le précéder d'un antislash. Alternativement, il est possible "
+"de se passer de guillemets et d'utiliser l'échappement par antislash pour "
+"protéger tous les caractères de données qui seraient autrement interprétés en"
+" tant que caractères de syntaxe de tableau."
+
+#. sect1/sect2/para
+#: array.sgml:780
+msgid ""
+"You can add whitespace before a left brace or after a right brace. You can "
+"also add whitespace before or after any individual item string. In all of "
+"these cases the whitespace will be ignored. However, whitespace within "
+"double-quoted elements, or surrounded on both sides by non-whitespace "
+"characters of an element, is not ignored."
+msgstr ""
+"Des espaces peuvent être ajoutées avant un crochet gauche ou après un crochet"
+" droit. Comme avant tout élément individuel. Dans tous ces cas-là, les "
+"espaces sont ignorées. En revanche, les espaces à l'intérieur des éléments "
+"entre guillemets doubles ou entourées de caractères autres que des espaces ne"
+" sont pas ignorées."
+
+#. sect1/sect2/tip/para
+#: array.sgml:789
+msgid ""
+"The <literal>ARRAY</literal> constructor syntax (see <xref linkend=\"sql-"
+"syntax-array-constructors\"/>) is often easier to work with than the array-"
+"literal syntax when writing array values in SQL commands. In "
+"<literal>ARRAY</literal>, individual element values are written the same way "
+"they would be written when not members of an array."
+msgstr ""
+"La syntaxe du constructeur <literal>ARRAY</literal> (voir <xref "
+"linkend=\"sql-syntax-array-constructors\"/>) est souvent plus facile à "
+"utiliser que la syntaxe de tableau littéral lors de l'écriture des valeurs du"
+" tableau en commandes SQL. Avec <literal>ARRAY</literal>, les valeurs de "
+"l'élément individuel sont écrites comme elles le seraient si elles ne "
+"faisaient pas partie d'un tableau."

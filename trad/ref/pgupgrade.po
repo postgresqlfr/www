@@ -1,0 +1,2025 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:834
+#, fuzzy
+#| msgid ""
+#| "Unless the <option>--no-statistics</option> option is specified, "
+#| "<command>pg_upgrade</command> will transfer most optimizer statistics from "
+#| "the old cluster to the new cluster. This does not transfer all statistics, "
+#| "such as those created explicitly with <xref linkend=\"sql-"
+#| "createstatistics\"/>, custom statistics added by an extension, or statistics "
+#| "collected by the cumulative statistics system."
+msgid ""
+"Unless the <option>--no-statistics</option> option is specified, "
+"<command>pg_upgrade</command> will transfer most optimizer statistics from "
+"the old cluster to the new cluster. This does not transfer all statistics, "
+"such as custom statistics added by an extension, or statistics collected by "
+"the cumulative statistics system."
+msgstr ""
+"Sauf si l'option <option>--no-statistics</option> est spécifiée, "
+"<command>pg_upgrade</command> transfère la plupart des statistiques "
+"d'optimisation de l'ancienne instance vers la nouvelle. Cela ne transfère pas"
+" toutes les statistiques, telles que celles créées explicitement avec <xref "
+"linkend=\"sql-createstatistics\"/> ou les statistiques personnalisées "
+"ajoutées par une extension."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1120
+#, fuzzy
+#| msgid ""
+#| "(<type>regclass</type>, <type>regrole</type>, and <type>regtype</type> can be"
+#| " upgraded.)"
+msgid ""
+"(<type>regclass</type>, <type>regdatabase</type>, <type>regrole</type>, and "
+"<type>regtype</type> can be upgraded.)"
+msgstr ""
+"(<type>regclass</type>, <type>regrole</type> et <type>regtype</type> peuvent "
+"être mis à jour.)"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 205 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pgupgrade.sgml:8
+msgid "pg_upgrade"
+msgstr "pg_upgrade"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pgupgrade.sgml:12
+msgid "<application>pg_upgrade</application>"
+msgstr "<application>pg_upgrade</application>"
+
+#. refentry/refmeta
+#: ref/pgupgrade.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pgupgrade.sgml:18
+msgid "<refname>pg_upgrade</refname>"
+msgstr "<refname>pg_upgrade</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pgupgrade.sgml:19
+msgid "upgrade a <productname>PostgreSQL</productname> server instance"
+msgstr ""
+"met à jour une instance du serveur <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:37
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:40
+msgid ""
+"<application>pg_upgrade</application> (formerly called "
+"<application>pg_migrator</application>) allows data stored in "
+"<productname>PostgreSQL</productname> data files to be upgraded to a later "
+"<productname>PostgreSQL</productname> major version without the data "
+"dump/restore typically required for major version upgrades, e.g., from 12.14 "
+"to 13.10 or from 14.9 to 15.5. It is not required for minor version upgrades,"
+" e.g., from 12.7 to 12.8 or from 14.1 to 14.5."
+msgstr ""
+"<application>pg_upgrade</application> (antérieurement connu sous le nom "
+"<application>pg_migrator</application>) permet de mettre à jour les fichiers "
+"de données vers une version plus récente de "
+"<productname>PostgreSQL</productname> sans la sauvegarde et le rechargement "
+"de données typiquement requis pour les mises à jour d'une version majeure "
+"vers une autre, par exemple d'une version 12.14 à une version 13.10 ou à "
+"partir de 14.9 vers 15.5. Il n'est pas nécessaire pour les mises à jour de "
+"versions mineures, par exemple de 12.7 à 12.8 ou de 14.1 à 14.5."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:49
+msgid ""
+"Major PostgreSQL releases regularly add new features that often change the "
+"layout of the system tables, but the internal data storage format rarely "
+"changes. <application>pg_upgrade</application> uses this fact to perform "
+"rapid upgrades by creating new system tables and simply reusing the old user "
+"data files. If a future major release ever changes the data storage format in"
+" a way that makes the old data format unreadable, "
+"<application>pg_upgrade</application> will not be usable for such upgrades. "
+"(The community will attempt to avoid such situations.)"
+msgstr ""
+"Les sorties de version majeures de PostgreSQL ajoutent régulièrement de "
+"nouvelles fonctionnalités qui changent souvent la structure des tables "
+"système, mais le format interne des données stockées change rarement. "
+"<application>pg_upgrade</application> utilise ce fait pour effectuer des "
+"mises à jour rapides en créant de nouvelles tables systèmes et en réutilisant"
+" les anciens fichiers de données. Si jamais une future version majeure devait"
+" modifier le format d'enregistrement des données de telle sorte que l'ancien "
+"format des données soit illisible, <application>pg_upgrade</application> ne "
+"pourrait pas être utilisé pour ces mises à jour. (La communauté essaiera "
+"d'éviter de telles situations.)"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:61
+msgid ""
+"<application>pg_upgrade</application> does its best to make sure the old and "
+"new clusters are binary-compatible, e.g., by checking for compatible compile-"
+"time settings, including 32/64-bit binaries. It is important that any "
+"external modules are also binary compatible, though this cannot be checked by"
+" <application>pg_upgrade</application>."
+msgstr ""
+"<application>pg_upgrade</application> fait de son mieux pour être sûr que la "
+"nouvelle et l'ancienne instances soient compatibles au niveau binaire, par "
+"exemple en vérifiant que les options de compilation sont compatibles, y "
+"compris le format 32/64 bits des binaires. Il est également important que les"
+" modules externes soient aussi compatibles au plan binaire, bien que ceci ne "
+"puisse être vérifié par <application>pg_upgrade</application>."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:70
+msgid ""
+"<application>pg_upgrade</application> supports upgrades from 9.2.X and later "
+"to the current major release of <productname>PostgreSQL</productname>, "
+"including snapshot and beta releases."
+msgstr ""
+"pg_upgrade supporte les mises à jour à partir de la version 9.2.X et "
+"suivantes jusqu'à la version majeure courante de "
+"<productname>PostgreSQL</productname>, y compris les images et versions beta."
+
+#. refentry/refsect1/warning/para
+#: ref/pgupgrade.sgml:76
+msgid ""
+"Upgrading a cluster causes the destination to execute arbitrary code of the "
+"source superusers' choice. Ensure that the source superusers are trusted "
+"before upgrading."
+msgstr ""
+"Mettre à jour une instance fait que la destination exécute du code arbitraire"
+" au choix des superutilisateurs de la source. Assurez-vous que les "
+"superutilisateurs de la source sont de confiance avant de mettre à jour."
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:84
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:87
+msgid ""
+"<application>pg_upgrade</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>pg_upgrade</application> accepte les arguments de ligne de "
+"commande suivants&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:92
+msgid "<option>-b</option> <replaceable>bindir</replaceable>"
+msgstr "<option>-b</option> <replaceable>repertoire_executables</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:93
+msgid "<option>--old-bindir=</option><replaceable>bindir</replaceable>"
+msgstr ""
+"<option>--old-"
+"bindir=</option><replaceable>repertoire_executables</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:94
+msgid ""
+"the old PostgreSQL executable directory; environment variable "
+"<envar>PGBINOLD</envar>"
+msgstr ""
+"l'ancien répertoire des exécutables PostgreSQL&nbsp;; variable "
+"d'environnement <envar>PGBINOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:99
+msgid "<option>-B</option> <replaceable>bindir</replaceable>"
+msgstr "<option>-B</option> <replaceable>repertoire_executables</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:100
+msgid "<option>--new-bindir=</option><replaceable>bindir</replaceable>"
+msgstr ""
+"<option>--new-"
+"bindir=</option><replaceable>repertoire_executables</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:101
+msgid ""
+"the new PostgreSQL executable directory; default is the directory where "
+"<application>pg_upgrade</application> resides; environment variable "
+"<envar>PGBINNEW</envar>"
+msgstr ""
+"le nouveau répertoire des exécutables PostgreSQL&nbsp;; la valeur par défaut "
+"est le répertoire d'installation de "
+"<application>pg_upgrade</application>&nbsp;; variable d'environnement "
+"<envar>PGBINNEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:107
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:108
+msgid "<option>--check</option>"
+msgstr "<option>--check</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:109
+msgid "check clusters only, don't change any data"
+msgstr "uniquement la vérification des instances, ne modifie aucune donnée"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:113
+msgid "<option>-d</option> <replaceable>configdir</replaceable>"
+msgstr ""
+"<option>-d</option> <replaceable>repertoire_configuration</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:114
+msgid "<option>--old-datadir=</option><replaceable>configdir</replaceable>"
+msgstr ""
+"<option>--old-"
+"datadir=</option><replaceable>repertoire_configuration</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:115
+msgid ""
+"the old database cluster configuration directory; environment variable "
+"<envar>PGDATAOLD</envar>"
+msgstr ""
+"répertoire de configuration de l'ancienne instance&nbsp;; variable "
+"d'environnement<envar>PGDATAOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:120
+msgid "<option>-D</option> <replaceable>configdir</replaceable>"
+msgstr ""
+"<option>-D</option> <replaceable>repertoire_configuration</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:121
+msgid "<option>--new-datadir=</option><replaceable>configdir</replaceable>"
+msgstr ""
+"<option>--new-"
+"datadir=</option><replaceable>repertoire_configuration</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:122
+msgid ""
+"the new database cluster configuration directory; environment variable "
+"<envar>PGDATANEW</envar>"
+msgstr ""
+"répertoire de configuration de la nouvelle instance&nbsp;; variable "
+"d'environnement <envar>PGDATANEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:127
+msgid "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:128
+msgid ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:129
+msgid "number of simultaneous connections and processes/threads to use"
+msgstr "nombres de connexions et processus simultanés à utiliser"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:134
+msgid "<option>-k</option>"
+msgstr "<option>-k</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:135
+msgid "<option>--link</option>"
+msgstr "<option>--link</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:136
+msgid "use hard links instead of copying files to the new cluster"
+msgstr ""
+"utiliser des liens physiques au lieu de copier les fichiers vers la nouvelle "
+"instance"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:141
+msgid "<option>-N</option>"
+msgstr "<option>-N</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:142
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:145
+msgid ""
+"By default, <command>pg_upgrade</command> will wait for all files of the "
+"upgraded cluster to be written safely to disk. This option causes "
+"<command>pg_upgrade</command> to return without waiting, which is faster, but"
+" means that a subsequent operating system crash can leave the data directory "
+"corrupt. Generally, this option is useful for testing but should not be used "
+"on a production installation."
+msgstr ""
+"Par défaut, <command>pg_upgrade</command> attendra que tous les fichiers de "
+"l'instance mise à jour soient écrits sur disque. Cette option fait que "
+"<command>pg_upgrade</command> quitte sans attendre, ce qui est plus rapide "
+"mais signifie qu'un crash ultérieur du système d'exploitation peut laisser le"
+" répertoire de données corrompu. Généralement, cette option est utile dans le"
+" cas de tests mais elle ne devrait pas être utilisée pour une installation en"
+" production."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:157
+msgid "<option>-o</option> <replaceable class=\"parameter\">options</replaceable>"
+msgstr "<option>-o</option> <replaceable class=\"parameter\">options</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:158
+msgid ""
+"<option>--old-options</option> <replaceable "
+"class=\"parameter\">options</replaceable>"
+msgstr ""
+"<option>--old-options</option> <replaceable "
+"class=\"parameter\">options</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:159
+msgid ""
+"options to be passed directly to the old <command>postgres</command> command;"
+" multiple option invocations are appended"
+msgstr ""
+"options à passer directement à l'ancienne commande "
+"<command>postgres</command>&nbsp;; les invocations multiples de cette option "
+"sont cumulées"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:165
+msgid "<option>-O</option> <replaceable class=\"parameter\">options</replaceable>"
+msgstr "<option>-O</option> <replaceable class=\"parameter\">options</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:166
+msgid ""
+"<option>--new-options</option> <replaceable "
+"class=\"parameter\">options</replaceable>"
+msgstr ""
+"<option>--new-options</option> <replaceable "
+"class=\"parameter\">options</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:167
+msgid ""
+"options to be passed directly to the new <command>postgres</command> command;"
+" multiple option invocations are appended"
+msgstr ""
+"options à passer directement à la nouvelle commande "
+"<command>postgres</command>&nbsp;; les invocations multiples de cette "
+"commande sont cumulées"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:173
+msgid "<option>-p</option> <replaceable>port</replaceable>"
+msgstr "<option>-p</option> <replaceable>port</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:174
+msgid "<option>--old-port=</option><replaceable>port</replaceable>"
+msgstr "<option>--old-port=</option><replaceable>port</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:175
+msgid ""
+"the old cluster port number; environment variable <envar>PGPORTOLD</envar>"
+msgstr ""
+"le numéro de port de l'ancienne instance&nbsp;; variable "
+"d'environnement<envar>PGPORTOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:180
+msgid "<option>-P</option> <replaceable>port</replaceable>"
+msgstr "<option>-P</option> <replaceable>port</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:181
+msgid "<option>--new-port=</option><replaceable>port</replaceable>"
+msgstr "<option>--new-port=</option><replaceable>port</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:182
+msgid ""
+"the new cluster port number; environment variable <envar>PGPORTNEW</envar>"
+msgstr ""
+"le numéro de port de la nouvelle instance&nbsp;; variable "
+"d'environnement<envar>PGPORTNEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:187
+msgid "<option>-r</option>"
+msgstr "<option>-r</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:188
+msgid "<option>--retain</option>"
+msgstr "<option>--retain</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:189
+msgid "retain SQL and log files even after successful completion"
+msgstr ""
+"conserver les fichiers SQL et de traces y compris après avoir terminé avec "
+"succès"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:194
+msgid "<option>-s</option> <replaceable>dir</replaceable>"
+msgstr "<option>-s</option> <replaceable>dir</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:195
+msgid "<option>--socketdir=</option><replaceable>dir</replaceable>"
+msgstr "<option>--socketdir=</option><replaceable>dir</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:196
+msgid ""
+"directory to use for postmaster sockets during upgrade; default is current "
+"working directory; environment variable <envar>PGSOCKETDIR</envar>"
+msgstr ""
+"répertoire utilisé pour stocker les sockets lors de la mise à jour&nbsp;; la "
+"valeur par défaut est le répertoire courant&nbsp;; la variable "
+"d'environnement est <envar>PGSOCKETDIR</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:202
+msgid "<option>-U</option> <replaceable>username</replaceable>"
+msgstr "<option>-U</option> <replaceable>username</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:203
+msgid "<option>--username=</option><replaceable>username</replaceable>"
+msgstr "<option>--username=</option><replaceable>username</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:204
+msgid "cluster's install user name; environment variable <envar>PGUSER</envar>"
+msgstr ""
+"nom d'utilisateur de l'instance d'installation&nbsp;; variable "
+"d'environnement<envar>PGUSER</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:209
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:210
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:211
+msgid "enable verbose internal logging"
+msgstr "activer la trace interne verbeuse"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:215
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:216
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:217
+msgid "display version information, then exit"
+msgstr "afficher les informations de version, puis quitter"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:221
+msgid "<option>--clone</option>"
+msgstr "<option>--clone</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:224
+msgid ""
+"Use efficient file cloning (also known as <quote>reflinks</quote> on some "
+"systems) instead of copying files to the new cluster. This can result in "
+"near-instantaneous copying of the data files, giving the speed advantages of "
+"<option>-k</option>/<option>--link</option> while leaving the old cluster "
+"untouched."
+msgstr ""
+"Utilise le clonage efficace de fichiers (connu aussi sous le nom de "
+"<quote>reflinks</quote> sur certains systèmes) au lieu de copier les fichiers"
+" vers la nouvelle instance. Ceci peut résulter en une copie pratiquement "
+"instantanée des fichiers de données, donnant l'avantage en vitesse de "
+"l'option <option>-k</option>/<option>--link</option> tout en laissant "
+"l'ancienne instance non modifiée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:232
+msgid ""
+"File cloning is only supported on some operating systems and file systems. If"
+" it is selected but not supported, the <application>pg_upgrade</application> "
+"run will error. At present, it is supported on Linux (kernel 4.5 or later) "
+"with Btrfs and XFS (on file systems created with reflink support), and on "
+"macOS with APFS."
+msgstr ""
+"Le clonage de fichiers est seulement supporté sur certains systèmes "
+"d'exploitation et systèmes de fichiers. Si cette option est sélectionnée "
+"alors qu'elle n'est pas supportée, l'exécution de "
+"<application>pg_upgrade</application> renverra une erreur. Actuellement, "
+"cette option est supportée sous Linux (à partir du noyau 4.5) avec Btrfs et "
+"XFS (pour les systèmes de fichiers créés avec le support de reflink), et sur "
+"macOS avec APFS."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:242
+msgid "<option>--copy</option>"
+msgstr "<option>--copy</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:245
+msgid ""
+"Copy files to the new cluster. This is the default. (See also "
+"<option>--link</option>, <option>--clone</option>, <option>--copy-file-"
+"range</option>, and <option>--swap</option>.)"
+msgstr ""
+"Copie les fichiers sur la nouvelle instance. Cette option est activée par "
+"défaut. (Voir aussi <option>--link</option>, <option>--clone</option>, "
+"<option>--copy-file-range</option> et <option>--swap</option>.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:253
+msgid "<option>--copy-file-range</option>"
+msgstr "<option>--copy-file-range</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:256
+msgid ""
+"Use the <function>copy_file_range</function> system call for efficient "
+"copying. On some file systems this gives results similar to "
+"<option>--clone</option>, sharing physical disk blocks, while on others it "
+"may still copy blocks, but do so via an optimized path. At present, it is "
+"supported on Linux and FreeBSD."
+msgstr ""
+"Utiliser l'appel système <function>copy_file_range</function> pour un clonage"
+" efficace. Sur certains systèmes de fichiers, cela donne des résultats "
+"similaires à <option>--clone</option> en partageant les blocs physiques du "
+"disque, tandis que sur d'autres, cet appel pourrait toujours copier les "
+"blocs, mais de manière optimisée. Actuellement, ceci est supporté sur Linux "
+"et FreeBSD."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:266
+msgid "<option>--no-statistics</option>"
+msgstr "<option>--no-statistics</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:269
+msgid "Do not restore statistics from the old cluster into the new cluster."
+msgstr ""
+"Ne restaure pas les statistiques de l’ancienne instance dans la nouvelle "
+"instance."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:275
+msgid ""
+"<option>--set-char-signedness=</option><replaceable>option</replaceable>"
+msgstr ""
+"<option>--set-char-signedness=</option><replaceable>option</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:278
+msgid ""
+"Manually set the default char signedness of new clusters. Possible values are"
+" <literal>signed</literal> and <literal>unsigned</literal>."
+msgstr ""
+"Définit manuellement la signature par défaut des nouvelles instances. Les "
+"valeurs possibles sont <literal>signed</literal> et "
+"<literal>unsigned</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:282
+msgid ""
+"In the C language, the default signedness of the <type>char</type> type (when"
+" not explicitly specified) varies across platforms. For example, "
+"<type>char</type> defaults to <type>signed char</type> on x86 CPUs but to "
+"<type>unsigned char</type> on ARM CPUs."
+msgstr ""
+"En langage C, la signature par défaut du type <type>char</type> (lorsqu'elle "
+"n'est pas explicitement spécifiée) varie selon les plateformes. Par exemple, "
+"<type>char</type> est par défaut <type>signed char</type> sur les processeurs"
+" x86, mais <type>unsigned char</type> sur les processeurs ARM."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:288
+msgid ""
+"Starting from <productname>PostgreSQL</productname> 18, database clusters "
+"maintain their own default char signedness setting, which can be used to "
+"ensure consistent behavior across platforms with different default char "
+"signedness. By default, <application>pg_upgrade</application> preserves the "
+"char signedness setting when upgrading from an existing cluster. However, "
+"when upgrading from <productname>PostgreSQL</productname> 17 or earlier, "
+"<application>pg_upgrade</application> adopts the char signedness of the "
+"platform on which it was built."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 18, les instances de bases "
+"de données conservent leur propre paramètre de signature de caractères par "
+"défaut, qui peut être utilisé pour garantir un comportement cohérent sur les "
+"plateformes ayant des signatures de caractères par défaut différentes. Par "
+"défaut, <application>pg_upgrade</application> conserve le paramètre de "
+"signature de caractères lors de la mise à niveau depuis une instance "
+"existante. Cependant, lors de la mise à niveau depuis "
+"<productname>PostgreSQL</productname> 17 ou une version antérieure, "
+"<application>pg_upgrade</application> adopte la signature de caractères de la"
+" plateforme sur laquelle il a été construit."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:298
+msgid ""
+"This option allows you to explicitly set the default char signedness for the "
+"new cluster, overriding any inherited values. There are two specific "
+"scenarios where this option is relevant:"
+msgstr ""
+"Cette option vous permet de définir explicitement la signature des caractères"
+" par défaut de la nouvelle instance, remplaçant ainsi les valeurs héritées. "
+"Cette option est pertinente dans deux cas spécifiques :"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:304
+msgid ""
+"If you are planning to migrate to a different platform after the upgrade, you"
+" should not use this option. The default behavior is right in this case. "
+"Instead, perform the upgrade on the original platform without this flag, and "
+"then migrate the cluster afterward. This is the recommended and safest "
+"approach."
+msgstr ""
+"Si vous prévoyez de migrer vers une autre plateforme après la mise à niveau, "
+"vous ne devez pas utiliser cette option. Le comportement par défaut est "
+"correct dans ce cas. Effectuez plutôt la mise à niveau sur la plateforme "
+"d'origine sans cette option, puis migrez l'instance. Il s'agit de l'approche "
+"recommandée et la plus sûre."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:313
+msgid ""
+"If you have already migrated the cluster to a platform with different char "
+"signedness (for example, from an x86-based system to an ARM-based system), "
+"you should use this option to specify the signedness matching the original "
+"platform's default char signedness. Additionally, it's essential not to "
+"modify any data files between migrating data files and running "
+"<command>pg_upgrade</command>. <command>pg_upgrade</command> should be the "
+"first operation that starts the cluster on the new platform."
+msgstr ""
+"Si vous avez déjà migré l'instance vers une plateforme avec une signature de "
+"caractères différente (par exemple, d'un système x86 vers un système ARM), "
+"vous devez utiliser cette option pour spécifier une signature correspondant à"
+" la signature de caractères par défaut de la plateforme d'origine. De plus, "
+"il est essentiel de ne modifier aucun fichier de données entre la migration "
+"et l'exécution de <command>pg_upgrade</command>. "
+"<command>pg_upgrade</command> doit être la première opération de démarrage de"
+" l'instance sur la nouvelle plateforme."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:328
+msgid "<option>--swap</option>"
+msgstr "<option>--swap</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:331
+msgid ""
+"Move the data directories from the old cluster to the new cluster. Then, "
+"replace the catalog files with those generated for the new cluster. This mode"
+" can outperform <option>--link</option>, <option>--clone</option>, "
+"<option>--copy</option>, and <option>--copy-file-range</option>, especially "
+"on clusters with many relations."
+msgstr ""
+"Déplace les répertoires de données de l'ancienne instance vers la nouvelle. "
+"Ensuite, remplace les fichiers catalogue par ceux générés pour la nouvelle "
+"instance. Ce mode peut surpasser <option>--link</option>, "
+"<option>--clone</option>, <option>--copy</option> et <option>--copy-file-"
+"range</option>, en particulier sur les instances comportant de nombreuses "
+"relations."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:339
+msgid ""
+"However, this mode creates many garbage files in the old cluster, which can "
+"prolong the file synchronization step if <option>--sync-"
+"method=syncfs</option> is used. Therefore, it is recommended to use "
+"<option>--sync-method=fsync</option> with <option>--swap</option>."
+msgstr ""
+"Cependant, ce mode crée de nombreux fichiers inutiles dans l'ancienne "
+"instance, ce qui peut prolonger la synchronisation des fichiers si "
+"<option>--sync-method=syncfs</option> est utilisé. De ce fait, il est "
+"recommandé d'utiliser <option>--sync-method=fsync</option> avec "
+"<option>--swap</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:346
+msgid ""
+"Additionally, once the file transfer step begins, the old cluster will be "
+"destructively modified and therefore will no longer be safe to start. See "
+"<xref linkend=\"pgupgrade-step-revert\"/> for details."
+msgstr ""
+"De plus, une fois l'étape de transfert de fichiers commencée, l'ancienne "
+"instance sera modifiée de manière destructive et ne pourra donc plus être "
+"démarré en toute sécurité. Voir <xref linkend=\"pgupgrade-step-revert\"/> "
+"pour plus de détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:354
+msgid "<option>--sync-method=</option><replaceable>method</replaceable>"
+msgstr "<option>--sync-method=</option><replaceable>méthode</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:357
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, "
+"<command>pg_upgrade</command> will recursively open and synchronize all files"
+" in the upgraded cluster's data directory. The search for files will follow "
+"symbolic links for the WAL directory and each configured tablespace."
+msgstr ""
+"Quand positionné à <literal>fsync</literal>, ce qui est la valeur par défaut,"
+" <command>pg_upgrade</command> va ouvrir récursivement et synchroniser sur "
+"disque tous les fichiers présents dans le répertoire de données de l'instance"
+" mise à jour. La recherche des fichiers suivra les liens symboliques pour le "
+"répertoire des journaux de transactions et chaque tablespace configuré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:364
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file systems that contain the upgraded "
+"cluster's data directory, its WAL files, and each tablespace. See <xref "
+"linkend=\"guc-recovery-init-sync-method\"/> for information about the caveats"
+" to be aware of when using <literal>syncfs</literal>."
+msgstr ""
+"Sous Linux, <literal>syncfs</literal> peut être utilisé à la place pour "
+"demander au système d'exploitation de synchroniser l'ensemble du système de "
+"fichiers contenant le répertoire de données de l'instance mise à jour, ses "
+"journaux de transactions et chaque tablespace. Consulter <xref linkend=\"guc-"
+"recovery-init-sync-method\"/> pour obtenir des informations sur les mises en "
+"garde à prendre en compte lors de l'utilisation de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:371
+msgid "This option has no effect when <option>--no-sync</option> is used."
+msgstr ""
+"Cette option n'a aucun effet quand <option>--no-sync</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:378
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:379
+msgid "show help, then exit"
+msgstr "afficher l'aide, puis quitter"
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:388
+msgid "Usage"
+msgstr "Usage"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:391
+msgid ""
+"These are the steps to perform an upgrade with "
+"<application>pg_upgrade</application>:"
+msgstr ""
+"Ci-dessous les étapes pour effectuer une mise à jour avec "
+"<application>pg_upgrade</application>&nbsp;:"
+
+#. refentry/refsect1/note/para
+#: ref/pgupgrade.sgml:397
+msgid "The steps to upgrade"
+msgstr "Les étapes de mise à niveau des"
+
+#. refentry/refsect1/note/para/glossterm
+#: ref/pgupgrade.sgml:397
+msgid "logical replication clusters"
+msgstr "instances en réplication logique"
+
+#. refentry/refsect1/note/para
+#: ref/pgupgrade.sgml:398
+msgid ""
+"are not covered here; refer to <xref linkend=\"logical-replication-"
+"upgrade\"/> for details."
+msgstr ""
+"ne sont pas abordées ici ; consultez <xref linkend=\"logical-replication-"
+"upgrade\"/> pour plus de détails."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:405
+msgid "Optionally move the old cluster"
+msgstr "Si nécessaire, déplacez l'ancienne instance"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:408
+msgid ""
+"If you are using a version-specific installation directory, e.g., "
+"<filename>/opt/PostgreSQL/&majorversion;</filename>, you do not need to move "
+"the old cluster. The graphical installers all use version-specific "
+"installation directories."
+msgstr ""
+"Si vous utilisez un répertoire d'installation spécifique par version, exemple"
+" <filename>/opt/PostgreSQL/&majorversion;</filename>, vous n'avez pas besoin "
+"de déplacer l'ancienne instance. Les installateurs graphiques utilisent tous "
+"des répertoires d'installation spécifiques par version."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:414
+msgid ""
+"If your installation directory is not version-specific, e.g., "
+"<filename>/usr/local/pgsql</filename>, it is necessary to move the current "
+"PostgreSQL install directory so it does not interfere with the new "
+"<productname>PostgreSQL</productname> installation. Once the current "
+"<productname>PostgreSQL</productname> server is shut down, it is safe to "
+"rename the PostgreSQL installation directory; assuming the old directory is "
+"<filename>/usr/local/pgsql</filename>, you can do:"
+msgstr ""
+"Si votre répertoire d'installation n'est pas spécifique par version, par "
+"exemple <filename>/usr/local/pgsql</filename>, il est nécessaire de déplacer "
+"le répertoire d'installation courant de PostgreSQL de telle manière à ce "
+"qu'il n'interfère pas avec la nouvelle installation de "
+"<productname>PostgreSQL</productname>. Une fois que le serveur courant "
+"<productname>PostgreSQL</productname> est éteint, il est sans danger de "
+"renommer le répertoire d'installation de PostgreSQL&nbsp;; en supposant que "
+"l'ancien répertoire est <filename>/usr/local/pgsql</filename>, vous pouvez "
+"faire&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:424
+msgid "to rename the directory."
+msgstr "pour renommer le répertoire."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:429
+msgid "For source installs, build the new version"
+msgstr ""
+"Pour les installations à partir des sources, construisez la nouvelle version"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:432
+msgid ""
+"Build the new PostgreSQL source with <command>configure</command> flags that "
+"are compatible with the old cluster. <application>pg_upgrade</application> "
+"will check <command>pg_controldata</command> to make sure all settings are "
+"compatible before starting the upgrade."
+msgstr ""
+"Construisez la nouvelle version de PostgreSQL à partir des sources avec des "
+"options de <command>configure</command> qui sont compatibles avec l'ancienne "
+"instance. <application>pg_upgrade</application> utilisera "
+"<command>pg_controldata</command> pour s'assurer que l'ensemble des "
+"configurations sont compatibles avant de commencer la mise à jour."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:439
+msgid "Install the new PostgreSQL binaries"
+msgstr "Installez les nouveaux binaires PostgreSQL"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:442
+msgid ""
+"Install the new server's binaries and support files. "
+"<application>pg_upgrade</application> is included in a default installation."
+msgstr ""
+"Installez les binaires du nouveau serveur et les fichiers associés. Par "
+"défaut, <application>pg_upgrade</application> est inclus dans une "
+"installation."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:447
+msgid ""
+"For source installs, if you wish to install the new server in a custom "
+"location, use the <literal>prefix</literal> variable:"
+msgstr ""
+"Pour les installations à partir des sources, si vous souhaitez installer le "
+"nouveau serveur dans un répertoire personnalisé, utilisez la variable "
+"<literal>prefix</literal>&nbsp;:"
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:456
+msgid "Initialize the new PostgreSQL cluster"
+msgstr "Initialisez la nouvelle instance PostgreSQL"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:459
+msgid ""
+"Initialize the new cluster using <command>initdb</command>. Again, use "
+"compatible <command>initdb</command> flags that match the old cluster. Many "
+"prebuilt installers do this step automatically. There is no need to start the"
+" new cluster."
+msgstr ""
+"Initialisez la nouvelle instance en utilisant la commande "
+"<command>initdb</command>. À nouveau, utilisez des options de la commande "
+"<command>initdb</command> compatibles avec l'ancienne instance. Beaucoup "
+"d'installateurs pré-construits effectuent cette étape automatiquement. Il "
+"n'est pas nécessaire de démarrer la nouvelle instance."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:468 ref/pgupgrade.sgml:670
+msgid "Install extension shared object files"
+msgstr "Installez les fichiers objets partagés d'extension"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:471
+msgid ""
+"Many extensions and custom modules, whether from <filename>contrib</filename>"
+" or another source, use shared object files (or DLLs), e.g., "
+"<filename>pgcrypto.so</filename>. If the old cluster used these, shared "
+"object files matching the new server binary must be installed in the new "
+"cluster, usually via operating system commands. Do not load the schema "
+"definitions, e.g., <command>CREATE EXTENSION pgcrypto</command>, because "
+"these will be duplicated from the old cluster. If extension updates are "
+"available, <application>pg_upgrade</application> will report this and create "
+"a script that can be run later to update them."
+msgstr ""
+"Beaucoup d'extensions et de modules personnalisés, qu'ils viennent de "
+"<filename>contrib</filename> ou d'une autre source, utilisent les fichiers "
+"d'objets partagés (ou DLL), par exemple <filename>pgcrypto.so</filename>. Si "
+"l'ancienne instance les utilisait, les fichiers d'objets partagés "
+"correspondant aux binaires du nouveau serveur doivent être installés dans la "
+"nouvelle instance, habituellement avec les commandes du système "
+"d'exploitation. Ne chargez pas les définitions de schéma, par exemple "
+"<command>CREATE EXTENSION pgcrypto</command>, parce qu'elles seront "
+"dupliquées à partir de l'ancienne instance. Si des mises à jour d'extensions "
+"sont disponibles, <application>pg_upgrade</application> l'indiquera et créera"
+" un script à exécuter plus tard pour les mettre à jour."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:485
+msgid "Copy custom full-text search files"
+msgstr "Copiez les fichiers personnalisés de recherche plein texte"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:488
+msgid ""
+"Copy any custom full text search files (dictionary, synonym, thesaurus, stop "
+"words) from the old to the new cluster."
+msgstr ""
+"Copiez tous les fichiers personnalisés de recherche plein texte "
+"(dictionnaire, synonymes, thésaurus, mots d'arrêt) de l'ancienne instance "
+"vers la nouvelle."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:494
+msgid "Adjust authentication"
+msgstr "Ajustez l'authentification"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:497
+msgid ""
+"<command>pg_upgrade</command> will connect to the old and new servers several"
+" times, so you might want to set authentication to <literal>peer</literal> in"
+" <filename>pg_hba.conf</filename> or use a <filename>~/.pgpass</filename> "
+"file (see <xref linkend=\"libpq-pgpass\"/>)."
+msgstr ""
+"<command>pg_upgrade</command> se connectera à l'ancien et au nouveau serveur "
+"plusieurs fois, aussi vous pourriez avoir besoin de positionner "
+"l'authentification sur <literal>peer</literal> ou d'utiliser un fichier "
+"<filename>~/.pgpass</filename> (voir <xref linkend=\"libpq-pgpass\"/>)."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:505
+msgid "Stop both servers"
+msgstr "Arrêtez les deux serveurs"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:508
+msgid "Make sure both database servers are stopped using, on Unix, e.g.:"
+msgstr ""
+"Assurez vous que les deux serveurs sont arrêtés en utilisant, sur Unix par "
+"exemple&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:515
+msgid "or on Windows, using the proper service names:"
+msgstr "ou sur Windows, en utilisant les noms de services corrects&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:524
+msgid ""
+"Streaming replication and log-shipping standby servers must be running during"
+" this shutdown so they receive all changes."
+msgstr ""
+"Les serveurs secondaires par réplication en flux et par copie des journaux "
+"doivent être en cours d'exécution jusqu'à une étape ultérieure."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:530
+msgid "Prepare for standby server upgrades"
+msgstr "Préparez la mise à jour d'un serveur secondaire"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:533
+msgid ""
+"If you are upgrading standby servers using methods outlined in section <xref "
+"linkend=\"pgupgrade-step-replicas\"/>, verify that the old standby servers "
+"are caught up by running <application>pg_controldata</application> against "
+"the old primary and standby clusters. Verify that the <quote>Latest "
+"checkpoint location</quote> values match in all clusters. Also, make sure "
+"<varname>wal_level</varname> is not set to <literal>minimal</literal> in the "
+"<filename>postgresql.conf</filename> file on the new primary cluster."
+msgstr ""
+"Si vous êtes en train de mettre à jour des serveurs secondaires en suivant la"
+" description de la section <xref linkend=\"pgupgrade-step-replicas\"/>, "
+"vérifiez en utilisant <application>pg_controldata</application> sur les "
+"anciennes instances primaire et secondaire que les anciens serveurs "
+"secondaires sont à jour. Vérifiez que les valeurs de <quote>Latest checkpoint"
+" location</quote> correspondent dans toutes les instances. De plus, assurez-"
+"vous que le paramètre <varname>wal_level</varname> ne soit pas configuré avec"
+" la valeur <literal>minimal</literal> dans le fichier de configuration "
+"<filename>postgresql.conf</filename> sur la nouvelle instance primaire."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:545
+msgid "Run <application>pg_upgrade</application>"
+msgstr "Lancez <application>pg_upgrade</application>"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:548
+msgid ""
+"Always run the <application>pg_upgrade</application> binary of the new "
+"server, not the old one. <application>pg_upgrade</application> requires the "
+"specification of the old and new cluster's data and executable "
+"(<filename>bin</filename>) directories. You can also specify user and port "
+"values, and whether you want the data files linked, cloned, or swapped "
+"instead of the default copy behavior."
+msgstr ""
+"Lancez toujours le binaire <application>pg_upgrade</application> du nouveau "
+"serveur, pas celui de l'ancien. <application>pg_upgrade</application> exige "
+"la spécification des anciens et des nouveaux répertoires de données et des "
+"exécutables (<filename>bin</filename>). Vous pouvez aussi indiquer des "
+"valeurs pour les utilisateurs et les ports, et si vous voulez que les "
+"fichiers de données soient liées, clonées ou échangées plutôt que copiées "
+"(comportement par défaut)."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:556
+msgid ""
+"If you use link mode, the upgrade will be much faster (no file copying) and "
+"use less disk space, but you will not be able to access your old cluster once"
+" you start the new cluster after the upgrade. Link mode also requires that "
+"the old and new cluster data directories be in the same file system. "
+"(Tablespaces and <filename>pg_wal</filename> can be on different file "
+"systems.) Clone mode provides the same speed and disk space advantages but "
+"does not cause the old cluster to be unusable once the new cluster is "
+"started. Clone mode also requires that the old and new data directories be in"
+" the same file system. This mode is only available on certain operating "
+"systems and file systems. Swap mode may be the fastest if there are many "
+"relations, but you will not be able to access your old cluster once the file "
+"transfer step begins. Swap mode also requires that the old and new cluster "
+"data directories be in the same file system."
+msgstr ""
+"Si vous utilisez le mode lien, la mise à jour sera beaucoup plus rapide (pas "
+"de copie de fichiers) et utilisera moins d'espace disque, mais vous ne serez "
+"plus en mesure d'accéder à votre ancienne instance une fois que la nouvelle "
+"instance sera démarrée après la mise à jour. Le mode lien exige également que"
+" le répertoire de données de l'ancienne et de la nouvelle instance soient "
+"dans le même système de fichiers. (Les tablespaces et "
+"<filename>pg_wal</filename> peuvent être sur des systèmes de fichiers "
+"différents.) Le mode de clonage fournit les mêmes avantages au niveau vitesse"
+" et espace disque mais ne rend pas l'ancienne instance inutilisable une fois "
+"que la nouvelle instance a été démarrée. Le mode de clonage requiert aussi "
+"que les répertoires de données de l'ancienne et la nouvelle instances soient "
+"dans le même système de fichiers. Ce mode est seulement disponible sur "
+"certains systèmes d'exploitation et certains systèmes de fichiers. Le mode "
+"swap peut être le plus rapide s'il existe de nombreuses relations, mais vous "
+"ne pourrez pas accéder à votre ancienne instance une fois le transfert de "
+"fichiers lancé. Le mode swap nécessite également que les répertoires de "
+"données de l'ancienne et de la nouvelle instance se trouvent dans le même "
+"système de fichiers."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:575
+msgid ""
+"Setting <option>--jobs</option> to 2 or higher allows pg_upgrade to process "
+"multiple databases and tablespaces in parallel. A good starting point is the "
+"number of CPU cores on the machine. This option can substantially reduce the "
+"upgrade time for multi-database and multi-tablespace servers."
+msgstr ""
+"Définir <option>--jobs</option> sur 2 ou plus permet à pg_upgrade de traiter "
+"plusieurs bases de données et tablespaces en parallèle. Un bon point de "
+"départ est le nombre de cœurs de processeur de la machine. Cette option peut "
+"réduire considérablement le temps de mise à niveau pour les serveurs multi-"
+"bases de données et multi-tablespaces."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:583
+msgid ""
+"For Windows users, you must be logged into an administrative account, and "
+"then run <application>pg_upgrade</application> with quoted directories, e.g.:"
+msgstr ""
+"Pour les utilisateurs Windows, vous devez être connecté avec un compte "
+"administrateur, puis lancez <application>pg_upgrade</application> avec les "
+"répertoires entre guillemets, par exemple&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:595
+msgid ""
+"Once started, <command>pg_upgrade</command> will verify the two clusters are "
+"compatible and then do the upgrade. You can use <command>pg_upgrade "
+"--check</command> to perform only the checks, even if the old server is still"
+" running. <command>pg_upgrade --check</command> will also outline any manual "
+"adjustments you will need to make after the upgrade. If you are going to be "
+"using link, clone, copy-file-range, or swap mode, you should use the option "
+"<option>--link</option>, <option>--clone</option>, <option>--copy-file-"
+"range</option>, or <option>--swap</option> with <option>--check</option> to "
+"enable mode-specific checks. <command>pg_upgrade</command> requires write "
+"permission in the current directory."
+msgstr ""
+"Une fois démarré, <command>pg_upgrade</command> vérifiera que les deux "
+"instances sont compatibles avant d'effectuer la mise à jour. Vous pouvez "
+"utiliser <command>pg_upgrade --check</command> pour effectuer uniquement la "
+"vérification, y compris si l'ancien serveur est actuellement en "
+"fonctionnement. <command>pg_upgrade --check</command> mettra également en "
+"évidence les ajustements manuels nécessaires que vous aurez besoin de faire "
+"après la mise à jour. Si vous désirez utiliser le mode lien, le mode clone, "
+"le mode « copy-file-range » ou le mode échange, vous devriez indiquer "
+"l'option <option>--link</option>, <option>--clone</option>, <option>--copy-"
+"file-range</option> ou <option>--swap</option> avec l'option "
+"<option>--check</option> pour activer les vérifications spécifiques au mode "
+"lien. <command>pg_upgrade</command> doit avoir le droit d'écrire dans le "
+"répertoire courant."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:608
+msgid ""
+"Obviously, no one should be accessing the clusters during the upgrade. "
+"<application>pg_upgrade</application> defaults to running servers on port "
+"50432 to avoid unintended client connections. You can use the same port "
+"number for both clusters when doing an upgrade because the old and new "
+"clusters will not be running at the same time. However, when checking an old "
+"running server, the old and new port numbers must be different."
+msgstr ""
+"Évidemment, personne ne doit accéder aux instances pendant la mise à jour. "
+"<application>pg_upgrade</application> lance par défaut les serveurs sur le "
+"port 50432 pour éviter les connexions non désirées de clients. Vous pouvez "
+"utilisez le même numéro de port pour les deux instances lors d'une mise à "
+"jour car l'ancienne et la nouvelle instance ne fonctionneront pas en même "
+"temps. Cependant, lors de la vérification d'un ancien serveur en "
+"fonctionnement, l'ancien et le nouveau numéros de port doivent être "
+"différents."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:618
+msgid ""
+"If an error occurs while restoring the database schema, "
+"<command>pg_upgrade</command> will exit and you will have to revert to the "
+"old cluster as outlined in <xref linkend=\"pgupgrade-step-revert\"/> below. "
+"To try <command>pg_upgrade</command> again, you will need to modify the old "
+"cluster so the pg_upgrade schema restore succeeds. If the problem is a "
+"<filename>contrib</filename> module, you might need to uninstall the "
+"<filename>contrib</filename> module from the old cluster and install it in "
+"the new cluster after the upgrade, assuming the module is not being used to "
+"store user data."
+msgstr ""
+"Si une erreur survient lors de la restauration du schéma de la base de "
+"données, <command>pg_upgrade</command> quittera et vous devrez revenir à "
+"l'ancienne instance comme décrit ci-dessous (<xref linkend=\"pgupgrade-step-"
+"revert\"/>). Pour réessayer <command>pg_upgrade</command>, vous aurez besoin "
+"de modifier l'ancienne instance de telle manière que la restauration du "
+"schéma par pg_upgrade réussisse. Si le problème est un module "
+"<filename>contrib</filename>, vous pourriez avoir besoin de désinstaller le "
+"module <filename>contrib</filename> de l'ancienne instance et le réinstaller "
+"dans la nouvelle instance après la mise à jour, en supposant que le module "
+"n'est pas utilisé pour stocker des données utilisateur."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:629
+msgid "Upgrade streaming replication and log-shipping standby servers"
+msgstr ""
+"Mettez à jour les serveurs secondaires par réplication en flux ou par copie "
+"de journaux de transactions"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:632
+msgid ""
+"If you used link mode and have Streaming Replication (see <xref "
+"linkend=\"streaming-replication\"/>) or Log-Shipping (see <xref "
+"linkend=\"warm-standby\"/>) standby servers, you can follow these steps to "
+"quickly upgrade them. You will not be running "
+"<application>pg_upgrade</application> on the standby servers, but rather "
+"<application>rsync</application> on the primary. Do not start any servers "
+"yet."
+msgstr ""
+"Si vous utilisez le mode lien et avez des serveurs secondaires par "
+"réplication continue (voir <xref linkend=\"streaming-replication\"/>) ou par "
+"copie des journaux de transactions (voir <xref linkend=\"warm-standby\"/>), "
+"vous pouvez suivre les étapes ci-dessous pour les mettre à jour rapidement. "
+"Vous ne lancerez pas <application>pg_upgrade</application> sur les serveurs "
+"secondaires, mais plutôt <application>rsync</application> sur le primaire. Ne"
+" démarrez encore aucun serveur."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:641
+msgid ""
+"If you did <emphasis>not</emphasis> use link mode, do not have or do not want"
+" to use <application>rsync</application>, or want an easier solution, skip "
+"the instructions in this section and simply recreate the standby servers once"
+" <application>pg_upgrade</application> completes and the new primary is "
+"running."
+msgstr ""
+"Si vous n'utilisez <emphasis>pas</emphasis> le mode lien, n'avez pas ou ne "
+"voulez pas utiliser <application>rsync</application>, ou si vous voulez une "
+"solution plus simple, ignorez les instructions de cette section et recréez "
+"simplement les serveurs secondaires une fois que "
+"<application>pg_upgrade</application> a terminé et que le nouveau primaire "
+"fonctionne de nouveau."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:651
+msgid "Install the new PostgreSQL binaries on standby servers"
+msgstr ""
+"Installez les nouveaux binaires PostgreSQL sur les serveurs secondaires"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:654
+msgid ""
+"Make sure the new binaries and support files are installed on all standby "
+"servers."
+msgstr ""
+"Assurez-vous que les nouveaux binaires et fichiers de support sont installés "
+"sur tous les serveurs secondaires."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:660
+msgid ""
+"Make sure the new standby data directories do <emphasis>not</emphasis> exist"
+msgstr ""
+"Assurez vous que les nouveaux répertoires de données sur les serveurs "
+"secondaires n'existent <emphasis>pas</emphasis>"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:663
+msgid ""
+"Make sure the new standby data directories do <emphasis>not</emphasis> exist "
+"or are empty. If <application>initdb</application> was run, delete the "
+"standby servers' new data directories."
+msgstr ""
+"Assurez vous que les nouveaux répertoires de données sur les serveurs "
+"secondaires n'existent <emphasis>pas</emphasis> ou sont vides. Si "
+"<application>initdb</application> a été lancé, détruisez les nouveaux "
+"répertoires de données des serveurs secondaires."
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:673
+msgid ""
+"Install the same extension shared object files on the new standbys that you "
+"installed in the new primary cluster."
+msgstr ""
+"Installez les mêmes fichiers objets partagés d'extension sur les nouveaux "
+"serveurs secondaires que vous avez installé sur la nouvelle instance "
+"primaire."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:679
+msgid "Stop standby servers"
+msgstr "Arrêtez les serveurs secondaires"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:682
+msgid ""
+"If the standby servers are still running, stop them now using the above "
+"instructions."
+msgstr ""
+"Si les serveurs secondaires sont encore lancés, arrêtez les maintenant en "
+"utilisant les instructions ci-dessus."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:688
+msgid "Save configuration files"
+msgstr "Sauvegardez les fichiers de configuration"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:691
+msgid ""
+"Save any configuration files from the old standbys' configuration directories"
+" you need to keep, e.g., <filename>postgresql.conf</filename> (and any files "
+"included by it), <filename>postgresql.auto.conf</filename>, "
+"<literal>pg_hba.conf</literal>, because these will be overwritten or removed "
+"in the next step."
+msgstr ""
+"Sauvegardez tous les fichiers de configuration des anciens serveurs "
+"secondaires que vous avez besoin de conserver, par exemple "
+"<filename>postgresql.conf</filename> (et tout fichier qu'il inclut), "
+"<filename>postgresql.auto.conf</filename>, <literal>pg_hba.conf</literal>, "
+"dans la mesure où ceux-ci seront réécrits ou supprimés dans l'étape suivante."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:700
+msgid "Run <application>rsync</application>"
+msgstr "Lancez <application>rsync</application>"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:703
+msgid ""
+"When using link mode, standby servers can be quickly upgraded using "
+"<application>rsync</application>. To accomplish this, from a directory on the"
+" primary server that is above the old and new database cluster directories, "
+"run this on the <emphasis>primary</emphasis> for each standby server:"
+msgstr ""
+"Lors de l'utilisation du mode lien, les serveurs secondaires peuvent être "
+"rapidement mis à jour en utilisant <application>rsync</application>. Pour "
+"cela, à partir d'un répertoire du serveur primaire situé au-dessus des "
+"répertoires de l'ancienne et de la nouvelle instance de bases de données, "
+"exécutez cette commande sur le <emphasis>primaire</emphasis> pour chaque "
+"serveur secondaire&nbsp;:"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:713
+msgid ""
+"where <option>old_cluster</option> and <option>new_cluster</option> are "
+"relative to the current directory on the primary, and "
+"<option>remote_dir</option> is <emphasis>above</emphasis> the old and new "
+"cluster directories on the standby. The directory structure under the "
+"specified directories on the primary and standbys must match. Consult the "
+"<application>rsync</application> manual page for details on specifying the "
+"remote directory, e.g.,"
+msgstr ""
+"où <option>ancien_rep_config</option> et <option>nouveau_rep_config</option> "
+"sont relatifs au répertoire courant du serveur primaire, et "
+"<option>repertoire_distant</option> est <emphasis>au-dessus</emphasis> des "
+"ancien et nouveau répertoires des instances sur le serveur secondaire. La "
+"structure des répertoires sous les répertoires spécifiés du primaire et des "
+"secondaires doit correspondre. Consultez les pages du manuel de "
+"<application>rsync</application> pour des détails sur la manière de spécifier"
+" le répertoire distant, par exemple&nbsp;:"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:726
+msgid ""
+"You can verify what the command will do using "
+"<application>rsync</application>'s <option>--dry-run</option> option. While "
+"<application>rsync</application> must be run on the primary for at least one "
+"standby, it is possible to run <application>rsync</application> on an "
+"upgraded standby to upgrade other standbys, as long as the upgraded standby "
+"has not been started."
+msgstr ""
+"Vous pouvez vérifier ce que la commande va faire en utilisant l'option "
+"<option>--dry-run</option> de <application>rsync</application>. Alors que "
+"<application>rsync</application> doit être exécuté sur le primaire pour au "
+"moins un serveur secondaire, il est possible d'exécuter "
+"<application>rsync</application> sur un secondaire mis à jour pour mettre à "
+"jour les autres secondaires tant que le secondaire mis à jour n'est pas "
+"démarré."
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:735
+msgid ""
+"What this does is to record the links created by "
+"<application>pg_upgrade</application>'s link mode that connect files in the "
+"old and new clusters on the primary server. It then finds matching files in "
+"the standby's old cluster and creates links for them in the standby's new "
+"cluster. Files that were not linked on the primary are copied from the "
+"primary to the standby. (They are usually small.) This provides rapid standby"
+" upgrades. Unfortunately, <application>rsync</application> needlessly copies "
+"files associated with temporary and unlogged tables because these files don't"
+" normally exist on standby servers."
+msgstr ""
+"Cela enregistre les liens créés par le mode lien de "
+"<application>pg_upgrade</application> qui connecte les fichiers dans les "
+"ancienne et nouvelle instances du serveur primaire. Puis, il trouve les "
+"fichiers correspondant dans l'ancienne instance du secondaire et crée les "
+"liens pour eux dans la nouvelle instance du serveur secondaire. Les fichiers "
+"qui n'ont pas été liés sur le primaire sont copiés sur à partir du serveur "
+"primaire vers le serveur secondaire. (Ils sont généralement petits.) Ceci "
+"fournit des mises à jour rapides des serveurs secondaires. Malheureusement, "
+"<application>rsync</application> copie sans raison les fichiers associés aux "
+"tables temporaires et non journalisées parce que ces fichiers n'existent "
+"normalement pas sur les serveurs secondaires."
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:748
+msgid ""
+"If you have tablespaces, you will need to run a similar "
+"<application>rsync</application> command for each tablespace directory, e.g.:"
+msgstr ""
+"Si vous avez des tablespaces, vous aurez besoin de lancer une commande "
+"<application>rsync</application> similaire pour chaque répertoire de "
+"tablespace, par exemple&nbsp;:"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:756
+msgid ""
+"If you have relocated <filename>pg_wal</filename> outside the data "
+"directories, <application>rsync</application> must be run on those "
+"directories too."
+msgstr ""
+"Si vous avez déplacé <filename>pg_wal</filename> en dehors des répertoires de"
+" données, <application>rsync</application> doit être lancé aussi sur ces "
+"répertoires."
+
+#. refentry/refsect1/procedure/step/procedure/step/title
+#: ref/pgupgrade.sgml:763
+msgid "Configure streaming replication and log-shipping standby servers"
+msgstr ""
+"Configurez les serveurs secondaires par réplication en flux ou par copie de "
+"journaux de transactions"
+
+#. refentry/refsect1/procedure/step/procedure/step/para
+#: ref/pgupgrade.sgml:766
+msgid ""
+"Configure the servers for log shipping. (You do not need to run "
+"<function>pg_backup_start()</function> and "
+"<function>pg_backup_stop()</function> or take a file system backup as the "
+"standbys are still synchronized with the primary.) If the old primary is "
+"prior to version 17.0, then no slots on the primary are copied to the new "
+"standby, so all the slots on the old standby must be recreated manually. If "
+"the old primary is version 17.0 or later, then only logical slots on the "
+"primary are copied to the new standby, but other slots on the old standby are"
+" not copied, so must be recreated manually."
+msgstr ""
+"Configurez les serveurs pour les copies des journaux de transactions. (Vous "
+"n'avez pas besoin d'exécuter les fonctions "
+"<function>pg_backup_start()</function> et "
+"<function>pg_backup_stop()</function> ou d'effectuer une sauvegarde des "
+"fichiers car les secondaires sont toujours synchronisés avec le primaire.) Si"
+" l'ancien primaire est en version antérieure à la 17.0, alors aucun slot de "
+"réplication du primaire ne sera copié vers le nouveau secondaire, ainsi tous "
+"les slots sur l'ancien secondaire doivent être recréés manuellement. Si "
+"l'ancien primaire est en version 17.0 ou ultérieure, alors seulement les "
+"slots logiques du primaire seront copiés vers le nouveau secondaire, mais les"
+" autres slots de l'ancien secondaire ne seront pas copiés et devront donc "
+"être recréés manuellement."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:783
+msgid "Restore <filename>pg_hba.conf</filename>"
+msgstr "Restaurez <filename>pg_hba.conf</filename>"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:786
+msgid ""
+"If you modified <filename>pg_hba.conf</filename>, restore its original "
+"settings. It might also be necessary to adjust other configuration files in "
+"the new cluster to match the old cluster, e.g., "
+"<filename>postgresql.conf</filename> (and any files included by it), "
+"<filename>postgresql.auto.conf</filename>."
+msgstr ""
+"Si vous avez modifié <filename>pg_hba.conf</filename>, restaurez cette "
+"configuration d'origine. Il peut être aussi nécessaire d'ajuster d'autres "
+"fichiers de configuration dans la nouvelle instance pour correspondre à "
+"l'ancienne instance, par exemple <filename>postgresql.conf</filename> (et "
+"tout fichier qu'il inclut), <filename>postgresql.auto.conf</filename>."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:794
+msgid "Start the new server"
+msgstr "Démarrez le nouveau serveur"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:797
+msgid ""
+"The new server can now be safely started, and then any "
+"<application>rsync</application>'ed standby servers."
+msgstr ""
+"Le nouveau serveur peut maintenant être démarré en toute sécurité, puis les "
+"autres serveurs secondaires synchronisés avec "
+"<application>rsync</application>."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:803
+msgid "Post-upgrade processing"
+msgstr "Traitements après mise à jour"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:806
+msgid ""
+"If any post-upgrade processing is required, pg_upgrade will issue warnings as"
+" it completes. It will also generate script files that must be run by the "
+"administrator. The script files will connect to each database that needs "
+"post-upgrade processing. Each script should be run using:"
+msgstr ""
+"Si des traitements après mise à jour sont nécessaires, pg_upgrade affichera "
+"des avertissements lors de son travail. Il générera également des scripts qui"
+" devront être lancés par l'administrateur. Les scripts se connecteront à "
+"chaque base de données qui ont besoin de traitements après mise à jour. "
+"Chaque script devrait être lancé comme suit&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:816
+msgid ""
+"The scripts can be run in any order and can be deleted once they have been "
+"run."
+msgstr ""
+"Les scripts peuvent être lancés dans n'importe quel ordre et détruits une "
+"fois terminés."
+
+#. refentry/refsect1/procedure/step/caution/para
+#: ref/pgupgrade.sgml:822
+msgid ""
+"In general it is unsafe to access tables referenced in rebuild scripts until "
+"the rebuild scripts have run to completion; doing so could yield incorrect "
+"results or poor performance. Tables not referenced in rebuild scripts can be "
+"accessed immediately."
+msgstr ""
+"Généralement, il n'est pas sûr d'accéder à des tables référencées dans les "
+"scripts de reconstruction avant la fin de leurs traitements&nbsp;; le faire "
+"pourrait entraîner des résultats incorrects ou de médiocres performances. Les"
+" tables non référencées dans les scripts de reconstruction peuvent être "
+"accédées immédiatement."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:831
+msgid "Statistics"
+msgstr "Statistiques"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:842
+msgid ""
+"Because not all statistics are transferred by <command>pg_upgrade</command>, "
+"you will be instructed to run commands to regenerate that information at the "
+"end of the upgrade. You might need to set connection parameters to match your"
+" new cluster."
+msgstr ""
+"Étant donné que toutes les statistiques ne sont pas transférées par "
+"<command>pg_upgrade</command>, vous serez invité à exécuter des commandes "
+"pour régénérer ces informations à la fin de la mise à niveau. Vous devrez "
+"peut-être définir les paramètres de connexion pour qu'ils correspondent à "
+"votre nouvelle instance."
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:849
+msgid ""
+"First, use <command>vacuumdb --all --analyze-in-stages --missing-stats-"
+"only</command> to quickly generate minimal optimizer statistics for relations"
+" without any. Then, use <command>vacuumdb --all --analyze-only</command> to "
+"ensure all relations have updated cumulative statistics for triggering vacuum"
+" and analyze. For both commands, the use of <option>--jobs</option> can speed"
+" it up. If <varname>vacuum_cost_delay</varname> is set to a non-zero value, "
+"this can be overridden to speed up statistics generation using "
+"<envar>PGOPTIONS</envar>, e.g., <literal>PGOPTIONS='-c vacuum_cost_delay=0' "
+"vacuumdb ...</literal>."
+msgstr ""
+"Tout d'abord, utilisez <command>vacuumdb --all --analyze-in-stages --missing-"
+"stats-only</command> pour générer rapidement des statistiques d'optimisation "
+"minimales pour les relations qui n'en ont pas. Ensuite, utilisez "
+"<command>vacuumdb --all --analyze-only</command> pour vous assurer que toutes"
+" les relations disposent de statistiques cumulatives à jour pour le "
+"déclenchement du vacuum et de l'analyse. Pour les deux commandes, "
+"l'utilisation de <option>--jobs</option> peut accélérer le processus. Si "
+"<varname>vacuum_cost_delay</varname> est positionné à une valeur différente "
+"de zéro, cela peut être outrepassé pour accélérer la génération des "
+"statistiques en utilisant <envar>PGOPTIONS</envar>, par exemple, "
+"<literal>PGOPTIONS='-c vacuum_cost_delay=0' vacuumdb ...</literal>."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:864
+msgid "Delete old cluster"
+msgstr "Détruire les anciennes instances"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:867
+msgid ""
+"Once you are satisfied with the upgrade, you can delete the old cluster's "
+"data directories by running the script mentioned when "
+"<command>pg_upgrade</command> completes. (Automatic deletion is not possible "
+"if you have user-defined tablespaces inside the old data directory.) You can "
+"also delete the old installation directories (e.g., <filename>bin</filename>,"
+" <filename>share</filename>)."
+msgstr ""
+"Une fois que vous êtes satisfait de la mise à jour, vous pouvez détruire les "
+"répertoires de données des anciennes instances en lançant le script indiqué "
+"par <command>pg_upgrade</command> à la fin de son traitement. (La destruction"
+" automatique n'est pas possible si vous avez défini des tablespaces "
+"personnalisés dans l'ancien répertoire de données.) Vous pouvez également "
+"supprimer les anciens répertoires d'installation (par exemple "
+"<filename>bin</filename>, <filename>share</filename>)."
+
+#. refentry/refsect1/procedure/step/title
+#: ref/pgupgrade.sgml:877
+msgid "Reverting to old cluster"
+msgstr "Revenir à l'ancienne instance"
+
+#. refentry/refsect1/procedure/step/para
+#: ref/pgupgrade.sgml:880
+msgid ""
+"If, after running <command>pg_upgrade</command>, you wish to revert to the "
+"old cluster, there are several options:"
+msgstr ""
+"Si, après avoir lancé <command>pg_upgrade</command>, vous désirez revenir à "
+"l'ancienne instance, il y a plusieurs options&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:886
+msgid ""
+"If the <option>--check</option> option was used, the old cluster was "
+"unmodified; it can be restarted."
+msgstr ""
+"Si l'option <option>--check</option> a été utilisée, l'ancienne instance n'a "
+"pas été modifiée, elle peut être redémarrée."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:893
+msgid ""
+"If neither <option>--link</option> nor <option>--swap</option> was used, the "
+"old cluster was unmodified; it can be restarted."
+msgstr ""
+"Si l'option <option>--link</option> et l'option <option>--swap</option> ne "
+"sont <emphasis>pas</emphasis> utilisée, l'ancienne instance n'a pas été "
+"modifiée, elle peut être redémarrée."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:900
+msgid ""
+"If the <option>--link</option> option was used, the data files might be "
+"shared between the old and new cluster:"
+msgstr ""
+"Si l'option <option>--link</option> a été utilisée, les fichiers de données "
+"pourraient être partagés entre l'ancienne instance et la nouvelle&nbsp;:"
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:906
+msgid ""
+"If <command>pg_upgrade</command> aborted before linking started, the old "
+"cluster was unmodified; it can be restarted."
+msgstr ""
+"Si <command>pg_upgrade</command> a annulé avant de réaliser les liens, "
+"l'ancienne instance n'a pas été modifiée, elle peut être redémarrée."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:913
+msgid ""
+"If you did <emphasis>not</emphasis> start the new cluster, the old cluster "
+"was unmodified except that, when linking started, a <literal>.old</literal> "
+"suffix was appended to <filename>$PGDATA/global/pg_control</filename>. To "
+"reuse the old cluster, remove the <filename>.old</filename> suffix from "
+"<filename>$PGDATA/global/pg_control</filename>; you can then restart the old "
+"cluster."
+msgstr ""
+"Si vous n'avez <emphasis>pas</emphasis> démarré la nouvelle instance, "
+"l'ancienne instance n'a pas été modifiée sauf, quand les liens ont commencé, "
+"un suffixe <literal>.old</literal> a été ajouté au fichier "
+"<filename>$PGDATA/global/pg_control</filename>. Pour utiliser de nouveau "
+"l'ancienne instance, supprimez le suffixe <filename>.old</filename> du "
+"fichier <filename>$PGDATA/global/pg_control</filename>&nbsp;; vous pouvez "
+"alors redémarrer l'ancienne instance."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:925
+msgid ""
+"If you did start the new cluster, it has written to shared files and it is "
+"unsafe to use the old cluster. The old cluster will need to be restored from "
+"backup in this case."
+msgstr ""
+"Si vous avez démarré la nouvelle instance, elle a écrit dans des fichiers "
+"partagés et il est dangereux d'utiliser l'ancienne instance. Cette dernière "
+"doit être restaurée d'une sauvegarde dans ce cas."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:936
+msgid ""
+"If the <option>--swap</option> option was used, the old cluster might be "
+"destructively modified:"
+msgstr ""
+"Si l'option <option>--swap</option> était utilisée, l'ancienne instance "
+"pourrait être modifié de manière destructive :"
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:942
+msgid ""
+"If <command>pg_upgrade</command> aborts before reporting that the old cluster"
+" is no longer safe to start, the old cluster was unmodified; it can be "
+"restarted."
+msgstr ""
+"Si <command>pg_upgrade</command> s'arrête avant de signaler que l'ancienne "
+"instance ne peut plus être démarrée en toute sécurité, l'ancienne instance "
+"n'a pas été modifiée ; elle peut être redémarrée."
+
+#. refentry/refsect1/procedure/step/para/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: ref/pgupgrade.sgml:950
+msgid ""
+"If <command>pg_upgrade</command> has reported that the old cluster is no "
+"longer safe to start, the old cluster was destructively modified. The old "
+"cluster will need to be restored from backup in this case."
+msgstr ""
+"Si <command>pg_upgrade</command> signale que l'ancienne instance ne peut plus"
+" être démarrée en toute sécurité, cela signifie qu'il a subi une modification"
+" destructive. Dans ce cas, elle devra être restaurée à partir d'une "
+"sauvegarde."
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:966
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:969
+msgid ""
+"Some environment variables can be used to provide defaults for command-line "
+"options:"
+msgstr ""
+"Certaines variables d'environnement peuvent être utilisées pour fournir des "
+"valeurs par défaut aux options en ligne de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:973
+msgid "<envar>PGBINOLD</envar>"
+msgstr "<envar>PGBINOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:977
+msgid ""
+"The old PostgreSQL executable directory; option "
+"<option>-b</option>/<option>--old-bindir</option>."
+msgstr ""
+"L'ancien répertoire des exécutables PostgreSQL&nbsp;; option "
+"<option>-b</option>/<option>--old-bindir</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:984
+msgid "<envar>PGBINNEW</envar>"
+msgstr "<envar>PGBINNEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:988
+msgid ""
+"The new PostgreSQL executable directory; option "
+"<option>-B</option>/<option>--new-bindir</option>."
+msgstr ""
+"Le nouveau répertoire des exécutables PostgreSQL&nbsp;; option "
+"<option>-B</option>/<option>--new-bindir</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:995
+msgid "<envar>PGDATAOLD</envar>"
+msgstr "<envar>PGDATAOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:999
+msgid ""
+"The old database cluster configuration directory; option "
+"<option>-d</option>/<option>--old-datadir</option>."
+msgstr ""
+"Le répertoire de configuration de l'ancienne instance&nbsp;; option "
+"<option>-d</option>/<option>--old-datadir</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:1006
+msgid "<envar>PGDATANEW</envar>"
+msgstr "<envar>PGDATANEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:1010
+msgid ""
+"The new database cluster configuration directory; option "
+"<option>-D</option>/<option>--new-datadir</option>."
+msgstr ""
+"Le répertoire de configuration de la nouvelle instance&nbsp;; option "
+"<option>-D</option>/<option>--new-datadir</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:1017
+msgid "<envar>PGPORTOLD</envar>"
+msgstr "<envar>PGPORTOLD</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:1021
+msgid ""
+"The old cluster port number; option <option>-p</option>/<option>--old-"
+"port</option>."
+msgstr ""
+"Le numéro de port de l'ancienne instance&nbsp;; option "
+"<option>-p</option>/<option>--old-port</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:1028
+msgid "<envar>PGPORTNEW</envar>"
+msgstr "<envar>PGPORTNEW</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:1032
+msgid ""
+"The new cluster port number; option <option>-P</option>/<option>--new-"
+"port</option>."
+msgstr ""
+"Le numéro de port de la nouvelle instance&nbsp;; option "
+"<option>-P</option>/<option>--new-port</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:1039
+msgid "<envar>PGSOCKETDIR</envar>"
+msgstr "<envar>PGSOCKETDIR</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:1043
+msgid ""
+"Directory to use for postmaster sockets during upgrade; option "
+"<option>-s</option>/<option>--socketdir</option>."
+msgstr ""
+"Le répertoire à utiliser pour les sockets du processus postmaster pendant la "
+"mise à jour&nbsp;; option <option>-s</option>/<option>--socketdir</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgupgrade.sgml:1050
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgupgrade.sgml:1054
+msgid ""
+"Cluster's install user name; option "
+"<option>-U</option>/<option>--username</option>."
+msgstr ""
+"Nom d'utilisateur de l'instance d'installation&nbsp;; option "
+"<option>-U</option>/<option>--username</option>."
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:1064
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1067
+msgid ""
+"<application>pg_upgrade</application> creates various working files, such as "
+"schema dumps, stored within <filename>pg_upgrade_output.d</filename> in the "
+"directory of the new cluster. Each run creates a new subdirectory named with "
+"a timestamp formatted as per ISO 8601 (<literal>%Y%m%dT%H%M%S</literal>), "
+"where all its generated files are stored. "
+"<filename>pg_upgrade_output.d</filename> and its contained files will be "
+"removed automatically if <application>pg_upgrade</application> completes "
+"successfully; but in the event of trouble, the files there may provide useful"
+" debugging information."
+msgstr ""
+"<application>pg_upgrade</application> crée différents fichiers de travail, "
+"tel que des sauvegardes de schémas, enregistré dans le sous-répertoire "
+"<filename>pg_upgrade_output.d</filename> du répertoire principal de la "
+"nouvelle instance. Chaque exécution crée un sous-répertoire nommé avec un "
+"horodatage formaté d'après ISO 8601 (<literal>%Y%m%dT%H%M%S</literal>), où "
+"tous ses fichiers générés sont stockés. "
+"<filename>pg_upgrade_output.d</filename> et ses fichiers seront supprimés "
+"automatiquement si <application>pg_upgrade</application> se termine avec "
+"succès&nbsp;; en cas de problème, ses fichiers pourraient fournir des "
+"informations de debug très utiles."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1080
+msgid ""
+"<application>pg_upgrade</application> launches short-lived postmasters in the"
+" old and new data directories. Temporary Unix socket files for communication "
+"with these postmasters are, by default, made in the current working "
+"directory. In some situations the path name for the current directory might "
+"be too long to be a valid socket name. In that case you can use the "
+"<option>-s</option> option to put the socket files in some directory with a "
+"shorter path name. For security, be sure that that directory is not readable "
+"or writable by any other users. (This is not supported on Windows.)"
+msgstr ""
+"<application>pg_upgrade</application> lance brièvement les serveurs dans les "
+"ancien et nouveau répertoires de données. Les fichiers temporaires des "
+"sockets Unix pour communiquer avec ces serveurs sont, par défaut, créés dans "
+"le répertoire courant. Dans certaines situations, le nom du chemin pour le "
+"répertoire courant pourrait être trop long pour être un nom de socket valide."
+" Dans ce cas, vous pouvez utiliser l'option <option>-s</option> pour placer "
+"les fichiers socket dans un autre répertoire dont le nom du chemin est plus "
+"court. Pour des raisons de sécurité, assurez-vous que le répertoire n'est ni "
+"lisible ni modifiable par les autres utilisateurs. (Ceci n'est pas applicable"
+" à Windows.)"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1092
+msgid ""
+"All failure, rebuild, and reindex cases will be reported by "
+"<application>pg_upgrade</application> if they affect your installation; post-"
+"upgrade scripts to rebuild tables and indexes will be generated "
+"automatically. If you are trying to automate the upgrade of many clusters, "
+"you should find that clusters with identical database schemas require the "
+"same post-upgrade steps for all cluster upgrades; this is because the post-"
+"upgrade steps are based on the database schemas, and not user data."
+msgstr ""
+"Tous les échecs, reconstructions et réindexations seront reportés par "
+"<application>pg_upgrade</application> s'ils affectent votre "
+"installation&nbsp;; les scripts d'après mise à jour pour reconstruire les "
+"tables et index seront générés automatiquement. Si vous essayez d'automatiser"
+" la mise à jour de plusieurs instances, vous devriez constater que les "
+"instances avec des schémas de bases de données identiques ont besoin des "
+"mêmes étapes après mise à jour&nbsp;; car les étapes après mise à jour sont "
+"basées sur les schémas des bases de données, et pas sur les données "
+"utilisateurs."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1103
+msgid ""
+"For deployment testing, create a schema-only copy of the old cluster, insert "
+"dummy data, and upgrade that."
+msgstr ""
+"Pour les déploiements de tests, créez uniquement une copie du schéma de "
+"l'ancienne instance, insérez des données de tests, et faites la mise à jour."
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1108
+msgid ""
+"<application>pg_upgrade</application> does not support upgrading of databases"
+" containing table columns using these <type>reg*</type> OID-referencing "
+"system data types:"
+msgstr ""
+"<application>pg_upgrade</application> ne supporte pas la mise à jour de bases"
+" de données contenant des colonnes de table utilisant les types de données "
+"systèmes référençant les OID, nommés <type>reg*</type>&nbsp;:"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1111
+msgid "<type>regcollation</type>"
+msgstr "<type>regcollation</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1112
+msgid "<type>regconfig</type>"
+msgstr "<type>regconfig</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1113
+msgid "<type>regdictionary</type>"
+msgstr "<type>regdictionary</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1114
+msgid "<type>regnamespace</type>"
+msgstr "<type>regnamespace</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1115
+msgid "<type>regoper</type>"
+msgstr "<type>regoper</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1116
+msgid "<type>regoperator</type>"
+msgstr "<type>regoperator</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1117
+msgid "<type>regproc</type>"
+msgstr "<type>regproc</type>"
+
+#. refentry/refsect1/para/simplelist/member
+#: ref/pgupgrade.sgml:1118
+msgid "<type>regprocedure</type>"
+msgstr "<type>regprocedure</type>"
+
+#. refentry/refsect1/para
+#: ref/pgupgrade.sgml:1125
+msgid ""
+"If you want to use link mode and you do not want your old cluster to be "
+"modified when the new cluster is started, consider using the clone mode. If "
+"that is not available, make a copy of the old cluster and upgrade that in "
+"link mode. To make a valid copy of the old cluster, use "
+"<command>rsync</command> to create a dirty copy of the old cluster while the "
+"server is running, then shut down the old server and run <command>rsync "
+"--checksum</command> again to update the copy with any changes to make it "
+"consistent. (<option>--checksum</option> is necessary because "
+"<command>rsync</command> only has file modification-time granularity of one "
+"second.) You might want to exclude some files, e.g., "
+"<filename>postmaster.pid</filename>, as documented in <xref linkend=\"backup-"
+"lowlevel-base-backup\"/>. If your file system supports file system snapshots "
+"or copy-on-write file copies, you can use that to make a backup of the old "
+"cluster and tablespaces, though the snapshot and copies must be created "
+"simultaneously or while the database server is down."
+msgstr ""
+"Si vous souhaitez utiliser le mode lien et ne voulez pas que votre ancienne "
+"instance ne soit modifiée lorsque la nouvelle instance est démarrée, "
+"considérez l'utilisation du mode clone. Si ce n'est pas possible, faites une "
+"copie de l'ancienne instance et faites la mise à jour à partir de cette "
+"copie. Pour faire une copie valide de l'ancienne instance, utilisez "
+"<command>rsync</command> pour effectuer une copie grossière de l'ancienne "
+"instance lancée, puis arrêtez l'ancien serveur et lancez <command>rsync "
+"--checksum</command> à nouveau pour mettre à jour la copie dans un état "
+"cohérent avec tous les changements. (L'option <option>--checksum</option> est"
+" nécessaire car <command>rsync</command> n'a une granularité sur les dates de"
+" modification de fichiers que d'une seconde.) Vous pourriez souhaiter exclure"
+" certains fichiers, par exemple <filename>postmaster.pid</filename>, comme "
+"documenté à <xref linkend=\"backup-lowlevel-base-backup\"/>. Si votre système"
+" de fichiers supporte les images de système de fichiers ou la fonctionnalité "
+"Copy-On-Write, vous pouvez utiliser ces fonctionnalités pour faire une "
+"sauvegarde de l'ancienne instance et des tablespaces, bien que l'image et les"
+" copies doivent être créées simultanément ou lorsque le serveur de bases de "
+"données est éteint."
+
+#. refentry/refsect1/title
+#: ref/pgupgrade.sgml:1146
+msgid "See Also"
+msgstr "Voir aussi"

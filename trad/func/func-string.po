@@ -1,0 +1,3127 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:696
+msgid ""
+"Converts the first letter of each word to upper case (or title case if the "
+"letter is a digraph and locale is <literal>ICU</literal> or "
+"<literal>builtin</literal> <literal>PG_UNICODE_FAST</literal>) and the rest "
+"to lower case. When using the <literal>libc</literal> or "
+"<literal>builtin</literal> locale provider, words are sequences of "
+"alphanumeric characters separated by non-alphanumeric characters; when using "
+"the ICU locale provider, words are separated according to <ulink "
+"url=\"https://unicode-org.github.io/icu-"
+"docs/apidoc/dev/icu4c/ustring_8h.html#a47602e2c2012d77ee91908b9bbfdc063\">u_strToTitle"
+" ICU function</ulink>."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:706
+msgid ""
+"This function is primarily used for convenient display, and the specific "
+"result should not be relied upon because of the differences between locale "
+"providers and between different ICU versions. If specific word boundary rules"
+" are desired, it is recommended to write a custom function."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1418
+msgid "to_ascii"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 12 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:331
+#, fuzzy
+#| msgid ""
+#| "<literal>overlay('Txxxxas' placing 'hom' from 2 for 4)</literal> "
+#| "<returnvalue>Thomas</returnvalue>"
+msgid ""
+"<literal>overlay('Txxxxas' PLACING 'hom' FROM 2 FOR 4)</literal> "
+"<returnvalue>Thomas</returnvalue>"
+msgstr ""
+"<literal>overlay('Txxxxas' placing 'hom' from 2 for 4)</literal> "
+"<returnvalue>Thomas</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:350
+#, fuzzy
+#| msgid ""
+#| "<literal>position('om' in 'Thomas')</literal> <returnvalue>3</returnvalue>"
+msgid ""
+"<literal>position('om' IN 'Thomas')</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>position('om' in 'Thomas')</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:414
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' from 2 for 3)</literal> "
+#| "<returnvalue>hom</returnvalue>"
+msgid ""
+"<literal>substring('Thomas' FROM 2 FOR 3)</literal> "
+"<returnvalue>hom</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' from 2 for 3)</literal> "
+"<returnvalue>hom</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:418
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' from 3)</literal> <returnvalue>omas</returnvalue>"
+msgid ""
+"<literal>substring('Thomas' FROM 3)</literal> <returnvalue>omas</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' from 3)</literal> <returnvalue>omas</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:422
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' for 2)</literal> <returnvalue>Th</returnvalue>"
+msgid ""
+"<literal>substring('Thomas' FOR 2)</literal> <returnvalue>Th</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' for 2)</literal> <returnvalue>Th</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:437
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' from '...$')</literal> "
+#| "<returnvalue>mas</returnvalue>"
+msgid ""
+"<literal>substring('Thomas' FROM '...$')</literal> "
+"<returnvalue>mas</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' from '...$')</literal> "
+"<returnvalue>mas</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:458
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' similar '%#\"o_a#\"_' escape '#')</literal> "
+#| "<returnvalue>oma</returnvalue>"
+msgid ""
+"<literal>substring('Thomas' SIMILAR '%#\"o_a#\"_' ESCAPE '#')</literal> "
+"<returnvalue>oma</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' similar '%#\"o_a#\"_' for '#')</literal> "
+"<returnvalue>oma</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1393
+#, fuzzy
+#| msgid ""
+#| "<function>substr</function> ( <parameter>bytes</parameter> "
+#| "<type>bytea</type>, <parameter>start</parameter> <type>integer</type> "
+#| "<optional>, <parameter>count</parameter> <type>integer</type> </optional> ) "
+#| "<returnvalue>bytea</returnvalue>"
+msgid ""
+"<function>substr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>start</parameter> <type>integer</type> "
+"<optional>, <parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substr</function> ( <parameter>bytes</parameter> "
+"<type>bytea</type>, <parameter>start</parameter> <type>integer</type> "
+"<optional>, <parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bytea</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1397
+#, fuzzy
+#| msgid ""
+#| "Extracts the substring of <parameter>bytes</parameter> starting at the "
+#| "<parameter>start</parameter>'th byte, and extending for "
+#| "<parameter>count</parameter> bytes if that is specified. (Same as "
+#| "<literal>substring(<parameter>bytes</parameter> from "
+#| "<parameter>start</parameter> for <parameter>count</parameter>)</literal>.)"
+msgid ""
+"Extracts the substring of <parameter>string</parameter> starting at the "
+"<parameter>start</parameter>'th character, and extending for "
+"<parameter>count</parameter> characters if that is specified. (Same as "
+"<literal>substring(<parameter>string</parameter> from "
+"<parameter>start</parameter> for <parameter>count</parameter>)</literal>.)"
+msgstr ""
+"Extrait la sous-chaîne de <parameter>bytes</parameter> commençant au "
+"<parameter>start</parameter>-ième octet, et s'étendant sur "
+"<parameter>count</parameter> octets si ce dernier est indiqué. (Identique à "
+"<literal>substring(<parameter>bytes</parameter> from "
+"<parameter>start</parameter> for <parameter>count</parameter>)</literal>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1406
+#, fuzzy
+#| msgid ""
+#| "<literal>starts_with('alphabet', 'alph')</literal> "
+#| "<returnvalue>t</returnvalue>"
+msgid ""
+"<literal>substr('alphabet', 3)</literal> <returnvalue>phabet</returnvalue>"
+msgstr ""
+"<literal>starts_with('alphabet', 'alph')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1410
+#, fuzzy
+#| msgid ""
+#| "<literal>substring('Thomas' for 2)</literal> <returnvalue>Th</returnvalue>"
+msgid ""
+"<literal>substr('alphabet', 3, 2)</literal> <returnvalue>ph</returnvalue>"
+msgstr ""
+"<literal>substring('Thomas' for 2)</literal> <returnvalue>Th</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1420
+#, fuzzy
+#| msgid ""
+#| "<function>obj_description</function> ( <parameter>object</parameter> "
+#| "<type>oid</type> ) <returnvalue>text</returnvalue>"
+msgid ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>obj_description</function> ( <parameter>object</parameter> "
+"<type>oid</type> ) <returnvalue>text</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 309 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-string.sgml:2
+msgid "String Functions and Operators"
+msgstr "Fonctions et opérateurs sur des chaînes de caractères"
+
+#. sect1/para
+#: func/func-string.sgml:5
+msgid ""
+"This section describes functions and operators for examining and manipulating"
+" string values. Strings in this context include values of the types "
+"<type>character</type>, <type>character varying</type>, and "
+"<type>text</type>. Except where noted, these functions and operators are "
+"declared to accept and return type <type>text</type>. They will "
+"interchangeably accept <type>character varying</type> arguments. Values of "
+"type <type>character</type> will be converted to <type>text</type> before the"
+" function or operator is applied, resulting in stripping any trailing spaces "
+"in the <type>character</type> value."
+msgstr ""
+"Cette section décrit les fonctions et opérateurs pour l'examen et la "
+"manipulation de valeurs de type chaîne de caractères. Dans ce contexte, les "
+"chaînes incluent les valeurs de type <type>character</type>, <type>character "
+"varying</type> et <type>text</type>. Sauf note explicite, ces fonctions et "
+"opérateurs sont déclarés comme acceptant et renvoyant le type "
+"<type>text</type>. Ils accepteront directement des arguments de type "
+"<type>character varying</type>. Les valeurs de type <type>character</type> "
+"seront converties en <type>text</type> avant que la fonction ou l'opérateur "
+"ne soit exécuté, résultant en une suppression des espaces en fin de la valeur"
+" de type <type>character</type>."
+
+#. sect1/para
+#: func/func-string.sgml:17
+msgid ""
+"<acronym>SQL</acronym> defines some string functions that use key words, "
+"rather than commas, to separate arguments. Details are in <xref "
+"linkend=\"functions-string-sql\"/>. <productname>PostgreSQL</productname> "
+"also provides versions of these functions that use the regular function "
+"invocation syntax (see <xref linkend=\"functions-string-other\"/>)."
+msgstr ""
+"Le standard <acronym>SQL</acronym> définit certaines fonctions de chaîne de "
+"caractères comme utilisant des mots clés plutôt que des virgules pour séparer"
+" les arguments. Les détails sont disponibles dans <xref linkend=\"functions-"
+"string-sql\"/>. <productname>PostgreSQL</productname> fournit aussi des "
+"versions de ces fonctions qui utilisent la syntaxe d'appel de fonctions "
+"standards (voir <xref linkend=\"functions-string-other\"/>)."
+
+#. sect1/note/para
+#: func/func-string.sgml:28
+msgid ""
+"The string concatenation operator (<literal>||</literal>) will accept non-"
+"string input, so long as at least one input is of string type, as shown in "
+"<xref linkend=\"functions-string-sql\"/>. For other cases, inserting an "
+"explicit coercion to <type>text</type> can be used to have non-string input "
+"accepted."
+msgstr ""
+"L'opérateur de concaténation (<literal>||</literal>) acceptera les entrées "
+"qui ne sont pas de type chaîne, tant qu’au moins une entrée est de type "
+"chaîne, comme indiqué dans <xref linkend=\"functions-string-sql\"/>. Dans "
+"d'autres cas, le fait d'ajouter une conversion explicite en <type>text</type>"
+" peut faire accepter les entrées qui ne sont pas de type chaîne."
+
+#. sect1/table/title
+#: func/func-string.sgml:37
+msgid "<acronym>SQL</acronym> String Functions and Operators"
+msgstr ""
+"Fonctions et opérateurs <acronym>SQL</acronym> pour les chaînes de caractères"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-string.sgml:42 func/func-string.sgml:555
+msgid "Function/Operator"
+msgstr "Fonction/Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-string.sgml:45 func/func-string.sgml:558
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-string.sgml:48 func/func-string.sgml:561
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:57 func/func-string.sgml:164 func/func-string.sgml:570
+msgid "character string"
+msgstr "Chaîne de caractères"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-string.sgml:58
+msgid "concatenation"
+msgstr "concaténation"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:60
+msgid ""
+"<type>text</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:64
+msgid "Concatenates the two strings."
+msgstr "Concatène deux chaînes de caractères."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:67
+msgid ""
+"<literal>'Post' || 'greSQL'</literal> <returnvalue>PostgreSQL</returnvalue>"
+msgstr ""
+"<literal>'Post' || 'greSQL'</literal> <returnvalue>PostgreSQL</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:74
+msgid ""
+"<type>text</type> <literal>||</literal> <type>anynonarray</type> "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>btrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:78
+msgid ""
+"<type>anynonarray</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"Supprime la plus longue chaîne contenant seulement les caractères compris "
+"dans <parameter>characters</parameter> (un espace par défaut) au début et à "
+"la fin de <parameter>string</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:82
+msgid ""
+"Converts the non-string input to text, then concatenates the two strings. "
+"(The non-string input cannot be of an array type, because that would create "
+"ambiguity with the array <literal>||</literal> operators. If you want to "
+"concatenate an array's text equivalent, cast it to <type>text</type> "
+"explicitly.)"
+msgstr ""
+"<literal>btrim('xyxtrimyyx', 'xyz')</literal> <returnvalue>trim</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:89
+msgid "<literal>'Value: ' || 42</literal> <returnvalue>Value: 42</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>||</literal> <type>anynonarray</type> "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:97
+msgid "btrim"
+msgstr "btrim"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:99
+msgid ""
+"<function>btrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+msgstr ""
+"<type>anynonarray</type> <literal>||</literal> <type>text</type> "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:104
+msgid ""
+"Removes the longest string containing only characters in "
+"<parameter>characters</parameter> (a space by default) from the start and end"
+" of <parameter>string</parameter>."
+msgstr ""
+"Convertit l'argument qui n'est pas une chaîne de caractère en texte, puis "
+"concatène les deux chapines. (L'argument qui n'est pas une chaîne ne peut pas"
+" être un tableau car cela causerait une ambiguité avec les opérateurs "
+"<literal>||</literal> pour les tableaux. Si vous voulez concaténer "
+"l'équivalent texte d'un tableau, vous devez préalablement le convertir "
+"explicitement vers le type <type>text</type>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:109
+msgid ""
+"<literal>btrim('xyxtrimyyx', 'xyz')</literal> <returnvalue>trim</returnvalue>"
+msgstr ""
+"<literal>'Valeur: ' || 42</literal> <returnvalue>Valeur: 42</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:117
+msgid "normalized"
+msgstr "normalized"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:120 func/func-string.sgml:258
+msgid "Unicode normalization"
+msgstr "normalisation Unicode"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:122
+msgid ""
+"<type>text</type> <literal>IS</literal> "
+"<optional><literal>NOT</literal></optional> "
+"<optional><parameter>form</parameter></optional> "
+"<literal>NORMALIZED</literal> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>IS</literal> "
+"<optional><literal>NOT</literal></optional> "
+"<optional><parameter>form</parameter></optional> "
+"<literal>NORMALIZED</literal> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:126
+msgid ""
+"Checks whether the string is in the specified Unicode normalization form. The"
+" optional <parameter>form</parameter> key word specifies the form: "
+"<literal>NFC</literal> (the default), <literal>NFD</literal>, "
+"<literal>NFKC</literal>, or <literal>NFKD</literal>. This expression can only"
+" be used when the server encoding is <literal>UTF8</literal>. Note that "
+"checking for normalization using this expression is often faster than "
+"normalizing possibly already normalized strings."
+msgstr ""
+"Vérifie si la chaîne est dans la forme de normalisation Unicode précisée. Le "
+"mot clé optionnel <parameter>form</parameter> indique la forme&nbsp;: "
+"<literal>NFC</literal> (valeur par défaut), <literal>NFD</literal>, "
+"<literal>NFKC</literal> ou <literal>NFKD</literal>. Cette expression peut "
+"seulement être utilisée quand l'encodage serveur est <literal>UTF8</literal>."
+" Il faut noter que la vérification de la normalisation en utilisant cette "
+"expression est généralement plus rapide que de normaliser des chaînes déjà "
+"normalisées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:135
+msgid ""
+"<literal>U&amp;'\\0061\\0308bc' IS NFD NORMALIZED</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>U&amp;'\\0061\\0308bc' IS NFD NORMALIZED</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:143
+msgid "bit_length"
+msgstr "bit_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:145
+msgid ""
+"<function>bit_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>bit_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:149
+msgid ""
+"Returns number of bits in the string (8 times the "
+"<function>octet_length</function>)."
+msgstr ""
+"Renvoie le nombre de bits dans la chaîne de caractères (8 fois la valeur de "
+"<function>octet_length</function>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:153
+msgid "<literal>bit_length('jose')</literal> <returnvalue>32</returnvalue>"
+msgstr "<literal>bit_length('jose')</literal> <returnvalue>32</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:161
+msgid "char_length"
+msgstr "char_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-string.sgml:165 func/func-string.sgml:168
+#: func/func-string.sgml:779
+msgid "length"
+msgstr "longueur"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-string.sgml:169
+msgid "of a character string"
+msgstr "d'une chaîne de caractères"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/see
+#: func/func-string.sgml:170
+msgid "character string, length"
+msgstr "chaîne de caractères, longueur"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:172
+msgid ""
+"<function>char_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>char_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:177
+msgid "character_length"
+msgstr "character_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:179
+msgid ""
+"<function>character_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>character_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:183
+msgid "Returns number of characters in the string."
+msgstr "Renvoie le nombre de caractères dans la chaîne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:186
+msgid ""
+"<literal>char_length('jos&eacute;')</literal> <returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>char_length('jos&eacute;')</literal> <returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:194
+msgid "lower"
+msgstr "lower"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:196
+msgid ""
+"<function>lower</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>lower</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:200
+msgid ""
+"Converts the string to all lower case, according to the rules of the "
+"database's locale."
+msgstr ""
+"Convertit la chaîne en minuscule, suivant les règles de la locale de la base "
+"de données."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:204
+msgid "<literal>lower('TOM')</literal> <returnvalue>tom</returnvalue>"
+msgstr "<literal>lower('TOM')</literal> <returnvalue>tom</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:212
+msgid "lpad"
+msgstr "lpad"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:214
+msgid ""
+"<function>lpad</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>length</parameter> <type>integer</type> <optional>, "
+"<parameter>fill</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>lpad</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>length</parameter> <type>integer</type> <optional>, "
+"<parameter>fill</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:220
+msgid ""
+"Extends the <parameter>string</parameter> to length "
+"<parameter>length</parameter> by prepending the characters "
+"<parameter>fill</parameter> (a space by default). If the "
+"<parameter>string</parameter> is already longer than "
+"<parameter>length</parameter> then it is truncated (on the right)."
+msgstr ""
+"Étend la chaîne <parameter>string</parameter> à la longueur "
+"<parameter>length</parameter> en ajoutant les caractères de la chaîne "
+"<parameter>fill</parameter> (un espace par défaut). Si la chaîne "
+"<parameter>string</parameter> est déjà plus longue que "
+"<parameter>length</parameter>, alors elle est tronquée (à partir de la "
+"droite)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:227
+msgid "<literal>lpad('hi', 5, 'xy')</literal> <returnvalue>xyxhi</returnvalue>"
+msgstr ""
+"<literal>lpad('hi', 5, 'xy')</literal> <returnvalue>xyxhi</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:235
+msgid "ltrim"
+msgstr "ltrim"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:237
+msgid ""
+"<function>ltrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>ltrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:242
+msgid ""
+"Removes the longest string containing only characters in "
+"<parameter>characters</parameter> (a space by default) from the start of "
+"<parameter>string</parameter>."
+msgstr ""
+"Supprime la chaîne la plus longue contenant seulement les caractères dans "
+"<parameter>characters</parameter> (un espace par défaut) à partir du début de"
+" <parameter>string</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:247
+msgid ""
+"<literal>ltrim('zzzytest', 'xyz')</literal> <returnvalue>test</returnvalue>"
+msgstr ""
+"<literal>ltrim('zzzytest', 'xyz')</literal> <returnvalue>test</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:255
+msgid "normalize"
+msgstr "normalize"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:260
+msgid ""
+"<function>normalize</function> ( <type>text</type> <optional>, "
+"<parameter>form</parameter> </optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>normalize</function> ( <type>text</type> <optional>, "
+"<parameter>form</parameter> </optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:265
+msgid ""
+"Converts the string to the specified Unicode normalization form. The optional"
+" <parameter>form</parameter> key word specifies the form: "
+"<literal>NFC</literal> (the default), <literal>NFD</literal>, "
+"<literal>NFKC</literal>, or <literal>NFKD</literal>. This function can only "
+"be used when the server encoding is <literal>UTF8</literal>."
+msgstr ""
+"Convertit la chaîne vers la forme de normalisation Unicode précisée. Le mot "
+"clé optionnel <parameter>form</parameter> indique la forme&nbsp;: "
+"<literal>NFC</literal> (valeur par défaut), <literal>NFD</literal>, "
+"<literal>NFKC</literal> ou <literal>NFKD</literal>. Cette fonction peut "
+"seulement être utilisée quand l'encodage serveur est <literal>UTF8</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:273
+msgid ""
+"<literal>normalize(U&amp;'\\0061\\0308bc', NFC)</literal> "
+"<returnvalue>U&amp;'\\00E4bc'</returnvalue>"
+msgstr ""
+"<literal>normalize(U&amp;'\\0061\\0308bc', NFC)</literal> "
+"<returnvalue>U&amp;'\\00E4bc'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:281 func/func-string.sgml:298
+msgid "octet_length"
+msgstr "octet_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:283
+msgid ""
+"<function>octet_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>octet_length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:287
+msgid "Returns number of bytes in the string."
+msgstr "Renvoie le nombre d'octets dans la chaîne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:290
+msgid ""
+"<literal>octet_length('jos&eacute;')</literal> <returnvalue>5</returnvalue> "
+"(if server encoding is UTF8)"
+msgstr ""
+"<literal>octet_length('jos&eacute;')</literal> <returnvalue>5</returnvalue> "
+"(if server encoding is UTF8)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:300
+msgid ""
+"<function>octet_length</function> ( <type>character</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>octet_length</function> ( <type>character</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:304
+msgid ""
+"Returns number of bytes in the string. Since this version of the function "
+"accepts type <type>character</type> directly, it will not strip trailing "
+"spaces."
+msgstr ""
+"Renvoie le nombre d'octets dans la chaîne. Comme cette version de la fonction"
+" accepte directement le type <type>character</type>, il ne supprimera pas les"
+" espaces en fin de chaîne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:309
+msgid ""
+"<literal>octet_length('abc '::character(4))</literal> "
+"<returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>octet_length('abc '::character(4))</literal> "
+"<returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:317
+msgid "overlay"
+msgstr "overlay"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:319
+msgid ""
+"<function>overlay</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>PLACING</literal> "
+"<parameter>newsubstring</parameter> <type>text</type> <literal>FROM</literal>"
+" <parameter>start</parameter> <type>integer</type> <optional> "
+"<literal>FOR</literal> <parameter>count</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>overlay</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>PLACING</literal> "
+"<parameter>newsubstring</parameter> <type>text</type> <literal>FROM</literal>"
+" <parameter>start</parameter> <type>integer</type> <optional> "
+"<literal>FOR</literal> <parameter>count</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:323
+msgid ""
+"Replaces the substring of <parameter>string</parameter> that starts at the "
+"<parameter>start</parameter>'th character and extends for "
+"<parameter>count</parameter> characters with "
+"<parameter>newsubstring</parameter>. If <parameter>count</parameter> is "
+"omitted, it defaults to the length of <parameter>newsubstring</parameter>."
+msgstr ""
+"Remplace la sous-chaîne de <parameter>string</parameter> qui commence au "
+"<parameter>start</parameter>-ième caractère et continue pendant "
+"<parameter>count</parameter> caractères avec "
+"<parameter>newsubstring</parameter>. Si <parameter>count</parameter> est "
+"omis, sa valeur par défaut est la longueur de la chaîne "
+"<parameter>newsubstring</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:339
+msgid "position"
+msgstr "position"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:341
+msgid ""
+"<function>position</function> ( <parameter>substring</parameter> "
+"<type>text</type> <literal>IN</literal> <parameter>string</parameter> "
+"<type>text</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>position</function> ( <parameter>substring</parameter> "
+"<type>text</type> <literal>IN</literal> <parameter>string</parameter> "
+"<type>text</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:345
+msgid ""
+"Returns first starting index of the specified "
+"<parameter>substring</parameter> within <parameter>string</parameter>, or "
+"zero if it's not present."
+msgstr ""
+"Renvoie le premier index de début de la chaîne "
+"<parameter>substring</parameter> dans <parameter>string</parameter>, ou zéro "
+"si elle n'est pas présente."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:358
+msgid "rpad"
+msgstr "rpad"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:360
+msgid ""
+"<function>rpad</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>length</parameter> <type>integer</type> <optional>, "
+"<parameter>fill</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>rpad</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>length</parameter> <type>integer</type> <optional>, "
+"<parameter>fill</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:366
+msgid ""
+"Extends the <parameter>string</parameter> to length "
+"<parameter>length</parameter> by appending the characters "
+"<parameter>fill</parameter> (a space by default). If the "
+"<parameter>string</parameter> is already longer than "
+"<parameter>length</parameter> then it is truncated."
+msgstr ""
+"Étend <parameter>string</parameter> à la longueur "
+"<parameter>length</parameter> en ajoutant les caractères "
+"<parameter>fill</parameter> (un espace par défaut). Si "
+"<parameter>string</parameter> est déjà plus long que "
+"<parameter>length</parameter>, alors elle est tronquée."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:373
+msgid "<literal>rpad('hi', 5, 'xy')</literal> <returnvalue>hixyx</returnvalue>"
+msgstr ""
+"<literal>rpad('hi', 5, 'xy')</literal> <returnvalue>hixyx</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:381
+msgid "rtrim"
+msgstr "rtrim"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:383
+msgid ""
+"<function>rtrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>rtrim</function> ( <parameter>string</parameter> <type>text</type> "
+"<optional>, <parameter>characters</parameter> <type>text</type> </optional> )"
+" <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:388
+msgid ""
+"Removes the longest string containing only characters in "
+"<parameter>characters</parameter> (a space by default) from the end of "
+"<parameter>string</parameter>."
+msgstr ""
+"Supprime la plus longue chaîne contenant seulement les caractères compris "
+"dans <parameter>characters</parameter> (un espace par défaut) à partir de la "
+"fin de <parameter>string</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:393
+msgid ""
+"<literal>rtrim('testxxzx', 'xyz')</literal> <returnvalue>test</returnvalue>"
+msgstr ""
+"<literal>rtrim('testxxzx', 'xyz')</literal> <returnvalue>test</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:401
+msgid "substring"
+msgstr "substring"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:403
+msgid ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <optional> <literal>FROM</literal> "
+"<parameter>start</parameter> <type>integer</type> </optional> <optional> "
+"<literal>FOR</literal> <parameter>count</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <optional> <literal>FROM</literal> "
+"<parameter>start</parameter> <type>integer</type> </optional> <optional> "
+"<literal>FOR</literal> <parameter>count</parameter> <type>integer</type> "
+"</optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:407
+msgid ""
+"Extracts the substring of <parameter>string</parameter> starting at the "
+"<parameter>start</parameter>'th character if that is specified, and stopping "
+"after <parameter>count</parameter> characters if that is specified. Provide "
+"at least one of <parameter>start</parameter> and "
+"<parameter>count</parameter>."
+msgstr ""
+"Extrait la sous-chaîne de <parameter>string</parameter> commençant au "
+"<parameter>start</parameter>-ième caractère s'il est spécifié, et arrêtant "
+"après <parameter>count</parameter> caractère s'il est spécifié. Il est "
+"nécessaire de fournir au moins un des deux arguments, "
+"<parameter>start</parameter> et <parameter>count</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:429
+msgid ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>FROM</literal> <parameter>pattern</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>FROM</literal> <parameter>pattern</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:433
+msgid ""
+"Extracts the first substring matching POSIX regular expression; see <xref "
+"linkend=\"functions-posix-substring\"/>."
+msgstr ""
+"Extrait la première sous-chaîne correspondant à une expression rationnelle "
+"POSIX&nbsp;; voir <xref linkend=\"functions-posix-substring\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:444
+msgid ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>SIMILAR</literal> <parameter>pattern</parameter> "
+"<type>text</type> <literal>ESCAPE</literal> <parameter>escape</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>SIMILAR</literal> <parameter>pattern</parameter> "
+"<type>text</type> <literal>ESCAPE</literal> <parameter>escape</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:448
+msgid ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>FROM</literal> <parameter>pattern</parameter> "
+"<type>text</type> <literal>FOR</literal> <parameter>escape</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substring</function> ( <parameter>string</parameter> "
+"<type>text</type> <literal>FROM</literal> <parameter>pattern</parameter> "
+"<type>text</type> <literal>FOR</literal> <parameter>escape</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:452
+msgid ""
+"Extracts the first substring matching <acronym>SQL</acronym> regular "
+"expression; see <xref linkend=\"functions-similarto-regexp\"/>. The first "
+"form has been specified since SQL:2003; the second form was only in SQL:1999 "
+"and should be considered obsolete."
+msgstr ""
+"Extrait la première sous-chaîne correspondant à l'expression rationnelle "
+"<acronym>SQL</acronym>&nbsp;; voir <xref linkend=\"functions-similarto-"
+"regexp\"/>. La première forme a été spécifiée depuis SQL:2003&nbsp;; la "
+"seconde forme n'existe que dans SQL:1999 et doit être considérée comme "
+"obsolète."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:466
+msgid "trim"
+msgstr "trim"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:468
+msgid ""
+"<function>trim</function> ( <optional> <literal>LEADING</literal> | "
+"<literal>TRAILING</literal> | <literal>BOTH</literal> </optional> <optional> "
+"<parameter>characters</parameter> <type>text</type> </optional> "
+"<literal>FROM</literal> <parameter>string</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>trim</function> ( <optional> <literal>LEADING</literal> | "
+"<literal>TRAILING</literal> | <literal>BOTH</literal> </optional> <optional> "
+"<parameter>characters</parameter> <type>text</type> </optional> "
+"<literal>FROM</literal> <parameter>string</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:474
+msgid ""
+"Removes the longest string containing only characters in "
+"<parameter>characters</parameter> (a space by default) from the start, end, "
+"or both ends (<literal>BOTH</literal> is the default) of "
+"<parameter>string</parameter>."
+msgstr ""
+"Supprime la chaîne la plus longue contenant seulement des caractères parmi "
+"<parameter>characters</parameter> (un espace par défaut) à partir du début, "
+"de la fin ou des deux bouts (<literal>BOTH</literal> est la valeur par "
+"défaut) de <parameter>string</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:480
+msgid ""
+"<literal>trim(both 'xyz' from 'yxTomxx')</literal> "
+"<returnvalue>Tom</returnvalue>"
+msgstr ""
+"<literal>trim(both 'xyz' from 'yxTomxx')</literal> "
+"<returnvalue>Tom</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:487
+msgid ""
+"<function>trim</function> ( <optional> <literal>LEADING</literal> | "
+"<literal>TRAILING</literal> | <literal>BOTH</literal> </optional> <optional> "
+"<literal>FROM</literal> </optional> <parameter>string</parameter> "
+"<type>text</type> <optional>, <parameter>characters</parameter> "
+"<type>text</type> </optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>trim</function> ( <optional> <literal>LEADING</literal> | "
+"<literal>TRAILING</literal> | <literal>BOTH</literal> </optional> <optional> "
+"<literal>FROM</literal> </optional> <parameter>string</parameter> "
+"<type>text</type> <optional>, <parameter>characters</parameter> "
+"<type>text</type> </optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:493
+msgid "This is a non-standard syntax for <function>trim()</function>."
+msgstr "Ceci est la syntaxe non standard pour <function>trim()</function>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:496
+msgid ""
+"<literal>trim(both from 'yxTomxx', 'xyz')</literal> "
+"<returnvalue>Tom</returnvalue>"
+msgstr ""
+"<literal>trim(both from 'yxTomxx', 'xyz')</literal> "
+"<returnvalue>Tom</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:504
+msgid "unicode_assigned"
+msgstr "unicode_assigned"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:506
+msgid ""
+"<function>unicode_assigned</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>unicode_assigned</function> ( <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:510
+msgid ""
+"Returns <literal>true</literal> if all characters in the string are assigned "
+"Unicode codepoints; <literal>false</literal> otherwise. This function can "
+"only be used when the server encoding is <literal>UTF8</literal>."
+msgstr ""
+"Renvoie <literal>true</literal> si tous les caractères de la chaîne sont des "
+"points de code Unicode assignés&nbsp;; <literal>false</literal> sinon. Cette "
+"fonction peut seulement être utilisée quand l'encodage du serveur est "
+"<literal>UTF8</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:520
+msgid "upper"
+msgstr "upper"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:522
+msgid ""
+"<function>upper</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>upper</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:526
+msgid ""
+"Converts the string to all upper case, according to the rules of the "
+"database's locale."
+msgstr ""
+"Convertit la chaîne en majuscule, suivant les règles de la locale de la base "
+"de données."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:530
+msgid "<literal>upper('tom')</literal> <returnvalue>TOM</returnvalue>"
+msgstr "<literal>upper('tom')</literal> <returnvalue>TOM</returnvalue>"
+
+#. sect1/para
+#: func/func-string.sgml:539
+msgid ""
+"Additional string manipulation functions and operators are available and are "
+"listed in <xref linkend=\"functions-string-other\"/>. (Some of these are used"
+" internally to implement the <acronym>SQL</acronym>-standard string functions"
+" listed in <xref linkend=\"functions-string-sql\"/>.) There are also pattern-"
+"matching operators, which are described in <xref linkend=\"functions-"
+"matching\"/>, and operators for full-text search, which are described in "
+"<xref linkend=\"textsearch\"/>."
+msgstr ""
+"Des fonctions et opérateurs supplémentaires de manipulation des chaînes de "
+"caractères sont disponibles et listées dans <xref linkend=\"functions-string-"
+"other\"/>. Certaines sont utilisées en interne pour implémenter les fonctions"
+" de chaîne du standard <acronym>SQL</acronym> listées dans <xref "
+"linkend=\"functions-string-sql\"/>. Il existe aussi des opérateurs de "
+"correspondance de motif, décrits dans <xref linkend=\"functions-matching\"/>,"
+" et des opérateurs operators de recherche plein texte, décrits dans <xref "
+"linkend=\"textsearch\"/>."
+
+#. sect1/table/title
+#: func/func-string.sgml:550
+msgid "Other String Functions and Operators"
+msgstr "Autres fonctions et opérateurs pour les chaînes de caractères"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-string.sgml:571
+msgid "prefix test"
+msgstr "test de préfixe"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:573
+msgid ""
+"<type>text</type> <literal>^@</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>^@</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:577
+msgid ""
+"Returns true if the first string starts with the second string (equivalent to"
+" the <function>starts_with()</function> function)."
+msgstr ""
+"Renvoie true si la première chaîne commence avec la deuxième chaîne "
+"(équivalent à la fonction <function>starts_with()</function>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:581
+msgid "<literal>'alphabet' ^@ 'alph'</literal> <returnvalue>t</returnvalue>"
+msgstr "<literal>'alphabet' ^@ 'alph'</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:589
+msgid "ascii"
+msgstr "ascii"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:591
+msgid ""
+"<function>ascii</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>ascii</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:595
+msgid ""
+"Returns the numeric code of the first character of the argument. In "
+"<acronym>UTF8</acronym> encoding, returns the Unicode code point of the "
+"character. In other multibyte encodings, the argument must be an "
+"<acronym>ASCII</acronym> character."
+msgstr ""
+"Renvoie le code numérique du premier caractère de l'argument. Dans l'encodage"
+" <acronym>UTF8</acronym>, renvoie le point code Unicode du caractère. Dans "
+"les autres encodages multioctets, l'argument doit être un caractère "
+"<acronym>ASCII</acronym>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:601
+msgid "<literal>ascii('x')</literal> <returnvalue>120</returnvalue>"
+msgstr "<literal>ascii('x')</literal> <returnvalue>120</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:609
+msgid "chr"
+msgstr "chr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:611
+msgid ""
+"<function>chr</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>chr</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:615
+msgid ""
+"Returns the character with the given code. In <acronym>UTF8</acronym> "
+"encoding the argument is treated as a Unicode code point. In other multibyte "
+"encodings the argument must designate an <acronym>ASCII</acronym> character. "
+"<literal>chr(0)</literal> is disallowed because text data types cannot store "
+"that character."
+msgstr ""
+"Renvoie le caractère avec le code donné. Dans l'encodage "
+"<acronym>UTF8</acronym>, l'argument est traité qu'un point code Unicode. Dans"
+" les autres encodages multi-octets, l'argument doit désigner un caractère "
+"<acronym>ASCII</acronym>. <literal>chr(0)</literal> est interdit parce que "
+"les types de données texte ne peuvent pas enregistrer ce caractère."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:622
+msgid "<literal>chr(65)</literal> <returnvalue>A</returnvalue>"
+msgstr "<literal>chr(65)</literal> <returnvalue>A</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:630
+msgid "concat"
+msgstr "concat"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:632
+msgid ""
+"<function>concat</function> ( <parameter>val1</parameter> "
+"<type>\"any\"</type> <optional>, <parameter>val2</parameter> "
+"<type>\"any\"</type> <optional>, ...</optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>concat</function> ( <parameter>val1</parameter> "
+"<type>\"any\"</type> <optional>, <parameter>val2</parameter> "
+"<type>\"any\"</type> <optional>, ...</optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:637
+msgid ""
+"Concatenates the text representations of all the arguments. NULL arguments "
+"are ignored."
+msgstr ""
+"Concatène les représentations textuelles de tous les arguments. Les arguments"
+" NULL sont ignorés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:641
+msgid ""
+"<literal>concat('abcde', 2, NULL, 22)</literal> "
+"<returnvalue>abcde222</returnvalue>"
+msgstr ""
+"<literal>concat('abcde', 2, NULL, 22)</literal> "
+"<returnvalue>abcde222</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:649
+msgid "concat_ws"
+msgstr "concat_ws"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:651
+msgid ""
+"<function>concat_ws</function> ( <parameter>sep</parameter> "
+"<type>text</type>, <parameter>val1</parameter> <type>\"any\"</type> "
+"<optional>, <parameter>val2</parameter> <type>\"any\"</type> <optional>, "
+"...</optional> </optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>concat_ws</function> ( <parameter>sep</parameter> "
+"<type>text</type>, <parameter>val1</parameter> <type>\"any\"</type> "
+"<optional>, <parameter>val2</parameter> <type>\"any\"</type> <optional>, "
+"...</optional> </optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:657
+msgid ""
+"Concatenates all but the first argument, with separators. The first argument "
+"is used as the separator string, and should not be NULL. Other NULL arguments"
+" are ignored."
+msgstr ""
+"Concatène tous les arguments sauf le premier, avec des séparateurs. Le "
+"premier argument est utilisé comme séparateur, et ne doit pas valoir NULL. "
+"Les autres arguments NULL sont ignorés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:662
+msgid ""
+"<literal>concat_ws(',', 'abcde', 2, NULL, 22)</literal> "
+"<returnvalue>abcde,2,22</returnvalue>"
+msgstr ""
+"<literal>concat_ws(',', 'abcde', 2, NULL, 22)</literal> "
+"<returnvalue>abcde,2,22</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:670 func/func-string.sgml:1622
+msgid "format"
+msgstr "format"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:672
+msgid ""
+"<function>format</function> ( <parameter>formatstr</parameter> "
+"<type>text</type> <optional>, <parameter>formatarg</parameter> "
+"<type>\"any\"</type> <optional>, ...</optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>format</function> ( <parameter>formatstr</parameter> "
+"<type>text</type> <optional>, <parameter>formatarg</parameter> "
+"<type>\"any\"</type> <optional>, ...</optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:677
+msgid ""
+"Formats arguments according to a format string; see <xref "
+"linkend=\"functions-string-format\"/>. This function is similar to the C "
+"function <function>sprintf</function>."
+msgstr ""
+"Formate les arguments suivant une chaîne de formatage&nbsp;; voir <xref "
+"linkend=\"functions-string-format\"/>. Cette fonction est similaire à la "
+"fonction C <function>sprintf</function>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:682
+msgid ""
+"<literal>format('Hello %s, %1$s', 'World')</literal> <returnvalue>Hello "
+"World, World</returnvalue>"
+msgstr ""
+"<literal>format('Hello %s, %1$s', 'World')</literal> <returnvalue>Hello "
+"World, World</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:690
+msgid "initcap"
+msgstr "initcap"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:692
+msgid ""
+"<function>initcap</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>initcap</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:713
+msgid ""
+"<literal>initcap('hi THOMAS')</literal> <returnvalue>Hi Thomas</returnvalue>"
+msgstr ""
+"<literal>initcap('hi THOMAS')</literal> <returnvalue>Hi Thomas</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:721
+msgid "casefold"
+msgstr "casefold"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:723
+msgid ""
+"<function>casefold</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>casefold</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:727
+msgid ""
+"Performs case folding of the input string according to the collation. Case "
+"folding is similar to case conversion, but the purpose of case folding is to "
+"facilitate case-insensitive matching of strings, whereas the purpose of case "
+"conversion is to convert to a particular cased form. This function can only "
+"be used when the server encoding is <literal>UTF8</literal>."
+msgstr ""
+"Réalise un changement de casse de la chaîne en entrée suivant la collation. "
+"Ce changement de casse est similaire à une conversion mais le but de ce "
+"changement est de faciliter les correspondances insensibles à la casse, alors"
+" que la but d'une conversion de casse est de convertir vers une forme de "
+"casse particulière. Cette fonction peut seulement être utilisée quand "
+"l'encodage du serveur est <literal>UTF8</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:735
+msgid ""
+"Ordinarily, case folding simply converts to lowercase, but there may be "
+"exceptions depending on the collation. For instance, some characters have "
+"more than two lowercase variants, or fold to uppercase."
+msgstr ""
+"D'ordinaire, le changement de casse convertit simplement en minuscules, mais "
+"il peut y avoir des exceptions suivant la collation. Par exemple, certains "
+"caractères ont plus de deux variantes de minuscules, ou se changent en "
+"majuscule."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:740
+msgid ""
+"Case folding may change the length of the string. For instance, in the "
+"<literal>PG_UNICODE_FAST</literal> collation, <literal>ß</literal> (U+00DF) "
+"folds to <literal>ss</literal>."
+msgstr ""
+"Le changement de casse peut modifier la longueur de la chaîne. Par exemple, "
+"avec la collation <literal>PG_UNICODE_FAST</literal>, <literal>ß</literal> "
+"(U+00DF) se tranforme en <literal>ss</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:745
+msgid ""
+"<function>casefold</function> can be used for Unicode Default Caseless "
+"Matching. It does not always preserve the normalized form of the input string"
+" (see <xref linkend=\"function-normalize\"/>)."
+msgstr ""
+"<function>casefold</function> peut être utilisé pour le "
+"<foreignphrase>Unicode Default Caseless Matching</foreignphrase>. Cela ne "
+"préserve pas toujours la forme normalisée de la chaîne en entrée (voir <xref "
+"linkend=\"function-normalize\"/>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:750
+msgid ""
+"The <literal>libc</literal> provider doesn't support case folding, so "
+"<function>casefold</function> is identical to <xref linkend=\"function-"
+"lower\"/>."
+msgstr ""
+"Le fournisseur <literal>libc</literal> n'accepte pas ce traitement de chaîne,"
+" donc <function>casefold</function> est identique à <xref linkend=\"function-"
+"lower\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:759
+msgid "left"
+msgstr "left"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:761
+msgid ""
+"<function>left</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>left</function> ( <parameter>string</parameter> <type>text</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:766
+msgid ""
+"Returns first <parameter>n</parameter> characters in the string, or when "
+"<parameter>n</parameter> is negative, returns all but last "
+"|<parameter>n</parameter>| characters."
+msgstr ""
+"Renvoie les <parameter>n</parameter> premiers caractères de la chaîne. Si "
+"<parameter>n</parameter> est négatif, renvoie tous les caractères sauf les "
+"|<parameter>n</parameter>| derniers."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:771
+msgid "<literal>left('abcde', 2)</literal> <returnvalue>ab</returnvalue>"
+msgstr "<literal>left('abcde', 2)</literal> <returnvalue>ab</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:781
+msgid ""
+"<function>length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>length</function> ( <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:785
+msgid "Returns the number of characters in the string."
+msgstr "Renvoie le nombre de caractères dans la chaîne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:788
+msgid "<literal>length('jose')</literal> <returnvalue>4</returnvalue>"
+msgstr "<literal>length('jose')</literal> <returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:796
+msgid "md5"
+msgstr "md5"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:798
+msgid ""
+"<function>md5</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>md5</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:802
+msgid ""
+"Computes the MD5 <link linkend=\"functions-hash-note\">hash</link> of the "
+"argument, with the result written in hexadecimal."
+msgstr ""
+"Calcule le <link linkend=\"functions-hash-note\">hachage</link> MD5 de "
+"l'argument, le résultat étant écrit en hexadécimal."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:806
+msgid ""
+"<literal>md5('abc')</literal> "
+"<returnvalue>900150983cd24fb0&zwsp;d6963f7d28e17f72</returnvalue>"
+msgstr ""
+"<literal>md5('abc')</literal> "
+"<returnvalue>900150983cd24fb0&zwsp;d6963f7d28e17f72</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:814
+msgid "parse_ident"
+msgstr "parse_ident"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:816
+msgid ""
+"<function>parse_ident</function> ( <parameter>str</parameter> "
+"<type>text</type> <optional>, <parameter>strict</parameter> "
+"<type>boolean</type> <literal>DEFAULT</literal> <literal>true</literal> "
+"</optional> ) <returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>parse_ident</function> ( "
+"<parameter>qualified_identifier</parameter> <type>text</type> <optional>, "
+"<parameter>strict_mode</parameter> <type>boolean</type> "
+"<literal>DEFAULT</literal> <literal>true</literal> </optional> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:821
+msgid ""
+"Splits the qualified identifier <parameter>str</parameter> into an array of "
+"identifiers, removing any quoting of individual identifiers. By default, "
+"extra characters after the last identifier are considered an error; but if "
+"the second parameter is <literal>false</literal>, then such extra characters "
+"are ignored. (This behavior is useful for parsing names for objects like "
+"functions.) Note that this function does not truncate over-length "
+"identifiers. If you want truncation you can cast the result to "
+"<type>name[]</type>."
+msgstr ""
+"Divise <parameter>qualified_identifier</parameter> en un tableau "
+"d'identifiants, supprimant tout guillemet des identifiants individuels. Par "
+"défaut, les caractères supplémentaires après le dernier identifiant sont "
+"considérés comme une erreur&nbsp;; si le second paramètre est "
+"<literal>false</literal>, alors ces caractères supplémentaires sont ignorés. "
+"(Ce comportement est utile pour analuser les noms d'objets comme des "
+"fonctions.) Il faut noter que cette fonction ne tronque pas les identifiants "
+"dont les noms sont trop longs. Si vous voulez cette troncature, vous pouvez "
+"convertir le résultat avec le type <type>name[]</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:831
+msgid ""
+"<literal>parse_ident('\"SomeSchema\".someTable')</literal> "
+"<returnvalue>{SomeSchema,sometable}</returnvalue>"
+msgstr ""
+"<literal>parse_ident('\"SomeSchema\".someTable')</literal> "
+"<returnvalue>{SomeSchema,sometable}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:839
+msgid "pg_client_encoding"
+msgstr "pg_client_encoding"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:841
+msgid ""
+"<function>pg_client_encoding</function> ( ) <returnvalue>name</returnvalue>"
+msgstr ""
+"<function>pg_client_encoding</function> ( ) <returnvalue>name</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:845
+msgid "Returns current client encoding name."
+msgstr "Renvoie le nom de l'encodage client actuel."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:848
+msgid "<literal>pg_client_encoding()</literal> <returnvalue>UTF8</returnvalue>"
+msgstr ""
+"<literal>pg_client_encoding()</literal> <returnvalue>UTF8</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:856
+msgid "quote_ident"
+msgstr "quote_ident"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:858
+msgid ""
+"<function>quote_ident</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>quote_ident</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:862
+msgid ""
+"Returns the given string suitably quoted to be used as an identifier in an "
+"<acronym>SQL</acronym> statement string. Quotes are added only if necessary "
+"(i.e., if the string contains non-identifier characters or would be case-"
+"folded). Embedded quotes are properly doubled. See also <xref "
+"linkend=\"plpgsql-quote-literal-example\"/>."
+msgstr ""
+"Renvoie la chaîne donnée correctement placée entre guillemets comme un "
+"identifiant dans une requête <acronym>SQL</acronym>. Les guillemets ne sont "
+"ajoutés que s'ils sont nécessaires (c'est-à-dire si la chaîne contient des "
+"caractères qui ne font pas partie de ceux autorisés habituellement pour les "
+"identifiants ou des caractères majuscules). Les guillemets dans le nom sont "
+"aussi doublés. Voir aussi <xref linkend=\"plpgsql-quote-literal-example\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:870
+msgid ""
+"<literal>quote_ident('Foo bar')</literal> <returnvalue>\"Foo "
+"bar\"</returnvalue>"
+msgstr ""
+"<literal>quote_ident('Foo bar')</literal> <returnvalue>\"Foo "
+"bar\"</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:878
+msgid "quote_literal"
+msgstr "quote_literal"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:880
+msgid ""
+"<function>quote_literal</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>quote_literal</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:884
+msgid ""
+"Returns the given string suitably quoted to be used as a string literal in an"
+" <acronym>SQL</acronym> statement string. Embedded single-quotes and "
+"backslashes are properly doubled. Note that "
+"<function>quote_literal</function> returns null on null input; if the "
+"argument might be null, <function>quote_nullable</function> is often more "
+"suitable. See also <xref linkend=\"plpgsql-quote-literal-example\"/>."
+msgstr ""
+"Renvoie la chaîne donnée correctement placée entre guillemets pour être "
+"utilisé comme une valeur littérale de type chaîne dans une requête "
+"<acronym>SQL</acronym>. Les guillemets simples et antislashs présents dans la"
+" chaîne sont correctement doublés. Il faut noter que "
+"<function>quote_literal</function> renvoie NULL en cas d'argument NULL. Si "
+"l'argument pourrait être NULL, <function>quote_nullable</function> est "
+"généralement plus indiqué. Voir aussi <xref linkend=\"plpgsql-quote-literal-"
+"example\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:893
+msgid ""
+"<literal>quote_literal(E'O\\'Reilly')</literal> "
+"<returnvalue>'O''Reilly'</returnvalue>"
+msgstr ""
+"<literal>quote_literal(E'O\\'Reilly')</literal> "
+"<returnvalue>'O''Reilly'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:900
+msgid ""
+"<function>quote_literal</function> ( <type>anyelement</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>quote_literal</function> ( <type>anyelement</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:904
+msgid ""
+"Converts the given value to text and then quotes it as a literal. Embedded "
+"single-quotes and backslashes are properly doubled."
+msgstr ""
+"Convertit la valeur donnée dans le type text et ajoute des guillemets comme "
+"pour une valeur. Les guillemets simples et antislashs présents dans la chaîne"
+" sont correctement doublés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:908
+msgid ""
+"<literal>quote_literal(42.5)</literal> <returnvalue>'42.5'</returnvalue>"
+msgstr ""
+"<literal>quote_literal(42.5)</literal> <returnvalue>'42.5'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:916
+msgid "quote_nullable"
+msgstr "quote_nullable"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:918
+msgid ""
+"<function>quote_nullable</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>quote_nullable</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:922
+msgid ""
+"Returns the given string suitably quoted to be used as a string literal in an"
+" <acronym>SQL</acronym> statement string; or, if the argument is null, "
+"returns <literal>NULL</literal>. Embedded single-quotes and backslashes are "
+"properly doubled. See also <xref linkend=\"plpgsql-quote-literal-example\"/>."
+msgstr ""
+"Renvoie la chaîne donnée convenablement placée entre guillemets pour être "
+"utilisée comme un littéral de type chaîne dans une requête "
+"<acronym>SQL</acronym>&nbsp;; ou, si l'argument vaut NULL, renvoie "
+"<literal>NULL</literal>. Les guillemets simples et antislashs présents dans "
+"la chaîne sont correctement doublés. Voir aussi <xref linkend=\"plpgsql-"
+"quote-literal-example\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:929
+msgid "<literal>quote_nullable(NULL)</literal> <returnvalue>NULL</returnvalue>"
+msgstr ""
+"<literal>quote_nullable(NULL)</literal> <returnvalue>NULL</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:936
+msgid ""
+"<function>quote_nullable</function> ( <type>anyelement</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>quote_nullable</function> ( <type>anyelement</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:940
+msgid ""
+"Converts the given value to text and then quotes it as a literal; or, if the "
+"argument is null, returns <literal>NULL</literal>. Embedded single-quotes and"
+" backslashes are properly doubled."
+msgstr ""
+"Convertit la valeur donnée dans le type text puis la place entre guillemets "
+"comme une valeur littérale&nbsp;; ou, si l'argument vaut NULL, renvoie "
+"<literal>NULL</literal>. Les guillemets simples et antislashs présents dans "
+"la chaîne sont correctement doublés."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:945
+msgid ""
+"<literal>quote_nullable(42.5)</literal> <returnvalue>'42.5'</returnvalue>"
+msgstr ""
+"<literal>quote_nullable(42.5)</literal> <returnvalue>'42.5'</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:953
+msgid "regexp_count"
+msgstr "regexp_count"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:955
+msgid ""
+"<function>regexp_count</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> </optional> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>regexp_count</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> </optional> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:961
+msgid ""
+"Returns the number of times the POSIX regular expression "
+"<parameter>pattern</parameter> matches in the <parameter>string</parameter>; "
+"see <xref linkend=\"functions-posix-regexp-count\"/>."
+msgstr ""
+"Renvoie le nombre de fois où l'expression rationnelle POSIX "
+"<parameter>pattern</parameter> correspond à "
+"<parameter>string</parameter>&nbsp;; voir <xref linkend=\"functions-posix-"
+"regexp-count\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:967
+msgid ""
+"<literal>regexp_count('123456789012', '\\d\\d\\d', 2)</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>regexp_count('123456789012', '\\d\\d\\d', 2)</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:975
+msgid "regexp_instr"
+msgstr "regexp_instr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:977
+msgid ""
+"<function>regexp_instr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>endoption</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> <optional>, "
+"<parameter>subexpr</parameter> <type>integer</type> </optional> </optional> "
+"</optional> </optional> </optional> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>regexp_instr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>endoption</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> <optional>, "
+"<parameter>subexpr</parameter> <type>integer</type> </optional> </optional> "
+"</optional> </optional> </optional> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:986
+msgid ""
+"Returns the position within <parameter>string</parameter> where the "
+"<parameter>N</parameter>'th match of the POSIX regular expression "
+"<parameter>pattern</parameter> occurs, or zero if there is no such match; see"
+" <xref linkend=\"functions-posix-regexp-instr\"/>."
+msgstr ""
+"Renvoie la position dans <parameter>string</parameter> où la "
+"<parameter>N</parameter>-ième correspondance de l'expression rationnelle "
+"POSIX <parameter>pattern</parameter> survient, ou zéro s'il n'y a pas de "
+"correspondance&nbsp;; voir <xref linkend=\"functions-posix-regexp-instr\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:992
+msgid ""
+"<literal>regexp_instr('ABCDEF', 'c(.)(..)', 1, 1, 0, 'i')</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>regexp_instr('ABCDEF', 'c(.)(..)', 1, 1, 0, 'i')</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:996
+msgid ""
+"<literal>regexp_instr('ABCDEF', 'c(.)(..)', 1, 1, 0, 'i', 2)</literal> "
+"<returnvalue>5</returnvalue>"
+msgstr ""
+"<literal>regexp_instr('ABCDEF', 'c(.)(..)', 1, 1, 0, 'i', 2)</literal> "
+"<returnvalue>5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1004
+msgid "regexp_like"
+msgstr "regexp_like"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1006
+msgid ""
+"<function>regexp_like</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>regexp_like</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1011
+msgid ""
+"Checks whether a match of the POSIX regular expression "
+"<parameter>pattern</parameter> occurs within <parameter>string</parameter>; "
+"see <xref linkend=\"functions-posix-regexp-like\"/>."
+msgstr ""
+"Vérifie si une correspondance de l'expression rationnelle POSIX "
+"<parameter>pattern</parameter> survient dans "
+"<parameter>string</parameter>&nbsp;; voir <xref linkend=\"functions-posix-"
+"regexp-like\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1017
+msgid ""
+"<literal>regexp_like('Hello World', 'world$', 'i')</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>regexp_like('Hello World', 'world$', 'i')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1025
+msgid "regexp_match"
+msgstr "regexp_match"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1027
+msgid ""
+"<function>regexp_match</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>regexp_match</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1031
+msgid ""
+"Returns substrings within the first match of the POSIX regular expression "
+"<parameter>pattern</parameter> to the <parameter>string</parameter>; see "
+"<xref linkend=\"functions-posix-regexp-match\"/>."
+msgstr ""
+"Renvoie les sous-chaînes dans la première correspondance de l'expression "
+"rationnelle POSIX <parameter>pattern</parameter> avec "
+"<parameter>string</parameter>&nbsp;; voir <xref linkend=\"functions-posix-"
+"regexp-match\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1037
+msgid ""
+"<literal>regexp_match('foobarbequebaz', '(bar)(beque)')</literal> "
+"<returnvalue>{bar,beque}</returnvalue>"
+msgstr ""
+"<literal>regexp_match('foobarbequebaz', '(bar)(beque)')</literal> "
+"<returnvalue>{bar,beque}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1045
+msgid "regexp_matches"
+msgstr "regexp_matches"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1047
+msgid ""
+"<function>regexp_matches</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>setof text[]</returnvalue>"
+msgstr ""
+"<function>regexp_matches</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>setof text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1051
+msgid ""
+"Returns substrings within the first match of the POSIX regular expression "
+"<parameter>pattern</parameter> to the <parameter>string</parameter>, or "
+"substrings within all such matches if the <literal>g</literal> flag is used; "
+"see <xref linkend=\"functions-posix-regexp-matches\"/>."
+msgstr ""
+"Renvoie les sous-chaînes dans la première correspondance de l'expression "
+"rationnelle POSIX <parameter>pattern</parameter> avec "
+"<parameter>string</parameter>, ou sous-chaînes parmi toutes les "
+"correspondances si l'option <literal>g</literal> est utilisée&nbsp;; voir "
+"<xref linkend=\"functions-posix-regexp-matches\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1058
+msgid ""
+"<literal>regexp_matches('foobarbequebaz', 'ba.', 'g')</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>regexp_matches('foobarbequebaz', 'ba.', 'g')</literal> "
+"<returnvalue></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1070
+msgid "regexp_replace"
+msgstr "regexp_replace"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1072
+msgid ""
+"<function>regexp_replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type>, "
+"<parameter>replacement</parameter> <type>text</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>regexp_replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type>, "
+"<parameter>replacement</parameter> <type>text</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1077
+msgid ""
+"Replaces the substring that is the first match to the POSIX regular "
+"expression <parameter>pattern</parameter>, or all such matches if the "
+"<literal>g</literal> flag is used; see <xref linkend=\"functions-posix-"
+"regexp-replace\"/>."
+msgstr ""
+"Remplace la sous-chaîne qui est la première correspondance de l'expression "
+"rationnelle POSIX <parameter>pattern</parameter>, ou toutes les "
+"correspondances si l'option <literal>g</literal> est utilisée&nbsp;; voir "
+"<xref linkend=\"functions-posix-regexp-replace\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1083
+msgid ""
+"<literal>regexp_replace('Thomas', '.[mN]a.', 'M')</literal> "
+"<returnvalue>ThM</returnvalue>"
+msgstr ""
+"<literal>regexp_replace('Thomas', '.[mN]a.', 'M')</literal> "
+"<returnvalue>ThM</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1090
+msgid ""
+"<function>regexp_replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type>, "
+"<parameter>replacement</parameter> <type>text</type>, "
+"<parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>regexp_replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type>, "
+"<parameter>replacement</parameter> <type>text</type>, "
+"<parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> </optional> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1097
+msgid ""
+"Replaces the substring that is the <parameter>N</parameter>'th match to the "
+"POSIX regular expression <parameter>pattern</parameter>, or all such matches "
+"if <parameter>N</parameter> is zero, with the search beginning at the "
+"<parameter>start</parameter>'th character of <parameter>string</parameter>. "
+"If <parameter>N</parameter> is omitted, it defaults to 1. See <xref "
+"linkend=\"functions-posix-regexp-replace\"/>."
+msgstr ""
+"Remplace la sous-chaîne qui est la <parameter>N</parameter>-ième "
+"correspondance de l'expression rationnelle POSIX "
+"<parameter>pattern</parameter>, ou toutes les correspondances si "
+"<parameter>N</parameter> vaut zéro, avec la recherche commençant au "
+"<parameter>start</parameter>-ième caractère de <parameter>string</parameter>."
+" Si <parameter>N</parameter> est omis, il vaut par défaut 1. Voir <xref "
+"linkend=\"functions-posix-regexp-replace\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1106
+msgid ""
+"<literal>regexp_replace('Thomas', '.', 'X', 3, 2)</literal> "
+"<returnvalue>ThoXas</returnvalue>"
+msgstr ""
+"<literal>regexp_replace('Thomas', '.', 'X', 3, 2)</literal> "
+"<returnvalue>ThoXas</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1110
+msgid ""
+"<literal>regexp_replace(string=>'hello world', pattern=>'l', "
+"replacement=>'XX', start=>1, \"N\"=>2)</literal> <returnvalue>helXXo "
+"world</returnvalue>"
+msgstr ""
+"<literal>regexp_replace(string=>'hello world', pattern=>'l', "
+"replacement=>'XX', start=>1, \"N\"=>2)</literal> <returnvalue>helXXo "
+"world</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1118
+msgid "regexp_split_to_array"
+msgstr "regexp_split_to_array"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1120
+msgid ""
+"<function>regexp_split_to_array</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>regexp_split_to_array</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1124
+msgid ""
+"Splits <parameter>string</parameter> using a POSIX regular expression as the "
+"delimiter, producing an array of results; see <xref linkend=\"functions-"
+"posix-regexp-split-to-array\"/>."
+msgstr ""
+"Divise <parameter>string</parameter> en utilisant une expression rationnelle "
+"POSIX comme délimiteur, produisant un tableau de résultats&nbsp;; voir <xref "
+"linkend=\"functions-posix-regexp-split-to-array\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1129
+msgid ""
+"<literal>regexp_split_to_array('hello world', '\\s+')</literal> "
+"<returnvalue>{hello,world}</returnvalue>"
+msgstr ""
+"<literal>regexp_split_to_array('hello world', '\\s+')</literal> "
+"<returnvalue>{hello,world}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1137
+msgid "regexp_split_to_table"
+msgstr "regexp_split_to_table"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1139
+msgid ""
+"<function>regexp_split_to_table</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>setof text</returnvalue>"
+msgstr ""
+"<function>regexp_split_to_table</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>flags</parameter> <type>text</type> </optional> ) "
+"<returnvalue>setof text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1143
+msgid ""
+"Splits <parameter>string</parameter> using a POSIX regular expression as the "
+"delimiter, producing a set of results; see <xref linkend=\"functions-posix-"
+"regexp-split-to-table\"/>."
+msgstr ""
+"Divise <parameter>string</parameter> en utilisant une expression rationnelle "
+"POSIX comme délimiteur, produisant un tableau de résultats&nbsp;; voir <xref "
+"linkend=\"functions-posix-regexp-split-to-table\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1148
+msgid ""
+"<literal>regexp_split_to_table('hello world', '\\s+')</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>regexp_split_to_table('hello world', '\\s+')</literal> "
+"<returnvalue></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1160
+msgid "regexp_substr"
+msgstr "regexp_substr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1162
+msgid ""
+"<function>regexp_substr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> <optional>, "
+"<parameter>subexpr</parameter> <type>integer</type> </optional> </optional> "
+"</optional> </optional> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>regexp_substr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>pattern</parameter> <type>text</type> "
+"<optional>, <parameter>start</parameter> <type>integer</type> <optional>, "
+"<parameter>N</parameter> <type>integer</type> <optional>, "
+"<parameter>flags</parameter> <type>text</type> <optional>, "
+"<parameter>subexpr</parameter> <type>integer</type> </optional> </optional> "
+"</optional> </optional> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1170
+msgid ""
+"Returns the substring within <parameter>string</parameter> that matches the "
+"<parameter>N</parameter>'th occurrence of the POSIX regular expression "
+"<parameter>pattern</parameter>, or <literal>NULL</literal> if there is no "
+"such match; see <xref linkend=\"functions-posix-regexp-substr\"/>."
+msgstr ""
+"Renvoie la sous-chaîne de <parameter>string</parameter> qui correspond à la "
+"<parameter>N</parameter>-ième occurrence de l'expression rationnelle POSIX "
+"<parameter>pattern</parameter>, ou <literal>NULL</literal> s'il n'y a pas de "
+"correspondance&nbsp;; voir <xref linkend=\"functions-posix-regexp-substr\"/>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1177
+msgid ""
+"<literal>regexp_substr('ABCDEF', 'c(.)(..)', 1, 1, 'i')</literal> "
+"<returnvalue>CDEF</returnvalue>"
+msgstr ""
+"<literal>regexp_substr('ABCDEF', 'c(.)(..)', 1, 1, 'i')</literal> "
+"<returnvalue>CDEF</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1181
+msgid ""
+"<literal>regexp_substr('ABCDEF', 'c(.)(..)', 1, 1, 'i', 2)</literal> "
+"<returnvalue>EF</returnvalue>"
+msgstr ""
+"<literal>regexp_substr('ABCDEF', 'c(.)(..)', 1, 1, 'i', 2)</literal> "
+"<returnvalue>EF</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1189
+msgid "repeat"
+msgstr "repeat"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1191
+msgid ""
+"<function>repeat</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>number</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>repeat</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>number</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1195
+msgid ""
+"Repeats <parameter>string</parameter> the specified "
+"<parameter>number</parameter> of times."
+msgstr ""
+"Répète <parameter>string</parameter> le nombre de fois spécifié par "
+"<parameter>number</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1199
+msgid "<literal>repeat('Pg', 4)</literal> <returnvalue>PgPgPgPg</returnvalue>"
+msgstr "<literal>repeat('Pg', 4)</literal> <returnvalue>PgPgPgPg</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1207
+msgid "replace"
+msgstr "replace"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1209
+msgid ""
+"<function>replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>from</parameter> <type>text</type>, "
+"<parameter>to</parameter> <type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>replace</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>from</parameter> <type>text</type>, "
+"<parameter>to</parameter> <type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1215
+msgid ""
+"Replaces all occurrences in <parameter>string</parameter> of substring "
+"<parameter>from</parameter> with substring <parameter>to</parameter>."
+msgstr ""
+"Remplace toutes les occurrences dans <parameter>string</parameter> de la "
+"sous-chaîne <parameter>from</parameter> avec la sous-chaîne "
+"<parameter>to</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1220
+msgid ""
+"<literal>replace('abcdefabcdef', 'cd', 'XX')</literal> "
+"<returnvalue>abXXefabXXef</returnvalue>"
+msgstr ""
+"<literal>replace('abcdefabcdef', 'cd', 'XX')</literal> "
+"<returnvalue>abXXefabXXef</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1228
+msgid "reverse"
+msgstr "reverse"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1230
+msgid ""
+"<function>reverse</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>reverse</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1234
+msgid "Reverses the order of the characters in the string."
+msgstr "Inverse l'ordre des caractères dans la chaîne."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1237
+msgid "<literal>reverse('abcde')</literal> <returnvalue>edcba</returnvalue>"
+msgstr "<literal>reverse('abcde')</literal> <returnvalue>edcba</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1245
+msgid "right"
+msgstr "right"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1247
+msgid ""
+"<function>right</function> ( <parameter>string</parameter> <type>text</type>,"
+" <parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>right</function> ( <parameter>string</parameter> <type>text</type>,"
+" <parameter>n</parameter> <type>integer</type> ) <type></type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1252
+msgid ""
+"Returns last <parameter>n</parameter> characters in the string, or when "
+"<parameter>n</parameter> is negative, returns all but first "
+"|<parameter>n</parameter>| characters."
+msgstr ""
+"Renvoie les <parameter>n</parameter> derniers caractères dans la chaîne, ou, "
+"si <parameter>n</parameter> est négatif, renvoie tous les caractères sauf les"
+" |<parameter>n</parameter>| premiers caractères."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1257
+msgid "<literal>right('abcde', 2)</literal> <returnvalue>de</returnvalue>"
+msgstr "<literal>right('abcde', 2)</literal> <returnvalue>de</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1265
+msgid "split_part"
+msgstr "split_part"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1267
+msgid ""
+"<function>split_part</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>split_part</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1273
+msgid ""
+"Splits <parameter>string</parameter> at occurrences of "
+"<parameter>delimiter</parameter> and returns the <parameter>n</parameter>'th "
+"field (counting from one), or when <parameter>n</parameter> is negative, "
+"returns the |<parameter>n</parameter>|'th-from-last field."
+msgstr ""
+"Divise <parameter>string</parameter> à chaque occurrence de "
+"<parameter>delimiter</parameter> et renvoie le <parameter>n</parameter>-ième "
+"champ (en comptant à partir de 1), ou quand <parameter>n</parameter> est "
+"négatif, renvoie le |<parameter>n</parameter>|-ième champ depuis la fin."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1280
+msgid ""
+"<literal>split_part('abc~@~def~@~ghi', '~@~', 2)</literal> "
+"<returnvalue>def</returnvalue>"
+msgstr ""
+"<literal>split_part('abc~@~def~@~ghi', '~@~', 2)</literal> "
+"<returnvalue>def</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1284
+msgid ""
+"<literal>split_part('abc,def,ghi,jkl', ',', -2)</literal> "
+"<returnvalue>ghi</returnvalue>"
+msgstr ""
+"<literal>split_part('abc,def,ghi,jkl', ',', -2)</literal> "
+"<returnvalue>ghi</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1292
+msgid "starts_with"
+msgstr "starts_with"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1294
+msgid ""
+"<function>starts_with</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>prefix</parameter> <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>starts_with</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>prefix</parameter> <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1298
+msgid ""
+"Returns true if <parameter>string</parameter> starts with "
+"<parameter>prefix</parameter>."
+msgstr ""
+"Renvoie true si <parameter>string</parameter> commence avec "
+"<parameter>prefix</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1302
+msgid ""
+"<literal>starts_with('alphabet', 'alph')</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>starts_with('alphabet', 'alph')</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1310
+msgid "string_to_array"
+msgstr "string_to_array"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1312
+msgid ""
+"<function>string_to_array</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>string_to_array</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>text[]</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1316
+msgid ""
+"Splits the <parameter>string</parameter> at occurrences of "
+"<parameter>delimiter</parameter> and forms the resulting fields into a "
+"<type>text</type> array. If <parameter>delimiter</parameter> is "
+"<literal>NULL</literal>, each character in the <parameter>string</parameter> "
+"will become a separate element in the array. If "
+"<parameter>delimiter</parameter> is an empty string, then the "
+"<parameter>string</parameter> is treated as a single field. If "
+"<parameter>null_string</parameter> is supplied and is not "
+"<literal>NULL</literal>, fields matching that string are replaced by "
+"<literal>NULL</literal>. See also <link linkend=\"function-array-to-"
+"string\"><function>array_to_string</function></link>."
+msgstr ""
+"Divise <parameter>string</parameter> à chaque occurrence de "
+"<parameter>delimiter</parameter> et retourne les champs résultants dans un "
+"tableau de type <type>text</type>. Si <parameter>delimiter</parameter> vaut "
+"<literal>NULL</literal>, chaque caractère dans <parameter>string</parameter> "
+"deviendra un élément à part du tableau final. Si "
+"<parameter>delimiter</parameter> est une chaîne vide, alors la chaîne "
+"<parameter>string</parameter> est traitée comme un champ entier. Si le "
+"paramètre <parameter>null_string</parameter> est renseigné et ne vaut pas "
+"<literal>NULL</literal>, les champs vérifiant ce paramètre seront remplacés "
+"par <literal>NULL</literal>. Voir aussi <link linkend=\"function-array-to-"
+"string\"><function>array_to_string</function></link>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1330
+msgid ""
+"<literal>string_to_array('xx~~yy~~zz', '~~', 'yy')</literal> "
+"<returnvalue>{xx,NULL,zz}</returnvalue>"
+msgstr ""
+"<literal>string_to_array('xx~~yy~~zz', '~~', 'yy')</literal> "
+"<returnvalue>{xx,NULL,zz}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1338
+msgid "string_to_table"
+msgstr "string_to_table"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1340
+msgid ""
+"<function>string_to_table</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>setof text</returnvalue>"
+msgstr ""
+"<function>string_to_table</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>delimiter</parameter> <type>text</type> "
+"<optional>, <parameter>null_string</parameter> <type>text</type> </optional> "
+") <returnvalue>setof text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1344
+msgid ""
+"Splits the <parameter>string</parameter> at occurrences of "
+"<parameter>delimiter</parameter> and returns the resulting fields as a set of"
+" <type>text</type> rows. If <parameter>delimiter</parameter> is "
+"<literal>NULL</literal>, each character in the <parameter>string</parameter> "
+"will become a separate row of the result. If <parameter>delimiter</parameter>"
+" is an empty string, then the <parameter>string</parameter> is treated as a "
+"single field. If <parameter>null_string</parameter> is supplied and is not "
+"<literal>NULL</literal>, fields matching that string are replaced by "
+"<literal>NULL</literal>."
+msgstr ""
+"Divise <parameter>string</parameter> à chaque occurrence de "
+"<parameter>delimiter</parameter> et retourne les champs résultants dans un "
+"ensemble de lignes de type <type>text</type>. Si "
+"<parameter>delimiter</parameter> vaut <literal>NULL</literal>, chaque "
+"caractère dans <parameter>string</parameter> deviendra une ligne séparée du "
+"résultat. Si <parameter>delimiter</parameter> est une chaîne vide, alors la "
+"chaîne <parameter>string</parameter> est traitée comme un champ entier. Si le"
+" paramètre <parameter>null_string</parameter> est renseigné et ne vaut pas "
+"<literal>NULL</literal>, les champs vérifiant ce paramètre seront remplacés "
+"par <literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1357
+msgid ""
+"<literal>string_to_table('xx~^~yy~^~zz', '~^~', 'yy')</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>string_to_table('xx~^~yy~^~zz', '~^~', 'yy')</literal> "
+"<returnvalue></returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1370
+msgid "strpos"
+msgstr "strpos"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1372
+msgid ""
+"<function>strpos</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>substring</parameter> <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>strpos</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>substring</parameter> <type>text</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1376
+msgid ""
+"Returns first starting index of the specified "
+"<parameter>substring</parameter> within <parameter>string</parameter>, or "
+"zero if it's not present. (Same as "
+"<literal>position(<parameter>substring</parameter> in "
+"<parameter>string</parameter>)</literal>, but note the reversed argument "
+"order.)"
+msgstr ""
+"Renvoie la première position du <parameter>substring</parameter> indiqué à "
+"l'intérieur de <parameter>string</parameter>, ou zéro s'il n'est pas présent."
+" (Identique à <literal>position(<parameter>substring</parameter> in "
+"<parameter>string</parameter>)</literal>, mais notez l'ordre inverse des "
+"arguments.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1383
+msgid "<literal>strpos('high', 'ig')</literal> <returnvalue>2</returnvalue>"
+msgstr "<literal>strpos('high', 'ig')</literal> <returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1391
+msgid "substr"
+msgstr "substr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1424
+msgid ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>encoding</parameter> <type>name</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>substr</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>start</parameter> <type>integer</type> "
+"<optional>, <parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1429
+msgid ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>encoding</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"Extrait la sous-chaîne de <parameter>string</parameter> commençant au "
+"<parameter>start</parameter>-ième caractère et s'étendant sur "
+"<parameter>count</parameter> caractères si ce dernier est spécifié. "
+"(Identique à <literal>substring(<parameter>string</parameter> from "
+"<parameter>start</parameter> for <parameter>count</parameter>)</literal>.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1434
+msgid ""
+"Converts <parameter>string</parameter> to <acronym>ASCII</acronym> from "
+"another encoding, which may be identified by name or number. If "
+"<parameter>encoding</parameter> is omitted the database encoding is assumed "
+"(which in practice is the only useful case). The conversion consists "
+"primarily of dropping accents. Conversion is only supported from "
+"<literal>LATIN1</literal>, <literal>LATIN2</literal>, "
+"<literal>LATIN9</literal>, and <literal>WIN1250</literal> encodings. (See the"
+" <xref linkend=\"unaccent\"/> module for another, more flexible solution.)"
+msgstr ""
+"<literal>substr('alphabet', 3)</literal> <returnvalue>phabet</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1446
+msgid ""
+"<literal>to_ascii('Kar&eacute;l')</literal> <returnvalue>Karel</returnvalue>"
+msgstr ""
+"<literal>substr('alphabet', 3, 2)</literal> <returnvalue>ph</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1454
+msgid "to_bin"
+msgstr "to_ascii"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1456
+msgid ""
+"<function>to_bin</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1460
+msgid ""
+"<function>to_bin</function> ( <type>bigint</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>encoding</parameter> <type>name</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1464
+msgid ""
+"Converts the number to its equivalent two's complement binary representation."
+msgstr ""
+"<function>to_ascii</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>encoding</parameter> <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1468
+msgid ""
+"<literal>to_bin(2147483647)</literal> "
+"<returnvalue>1111111111111111111111111111111</returnvalue>"
+msgstr ""
+"Convertit <parameter>string</parameter> en <acronym>ASCII</acronym> à partir "
+"d'un autre encodage, qui peut être identifié par nom ou numéro. Si "
+"<parameter>encoding</parameter> est omis, l'encodage de la base est utilisé "
+"(ce qui, en réalité, est le seul cas utile). La conversion consiste "
+"principalement en la suppression des accents. La conversion est seulement "
+"supportée à partir des encodages <literal>LATIN1</literal>, "
+"<literal>LATIN2</literal>, <literal>LATIN9</literal> et "
+"<literal>WIN1250</literal>. (Voir le module <xref linkend=\"unaccent\"/> pour"
+" une autre solution, plus flexible.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1472
+msgid ""
+"<literal>to_bin(-1234)</literal> "
+"<returnvalue>11111111111111111111101100101110</returnvalue>"
+msgstr ""
+"<literal>to_ascii('Kar&eacute;l')</literal> <returnvalue>Karel</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1480
+msgid "to_hex"
+msgstr "to_hex"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1482
+msgid ""
+"<function>to_hex</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_hex</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1486
+msgid ""
+"<function>to_hex</function> ( <type>bigint</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_hex</function> ( <type>bigint</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1490
+msgid ""
+"Converts the number to its equivalent two's complement hexadecimal "
+"representation."
+msgstr ""
+"Convertit le nombre en sa représentation hexadécimale équivalente en "
+"complément à deux."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1494
+msgid ""
+"<literal>to_hex(2147483647)</literal> <returnvalue>7fffffff</returnvalue>"
+msgstr ""
+"<literal>to_hex(2147483647)</literal> <returnvalue>7fffffff</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1498
+msgid "<literal>to_hex(-1234)</literal> <returnvalue>fffffb2e</returnvalue>"
+msgstr "<literal>to_hex(-1234)</literal> <returnvalue>fffffb2e</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1506
+msgid "to_oct"
+msgstr "to_oct"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1508
+msgid ""
+"<function>to_oct</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_oct</function> ( <type>integer</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1512
+msgid ""
+"<function>to_oct</function> ( <type>bigint</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>to_oct</function> ( <type>bigint</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1516
+msgid ""
+"Converts the number to its equivalent two's complement octal representation."
+msgstr ""
+"Convertit le nombre en sa représentation octale équivalente en complément à "
+"deux."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1520
+msgid ""
+"<literal>to_oct(2147483647)</literal> <returnvalue>17777777777</returnvalue>"
+msgstr ""
+"<literal>to_oct(2147483647)</literal> <returnvalue>17777777777</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1524
+msgid "<literal>to_oct(-1234)</literal> <returnvalue>37777775456</returnvalue>"
+msgstr ""
+"<literal>to_oct(-1234)</literal> <returnvalue>37777775456</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1532
+msgid "translate"
+msgstr "translate"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1534
+msgid ""
+"<function>translate</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>from</parameter> <type>text</type>, "
+"<parameter>to</parameter> <type>text</type> ) <returnvalue>text</returnvalue>"
+msgstr ""
+"<function>translate</function> ( <parameter>string</parameter> "
+"<type>text</type>, <parameter>from</parameter> <type>text</type>, "
+"<parameter>to</parameter> <type>text</type> ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1540
+msgid ""
+"Replaces each character in <parameter>string</parameter> that matches a "
+"character in the <parameter>from</parameter> set with the corresponding "
+"character in the <parameter>to</parameter> set. If "
+"<parameter>from</parameter> is longer than <parameter>to</parameter>, "
+"occurrences of the extra characters in <parameter>from</parameter> are "
+"deleted."
+msgstr ""
+"Remplace chaque caractère de <parameter>string</parameter> qui correspond à "
+"un caractère dans l'ensemble <parameter>from</parameter> avec le caractère "
+"correspondant dans l'ensemble <parameter>to</parameter>. Si "
+"<parameter>from</parameter> est plus long que <parameter>to</parameter>, les "
+"occurrences des caractères supplémentaires dans <parameter>from</parameter> "
+"sont supprimées."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1548
+msgid ""
+"<literal>translate('12345', '143', 'ax')</literal> "
+"<returnvalue>a2x5</returnvalue>"
+msgstr ""
+"<literal>translate('12345', '143', 'ax')</literal> "
+"<returnvalue>a2x5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-string.sgml:1556
+msgid "unistr"
+msgstr "unistr"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1558
+msgid ""
+"<function>unistr</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>unistr</function> ( <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1562
+msgid ""
+"Evaluate escaped Unicode characters in the argument. Unicode characters can "
+"be specified as <literal>\\<replaceable>XXXX</replaceable></literal> (4 "
+"hexadecimal digits), <literal>\\+<replaceable>XXXXXX</replaceable></literal> "
+"(6 hexadecimal digits), <literal>\\u<replaceable>XXXX</replaceable></literal>"
+" (4 hexadecimal digits), or "
+"<literal>\\U<replaceable>XXXXXXXX</replaceable></literal> (8 hexadecimal "
+"digits). To specify a backslash, write two backslashes. All other characters "
+"are taken literally."
+msgstr ""
+"Évalue les caractères Unicode échappés dans l'argument. Les caractères "
+"Unicode peuvent être spécifiés comme "
+"<literal>\\<replaceable>XXXX</replaceable></literal> (hexadécimal à 4 "
+"chiffres), <literal>\\+<replaceable>XXXXXX</replaceable></literal> "
+"(hexadécimal à 6 chiffres), "
+"<literal>\\u<replaceable>XXXX</replaceable></literal> (hexadécimal à 4 "
+"chiffres), ou <literal>\\U<replaceable>XXXXXXXX</replaceable></literal> "
+"(hexadécimal à 6 chiffres). Pour spécifier un antislash, écrire deux "
+"antislashs. Tous les autres caractères sont conservés littéralement."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1574
+msgid ""
+"If the server encoding is not UTF-8, the Unicode code point identified by one"
+" of these escape sequences is converted to the actual server encoding; an "
+"error is reported if that's not possible."
+msgstr ""
+"Si l'encodage du serveur n'est pas UTF-8, le code Unicode identifié par une "
+"de ces séquences échappées est converti dans l'encodage actuel du "
+"serveur&nbsp;; une erreur est retournée quand la conversion n'est pas "
+"possible."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1580
+msgid ""
+"This function provides a (non-standard) alternative to string constants with "
+"Unicode escapes (see <xref linkend=\"sql-syntax-strings-uescape\"/>)."
+msgstr ""
+"Cette fonction founit une alternative (non standard) aux constantes de type "
+"chaîne avec des échappements en Unicode (voir <xref linkend=\"sql-syntax-"
+"strings-uescape\"/>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1586
+msgid ""
+"<literal>unistr('d\\0061t\\+000061')</literal> "
+"<returnvalue>data</returnvalue>"
+msgstr ""
+"<literal>unistr('d\\0061t\\+000061')</literal> "
+"<returnvalue>data</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-string.sgml:1590
+msgid ""
+"<literal>unistr('d\\u0061t\\U00000061')</literal> "
+"<returnvalue>data</returnvalue>"
+msgstr ""
+"<literal>unistr('d\\u0061t\\U00000061')</literal> "
+"<returnvalue>data</returnvalue>"
+
+#. sect1/para
+#: func/func-string.sgml:1600
+msgid ""
+"The <function>concat</function>, <function>concat_ws</function> and "
+"<function>format</function> functions are variadic, so it is possible to pass"
+" the values to be concatenated or formatted as an array marked with the "
+"<literal>VARIADIC</literal> keyword (see <xref linkend=\"xfunc-sql-variadic-"
+"functions\"/>). The array's elements are treated as if they were separate "
+"ordinary arguments to the function. If the variadic array argument is NULL, "
+"<function>concat</function> and <function>concat_ws</function> return NULL, "
+"but <function>format</function> treats a NULL as a zero-element array."
+msgstr ""
+"Les fonctions <function>concat</function>, <function>concat_ws</function> et "
+"<function>format</function> ont un nombre d'arguments variables, donc il est "
+"possible de passer les valeurs à concaténer ou à formater sous la forme d'un "
+"tableau marqué avec le mot-clé <literal>VARIADIC</literal> (voir <xref "
+"linkend=\"xfunc-sql-variadic-functions\"/>). Les éléments du tableau sont "
+"traités comme s'ils étaient des arguments séparés dans la fonction. Si "
+"l'argument tableau est NULL, <function>concat</function> et "
+"<function>concat_ws</function> renvoient NULL, mais "
+"<function>format</function> traite un NULL comme un tableau à zéro élément."
+
+#. sect1/para
+#: func/func-string.sgml:1612
+msgid ""
+"See also the aggregate function <function>string_agg</function> in <xref "
+"linkend=\"functions-aggregate\"/>, and the functions for converting between "
+"strings and the <type>bytea</type> type in <xref linkend=\"functions-"
+"binarystring-conversions\"/>."
+msgstr ""
+"Voir aussi la fonction d'agrégat <function>string_agg</function> in <xref "
+"linkend=\"functions-aggregate\"/>, et les fonctions de conversions entre des "
+"chaînes de caractères et le type <type>bytea</type> dans <xref "
+"linkend=\"functions-binarystring-conversions\"/>."
+
+#. sect1/sect2/title
+#: func/func-string.sgml:1619
+msgid "<function>format</function>"
+msgstr "<function>format</function>"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1626
+msgid ""
+"The function <function>format</function> produces output formatted according "
+"to a format string, in a style similar to the C function "
+"<function>sprintf</function>."
+msgstr ""
+"La fonction <function>format</function> produit une sortie formatée suivant "
+"une chaîne de formatage, dans un style similaire à la fonction C "
+"<function>sprintf</function>."
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1635
+msgid ""
+"<parameter>formatstr</parameter> is a format string that specifies how the "
+"result should be formatted. Text in the format string is copied directly to "
+"the result, except where <firstterm>format specifiers</firstterm> are used. "
+"Format specifiers act as placeholders in the string, defining how subsequent "
+"function arguments should be formatted and inserted into the result. Each "
+"<parameter>formatarg</parameter> argument is converted to text according to "
+"the usual output rules for its data type, and then formatted and inserted "
+"into the result string according to the format specifier(s)."
+msgstr ""
+"<parameter>formatstr</parameter> est une chaîne de formatage qui indique "
+"comment le résultat doit être formaté. Le texte de la chaîne de formatage est"
+" copié directement dans le résultat, à l'exception des <firstterm>jokers de "
+"format</firstterm>. Les jokers de format agissent comme des espaces réservés "
+"dans la chaîne définissant comment les arguments de la fonction doivent être "
+"formatés et insérés dans le résultat. Chaque argument "
+"<parameter>formatarg</parameter> est converti en texte suivant les règles "
+"d'affichage habituel pour son type de données, puis formaté et inséré dans la"
+" chaîne résultante suivant le joker de format."
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1646
+msgid ""
+"Format specifiers are introduced by a <literal>%</literal> character and have"
+" the form"
+msgstr ""
+"Les jokers de format commencent par un caractère <literal>%</literal> et ont "
+"la forme suivante"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1651
+msgid "where the component fields are:"
+msgstr "où les champs composants sont&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-string.sgml:1655
+msgid "<parameter>position</parameter> (optional)"
+msgstr "<parameter>position</parameter> (optionnel)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-string.sgml:1658
+msgid ""
+"A string of the form <literal><parameter>n</parameter>$</literal> where "
+"<parameter>n</parameter> is the index of the argument to print. Index 1 means"
+" the first argument after <parameter>formatstr</parameter>. If the "
+"<parameter>position</parameter> is omitted, the default is to use the next "
+"argument in sequence."
+msgstr ""
+"Une chaîne de la forme <literal><parameter>n</parameter>$</literal> où "
+"<parameter>n</parameter> est l'index de l'argument à afficher. L'index 1 "
+"correspond au premier argument après <parameter>formatstr</parameter>. Si "
+"<parameter>position</parameter> est omis, la valeur par défaut est d'utiliser"
+" le prochain argument en séquence."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-string.sgml:1668
+msgid "<parameter>flags</parameter> (optional)"
+msgstr "<parameter>flags</parameter> (optionnel)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-string.sgml:1671
+msgid ""
+"Additional options controlling how the format specifier's output is "
+"formatted. Currently the only supported flag is a minus sign "
+"(<literal>-</literal>) which will cause the format specifier's output to be "
+"left-justified. This has no effect unless the <parameter>width</parameter> "
+"field is also specified."
+msgstr ""
+"Des options supplémentaires contrôlant comme la sortie du joker est formatée."
+" Actuellement, le seul drapeau supporté est un signe moins "
+"(<literal>-</literal>) qui causera l'alignement à gauche de la valeur du "
+"champ. Ceci n'a d'effet que si <parameter>width</parameter> est précisé."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-string.sgml:1681
+msgid "<parameter>width</parameter> (optional)"
+msgstr "<parameter>width</parameter> (optionnel)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-string.sgml:1684
+msgid ""
+"Specifies the <emphasis>minimum</emphasis> number of characters to use to "
+"display the format specifier's output. The output is padded on the left or "
+"right (depending on the <literal>-</literal> flag) with spaces as needed to "
+"fill the width. A too-small width does not cause truncation of the output, "
+"but is simply ignored. The width may be specified using any of the following:"
+" a positive integer; an asterisk (<literal>*</literal>) to use the next "
+"function argument as the width; or a string of the form "
+"<literal>*<parameter>n</parameter>$</literal> to use the "
+"<parameter>n</parameter>th function argument as the width."
+msgstr ""
+"Indique le nombre <emphasis>minimum</emphasis> de caractères à utiliser pour "
+"afficher la sortie du joker. La sortie est remplie à gauche ou à droite "
+"(suivant la présence du drapeau <literal>-</literal>) avec autant d'espaces "
+"que nécessaire pour remplir la largeur indiquée. Une largeur trop petite ne "
+"cause pas la trincature de la sortie, mais est tout simplement ignorée. La "
+"largeur pourrait être indiquée en utilisant soit un entier positif, soit une "
+"astérisque (<literal>*</literal>) pour utiliser le prochain argument de la "
+"fonction soit une chaîne de la forme "
+"<literal>*<parameter>n</parameter>$</literal> pour utiliser le "
+"<parameter>n</parameter>-ième argument de la fonction comme information de "
+"largeur."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-string.sgml:1696
+msgid ""
+"If the width comes from a function argument, that argument is consumed before"
+" the argument that is used for the format specifier's value. If the width "
+"argument is negative, the result is left aligned (as if the "
+"<literal>-</literal> flag had been specified) within a field of length "
+"<function>abs</function>(<parameter>width</parameter>)."
+msgstr ""
+"Si la largeur vient d'un argument de la fonction, cet argument est consommé "
+"avant l'argument utilisé pour la valeur du joker de format. Si l'argument de "
+"largeur est négatif, le résultat est un alignement à gauche (comme si le "
+"drapeau <literal>-</literal> avait été précisé) à l'intérieur du champ de "
+"longueur <function>abs</function>(<parameter>width</parameter>)."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-string.sgml:1706
+msgid "<parameter>type</parameter> (required)"
+msgstr "<parameter>type</parameter> (requis)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-string.sgml:1709
+msgid ""
+"The type of format conversion to use to produce the format specifier's "
+"output. The following types are supported:"
+msgstr ""
+"Le type de conversion de format à utiliser pour produire le résultat du joker"
+" de format. Les types suivants sont supportés&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: func/func-string.sgml:1714
+msgid ""
+"<literal>s</literal> formats the argument value as a simple string. A null "
+"value is treated as an empty string."
+msgstr ""
+"<literal>s</literal> formate ma valeur en argument comme une simple chaîne. "
+"Une valeur NULL est traitée comme une chaîne vide."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: func/func-string.sgml:1720
+msgid ""
+"<literal>I</literal> treats the argument value as an SQL identifier, double-"
+"quoting it if necessary. It is an error for the value to be null (equivalent "
+"to <function>quote_ident</function>)."
+msgstr ""
+"<literal>I</literal> traite la valeur en argument comme un identifiant SQL, "
+"la plaçant entre guillemets doubles si nécessaire. Une valeur NULL est "
+"traitée comme une erreur (équivalent à <function>quote_ident</function>)."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: func/func-string.sgml:1728
+msgid ""
+"<literal>L</literal> quotes the argument value as an SQL literal. A null "
+"value is displayed as the string <literal>NULL</literal>, without quotes "
+"(equivalent to <function>quote_nullable</function>)."
+msgstr ""
+"<literal>L</literal> traite la valeur en argument comme un littérale SQL. Une"
+" valeur NULL est affichée comme la chaîne <literal>NULL</literal>, sans "
+"guillemets (équivalent à <function>quote_nullable</function>)."
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1741
+msgid ""
+"In addition to the format specifiers described above, the special sequence "
+"<literal>%%</literal> may be used to output a literal <literal>%</literal> "
+"character."
+msgstr ""
+"En plus des jokers de format décrits ci-dessus, la séquence spéciale "
+"<literal>%%</literal> est utilisable pour ajouter un caractère "
+"<literal>%</literal>."
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1746
+msgid "Here are some examples of the basic format conversions:"
+msgstr "Voici quelques exemples des conversions basiques de format&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1764
+msgid ""
+"Here are examples using <parameter>width</parameter> fields and the "
+"<literal>-</literal> flag:"
+msgstr ""
+"Voici quelques exemples d'utilisation du champ <parameter>width</parameter> "
+"et du drapeau <literal>-</literal>&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1789
+msgid "These examples show use of <parameter>position</parameter> fields:"
+msgstr ""
+"Ces exemples montrent l'utilisation du champ "
+"<parameter>position</parameter>&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1804
+msgid ""
+"Unlike the standard C function <function>sprintf</function>, "
+"<productname>PostgreSQL</productname>'s <function>format</function> function "
+"allows format specifiers with and without <parameter>position</parameter> "
+"fields to be mixed in the same format string. A format specifier without a "
+"<parameter>position</parameter> field always uses the next argument after the"
+" last argument consumed. In addition, the <function>format</function> "
+"function does not require all function arguments to be used in the format "
+"string. For example:"
+msgstr ""
+"Contrairement à la fonction C standard <function>sprintf</function>, la "
+"fonction <function>format</function> de <productname>PostgreSQL</productname>"
+" autorise les jokers de format sans et avec des champs "
+"<parameter>position</parameter> mixés dans la même champs de formatage. Un "
+"joker de format sans champ <parameter>position</parameter> utilise toujours "
+"le prochain argument après le dernier argument consommé. De plus, la fonction"
+" <function>format</function> ne requiert pas que tous les arguments de la "
+"fonction soient utilisés dans la chaîne de format. Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-string.sgml:1821
+msgid ""
+"The <literal>%I</literal> and <literal>%L</literal> format specifiers are "
+"particularly useful for safely constructing dynamic SQL statements. See <xref"
+" linkend=\"plpgsql-quote-literal-example\"/>."
+msgstr ""
+"Les jokers de format <literal>%I</literal> et <literal>%L</literal> sont "
+"particulièrement utiles pour construire en toute sécurité des requêtes SQL "
+"dynamiques. Voir <xref linkend=\"plpgsql-quote-literal-example\"/>."

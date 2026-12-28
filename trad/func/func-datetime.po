@@ -1,0 +1,3247 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 5 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:948
+msgid ""
+"Returns a random value in the range <parameter>min</parameter> &lt;= x &lt;= "
+"<parameter>max</parameter>."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:952
+msgid ""
+"Note that these functions use the same pseudo-random number generator as the "
+"functions listed in <xref linkend=\"functions-math-random-table\"/>, and "
+"respond in the same way to calling <link linkend=\"function-"
+"setseed\"><function>setseed()</function></link>."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:958
+msgid ""
+"<literal>random('1979-02-08'::date,'2025-07-03'::date)</literal> "
+"<returnvalue>1983-04-21</returnvalue>"
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:962
+msgid ""
+"<literal>random('2000-01-01'::timestamptz, now())</literal> "
+"<returnvalue>2015-09-27 09:11:33.732707+00</returnvalue>"
+msgstr ""
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1172
+msgid ""
+"The <function>extract</function> function retrieves subfields such as year or"
+" hour from date/time values. <replaceable>source</replaceable> must be a "
+"value expression of type <type>timestamp</type>, <type>date</type>, "
+"<type>time</type>, or <type>interval</type>. (Timestamps and times can be "
+"with or without time zone.) <replaceable>field</replaceable> is an identifier"
+" or string that selects what field to extract from the source value. Not all "
+"fields are valid for every input data type; for example, fields smaller than "
+"a day cannot be extracted from a <type>date</type>, while fields of a day or "
+"more cannot be extracted from a <type>time</type>. The "
+"<function>extract</function> function returns values of type "
+"<type>numeric</type>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 10 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:605
+#, fuzzy
+#| msgid ""
+#| "<function>extract</function> ( <parameter>field</parameter> "
+#| "<literal>from</literal> <type>timestamp</type> ) "
+#| "<returnvalue>numeric</returnvalue>"
+msgid ""
+"<function>extract</function> ( <parameter>field</parameter> "
+"<literal>FROM</literal> <type>timestamp</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>extract</function> ( <parameter>field</parameter> "
+"<literal>from</literal> <type>timestamp</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:612
+#, fuzzy
+#| msgid ""
+#| "<literal>extract(hour from timestamp '2001-02-16 20:38:40')</literal> "
+#| "<returnvalue>20</returnvalue>"
+msgid ""
+"<literal>extract(hour FROM timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>20</returnvalue>"
+msgstr ""
+"<literal>extract(hour from timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>20</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:619
+#, fuzzy
+#| msgid ""
+#| "<function>extract</function> ( <parameter>field</parameter> "
+#| "<literal>from</literal> <type>interval</type> ) "
+#| "<returnvalue>numeric</returnvalue>"
+msgid ""
+"<function>extract</function> ( <parameter>field</parameter> "
+"<literal>FROM</literal> <type>interval</type> ) "
+"<returnvalue>numeric</returnvalue>"
+msgstr ""
+"<function>extract</function> ( <parameter>field</parameter> "
+"<literal>from</literal> <type>interval</type> ) "
+"<returnvalue>numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:626
+#, fuzzy
+#| msgid ""
+#| "<literal>extract(month from interval '2 years 3 months')</literal> "
+#| "<returnvalue>3</returnvalue>"
+msgid ""
+"<literal>extract(month FROM interval '2 years 3 months')</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>extract(month from interval '2 years 3 months')</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:936
+#, fuzzy
+#| msgid ""
+#| "<function>random</function> ( <parameter>min</parameter> "
+#| "<type>integer</type>, <parameter>max</parameter> <type>integer</type> ) "
+#| "<returnvalue>integer</returnvalue>"
+msgid ""
+"<function>random</function> ( <parameter>min</parameter> <type>date</type>, "
+"<parameter>max</parameter> <type>date</type> ) "
+"<returnvalue>date</returnvalue>"
+msgstr ""
+"<function>random</function> ( <parameter>min</parameter> "
+"<type>integer</type>, <parameter>max</parameter> <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:940
+#, fuzzy
+#| msgid ""
+#| "<function>random</function> ( <parameter>min</parameter> <type>bigint</type>,"
+#| " <parameter>max</parameter> <type>bigint</type> ) "
+#| "<returnvalue>bigint</returnvalue>"
+msgid ""
+"<function>random</function> ( <parameter>min</parameter> "
+"<type>timestamp</type>, <parameter>max</parameter> <type>timestamp</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>random</function> ( <parameter>min</parameter> <type>bigint</type>,"
+" <parameter>max</parameter> <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:944
+#, fuzzy
+#| msgid ""
+#| "<function>random</function> ( <parameter>min</parameter> <type>bigint</type>,"
+#| " <parameter>max</parameter> <type>bigint</type> ) "
+#| "<returnvalue>bigint</returnvalue>"
+msgid ""
+"<function>random</function> ( <parameter>min</parameter> "
+"<type>timestamptz</type>, <parameter>max</parameter> <type>timestamptz</type>"
+" ) <returnvalue>timestamptz</returnvalue>"
+msgstr ""
+"<function>random</function> ( <parameter>min</parameter> <type>bigint</type>,"
+" <parameter>max</parameter> <type>bigint</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1852
+#, fuzzy
+#| msgid ""
+#| "<literal>timestamp '2001-02-16 20:38:40' at time zone "
+#| "'America/Denver'</literal> <returnvalue>2001-02-17 03:38:40+00</returnvalue>"
+msgid ""
+"<literal>timestamp '2001-02-16 20:38:40' AT TIME ZONE "
+"'America/Denver'</literal> <returnvalue>2001-02-17 03:38:40+00</returnvalue>"
+msgstr ""
+"<literal>timestamp '2001-02-16 20:38:40' at time zone "
+"'America/Denver'</literal> <returnvalue>2001-02-17 03:38:40+00</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1884
+#, fuzzy
+#| msgid ""
+#| "<literal>timestamp with time zone '2001-02-16 20:38:40-05' at time zone "
+#| "'America/Denver'</literal> <returnvalue>2001-02-16 18:38:40</returnvalue>"
+msgid ""
+"<literal>timestamp with time zone '2001-02-16 20:38:40-05' AT TIME ZONE "
+"'America/Denver'</literal> <returnvalue>2001-02-16 18:38:40</returnvalue>"
+msgstr ""
+"<literal>timestamp with time zone '2001-02-16 20:38:40-05' at time zone "
+"'America/Denver'</literal> <returnvalue>2001-02-16 18:38:40</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1916
+#, fuzzy
+#| msgid ""
+#| "<literal>time with time zone '05:34:17-05' at time zone 'UTC'</literal> "
+#| "<returnvalue>10:34:17+00</returnvalue>"
+msgid ""
+"<literal>time with time zone '05:34:17-05' AT TIME ZONE 'UTC'</literal> "
+"<returnvalue>10:34:17+00</returnvalue>"
+msgstr ""
+"<literal>time with time zone '05:34:17-05' at time zone 'UTC'</literal> "
+"<returnvalue>10:34:17+00</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 330 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-datetime.sgml:2
+msgid "Date/Time Functions and Operators"
+msgstr "Fonctions et opérateurs pour date/heure"
+
+#. sect1/para
+#: func/func-datetime.sgml:5
+msgid ""
+"<xref linkend=\"functions-datetime-table\"/> shows the available functions "
+"for date/time value processing, with details appearing in the following "
+"subsections. <xref linkend=\"operators-datetime-table\"/> illustrates the "
+"behaviors of the basic arithmetic operators (<literal>+</literal>, "
+"<literal>*</literal>, etc.). For formatting functions, refer to <xref "
+"linkend=\"functions-formatting\"/>. You should be familiar with the "
+"background information on date/time data types from <xref linkend=\"datatype-"
+"datetime\"/>."
+msgstr ""
+"<xref linkend=\"functions-datetime-table\"/> affiche les fonctions "
+"disponibles pour le traitement de valeurs date/heure, avec des détails dans "
+"les sections suivantes. <xref linkend=\"operators-datetime-table\"/> illustre"
+" le comportement des opérateurs arithmétiques de base (<literal>+</literal>, "
+"<literal>*</literal>, etc.). Pour les fonctions de formatage, référez-vous à "
+"<xref linkend=\"functions-formatting\"/>. Vous devez être déjà familier avec "
+"les types de données date/heure (voir <xref linkend=\"datatype-datetime\"/>)."
+
+#. sect1/para
+#: func/func-datetime.sgml:17
+msgid ""
+"In addition, the usual comparison operators shown in <xref "
+"linkend=\"functions-comparison-op-table\"/> are available for the date/time "
+"types. Dates and timestamps (with or without time zone) are all comparable, "
+"while times (with or without time zone) and intervals can only be compared to"
+" other values of the same data type. When comparing a timestamp without time "
+"zone to a timestamp with time zone, the former value is assumed to be given "
+"in the time zone specified by the <xref linkend=\"guc-timezone\"/> "
+"configuration parameter, and is rotated to UTC for comparison to the latter "
+"value (which is already in UTC internally). Similarly, a date value is "
+"assumed to represent midnight in the <varname>TimeZone</varname> zone when "
+"comparing it to a timestamp."
+msgstr ""
+"De plus, les opérateurs de comparaison habituels affichés dans <xref "
+"linkend=\"functions-comparison-op-table\"/> sont disponibles pour les types "
+"date/heure. Les dates et timestamps (avec ou sans fuseau horaire) sont tous "
+"comparables, alors que les heures (avec et sans fuseau horaire) et les "
+"intervalles peuvent seulement être comparés aux autres valeurs du même type "
+"de données. Lors de la comparaison d'un timestamp sans fuseau horaire à un "
+"timestamp avec fuseau horaire, la première valeur est supposée être donnée "
+"dans le fuseau horaire indiqué par le paramètre de configuration <xref "
+"linkend=\"guc-timezone\"/>, et est transformée en UTC pour comparaison avec "
+"la deuxième valeur (qui est déjà en UTC). De façon similaire, une valeur date"
+" est supposée représenter minuit dans la zone <varname>TimeZone</varname> "
+"lors de la comparaison avec un timestamp."
+
+#. sect1/para
+#: func/func-datetime.sgml:32
+msgid ""
+"All the functions and operators described below that take <type>time</type> "
+"or <type>timestamp</type> inputs actually come in two variants: one that "
+"takes <type>time with time zone</type> or <type>timestamp with time "
+"zone</type>, and one that takes <type>time without time zone</type> or "
+"<type>timestamp without time zone</type>. For brevity, these variants are not"
+" shown separately. Also, the <literal>+</literal> and <literal>*</literal> "
+"operators come in commutative pairs (for example both <type>date</type> "
+"<literal>+</literal> <type>integer</type> and <type>integer</type> "
+"<literal>+</literal> <type>date</type>); we show only one of each such pair."
+msgstr ""
+"Toutes les fonctions et tous les opérateurs décrits ci-dessous, prenant en "
+"entrée des arguments de type <type>time</type> ou <type>timestamp</type> "
+"viennent en deux variantes&nbsp;: une qui prend le type <type>time with time "
+"zone</type> ou <type>timestamp with time zone</type>, et une qui prend le "
+"type <type>time without time zone</type> ou <type>timestamp without time "
+"zone</type>. Pour ne pas trop grossir la documentation, ces variantes ne sont"
+" pas affichées séparément. De plus, les opérateurs <literal>+</literal> et "
+"<literal>*</literal> viennent sous la forme de paires commutatives (par "
+"exemple, à la fois <type>date</type> <literal>+</literal> "
+"<type>integer</type> et <type>integer</type> <literal>+</literal> "
+"<type>date</type>)&nbsp;; nous ne présentons qu'une seule des deux."
+
+#. sect1/table/title
+#: func/func-datetime.sgml:43
+msgid "Date/Time Operators"
+msgstr "Opérateurs Date/Heure"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-datetime.sgml:49 func/func-datetime.sgml:1829
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-datetime.sgml:52 func/func-datetime.sgml:321
+#: func/func-datetime.sgml:1832
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-datetime.sgml:55 func/func-datetime.sgml:324
+#: func/func-datetime.sgml:1835
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:63
+msgid ""
+"<type>date</type> <literal>+</literal> <type>integer</type> "
+"<returnvalue>date</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>+</literal> <type>integer</type> "
+"<returnvalue>date</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:67
+msgid "Add a number of days to a date"
+msgstr "Ajoute un nombre de jours à une date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:70
+msgid ""
+"<literal>date '2001-09-28' + 7</literal> "
+"<returnvalue>2001-10-05</returnvalue>"
+msgstr ""
+"<literal>date '2001-09-28' + 7</literal> "
+"<returnvalue>2001-10-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:77
+msgid ""
+"<type>date</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:81
+msgid "Add an interval to a date"
+msgstr "Ajouter un interval à une date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:84
+msgid ""
+"<literal>date '2001-09-28' + interval '1 hour'</literal> "
+"<returnvalue>2001-09-28 01:00:00</returnvalue>"
+msgstr ""
+"<literal>date '2001-09-28' + interval '1 hour'</literal> "
+"<returnvalue>2001-09-28 01:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:91
+msgid ""
+"<type>date</type> <literal>+</literal> <type>time</type> "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>+</literal> <type>time</type> "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:95
+msgid "Add a time-of-day to a date"
+msgstr "Ajoute une heure du jour à une date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:98
+msgid ""
+"<literal>date '2001-09-28' + time '03:00'</literal> <returnvalue>2001-09-28 "
+"03:00:00</returnvalue>"
+msgstr ""
+"<literal>date '2001-09-28' + time '03:00'</literal> <returnvalue>2001-09-28 "
+"03:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:105
+msgid ""
+"<type>interval</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>interval</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:109
+msgid "Add intervals"
+msgstr "Ajoute des intervalles"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:112
+msgid ""
+"<literal>interval '1 day' + interval '1 hour'</literal> <returnvalue>1 day "
+"01:00:00</returnvalue>"
+msgstr ""
+"<literal>interval '1 day' + interval '1 hour'</literal> <returnvalue>1 day "
+"01:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:119
+msgid ""
+"<type>timestamp</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<type>timestamp</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:123
+msgid "Add an interval to a timestamp"
+msgstr "Ajoute un interval à un timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:126
+msgid ""
+"<literal>timestamp '2001-09-28 01:00' + interval '23 hours'</literal> "
+"<returnvalue>2001-09-29 00:00:00</returnvalue>"
+msgstr ""
+"<literal>timestamp '2001-09-28 01:00' + interval '23 hours'</literal> "
+"<returnvalue>2001-09-29 00:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:133
+msgid ""
+"<type>time</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>time</returnvalue>"
+msgstr ""
+"<type>time</type> <literal>+</literal> <type>interval</type> "
+"<returnvalue>time</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:137
+msgid "Add an interval to a time"
+msgstr "Ajoute un interval à une heure"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:140
+msgid ""
+"<literal>time '01:00' + interval '3 hours'</literal> "
+"<returnvalue>04:00:00</returnvalue>"
+msgstr ""
+"<literal>time '01:00' + interval '3 hours'</literal> "
+"<returnvalue>04:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:147
+msgid ""
+"<literal>-</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<literal>-</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:151
+msgid "Negate an interval"
+msgstr "Passe un interval en négatif"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:154
+msgid ""
+"<literal>- interval '23 hours'</literal> <returnvalue>-23:00:00</returnvalue>"
+msgstr ""
+"<literal>- interval '23 hours'</literal> <returnvalue>-23:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:161
+msgid ""
+"<type>date</type> <literal>-</literal> <type>date</type> "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>-</literal> <type>date</type> "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:165
+msgid "Subtract dates, producing the number of days elapsed"
+msgstr "Soustrait des dates, produisant le nombre de jours passés"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:168
+msgid ""
+"<literal>date '2001-10-01' - date '2001-09-28'</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>date '2001-10-01' - date '2001-09-28'</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:175
+msgid ""
+"<type>date</type> <literal>-</literal> <type>integer</type> "
+"<returnvalue>date</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>-</literal> <type>integer</type> "
+"<returnvalue>date</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:179
+msgid "Subtract a number of days from a date"
+msgstr "Soustrait un nombre de jours d'une date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:182
+msgid ""
+"<literal>date '2001-10-01' - 7</literal> "
+"<returnvalue>2001-09-24</returnvalue>"
+msgstr ""
+"<literal>date '2001-10-01' - 7</literal> "
+"<returnvalue>2001-09-24</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:189
+msgid ""
+"<type>date</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<type>date</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:193
+msgid "Subtract an interval from a date"
+msgstr "Soustrait un interval d'une date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:196
+msgid ""
+"<literal>date '2001-09-28' - interval '1 hour'</literal> "
+"<returnvalue>2001-09-27 23:00:00</returnvalue>"
+msgstr ""
+"<literal>date '2001-09-28' - interval '1 hour'</literal> "
+"<returnvalue>2001-09-27 23:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:203
+msgid ""
+"<type>time</type> <literal>-</literal> <type>time</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>time</type> <literal>-</literal> <type>time</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:207
+msgid "Subtract times"
+msgstr "Soustrait des heures"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:210
+msgid ""
+"<literal>time '05:00' - time '03:00'</literal> "
+"<returnvalue>02:00:00</returnvalue>"
+msgstr ""
+"<literal>time '05:00' - time '03:00'</literal> "
+"<returnvalue>02:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:217
+msgid ""
+"<type>time</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>time</returnvalue>"
+msgstr ""
+"<type>time</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>time</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:221
+msgid "Subtract an interval from a time"
+msgstr "Soustrait un interval d'une heure"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:224
+msgid ""
+"<literal>time '05:00' - interval '2 hours'</literal> "
+"<returnvalue>03:00:00</returnvalue>"
+msgstr ""
+"<literal>time '05:00' - interval '2 hours'</literal> "
+"<returnvalue>03:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:231
+msgid ""
+"<type>timestamp</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<type>timestamp</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:235
+msgid "Subtract an interval from a timestamp"
+msgstr "Soustrait un interval d'un timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:238
+msgid ""
+"<literal>timestamp '2001-09-28 23:00' - interval '23 hours'</literal> "
+"<returnvalue>2001-09-28 00:00:00</returnvalue>"
+msgstr ""
+"<literal>timestamp '2001-09-28 23:00' - interval '23 hours'</literal> "
+"<returnvalue>2001-09-28 00:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:245
+msgid ""
+"<type>interval</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>interval</type> <literal>-</literal> <type>interval</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:249
+msgid "Subtract intervals"
+msgstr "Soustrait des intervalles"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:252
+msgid ""
+"<literal>interval '1 day' - interval '1 hour'</literal> <returnvalue>1 day "
+"-01:00:00</returnvalue>"
+msgstr ""
+"<literal>interval '1 day' - interval '1 hour'</literal> <returnvalue>1 day "
+"-01:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:259
+msgid ""
+"<type>timestamp</type> <literal>-</literal> <type>timestamp</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>timestamp</type> <literal>-</literal> <type>timestamp</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:263
+msgid ""
+"Subtract timestamps (converting 24-hour intervals into days, similarly to "
+"<link linkend=\"function-justify-"
+"hours\"><function>justify_hours()</function></link>)"
+msgstr ""
+"Soustrait des timestamps (convertissant des intervalles sur 24 heures en "
+"jours, de façon similaire à <link linkend=\"function-justify-"
+"hours\"><function>justify_hours()</function></link>)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:268
+msgid ""
+"<literal>timestamp '2001-09-29 03:00' - timestamp '2001-07-27 "
+"12:00'</literal> <returnvalue>63 days 15:00:00</returnvalue>"
+msgstr ""
+"<literal>timestamp '2001-09-29 03:00' - timestamp '2001-09-27 "
+"12:00'</literal> <returnvalue>1 day 15:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:275
+msgid ""
+"<type>interval</type> <literal>*</literal> <type>double precision</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>interval</type> <literal>*</literal> <type>double precision</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:279
+msgid "Multiply an interval by a scalar"
+msgstr "Multiplie un interval à une valeur scalaire"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:282
+msgid ""
+"<literal>interval '1 second' * 900</literal> "
+"<returnvalue>00:15:00</returnvalue>"
+msgstr ""
+"<literal>interval '1 second' * 900</literal> "
+"<returnvalue>00:15:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:286
+msgid ""
+"<literal>interval '1 day' * 21</literal> <returnvalue>21 days</returnvalue>"
+msgstr ""
+"<literal>interval '1 day' * 21</literal> <returnvalue>21 days</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:290
+msgid ""
+"<literal>interval '1 hour' * 3.5</literal> "
+"<returnvalue>03:30:00</returnvalue>"
+msgstr ""
+"<literal>interval '1 hour' * 3.5</literal> "
+"<returnvalue>03:30:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:297
+msgid ""
+"<type>interval</type> <literal>/</literal> <type>double precision</type> "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<type>interval</type> <literal>/</literal> <type>double precision</type> "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:301
+msgid "Divide an interval by a scalar"
+msgstr "Divise un interval par une valeur scalaire"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:304
+msgid ""
+"<literal>interval '1 hour' / 1.5</literal> "
+"<returnvalue>00:40:00</returnvalue>"
+msgstr ""
+"<literal>interval '1 hour' / 1.5</literal> "
+"<returnvalue>00:40:00</returnvalue>"
+
+#. sect1/table/title
+#: func/func-datetime.sgml:313
+msgid "Date/Time Functions"
+msgstr "Fonctions Date/Heure"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-datetime.sgml:318
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:333
+msgid "age"
+msgstr "age"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:335
+msgid ""
+"<function>age</function> ( <type>timestamp</type>, <type>timestamp</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>age</function> ( <type>timestamp</type>, <type>timestamp</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:339
+msgid ""
+"Subtract arguments, producing a <quote>symbolic</quote> result that uses "
+"years and months, rather than just days"
+msgstr ""
+"Soustrait les arguments, produisant un résultat <quote>symbolique</quote> qui"
+" utilise des années et des mois, plutôt que simplement des jours"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:343
+msgid ""
+"<literal>age(timestamp '2001-04-10', timestamp '1957-06-13')</literal> "
+"<returnvalue>43 years 9 mons 27 days</returnvalue>"
+msgstr ""
+"<literal>age(timestamp '2001-04-10', timestamp '1957-06-13')</literal> "
+"<returnvalue>43 years 9 mons 27 days</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:350
+msgid ""
+"<function>age</function> ( <type>timestamp</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>age</function> ( <type>timestamp</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:354
+msgid "Subtract argument from <function>current_date</function> (at midnight)"
+msgstr "Soustrait l'argument de <function>current_date</function> (à minuit)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:357
+msgid ""
+"<literal>age(timestamp '1957-06-13')</literal> <returnvalue>62 years 6 mons "
+"10 days</returnvalue>"
+msgstr ""
+"<literal>age(timestamp '1957-06-13')</literal> <returnvalue>62 years 6 mons "
+"10 days</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:365
+msgid "clock_timestamp"
+msgstr "clock_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:367
+msgid ""
+"<function>clock_timestamp</function> ( ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>clock_timestamp</function> ( ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:371
+msgid ""
+"Current date and time (changes during statement execution); see <xref "
+"linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Date et heure actuelles (change lors de l'exécution d'une requête)&nbsp;; "
+"voir <xref linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:375
+msgid ""
+"<literal>clock_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>clock_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:383
+msgid "current_date"
+msgstr "current_date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:385
+msgid "<function>current_date</function> <returnvalue>date</returnvalue>"
+msgstr "<function>current_date</function> <returnvalue>date</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:389
+msgid "Current date; see <xref linkend=\"functions-datetime-current\"/>"
+msgstr "Date actuelle&nbsp;; voir <xref linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:392
+msgid "<literal>current_date</literal> <returnvalue>2019-12-23</returnvalue>"
+msgstr "<literal>current_date</literal> <returnvalue>2019-12-23</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:400
+msgid "current_time"
+msgstr "current_time"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:402
+msgid ""
+"<function>current_time</function> <returnvalue>time with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>current_time</function> <returnvalue>time with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:406 func/func-datetime.sgml:738
+msgid "Current time of day; see <xref linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Heure actuelle du jour&nbsp;; voir <xref linkend=\"functions-datetime-"
+"current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:409
+msgid ""
+"<literal>current_time</literal> <returnvalue>14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>current_time</literal> <returnvalue>14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:416
+msgid ""
+"<function>current_time</function> ( <type>integer</type> ) <returnvalue>time "
+"with time zone</returnvalue>"
+msgstr ""
+"<function>current_time</function> ( <type>integer</type> ) <returnvalue>time "
+"with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:420 func/func-datetime.sgml:753
+msgid ""
+"Current time of day, with limited precision; see <xref linkend=\"functions-"
+"datetime-current\"/>"
+msgstr ""
+"Haure actuelle du jour avec une précision limitée&nbsp;; voir <xref "
+"linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:424
+msgid ""
+"<literal>current_time(2)</literal> <returnvalue>14:39:53.66-05</returnvalue>"
+msgstr ""
+"<literal>current_time(2)</literal> <returnvalue>14:39:53.66-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:432
+msgid "current_timestamp"
+msgstr "current_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:434
+msgid ""
+"<function>current_timestamp</function> <returnvalue>timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>current_timestamp</function> <returnvalue>timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:438 func/func-datetime.sgml:771
+#: func/func-datetime.sgml:922 func/func-datetime.sgml:1013
+msgid ""
+"Current date and time (start of current transaction); see <xref "
+"linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Date et heure actuelles (début de la transaction en cours)&nbsp;; voir <xref "
+"linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:442
+msgid ""
+"<literal>current_timestamp</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>current_timestamp</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:449
+msgid ""
+"<function>current_timestamp</function> ( <type>integer</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>current_timestamp</function> ( <type>integer</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:453 func/func-datetime.sgml:786
+msgid ""
+"Current date and time (start of current transaction), with limited precision;"
+" see <xref linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Date et heure actuelles (début de la transaction en cours) avec une précision"
+" limitée&nbsp;; voir <xref linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:457
+msgid ""
+"<literal>current_timestamp(0)</literal> <returnvalue>2019-12-23 "
+"14:39:53-05</returnvalue>"
+msgstr ""
+"<literal>current_timestamp(0)</literal> <returnvalue>2019-12-23 "
+"14:39:53-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:465
+msgid "date_add"
+msgstr "date_add"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:467
+msgid ""
+"<function>date_add</function> ( <type>timestamp with time zone</type>, "
+"<type>interval</type> <optional>, <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>date_add</function> ( <type>timestamp with time zone</type>, "
+"<type>interval</type> <optional>, <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:471
+msgid ""
+"Add an <type>interval</type> to a <type>timestamp with time zone</type>, "
+"computing times of day and daylight-savings adjustments according to the time"
+" zone named by the third argument, or the current <xref linkend=\"guc-"
+"timezone\"/> setting if that is omitted. The form with two arguments is "
+"equivalent to the <type>timestamp with time zone</type> <literal>+</literal> "
+"<type>interval</type> operator."
+msgstr ""
+"Ajoute un <type>interval</type> à un <type>timestamp with time zone</type>, "
+"en calculant l'heure du jour et avec ajustement pour les changements d'heure "
+"suivant le fuseau horaire nommé dans le troisième argument ou avec la "
+"configuration de <xref linkend=\"guc-timezone\"/> si cet argument est omis. "
+"La syntaxe avec deux arguments est équivalent à l'opérateur <type>timestamp "
+"with time zone</type> <literal>+</literal> <type>interval</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:479
+msgid ""
+"<literal>date_add('2021-10-31 00:00:00+02'::timestamptz, '1 day'::interval, "
+"'Europe/Warsaw')</literal> <returnvalue>2021-10-31 23:00:00+00</returnvalue>"
+msgstr ""
+"<literal>date_add('2021-10-31 00:00:00+02'::timestamptz, '1 day'::interval, "
+"'Europe/Warsaw')</literal> <returnvalue>2021-10-31 23:00:00+00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:486
+msgid ""
+"<function>date_bin</function> ( <type>interval</type>, "
+"<type>timestamp</type>, <type>timestamp</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>date_bin</function> ( <type>interval</type>, "
+"<type>timestamp</type>, <type>timestamp</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:490
+msgid ""
+"Bin input into specified interval aligned with specified origin; see <xref "
+"linkend=\"functions-datetime-bin\"/>"
+msgstr ""
+"Place une date dans l'intervalle spécifié, alignée avec une origine "
+"donnée&nbsp;; voir <xref linkend=\"functions-datetime-bin\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:493
+msgid ""
+"<literal>date_bin('15 minutes', timestamp '2001-02-16 20:38:40', timestamp "
+"'2001-02-16 20:05:00')</literal> <returnvalue>2001-02-16 "
+"20:35:00</returnvalue>"
+msgstr ""
+"<literal>date_bin('15 minutes', timestamp '2001-02-16 20:38:40', timestamp "
+"'2001-02-16 20:05:00')</literal> <returnvalue>2001-02-16 "
+"20:35:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:501 func/func-datetime.sgml:1161
+msgid "date_part"
+msgstr "date_part"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:503
+msgid ""
+"<function>date_part</function> ( <type>text</type>, <type>timestamp</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>date_part</function> ( <type>text</type>, <type>timestamp</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:507
+msgid ""
+"Get timestamp subfield (equivalent to <function>extract</function>); see "
+"<xref linkend=\"functions-datetime-extract\"/>"
+msgstr ""
+"Obtenir un champ du timestamp (équivalent à "
+"<function>extract</function>)&nbsp;; voir <xref linkend=\"functions-datetime-"
+"extract\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:511
+msgid ""
+"<literal>date_part('hour', timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>20</returnvalue>"
+msgstr ""
+"<literal>date_part('hour', timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>20</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:518
+msgid ""
+"<function>date_part</function> ( <type>text</type>, <type>interval</type> ) "
+"<returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>date_part</function> ( <type>text</type>, <type>interval</type> ) "
+"<returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:522
+msgid ""
+"Get interval subfield (equivalent to <function>extract</function>); see <xref"
+" linkend=\"functions-datetime-extract\"/>"
+msgstr ""
+"Obtenir un champ interval (équivalent à <function>extract</function>)&nbsp;; "
+"voir <xref linkend=\"functions-datetime-extract\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:526
+msgid ""
+"<literal>date_part('month', interval '2 years 3 months')</literal> "
+"<returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>date_part('month', interval '2 years 3 months')</literal> "
+"<returnvalue>3</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:534
+msgid "date_subtract"
+msgstr "date_subtract"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:536
+msgid ""
+"<function>date_subtract</function> ( <type>timestamp with time zone</type>, "
+"<type>interval</type> <optional>, <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>date_subtract</function> ( <type>timestamp with time zone</type>, "
+"<type>interval</type> <optional>, <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:540
+msgid ""
+"Subtract an <type>interval</type> from a <type>timestamp with time "
+"zone</type>, computing times of day and daylight-savings adjustments "
+"according to the time zone named by the third argument, or the current <xref "
+"linkend=\"guc-timezone\"/> setting if that is omitted. The form with two "
+"arguments is equivalent to the <type>timestamp with time zone</type> "
+"<literal>-</literal> <type>interval</type> operator."
+msgstr ""
+"Soustrait un <type>interval</type> à un <type>timestamp with time "
+"zone</type>, en calculant l'heure du jour et avec ajustement pour les "
+"changements d'heure suivant le fuseau horaire nommé dans le troisième "
+"argument ou avec la configuration de <xref linkend=\"guc-timezone\"/> si cet "
+"argument est omis. La syntaxe avec deux arguments est équivalent à "
+"l'opérateur <type>timestamp with time zone</type> <literal>+</literal> "
+"<type>interval</type>."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:548
+msgid ""
+"<literal>date_subtract('2021-11-01 00:00:00+01'::timestamptz, '1 "
+"day'::interval, 'Europe/Warsaw')</literal> <returnvalue>2021-10-30 "
+"22:00:00+00</returnvalue>"
+msgstr ""
+"<literal>date_subtract('2021-11-01 00:00:00+01'::timestamptz, '1 "
+"day'::interval, 'Europe/Warsaw')</literal> <returnvalue>2021-10-30 "
+"22:00:00+00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:556 func/func-datetime.sgml:1670
+msgid "date_trunc"
+msgstr "date_trunc"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:558
+msgid ""
+"<function>date_trunc</function> ( <type>text</type>, <type>timestamp</type> )"
+" <returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>date_trunc</function> ( <type>text</type>, <type>timestamp</type> )"
+" <returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:562 func/func-datetime.sgml:591
+msgid ""
+"Truncate to specified precision; see <xref linkend=\"functions-datetime-"
+"trunc\"/>"
+msgstr ""
+"Tronque à la précision spécifiée&nbsp;; voir <xref linkend=\"functions-"
+"datetime-trunc\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:565
+msgid ""
+"<literal>date_trunc('hour', timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>2001-02-16 20:00:00</returnvalue>"
+msgstr ""
+"<literal>date_trunc('hour', timestamp '2001-02-16 20:38:40')</literal> "
+"<returnvalue>2001-02-16 20:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:572
+msgid ""
+"<function>date_trunc</function> ( <type>text</type>, <type>timestamp with "
+"time zone</type>, <type>text</type> ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>date_trunc</function> ( <type>text</type>, <type>timestamp with "
+"time zone</type>, <type>text</type> ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:576
+msgid ""
+"Truncate to specified precision in the specified time zone; see <xref "
+"linkend=\"functions-datetime-trunc\"/>"
+msgstr ""
+"Tronque à une précision spécifiée dans le fuseau horaire indiqué&nbsp;; voir "
+"<xref linkend=\"functions-datetime-trunc\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:580
+msgid ""
+"<literal>date_trunc('day', timestamptz '2001-02-16 20:38:40+00', "
+"'Australia/Sydney')</literal> <returnvalue>2001-02-16 "
+"13:00:00+00</returnvalue>"
+msgstr ""
+"<literal>date_trunc('day', timestamptz '2001-02-16 20:38:40+00', "
+"'Australia/Sydney')</literal> <returnvalue>2001-02-16 "
+"13:00:00+00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:587
+msgid ""
+"<function>date_trunc</function> ( <type>text</type>, <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>date_trunc</function> ( <type>text</type>, <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:595
+msgid ""
+"<literal>date_trunc('hour', interval '2 days 3 hours 40 minutes')</literal> "
+"<returnvalue>2 days 03:00:00</returnvalue>"
+msgstr ""
+"<literal>date_trunc('hour', interval '2 days 3 hours 40 minutes')</literal> "
+"<returnvalue>2 days 03:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:603 func/func-datetime.sgml:1164
+msgid "extract"
+msgstr "extract"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:609
+msgid "Get timestamp subfield; see <xref linkend=\"functions-datetime-extract\"/>"
+msgstr ""
+"Obtenir un champ du timestamp&nbsp;; voir <xref linkend=\"functions-datetime-"
+"extract\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:623
+msgid "Get interval subfield; see <xref linkend=\"functions-datetime-extract\"/>"
+msgstr ""
+"Obtenir un champ interval&nbsp;; voir <xref linkend=\"functions-datetime-"
+"extract\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:634
+msgid "isfinite"
+msgstr "isfinite"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:636
+msgid ""
+"<function>isfinite</function> ( <type>date</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isfinite</function> ( <type>date</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:640
+msgid "Test for finite date (not +/-infinity)"
+msgstr "Test pour une date finie (différent de +/-infinity)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:643
+msgid ""
+"<literal>isfinite(date '2001-02-16')</literal> "
+"<returnvalue>true</returnvalue>"
+msgstr ""
+"<literal>isfinite(date '2001-02-16')</literal> "
+"<returnvalue>true</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:650
+msgid ""
+"<function>isfinite</function> ( <type>timestamp</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isfinite</function> ( <type>timestamp</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:654
+msgid "Test for finite timestamp (not +/-infinity)"
+msgstr "Test pour un timestamp fini (différent de +/-infinity)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:657
+msgid ""
+"<literal>isfinite(timestamp 'infinity')</literal> "
+"<returnvalue>false</returnvalue>"
+msgstr ""
+"<literal>isfinite(timestamp 'infinity')</literal> "
+"<returnvalue>false</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:664
+msgid ""
+"<function>isfinite</function> ( <type>interval</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isfinite</function> ( <type>interval</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:668
+msgid "Test for finite interval (not +/-infinity)"
+msgstr "Test pour un interval fini (pas +/-infinity)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:671
+msgid ""
+"<literal>isfinite(interval '4 hours')</literal> "
+"<returnvalue>true</returnvalue>"
+msgstr ""
+"<literal>isfinite(interval '4 hours')</literal> "
+"<returnvalue>true</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:679
+msgid "justify_days"
+msgstr "justify_days"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:681
+msgid ""
+"<function>justify_days</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>justify_days</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:685
+msgid "Adjust interval, converting 30-day time periods to months"
+msgstr "Ajuste un interval en convertissant les périodes de 30 jours en mois"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:688
+msgid ""
+"<literal>justify_days(interval '1 year 65 days')</literal> <returnvalue>1 "
+"year 2 mons 5 days</returnvalue>"
+msgstr ""
+"<literal>justify_days(interval '1 year 65 days')</literal> <returnvalue>1 "
+"year 2 mons 5 days</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:696
+msgid "justify_hours"
+msgstr "justify_hours"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:698
+msgid ""
+"<function>justify_hours</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>justify_hours</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:702
+msgid "Adjust interval, converting 24-hour time periods to days"
+msgstr "Ajuste un interval en convertissant les périodes de 24 heures en jour"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:705
+msgid ""
+"<literal>justify_hours(interval '50 hours 10 minutes')</literal> "
+"<returnvalue>2 days 02:10:00</returnvalue>"
+msgstr ""
+"<literal>justify_hours(interval '50 hours 10 minutes')</literal> "
+"<returnvalue>2 days 02:10:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:713
+msgid "justify_interval"
+msgstr "justify_interval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:715
+msgid ""
+"<function>justify_interval</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>justify_interval</function> ( <type>interval</type> ) "
+"<returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:719
+msgid ""
+"Adjust interval using <function>justify_days</function> and "
+"<function>justify_hours</function>, with additional sign adjustments"
+msgstr ""
+"Adjuste un interval en utilisant <function>justify_days</function> et "
+"<function>justify_hours</function>, avec des ajustements de signe "
+"supplémentaire"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:724
+msgid ""
+"<literal>justify_interval(interval '1 mon -1 hour')</literal> <returnvalue>29"
+" days 23:00:00</returnvalue>"
+msgstr ""
+"<literal>justify_interval(interval '1 mon -1 hour')</literal> <returnvalue>29"
+" days 23:00:00</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:732
+msgid "localtime"
+msgstr "localtime"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:734
+msgid "<function>localtime</function> <returnvalue>time</returnvalue>"
+msgstr "<function>localtime</function> <returnvalue>time</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:742
+msgid "<literal>localtime</literal> <returnvalue>14:39:53.662522</returnvalue>"
+msgstr ""
+"<literal>localtime</literal> <returnvalue>14:39:53.662522</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:749
+msgid ""
+"<function>localtime</function> ( <type>integer</type> ) "
+"<returnvalue>time</returnvalue>"
+msgstr ""
+"<function>localtime</function> ( <type>integer</type> ) "
+"<returnvalue>time</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:757
+msgid "<literal>localtime(0)</literal> <returnvalue>14:39:53</returnvalue>"
+msgstr "<literal>localtime(0)</literal> <returnvalue>14:39:53</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:765
+msgid "localtimestamp"
+msgstr "localtimestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:767
+msgid ""
+"<function>localtimestamp</function> <returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>localtimestamp</function> <returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:775
+msgid ""
+"<literal>localtimestamp</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522</returnvalue>"
+msgstr ""
+"<literal>localtimestamp</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:782
+msgid ""
+"<function>localtimestamp</function> ( <type>integer</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>localtimestamp</function> ( <type>integer</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:791
+msgid ""
+"<literal>localtimestamp(2)</literal> <returnvalue>2019-12-23 "
+"14:39:53.66</returnvalue>"
+msgstr ""
+"<literal>localtimestamp(2)</literal> <returnvalue>2019-12-23 "
+"14:39:53.66</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:799
+msgid "make_date"
+msgstr "make_date"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:801
+msgid ""
+"<function>make_date</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>day</parameter> <type>int</type> ) <returnvalue>date</returnvalue>"
+msgstr ""
+"<function>make_date</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>day</parameter> <type>int</type> ) <returnvalue>date</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:807
+msgid "Create date from year, month and day fields (negative years signify BC)"
+msgstr ""
+"Crée une date à partir des champs année, mois et jour (negative years signify"
+" BC)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:811
+msgid ""
+"<literal>make_date(2013, 7, 15)</literal> "
+"<returnvalue>2013-07-15</returnvalue>"
+msgstr ""
+"<literal>make_date(2013, 7, 15)</literal> "
+"<returnvalue>2013-07-15</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:818
+msgid "make_interval"
+msgstr "make_interval"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:820
+msgid ""
+"<function>make_interval</function> ( <optional> <parameter>years</parameter> "
+"<type>int</type> <optional>, <parameter>months</parameter> <type>int</type> "
+"<optional>, <parameter>weeks</parameter> <type>int</type> <optional>, "
+"<parameter>days</parameter> <type>int</type> <optional>, "
+"<parameter>hours</parameter> <type>int</type> <optional>, "
+"<parameter>mins</parameter> <type>int</type> <optional>, "
+"<parameter>secs</parameter> <type>double precision</type> "
+"</optional></optional></optional></optional></optional></optional></optional>"
+" ) <returnvalue>interval</returnvalue>"
+msgstr ""
+"<function>make_interval</function> ( <optional> <parameter>years</parameter> "
+"<type>int</type> <optional>, <parameter>months</parameter> <type>int</type> "
+"<optional>, <parameter>weeks</parameter> <type>int</type> <optional>, "
+"<parameter>days</parameter> <type>int</type> <optional>, "
+"<parameter>hours</parameter> <type>int</type> <optional>, "
+"<parameter>mins</parameter> <type>int</type> <optional>, "
+"<parameter>secs</parameter> <type>double precision</type> "
+"</optional></optional></optional></optional></optional></optional></optional>"
+" ) <returnvalue>interval</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:831
+msgid ""
+"Create interval from years, months, weeks, days, hours, minutes and seconds "
+"fields, each of which can default to zero"
+msgstr ""
+"Crée un interval à partir des champs année, mois, semaine, jour, heure, "
+"minute et seconde, chacun ayant zéro comme valeur par défaut"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:835
+msgid ""
+"<literal>make_interval(days =&gt; 10)</literal> <returnvalue>10 "
+"days</returnvalue>"
+msgstr ""
+"<literal>make_interval(days =&gt; 10)</literal> <returnvalue>10 "
+"days</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:843
+msgid "make_time"
+msgstr "make_time"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:845
+msgid ""
+"<function>make_time</function> ( <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> ) "
+"<returnvalue>time</returnvalue>"
+msgstr ""
+"<function>make_time</function> ( <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> ) "
+"<returnvalue>time</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:851
+msgid "Create time from hour, minute and seconds fields"
+msgstr "Crée une heure à partir des champs heure, minute et seconde"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:854
+msgid ""
+"<literal>make_time(8, 15, 23.5)</literal> "
+"<returnvalue>08:15:23.5</returnvalue>"
+msgstr ""
+"<literal>make_time(8, 15, 23.5)</literal> "
+"<returnvalue>08:15:23.5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:862
+msgid "make_timestamp"
+msgstr "make_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:864
+msgid ""
+"<function>make_timestamp</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>mday</parameter> <type>int</type>, <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+msgstr ""
+"<function>make_timestamp</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>day</parameter> <type>int</type>, <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> ) "
+"<returnvalue>timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:873
+msgid ""
+"Create timestamp from year, month, day, hour, minute and seconds fields "
+"(negative years signify BC)"
+msgstr ""
+"Crée un timestamp à partir des champs année, mois, jour, heure, minute et "
+"seconde (negative years signify BC)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:877
+msgid ""
+"<literal>make_timestamp(2013, 7, 15, 8, 15, 23.5)</literal> "
+"<returnvalue>2013-07-15 08:15:23.5</returnvalue>"
+msgstr ""
+"<literal>make_timestamp(2013, 7, 15, 8, 15, 23.5)</literal> "
+"<returnvalue>2013-07-15 08:15:23.5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:885
+msgid "make_timestamptz"
+msgstr "make_timestamptz"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:887
+msgid ""
+"<function>make_timestamptz</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>mday</parameter> <type>int</type>, <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> <optional>, "
+"<parameter>timezone</parameter> <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>make_timestamptz</function> ( <parameter>year</parameter> "
+"<type>int</type>, <parameter>month</parameter> <type>int</type>, "
+"<parameter>day</parameter> <type>int</type>, <parameter>hour</parameter> "
+"<type>int</type>, <parameter>min</parameter> <type>int</type>, "
+"<parameter>sec</parameter> <type>double precision</type> <optional>, "
+"<parameter>timezone</parameter> <type>text</type> </optional> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:897
+msgid ""
+"Create timestamp with time zone from year, month, day, hour, minute and "
+"seconds fields (negative years signify BC). If "
+"<parameter>timezone</parameter> is not specified, the current time zone is "
+"used; the examples assume the session time zone is "
+"<literal>Europe/London</literal>"
+msgstr ""
+"Crée un timestamp avec fuseau horaire à partir des champs année, mois, jour, "
+"heure, minute et seconde (negative years signify BC). Si "
+"<parameter>timezone</parameter> n'est pas spécifié, le fuseau horaire actuel "
+"est utilisé; les exemples supposent que le fuseau horaire de la session est "
+"<literal>Europe/London</literal>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:904
+msgid ""
+"<literal>make_timestamptz(2013, 7, 15, 8, 15, 23.5)</literal> "
+"<returnvalue>2013-07-15 08:15:23.5+01</returnvalue>"
+msgstr ""
+"<literal>make_timestamptz(2013, 7, 15, 8, 15, 23.5)</literal> "
+"<returnvalue>2013-07-15 08:15:23.5+01</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:908
+msgid ""
+"<literal>make_timestamptz(2013, 7, 15, 8, 15, 23.5, "
+"'America/New_York')</literal> <returnvalue>2013-07-15 "
+"13:15:23.5+01</returnvalue>"
+msgstr ""
+"<literal>make_timestamptz(2013, 7, 15, 8, 15, 23.5, "
+"'America/New_York')</literal> <returnvalue>2013-07-15 "
+"13:15:23.5+01</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:916
+msgid "now"
+msgstr "now"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:918
+msgid ""
+"<function>now</function> ( ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>now</function> ( ) <returnvalue>timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:926
+msgid ""
+"<literal>now()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>now()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:934
+msgid "random"
+msgstr "random"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:970
+msgid "statement_timestamp"
+msgstr "statement_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:972
+msgid ""
+"<function>statement_timestamp</function> ( ) <returnvalue>timestamp with time"
+" zone</returnvalue>"
+msgstr ""
+"<function>statement_timestamp</function> ( ) <returnvalue>timestamp with time"
+" zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:976
+msgid ""
+"Current date and time (start of current statement); see <xref "
+"linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Date et heure actuelles (début de la requête en cours)&nbsp;; voir <xref "
+"linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:980
+msgid ""
+"<literal>statement_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>statement_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:988
+msgid "timeofday"
+msgstr "timeofday"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:990
+msgid "<function>timeofday</function> ( ) <returnvalue>text</returnvalue>"
+msgstr "<function>timeofday</function> ( ) <returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:994
+msgid ""
+"Current date and time (like <function>clock_timestamp</function>, but as a "
+"<type>text</type> string); see <xref linkend=\"functions-datetime-current\"/>"
+msgstr ""
+"Date et heure actuelles (comme <function>clock_timestamp</function>, mais "
+"sous la forme d'une chaîne de type <type>text</type>)&nbsp;; voir <xref "
+"linkend=\"functions-datetime-current\"/>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:999
+msgid ""
+"<literal>timeofday()</literal> <returnvalue>Mon Dec 23 14:39:53.662522 2019 "
+"EST</returnvalue>"
+msgstr ""
+"<literal>timeofday()</literal> <returnvalue>Mon Dec 23 14:39:53.662522 2019 "
+"EST</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:1007
+msgid "transaction_timestamp"
+msgstr "transaction_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1009
+msgid ""
+"<function>transaction_timestamp</function> ( ) <returnvalue>timestamp with "
+"time zone</returnvalue>"
+msgstr ""
+"<function>transaction_timestamp</function> ( ) <returnvalue>timestamp with "
+"time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1017
+msgid ""
+"<literal>transaction_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+msgstr ""
+"<literal>transaction_timestamp()</literal> <returnvalue>2019-12-23 "
+"14:39:53.662522-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-datetime.sgml:1025
+msgid "to_timestamp"
+msgstr "to_timestamp"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1027
+msgid ""
+"<function>to_timestamp</function> ( <type>double precision</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>to_timestamp</function> ( <type>double precision</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1031
+msgid ""
+"Convert Unix epoch (seconds since 1970-01-01 00:00:00+00) to timestamp with "
+"time zone"
+msgstr ""
+"Convertit un epoch Unix (secondes depuis 1970-01-01 00:00:00+00) en timestamp"
+" avec fuseau horaire"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1035
+msgid ""
+"<literal>to_timestamp(1284352323)</literal> <returnvalue>2010-09-13 "
+"04:32:03+00</returnvalue>"
+msgstr ""
+"<literal>to_timestamp(1284352323)</literal> <returnvalue>2010-09-13 "
+"04:32:03+00</returnvalue>"
+
+#. sect1/para/indexterm/primary
+#: func/func-datetime.sgml:1045
+msgid "OVERLAPS"
+msgstr "OVERLAPS"
+
+#. sect1/para
+#: func/func-datetime.sgml:1047
+msgid ""
+"In addition to these functions, the SQL <literal>OVERLAPS</literal> operator "
+"is supported:"
+msgstr ""
+"En plus de ces fonctions, l'opérateur SQL <literal>OVERLAPS</literal> est "
+"géré&nbsp;:"
+
+#. sect1/para
+#: func/func-datetime.sgml:1053
+msgid ""
+"This expression yields true when two time periods (defined by their "
+"endpoints) overlap, false when they do not overlap. The endpoints can be "
+"specified as pairs of dates, times, or time stamps; or as a date, time, or "
+"time stamp followed by an interval. When a pair of values is provided, either"
+" the start or the end can be written first; <literal>OVERLAPS</literal> "
+"automatically takes the earlier value of the pair as the start. Each time "
+"period is considered to represent the half-open interval "
+"<replaceable>start</replaceable> <literal>&lt;=</literal> "
+"<replaceable>time</replaceable> <literal>&lt;</literal> "
+"<replaceable>end</replaceable>, unless <replaceable>start</replaceable> and "
+"<replaceable>end</replaceable> are equal in which case it represents that "
+"single time instant. This means for instance that two time periods with only "
+"an endpoint in common do not overlap."
+msgstr ""
+"Cette expression renvoie true quand deux périodes de temps (définies par leur"
+" point final) se chevauchent et false dans le cas contraire. Les points "
+"finaux peuvent être indiqués sous la forme d'une paires de dates, heures ou "
+"dates et heures, ou à une date, heure ou date et heure suivie par un "
+"intervalle. Quand une paire de valeurs est fournie, soit le début soit la fin"
+" peuvent être écrit en premier&nbsp;; <literal>OVERLAPS</literal> prend "
+"automatiquement la valeur la plus ancienne de la paire comme valeur de "
+"départ. Chaque période de temps est considérée comme représentant "
+"l'intervalle à moitié ouvert <replaceable>start</replaceable> "
+"<literal>&lt;=</literal> <replaceable>time</replaceable> "
+"<literal>&lt;</literal> <replaceable>end</replaceable>, sauf si "
+"<replaceable>start</replaceable> et <replaceable>end</replaceable> sont "
+"égaux, auquel cas elle représente uniquement cet instant. Ceci signifie que "
+"deux périodes de temps avec seulement le point final en commun ne se "
+"surchargent pas."
+
+#. sect1/para
+#: func/func-datetime.sgml:1083
+msgid ""
+"When adding an <type>interval</type> value to (or subtracting an "
+"<type>interval</type> value from) a <type>timestamp</type> or <type>timestamp"
+" with time zone</type> value, the months, days, and microseconds fields of "
+"the <type>interval</type> value are handled in turn. First, a nonzero months "
+"field advances or decrements the date of the timestamp by the indicated "
+"number of months, keeping the day of month the same unless it would be past "
+"the end of the new month, in which case the last day of that month is used. "
+"(For example, March 31 plus 1 month becomes April 30, but March 31 plus 2 "
+"months becomes May 31.) Then the days field advances or decrements the date "
+"of the timestamp by the indicated number of days. In both these steps the "
+"local time of day is kept the same. Finally, if there is a nonzero "
+"microseconds field, it is added or subtracted literally. When doing "
+"arithmetic on a <type>timestamp with time zone</type> value in a time zone "
+"that recognizes DST, this means that adding or subtracting (say) "
+"<literal>interval '1 day'</literal> does not necessarily have the same result"
+" as adding or subtracting <literal>interval '24 hours'</literal>. For "
+"example, with the session time zone set to <literal>America/Denver</literal>:"
+msgstr ""
+"Lors de l'ajout (ou de la soustraction) d'une valeur <type>interval</type> à "
+"une valeur <type>timestamp</type> ou <type>timestamp with time zone</type>, "
+"les champs mois, jour et microseconde de la valeur <type>interval</type> sont"
+" gérés chacun leur tour. Tout d'abord, un champ mois différent de zéro avance"
+" ou recule la date par le nombre indiqué de mois, conservant identique le "
+"jour du mois sauf s'il dépasse la fin du nouveau mois, auquel cas le dernier "
+"jour de ce mois est utilisé. (Par exemple, le 31 mars plus 1 mois devient le "
+"30 avril, mais le 31 mars plus deux mois devient le 31 mai.) Puis le champ "
+"jour avance ou recule du nombre de jours indiqués. Dans les deux cas, l'heure"
+" locale du jour reste la même. Enfin, si le champ microsecondes est différent"
+" de zéro, il est simplement ajouté ou soustrait. Lors d'un calcul sur une "
+"valeur <type>timestamp with time zone</type> dans un fuseau horaire "
+"comportant des changements d'heure, cela signifie qu'ajouter ou supprimer, "
+"par exemple, <literal>interval '1 day'</literal> ne donnera pas forcément le "
+"même résultat qu'ajouter ou supprimer <literal>interval '24 hours'</literal>."
+" Par exemple, avec le fuseau horaire <literal>America/Denver</literal>&nbsp;:"
+
+#. sect1/para
+#: func/func-datetime.sgml:1109
+msgid ""
+"This happens because an hour was skipped due to a change in daylight saving "
+"time at <literal>2005-04-03 02:00:00</literal> in time zone "
+"<literal>America/Denver</literal>."
+msgstr ""
+"Ceci survient parce qu'une heure a été ignorée à cause d'un changement "
+"d'heure à <literal>2005-04-03 02:00:00</literal> pour le fuseau horaire "
+"<literal>America/Denver</literal>."
+
+#. sect1/para
+#: func/func-datetime.sgml:1115
+msgid ""
+"Note there can be ambiguity in the <literal>months</literal> field returned "
+"by <function>age</function> because different months have different numbers "
+"of days. <productname>PostgreSQL</productname>'s approach uses the month from"
+" the earlier of the two dates when calculating partial months. For example, "
+"<literal>age('2004-06-01', '2004-04-30')</literal> uses April to yield "
+"<literal>1 mon 1 day</literal>, while using May would yield <literal>1 mon 2 "
+"days</literal> because May has 31 days, while April has only 30."
+msgstr ""
+"Notez qu'il peut avoir une ambiguïté dans le champ <literal>months</literal> "
+"renvoyé par la fonction <function>age</function> parce que des mois "
+"différents ont des numéros de jour différents. L'approche de "
+"<productname>PostgreSQL</productname> utilise le mois de la date la plus "
+"ancienne lors du calcul de mois partiels. Par exemple, "
+"<literal>age('2004-06-01', '2004-04-30')</literal> utilise avril pour "
+"renvoyer <literal>1 mon 1 day</literal>, alors que mai renverrait <literal>1 "
+"mon 2 days</literal> parce que mai a 31 jours alors qu'avril n'en a que 30."
+
+#. sect1/para
+#: func/func-datetime.sgml:1125
+msgid ""
+"Subtraction of dates and timestamps can also be complex. One conceptually "
+"simple way to perform subtraction is to convert each value to a number of "
+"seconds using <literal>EXTRACT(EPOCH FROM ...)</literal>, then subtract the "
+"results; this produces the number of <emphasis>seconds</emphasis> between the"
+" two values. This will adjust for the number of days in each month, timezone "
+"changes, and daylight saving time adjustments. Subtraction of date or "
+"timestamp values with the <quote><literal>-</literal></quote> operator "
+"returns the number of days (24-hours) and hours/minutes/seconds between the "
+"values, making the same adjustments. The <function>age</function> function "
+"returns years, months, days, and hours/minutes/seconds, performing field-by-"
+"field subtraction and then adjusting for negative field values. The following"
+" queries illustrate the differences in these approaches. The sample results "
+"were produced with <literal>timezone = 'US/Eastern'</literal>; there is a "
+"daylight saving time change between the two dates used:"
+msgstr ""
+"La soustraction de dates et de timestamps peut aussi être complexe. Une façon"
+" simple conceptuellement de réaliser une soustraction est de convertir chaque"
+" valeur en un nombre de secondes en utilisant <literal>EXTRACT(EPOCH FROM "
+"...)</literal>, puis de soustraire les résultats&nbsp;; ceci donne un nombre "
+"de <emphasis>secondes</emphasis> entre les deux valeurs. Ceci provoquera un "
+"ajustement suivant le nombre de jours pour chaque mois, les changements de "
+"fuseaux horaires et les ajustements pour les changements d'heure. La "
+"soustraction de valeurs date ou timestamp avec l'opérateur "
+"<quote><literal>-</literal></quote> renvoie le nombre de jours (24 heures) et"
+" les heures/minutes/secondes entre les valeurs, en faisant les mêmes "
+"ajustements. La fonction <function>age</function> renvoie les années, mois, "
+"jours et heures/minutes/secondes, soustrayant champ par champ, puis ajustant "
+"les valeurs négatives. Les requêtes suivantes illustrent les différences dans"
+" ces approches. Les résultats correspondent au fuseau horaire "
+"<literal>timezone = 'US/Eastern'</literal>&nbsp;; il y a un changement "
+"d'heure entre les deux dates utilisées&nbsp;:"
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:1158
+msgid "<function>EXTRACT</function>, <function>date_part</function>"
+msgstr "<function>EXTRACT</function>, <function>date_part</function>"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1188
+msgid "The following are valid field names:"
+msgstr ""
+"La fonction <function>extract</function> récupère les champs tels que l'année"
+" ou l'heure de valeurs date/heure. <replaceable>source</replaceable> doit "
+"être l'expression d'une valeur de type <type>timestamp</type>, "
+"<type>date</type>, <type>time</type> ou <type>interval</type>. (Les données "
+"de type <type>timestamp</type> ou <type>time</type> peuvent être avec ou sans"
+" fuseau horaire.) <replaceable>field</replaceable> est un identifiant ou une "
+"chaîne qui sélectionne le champ à extraire à partir de la valeur source. Les "
+"champs ne sont pas tous valides pour chaque type de donnée en entrée&nbsp;; "
+"par exemple, les champs plus petit qu'un jour ne peuvent pas être extraits à "
+"partir d'une donnée de type <type>date</type>, alors que les champs d'un jour"
+" ou plus ne peuvent pas être extraits d'un type <type>time</type>. La "
+"fonction <function>extract</function> renvoie des valeurs de type "
+"<type>numeric</type>. Voici les noms de champ valides&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1193 func/func-datetime.sgml:1710
+msgid "<literal>century</literal>"
+msgstr "<literal>century</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1196
+msgid ""
+"The century; for <type>interval</type> values, the year field divided by 100"
+msgstr ""
+"Le siècle&nbsp;; pour les valeurs de type <type>interval</type>, le champ "
+"year divisé par 100"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1216 func/func-datetime.sgml:1704
+msgid "<literal>day</literal>"
+msgstr "<literal>day</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1219
+msgid ""
+"The day of the month (1&ndash;31); for <type>interval</type> values, the "
+"number of days"
+msgstr ""
+"Le jour du mois (1&ndash;31)&nbsp;; pour les valeurs <type>interval</type>, "
+"le nombre de jours"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1234 func/func-datetime.sgml:1709
+msgid "<literal>decade</literal>"
+msgstr "<literal>decade</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1237
+msgid "The year field divided by 10"
+msgstr "Le champ année divisé par 10"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1248
+msgid "<literal>dow</literal>"
+msgstr "<literal>dow</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1251
+msgid ""
+"The day of the week as Sunday (<literal>0</literal>) to Saturday "
+"(<literal>6</literal>)"
+msgstr ""
+"Le jour de la semaine du dimanche (<literal>0</literal>) au samedi "
+"(<literal>6</literal>)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1260
+msgid ""
+"Note that <function>extract</function>'s day of the week numbering differs "
+"from that of the <function>to_char(..., 'D')</function> function."
+msgstr ""
+"Notez que la numérotation du jour de la semaine d'après "
+"<function>extract</function> diffère de celle de la fonction "
+"<function>to_char(..., 'D')</function>."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1269
+msgid "<literal>doy</literal>"
+msgstr "<literal>doy</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1272
+msgid "The day of the year (1&ndash;365/366)"
+msgstr "Le jour de l'année (1&ndash;365/366)"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1283
+msgid "<literal>epoch</literal>"
+msgstr "<literal>epoch</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1286
+msgid ""
+"For <type>timestamp with time zone</type> values, the number of seconds since"
+" 1970-01-01 00:00:00 UTC (negative for timestamps before that); for "
+"<type>date</type> and <type>timestamp</type> values, the nominal number of "
+"seconds since 1970-01-01 00:00:00, without regard to timezone or daylight-"
+"savings rules; for <type>interval</type> values, the total number of seconds "
+"in the interval"
+msgstr ""
+"Pour les valeurs de type <type>timestamp with time zone</type>, le nombre de "
+"secondes depuis le 1er janvier 1970 à minuit UTC. Ce nombre est négatif pour "
+"les timestamps avant cette valeur. Pour les valeurs de type <type>date</type>"
+" et <type>timestamp</type>, le nombre de secondes depuis le 1er janvier 1970 "
+"à minuit, heure locale, sans regard au fuseau horaire ou aux règles de "
+"changement d'heure. Pour les valeurs de type <type>interval</type>, le nombre"
+" total de secondes dans l'intervalle"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1306
+msgid ""
+"You can convert an epoch value back to a <type>timestamp with time "
+"zone</type> with <function>to_timestamp</function>:"
+msgstr ""
+"Vous pouvez convertir une valeur epoch en une valeur de type <type>timestamp "
+"with time zone</type> avec la fonction "
+"<function>to_timestamp</function>&nbsp;:"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1315
+msgid ""
+"Beware that applying <function>to_timestamp</function> to an epoch extracted "
+"from a <type>date</type> or <type>timestamp</type> value could produce a "
+"misleading result: the result will effectively assume that the original value"
+" had been given in UTC, which might not be the case."
+msgstr ""
+"Attention que l'application de <function>to_timestamp</function> à un epoch "
+"extrait d'une valeur <type>date</type> ou <type>timestamp</type> pourrait "
+"produire un résultat trompeur&nbsp;: le résultat supposera en fait que la "
+"valeur originale a été donnée en UTC, ce qui pourrait ne pas être le cas."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1325 func/func-datetime.sgml:1703
+msgid "<literal>hour</literal>"
+msgstr "<literal>hour</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1328
+msgid "The hour field (0&ndash;23 in timestamps, unrestricted in intervals)"
+msgstr ""
+"Le champ heure (0&ndash;23 pour les données de type <type>timestamp</type>, "
+"sans contrainte pour les intervals)"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1340
+msgid "<literal>isodow</literal>"
+msgstr "<literal>isodow</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1343
+msgid ""
+"The day of the week as Monday (<literal>1</literal>) to Sunday "
+"(<literal>7</literal>)"
+msgstr ""
+"Le jour de la semaine du lundi (<literal>1</literal>) au dimanche "
+"(<literal>7</literal>)"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1352
+msgid ""
+"This is identical to <literal>dow</literal> except for Sunday. This matches "
+"the <acronym>ISO</acronym> 8601 day of the week numbering."
+msgstr ""
+"Ceci est identique à <literal>dow</literal> sauf pour les dimanches. Ceci "
+"correspond à la numérotation du jour de la semaine d'après "
+"<acronym>ISO</acronym> 8601."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1360
+msgid "<literal>isoyear</literal>"
+msgstr "<literal>isoyear</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1363
+msgid ""
+"The <acronym>ISO</acronym> 8601 week-numbering year that the date falls in"
+msgstr ""
+"L'année suivant la numérotation semaine <acronym>ISO</acronym> 8601 dans "
+"laquelle la date tombe"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1375
+msgid ""
+"Each <acronym>ISO</acronym> 8601 week-numbering year begins with the Monday "
+"of the week containing the 4th of January, so in early January or late "
+"December the <acronym>ISO</acronym> year may be different from the Gregorian "
+"year. See the <literal>week</literal> field for more information."
+msgstr ""
+"Chaque année suivant la numérotation semaine <acronym>ISO</acronym> 8601 "
+"commence le lundi de la semaine contenant le 4 janvier, donc un janvier "
+"débutant tôt ou un décembre finissant tard pourrait faire que l'année "
+"<acronym>ISO</acronym> soit différente de l'année grégorienne. Voir le champ "
+"<literal>week</literal> pour plus d'informations."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1385
+msgid "<literal>julian</literal>"
+msgstr "<literal>julian</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1388
+msgid ""
+"The <firstterm>Julian Date</firstterm> corresponding to the date or "
+"timestamp. Timestamps that are not local midnight result in a fractional "
+"value. See <xref linkend=\"datetime-julian-dates\"/> for more information."
+msgstr ""
+"La <firstterm>Date Julien</firstterm> correspondant à la date ou à "
+"l'horodatage. Les horodatages qui ne sont pas à minuit heure locale résultent"
+" en une valeur fractionnelle. Voir <xref linkend=\"datetime-julian-dates\"/> "
+"pour plus d'informations."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1404 func/func-datetime.sgml:1699
+msgid "<literal>microseconds</literal>"
+msgstr "<literal>microseconds</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1407
+msgid ""
+"The seconds field, including fractional parts, multiplied by 1 000 000; note "
+"that this includes full seconds"
+msgstr ""
+"Le champ des secondes, incluant la partie fractionnelle, multiplié par 1 000 "
+"000&nbsp;; notez que ceci inclut des secondes complètes"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1419 func/func-datetime.sgml:1711
+msgid "<literal>millennium</literal>"
+msgstr "<literal>millennium</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1422
+msgid ""
+"The millennium; for <type>interval</type> values, the year field divided by "
+"1000"
+msgstr ""
+"Le millénaire&nbsp;; pour les valeurs de type <type>interval</type>, le champ"
+" year divisé par 1000"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1434
+msgid ""
+"Years in the 1900s are in the second millennium. The third millennium started"
+" January 1, 2001."
+msgstr ""
+"Les années 1900 sont dans le deuxième millénaire. Le troisième millénaire "
+"commence le 1er janvier 2001."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1441 func/func-datetime.sgml:1700
+msgid "<literal>milliseconds</literal>"
+msgstr "<literal>milliseconds</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1444
+msgid ""
+"The seconds field, including fractional parts, multiplied by 1000. Note that "
+"this includes full seconds."
+msgstr ""
+"Le champ des secondes, incluant la partie fractionnelle, multipliée par 1000."
+" Notez que ceci inclut des secondes complètes."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1456 func/func-datetime.sgml:1702
+msgid "<literal>minute</literal>"
+msgstr "<literal>minute</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1459
+msgid "The minutes field (0&ndash;59)"
+msgstr "Le champ des minutes (0&ndash;59)"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1470 func/func-datetime.sgml:1706
+msgid "<literal>month</literal>"
+msgstr "<literal>month</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1473
+msgid ""
+"The number of the month within the year (1&ndash;12); for "
+"<type>interval</type> values, the number of months modulo 12 (0&ndash;11)"
+msgstr ""
+"Le numéro du mois dans l'année (1&ndash;12)&nbsp;; pour les valeurs "
+"<type>interval</type>, le numéro du mois, modulo 12 (0&ndash;11)"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1490 func/func-datetime.sgml:1707
+msgid "<literal>quarter</literal>"
+msgstr "<literal>quarter</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1493
+msgid ""
+"The quarter of the year (1&ndash;4) that the date is in; for "
+"<type>interval</type> values, the month field divided by 3 plus 1"
+msgstr ""
+"Le trimestre de l'année (1&ndash;4) dans laquelle la date se trouve&nbsp;; "
+"pour les valeurs <type>interval</type>, le champ mois est divisé par 3 plus 1"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1508 func/func-datetime.sgml:1701
+msgid "<literal>second</literal>"
+msgstr "<literal>second</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1511
+msgid "The seconds field, including any fractional seconds"
+msgstr "Le champs secondes, incluant toutes secondes fractionnelles"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1523
+msgid "<literal>timezone</literal>"
+msgstr "<literal>timezone</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1526
+msgid ""
+"The time zone offset from UTC, measured in seconds. Positive values "
+"correspond to time zones east of UTC, negative values to zones west of UTC. "
+"(Technically, <productname>PostgreSQL</productname> does not use UTC because "
+"leap seconds are not handled.)"
+msgstr ""
+"Le décalage du fuseau horaire, à partir d'UTC, mesuré en secondes. Les "
+"valeurs positives correspondent aux fuseaux horaires à l'est d'UTC, les "
+"valeurs négatives aux zones à l'ouest d'UTC. (Techniquement, "
+"<productname>PostgreSQL</productname> n'utilise pas UTC parce que les "
+"secondes perdues ne sont pas gérées.)"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1536
+msgid "<literal>timezone_hour</literal>"
+msgstr "<literal>timezone_hour</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1539
+msgid "The hour component of the time zone offset"
+msgstr "Le composant heure du décalage du fuseau horaire"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1545
+msgid "<literal>timezone_minute</literal>"
+msgstr "<literal>timezone_minute</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1548
+msgid "The minute component of the time zone offset"
+msgstr "Le composant minute du décalage du fuseau horaire"
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1554 func/func-datetime.sgml:1705
+msgid "<literal>week</literal>"
+msgstr "<literal>week</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1557
+msgid ""
+"The number of the <acronym>ISO</acronym> 8601 week-numbering week of the "
+"year. By definition, ISO weeks start on Mondays and the first week of a year "
+"contains January 4 of that year. In other words, the first Thursday of a year"
+" is in week 1 of that year."
+msgstr ""
+"Le numéro de la semaine de cette année d'après la numérotation de semaine de "
+"l'<acronym>ISO</acronym> 8601. Par définition, les semaines ISO commencent "
+"les lundis et la première semaine de l'année contient le 4 janvier de "
+"l'année. Autrement dit, le premier jeudi d'une année est dans la semaine 1 de"
+" cette année."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1563
+msgid ""
+"In the ISO week-numbering system, it is possible for early-January dates to "
+"be part of the 52nd or 53rd week of the previous year, and for late-December "
+"dates to be part of the first week of the next year. For example, "
+"<literal>2005-01-01</literal> is part of the 53rd week of year 2004, and "
+"<literal>2006-01-01</literal> is part of the 52nd week of year 2005, while "
+"<literal>2012-12-31</literal> is part of the first week of 2013. It's "
+"recommended to use the <literal>isoyear</literal> field together with "
+"<literal>week</literal> to get consistent results."
+msgstr ""
+"Dans le système ISO de numérotation des semaines, il est possible que les "
+"dates de début janvier soient dans la semaine 52 ou 53 de l'année précédente,"
+" et pour les dates de fin décembre de faire partie de la première semaine de "
+"l'année suivante. Par exemple, le 1er janvier 2005 fait partie de la semaine "
+"53 de l'année 2004, et le 1er janvier 2006 fait partie de la semaine 52 de "
+"l'année 2005, alors que le 31 décembre 2012 fait partie de la première "
+"semaine de 2013. Il est recommandé d'utiliser le champ "
+"<literal>isoyear</literal> avec <literal>week</literal> pour obtenir des "
+"résultats cohérents."
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1574
+msgid ""
+"For <type>interval</type> values, the week field is simply the number of "
+"integral days divided by 7."
+msgstr ""
+"Pour les valeurs <type>interval</type>, le champ week est le nombre de jours "
+"intégral divisé par 7."
+
+#. sect1/sect2/para/variablelist/varlistentry/term
+#: func/func-datetime.sgml:1588 func/func-datetime.sgml:1708
+msgid "<literal>year</literal>"
+msgstr "<literal>year</literal>"
+
+#. sect1/sect2/para/variablelist/varlistentry/listitem/para
+#: func/func-datetime.sgml:1591
+msgid ""
+"The year field. Keep in mind there is no <literal>0 AD</literal>, so "
+"subtracting <literal>BC</literal> years from <literal>AD</literal> years "
+"should be done with care."
+msgstr ""
+"Le champ année. Gardez en tête qu'il n'existe pas d'année <literal>0 "
+"AD</literal>, donc soustraire <literal>BC</literal> années de "
+"<literal>AD</literal> années doit se faire avec prudence."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1606
+msgid ""
+"When processing an <type>interval</type> value, the "
+"<function>extract</function> function produces field values that match the "
+"interpretation used by the interval output function. This can produce "
+"surprising results if one starts with a non-normalized interval "
+"representation, for example:"
+msgstr ""
+"Lors du traitement d'une valeur <type>interval</type>, la fonction "
+"<function>extract</function> produit des valeurs de champ qui correspondent à"
+" l'interprétation utilisée par la fonction interval en sortie. Ceci peut "
+"produire des résultats surprenants si l'une commence avec une représentation "
+"d'interval non normalisé. Par exemple&nbsp;:"
+
+#. sect1/sect2/note/para
+#: func/func-datetime.sgml:1621
+msgid ""
+"When the input value is +/-Infinity, <function>extract</function> returns "
+"+/-Infinity for monotonically-increasing fields (<literal>epoch</literal>, "
+"<literal>julian</literal>, <literal>year</literal>, "
+"<literal>isoyear</literal>, <literal>decade</literal>, "
+"<literal>century</literal>, and <literal>millennium</literal> for "
+"<type>timestamp</type> inputs; <literal>epoch</literal>, "
+"<literal>hour</literal>, <literal>day</literal>, <literal>year</literal>, "
+"<literal>decade</literal>, <literal>century</literal>, and "
+"<literal>millennium</literal> for <type>interval</type> inputs). For other "
+"fields, NULL is returned. <productname>PostgreSQL</productname> versions "
+"before 9.6 returned zero for all cases of infinite input."
+msgstr ""
+"Quand la valeur en entrée est +/-Infinity, <function>extract</function> "
+"renvoie +/-Infinity pour les champs à augmentation monotonique "
+"(<literal>epoch</literal>, <literal>julian</literal>, "
+"<literal>year</literal>, <literal>isoyear</literal>, "
+"<literal>decade</literal>, <literal>century</literal> et "
+"<literal>millennium</literal> pour les entrées <type>timestamp</type>&nbsp;; "
+"<literal>epoch</literal>, <literal>hour</literal>, <literal>day</literal>, "
+"<literal>year</literal>, <literal>decade</literal>, "
+"<literal>century</literal> et <literal>millennium</literal> pour les entrées "
+"<type>interval</type>). Pour les autres champs, NULL est renvoyé. Les "
+"versions de <productname>PostgreSQL</productname> avant la 9.6 renvoyaient "
+"zéro pour tous les cas si l'entrée est infinie."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1635
+msgid ""
+"The <function>extract</function> function is primarily intended for "
+"computational processing. For formatting date/time values for display, see "
+"<xref linkend=\"functions-formatting\"/>."
+msgstr ""
+"La fonction <function>extract</function> a principalement pour intérêt un "
+"traitement calculé. Pour le formatage de valeurs date/heure en vue d'un "
+"affichage, voir <xref linkend=\"functions-formatting\"/>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1641
+msgid ""
+"The <function>date_part</function> function is modeled on the traditional "
+"<productname>Ingres</productname> equivalent to the "
+"<acronym>SQL</acronym>-standard function <function>extract</function>:"
+msgstr ""
+"La fonction <function>date_part</function> est modelée sur l'équivalent "
+"traditionnel d'<productname>Ingres</productname> pour la fonction "
+"<function>extract</function> du standard <acronym>SQL</acronym>&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1647
+msgid ""
+"Note that here the <replaceable>field</replaceable> parameter needs to be a "
+"string value, not a name. The valid field names for "
+"<function>date_part</function> are the same as for "
+"<function>extract</function>. For historical reasons, the "
+"<function>date_part</function> function returns values of type <type>double "
+"precision</type>. This can result in a loss of precision in certain uses. "
+"Using <function>extract</function> is recommended instead."
+msgstr ""
+"Notez qu'ici le paramètre <replaceable>field</replaceable> doit être une "
+"chaîne, et non pas un nom. Les noms de champs valides pour "
+"<function>date_part</function> sont les mêmes que pour "
+"<function>extract</function>. Pour des raisons historiques, la fonction "
+"<function>date_part</function> retourne des valeurs de type <type>double "
+"precision</type>. Cela peut entraîner une perte de précision dans certains "
+"cas. Il est recommandé d'utiliser <function>extract</function> à la place."
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:1667
+msgid "<function>date_trunc</function>"
+msgstr "<function>date_trunc</function>"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1674
+msgid ""
+"The function <function>date_trunc</function> is conceptually similar to the "
+"<function>trunc</function> function for numbers."
+msgstr ""
+"La fonction <function>date_trunc</function> est conceptuellement similaire à "
+"la fonction <function>trunc</function> pour les nombres."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1682
+msgid ""
+"<replaceable>source</replaceable> is a value expression of type "
+"<type>timestamp</type>, <type>timestamp with time zone</type>, or "
+"<type>interval</type>. (Values of type <type>date</type> and "
+"<type>time</type> are cast automatically to <type>timestamp</type> or "
+"<type>interval</type>, respectively.) <replaceable>field</replaceable> "
+"selects to which precision to truncate the input value. The return value is "
+"likewise of type <type>timestamp</type>, <type>timestamp with time "
+"zone</type>, or <type>interval</type>, and it has all fields that are less "
+"significant than the selected one set to zero (or one, for day and month)."
+msgstr ""
+"<replaceable>source</replaceable> est une expression de valeur de type "
+"<type>timestamp</type>, <type>timestamp with time zone</type> ou "
+"<type>interval</type>. (Les valeurs de type <type>date</type> et "
+"<type>time</type> sont converties automatiquement, et respectivement, en "
+"<type>timestamp</type> ou <type>interval</type>) "
+"<replaceable>field</replaceable> sélectionne la précision pour le troncage de"
+" la valeur en entrée. La valeur de retour est de type <type>timestamp</type>,"
+" <type>timestamp with time zone</type> ou <type>interval</type>, et elle "
+"contient tous les champs qui sont moins significatifs que le champ "
+"sélectionné, qui est initialisé à zéro (ou un pour le jour et le mois)."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1697
+msgid "Valid values for <replaceable>field</replaceable> are:"
+msgstr "Les valeurs valides pour <replaceable>field</replaceable> sont&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1716
+msgid ""
+"When the input value is of type <type>timestamp with time zone</type>, the "
+"truncation is performed with respect to a particular time zone; for example, "
+"truncation to <literal>day</literal> produces a value that is midnight in "
+"that zone. By default, truncation is done with respect to the current <xref "
+"linkend=\"guc-timezone\"/> setting, but the optional "
+"<replaceable>time_zone</replaceable> argument can be provided to specify a "
+"different time zone. The time zone name can be specified in any of the ways "
+"described in <xref linkend=\"datatype-timezones\"/>."
+msgstr ""
+"Quand la valeur en entrée est de type <type>timestamp with time zone</type>, "
+"la troncature est réalisée en respectant un fuseau horaire particulier&nbsp;;"
+" par exemple, la troncature à <literal>day</literal> crée une valeur à minuit"
+" de ce fuseau. Par défaut, une troncature se fait en respectant le paramètre "
+"<xref linkend=\"guc-timezone\"/> mais l'argument optionnel "
+"<replaceable>time_zone</replaceable> peut être fourni pour indiquer un fuseau"
+" horaire différent. Le nom du fuseau horaire peut être indiqué parmi toutes "
+"les façons décrites dans <xref linkend=\"datatype-timezones\"/>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1727
+msgid ""
+"A time zone cannot be specified when processing <type>timestamp without time "
+"zone</type> or <type>interval</type> inputs. These are always taken at face "
+"value."
+msgstr ""
+"Un fuseau horaire ne peut pas être indiqué lors du traitement de données "
+"<type>timestamp without time zone</type> ou <type>interval</type>. Ce sont "
+"toujours des valeurs prises directement, sans interprétation."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1733
+msgid ""
+"Examples (assuming the local time zone is "
+"<literal>America/New_York</literal>):"
+msgstr ""
+"Exemples (en supposant que le fuseau horaire local est "
+"<literal>America/New_York</literal>)&nbsp;:"
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:1750
+msgid "<function>date_bin</function>"
+msgstr "<function>date_bin</function>"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:1753
+msgid "date_bin"
+msgstr "date_bin"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1757
+msgid ""
+"The function <function>date_bin</function> <quote>bins</quote> the input "
+"timestamp into the specified interval (the <firstterm>stride</firstterm>) "
+"aligned with a specified origin."
+msgstr ""
+"La fonction <function>date_bin</function> place l'instant en entrée au sein "
+"de l'intervalle spécifié (le <firstterm>pas</firstterm>), aligné avec une "
+"origine donnée."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1766
+msgid ""
+"<replaceable>source</replaceable> is a value expression of type "
+"<type>timestamp</type> or <type>timestamp with time zone</type>. (Values of "
+"type <type>date</type> are cast automatically to <type>timestamp</type>.) "
+"<replaceable>stride</replaceable> is a value expression of type "
+"<type>interval</type>. The return value is likewise of type "
+"<type>timestamp</type> or <type>timestamp with time zone</type>, and it marks"
+" the beginning of the bin into which the <replaceable>source</replaceable> is"
+" placed."
+msgstr ""
+"<replaceable>source</replaceable> est une expression de type "
+"<type>timestamp</type> ou <type>timestamp with time zone</type>. (Les valeurs"
+" de type <type>date</type> sont automatiquement converties en "
+"<type>timestamp</type>.) <replaceable>pas</replaceable> est une expression de"
+" type <type>interval</type>. La valeur retournée est aussi de type "
+"<type>timestamp</type> ou <type>timestamp with time zone</type>, et marque le"
+" début de l'intervalle dans lequel <replaceable>source</replaceable> est "
+"placée."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1777
+msgid "Examples:"
+msgstr "Exemples&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1787
+msgid ""
+"In the case of full units (1 minute, 1 hour, etc.), it gives the same result "
+"as the analogous <function>date_trunc</function> call, but the difference is "
+"that <function>date_bin</function> can truncate to an arbitrary interval."
+msgstr ""
+"Dans le cas d'unités rondes (1 minute, 1 heure, etc.), la fonction retourne "
+"le même résultat que l'analogue <function>date_trunc</function>, la "
+"différence étant que <function>date_bin</function> est capable de tronquer "
+"selon un intervalle arbitraire."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1793
+msgid ""
+"The <parameter>stride</parameter> interval must be greater than zero and "
+"cannot contain units of month or larger."
+msgstr ""
+"L'intervalle <parameter>pas</parameter> doit être plus grand que zéro et ne "
+"peut contenir ni des mois, ni des unités plus grandes."
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:1799
+msgid "<literal>AT TIME ZONE</literal> and <literal>AT LOCAL</literal>"
+msgstr "<literal>AT TIME ZONE</literal> et <literal>AT LOCAL</literal>"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:1802
+msgid "time zone"
+msgstr "fuseau horaire"
+
+#. sect1/sect2/indexterm/secondary
+#: func/func-datetime.sgml:1803
+msgid "conversion"
+msgstr "conversion"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:1807
+msgid "AT TIME ZONE"
+msgstr "AT TIME ZONE"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:1811
+msgid "AT LOCAL"
+msgstr "AT LOCAL"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1815
+msgid ""
+"The <literal>AT TIME ZONE</literal> operator converts time stamp "
+"<emphasis>without</emphasis> time zone to/from time stamp "
+"<emphasis>with</emphasis> time zone, and <type>time with time zone</type> "
+"values to different time zones. <xref linkend=\"functions-datetime-"
+"zoneconvert-table\"/> shows its variants."
+msgstr ""
+"L'opérateur <literal>AT TIME ZONE</literal> convertit l'horodatage "
+"<emphasis>sans</emphasis> sans fuseau horaire en horodatage "
+"<emphasis>avec</emphasis> fuseau horaire, et des valeurs <type>time with time"
+" zone</type> dans différents fuseaux horaires. <xref linkend=\"functions-"
+"datetime-zoneconvert-table\"/> montre les variantes."
+
+#. sect1/sect2/table/title
+#: func/func-datetime.sgml:1824
+msgid ""
+"<literal>AT TIME ZONE</literal> and <literal>AT LOCAL</literal> Variants"
+msgstr ""
+"Variantes <literal>AT TIME ZONE</literal> et <literal>AT LOCAL</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1843
+msgid ""
+"<type>timestamp without time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<type>timestamp without time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1847
+msgid ""
+"Converts given time stamp <emphasis>without</emphasis> time zone to time "
+"stamp <emphasis>with</emphasis> time zone, assuming the given value is in the"
+" named time zone."
+msgstr ""
+"Convertit l'horodatage donné <emphasis>sans</emphasis> fuseau horaire en "
+"horodatage <emphasis>avec</emphasis> fuseau horaire en supposant que la "
+"valeur indiquée est dans le fuseau horaire nommé."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1859
+msgid ""
+"<type>timestamp without time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<type>timestamp without time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1863
+msgid ""
+"Converts given time stamp <emphasis>without</emphasis> time zone to time "
+"stamp <emphasis>with</emphasis> the session's <varname>TimeZone</varname> "
+"value as time zone."
+msgstr ""
+"Convertit l'horodatage donné <emphasis>sans</emphasis> fuseau horaire en "
+"horodatage <emphasis>avec</emphasis> la valeur de <varname>TimeZone</varname>"
+" de la session comme fuseau horaire."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1868
+msgid ""
+"<literal>timestamp '2001-02-16 20:38:40' at local</literal> "
+"<returnvalue>2001-02-17 03:38:40+00</returnvalue>"
+msgstr ""
+"<literal>timestamp '2001-02-16 20:38:40' at local</literal> "
+"<returnvalue>2001-02-17 03:38:40+00</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1875
+msgid ""
+"<type>timestamp with time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>timestamp without time "
+"zone</returnvalue>"
+msgstr ""
+"<type>timestamp with time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>timestamp without time "
+"zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1879
+msgid ""
+"Converts given time stamp <emphasis>with</emphasis> time zone to time stamp "
+"<emphasis>without</emphasis> time zone, as the time would appear in that "
+"zone."
+msgstr ""
+"Convertit l'horodatage donné <emphasis>avec</emphasis> fuseau horaire en "
+"horodatage <emphasis>sans</emphasis> sans fuseau horaire, comme si l'heure "
+"apparaissait dans ce fuseau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1891
+msgid ""
+"<type>timestamp with time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>timestamp without time zone</returnvalue>"
+msgstr ""
+"<type>timestamp with time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>timestamp without time zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1895
+msgid ""
+"Converts given time stamp <emphasis>with</emphasis> time zone to time stamp "
+"<emphasis>without</emphasis> time zone, as the time would appear with the "
+"session's <varname>TimeZone</varname> value as time zone."
+msgstr ""
+"Convertit l'horodatage donné <emphasis>avec</emphasis> fuseau horaire en "
+"horodatage <emphasis>sans</emphasis> fuseau horaire, tel qu'il apparaîtrait "
+"avec la valeur de <varname>TimeZone</varname> de la session comme fuseau "
+"horaire."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1900
+msgid ""
+"<literal>timestamp with time zone '2001-02-16 20:38:40-05' at local</literal>"
+" <returnvalue>2001-02-16 18:38:40</returnvalue>"
+msgstr ""
+"<literal>timestamp with time zone '2001-02-16 20:38:40-05' at local</literal>"
+" <returnvalue>2001-02-16 18:38:40</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1907
+msgid ""
+"<type>time with time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>time with time "
+"zone</returnvalue>"
+msgstr ""
+"<type>time with time zone</type> <literal>AT TIME ZONE</literal> "
+"<replaceable>zone</replaceable> <returnvalue>time with time "
+"zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1911
+msgid ""
+"Converts given time <emphasis>with</emphasis> time zone to a new time zone. "
+"Since no date is supplied, this uses the currently active UTC offset for the "
+"named destination zone."
+msgstr ""
+"Convertit l'heure donnée <emphasis>avec</emphasis> fuseau horaire dans un "
+"nouveau fuseau horaire. Comme aucune date n'est fournie, cela utilise le "
+"décalage UTC actuellement actif pour le fuseau horaire de destination."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1923
+msgid ""
+"<type>time with time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>time with time zone</returnvalue>"
+msgstr ""
+"<type>time with time zone</type> <literal>AT LOCAL</literal> "
+"<returnvalue>time with time zone</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1927
+msgid ""
+"Converts given time <emphasis>with</emphasis> time zone to a new time zone. "
+"Since no date is supplied, this uses the currently active UTC offset for the "
+"session's <varname>TimeZone</varname> value."
+msgstr ""
+"Convertit l'heure donnée <emphasis>avec</emphasis> fuseau horaire en un "
+"nouveau fuseau horaire. Étant donné qu'aucune date n'est fournie, cela "
+"utilise le décalage UTC actuellement actif pour la valeur de "
+"<varname>TimeZone</varname> de la session."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1932
+msgid ""
+"Assuming the session's <varname>TimeZone</varname> is set to "
+"<literal>UTC</literal>:"
+msgstr ""
+"En supposant que le <varname>TimeZone</varname> de la session soit réglé sur "
+"<literal>UTC</literal> :"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: func/func-datetime.sgml:1935
+msgid ""
+"<literal>time with time zone '05:34:17-05' at local</literal> "
+"<returnvalue>10:34:17+00</returnvalue>"
+msgstr ""
+"<literal>time with time zone '05:34:17-05' at local</literal> "
+"<returnvalue>10:34:17+00</returnvalue>"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1944
+msgid ""
+"In these expressions, the desired time zone <replaceable>zone</replaceable> "
+"can be specified either as a text value (e.g., "
+"<literal>'America/Los_Angeles'</literal>) or as an interval (e.g., "
+"<literal>INTERVAL '-08:00'</literal>). In the text case, a time zone name can"
+" be specified in any of the ways described in <xref linkend=\"datatype-"
+"timezones\"/>. The interval case is only useful for zones that have fixed "
+"offsets from UTC, so it is not very common in practice."
+msgstr ""
+"Dans ces expressions, le fuseau horaire désiré "
+"<replaceable>zone</replaceable> peut être spécifié soit sous la forme d'une "
+"valeur de type texte (par exemple <literal>'America/Los_Angeles'</literal>) "
+"soit comme un intervalle (par exemple <literal>INTERVAL '-08:00'</literal>). "
+"Dans le cas du texte, le nom du fuseau horaire peut être indiqué d'une des "
+"façons décrites dans <xref linkend=\"datatype-timezones\"/>. Dans le cas de "
+"l'intervalle, il est uniquement utile pour les fuseaux qui ont des décalages "
+"fixes d'UTC, donc ce n'est pas très courant."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1954
+msgid ""
+"The syntax <literal>AT LOCAL</literal> may be used as shorthand for "
+"<literal>AT TIME ZONE <replaceable>local</replaceable></literal>, where "
+"<replaceable>local</replaceable> is the session's <varname>TimeZone</varname>"
+" value."
+msgstr ""
+"La syntaxe <literal>AT LOCAL</literal> pourrait être utilisé comme raccourcie"
+" pour <literal>AT TIME ZONE <replaceable>local</replaceable></literal>, où "
+"<replaceable>local</replaceable> est la valeur <varname>TimeZone</varname> de"
+" la session."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1961
+msgid ""
+"Examples (assuming the current <xref linkend=\"guc-timezone\"/> setting is "
+"<literal>America/Los_Angeles</literal>):"
+msgstr ""
+"Exemples (en supposant que le paramètre <xref linkend=\"guc-timezone\"/> a "
+"comme valeur actuelle <literal>America/Los_Angeles</literal>)&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1977
+msgid ""
+"The first example adds a time zone to a value that lacks it, and displays the"
+" value using the current <varname>TimeZone</varname> setting. The second "
+"example shifts the time stamp with time zone value to the specified time "
+"zone, and returns the value without a time zone. This allows storage and "
+"display of values different from the current <varname>TimeZone</varname> "
+"setting. The third example converts Tokyo time to Chicago time. The fourth "
+"example shifts the time stamp with time zone value to the time zone currently"
+" specified by the <varname>TimeZone</varname> setting and returns the value "
+"without a time zone. The fifth example demonstrates that the sign in a POSIX-"
+"style time zone specification has the opposite meaning of the sign in an "
+"ISO-8601 datetime literal, as described in <xref linkend=\"datatype-"
+"timezones\"/> and <xref linkend=\"datetime-appendix\"/>."
+msgstr ""
+"Le premier exemple ajoute un fuseau horaire à une valeur qui en manque, et "
+"affiche la valeur en utilisant le paramétrage actuel de "
+"<varname>TimeZone</varname>. Le deuxième exemple décale l'horodatage avec "
+"fuseau horaire dans le fuseau horaire indiqué, et envoie la valeur sans "
+"fuseau horaire. Ceci permet le stockage et l'affichage de valeurs différentes"
+" de la configuration actuelle de <varname>TimeZone</varname>. Le troisième "
+"exemple convertit l'heure de Tokyo en heure de Chicago. Le quatrième exemple "
+"décale l'horodatage avec fuseau horaire vers le fuseau horaire indiqué par le"
+" paramètre <varname>TimeZone</varname> et renvoie la valeur sans fuseau "
+"horaire. Le cinquième exemple démontre que le signe d'une spécification de "
+"fuseau horaire dans le style POSIX a la signification inverse du signe d'un "
+"litéral datetime du standard ISO-8601, comme décrit dans <xref "
+"linkend=\"datatype-timezones\"/> et <xref linkend=\"datetime-appendix\"/>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:1993
+msgid ""
+"The sixth example is a cautionary tale. Due to the fact that there is no date"
+" associated with the input value, the conversion is made using the current "
+"date of the session. Therefore, this static example may show a wrong result "
+"depending on the time of the year it is viewed because "
+"<literal>'America/Los_Angeles'</literal> observes Daylight Savings Time."
+msgstr ""
+"Le sixième exemple est une mise en garde. En raison de l'absence de date "
+"associée à la valeur d'entrée, la conversion est effectuée en utilisant la "
+"date actuelle de la session. Par conséquent, cet exemple statique peut "
+"afficher un résultat incorrect en fonction de la période de l'année à "
+"laquelle il est consulté, car <literal>'America/Los_Angeles'</literal> "
+"observe l'heure d'été."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2001
+msgid ""
+"The function "
+"<literal><function>timezone</function>(<replaceable>zone</replaceable>, "
+"<replaceable>timestamp</replaceable>)</literal> is equivalent to the SQL-"
+"conforming construct <literal><replaceable>timestamp</replaceable> AT TIME "
+"ZONE <replaceable>zone</replaceable></literal>."
+msgstr ""
+"La fonction "
+"<literal><function>timezone</function>(<replaceable>zone</replaceable>, "
+"<replaceable>timestamp</replaceable>)</literal> est équivalente à la "
+"construction conforme au standard SQL "
+"<literal><replaceable>timestamp</replaceable> AT TIME ZONE "
+"<replaceable>zone</replaceable></literal>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2008
+msgid ""
+"The function "
+"<literal><function>timezone</function>(<replaceable>zone</replaceable>, "
+"<replaceable>time</replaceable>)</literal> is equivalent to the SQL-"
+"conforming construct <literal><replaceable>time</replaceable> AT TIME ZONE "
+"<replaceable>zone</replaceable></literal>."
+msgstr ""
+"La fonction "
+"<literal><function>timezone</function>(<replaceable>zone</replaceable>, "
+"<replaceable>time</replaceable>)</literal> est équivalente à la construction "
+"conforme au SQL <literal><replaceable>time</replaceable> AT TIME ZONE "
+"<replaceable>zone</replaceable></literal>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2015
+msgid ""
+"The function "
+"<literal><function>timezone</function>(<replaceable>timestamp</replaceable>)</literal>"
+" is equivalent to the SQL-conforming construct "
+"<literal><replaceable>timestamp</replaceable> AT LOCAL</literal>."
+msgstr ""
+"La fonction "
+"<literal><function>timezone</function>(<replaceable>timestamp</replaceable>)</literal>"
+" est équivalente à la construction conforme au SQL "
+"<literal><replaceable>timestamp</replaceable> AT LOCAL</literal>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2021
+msgid ""
+"The function "
+"<literal><function>timezone</function>(<replaceable>time</replaceable>)</literal>"
+" is equivalent to the SQL-conforming construct "
+"<literal><replaceable>time</replaceable> AT LOCAL</literal>."
+msgstr ""
+"La fonction "
+"<literal><function>timezone</function>(<replaceable>time</replaceable>)</literal>"
+" est équivalente à la construction conforme au SQL "
+"<literal><replaceable>time</replaceable> AT LOCAL</literal>."
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:2028
+msgid "Current Date/Time"
+msgstr "Date/Heure actuelle"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2031
+msgid "date"
+msgstr "date"
+
+#. sect1/sect2/indexterm/secondary
+#: func/func-datetime.sgml:2032 func/func-datetime.sgml:2037
+msgid "current"
+msgstr "courant"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2036
+msgid "time"
+msgstr "time"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2041
+msgid ""
+"<productname>PostgreSQL</productname> provides a number of functions that "
+"return values related to the current date and time. These SQL-standard "
+"functions all return values based on the start time of the current "
+"transaction:"
+msgstr ""
+"<productname>PostgreSQL</productname> fournit un certain nombre de fonctions "
+"qui renvoient des valeurs relatives à la date et l'heure actuelles. Ces "
+"fonctions SQL renvoient des valeurs basées sur l'heure de début de la "
+"transaction&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2059
+msgid ""
+"<function>CURRENT_TIME</function> and <function>CURRENT_TIMESTAMP</function> "
+"deliver values with time zone; <function>LOCALTIME</function> and "
+"<function>LOCALTIMESTAMP</function> deliver values without time zone."
+msgstr ""
+"<function>CURRENT_TIME</function> et <function>CURRENT_TIMESTAMP</function> "
+"renvoient des valeurs avec fuseau horaire&nbsp;; "
+"<function>LOCALTIME</function> et <function>LOCALTIMESTAMP</function> "
+"renvoient des valeurs sans fuseau horaire."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2066
+msgid ""
+"<function>CURRENT_TIME</function>, <function>CURRENT_TIMESTAMP</function>, "
+"<function>LOCALTIME</function>, and <function>LOCALTIMESTAMP</function> can "
+"optionally take a precision parameter, which causes the result to be rounded "
+"to that many fractional digits in the seconds field. Without a precision "
+"parameter, the result is given to the full available precision."
+msgstr ""
+"<function>CURRENT_TIME</function>, <function>CURRENT_TIMESTAMP</function>, "
+"<function>LOCALTIME</function> et <function>LOCALTIMESTAMP</function> peuvent"
+" prendre en option un paramètre de précision qui impose que le résultat soit "
+"arrondi à ce nombre de chiffres dans le champ des secondes. Sans paramètre de"
+" précision, le résultat est donné avec toute la précision disponible."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2077
+msgid "Some examples:"
+msgstr "Quelques exemples&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2093
+msgid ""
+"Since these functions return the start time of the current transaction, their"
+" values do not change during the transaction. This is considered a feature: "
+"the intent is to allow a single transaction to have a consistent notion of "
+"the <quote>current</quote> time, so that multiple modifications within the "
+"same transaction bear the same time stamp."
+msgstr ""
+"Comme ces fonctions renvoient l'heure du début de la transaction en cours, "
+"leurs valeurs ne changent pas lors de la transaction courante. Ceci est "
+"considéré comme une fonctionnalité&nbsp;: le but est de permettre à une même "
+"transaction d'avoir une notion cohérente de l'heure <quote>actuelle</quote>, "
+"pour que plusieurs modifications au sein de la même transaction arrivent au "
+"même moment grâce à un même horodatage."
+
+#. sect1/sect2/note/para
+#: func/func-datetime.sgml:2104
+msgid "Other database systems might advance these values more frequently."
+msgstr ""
+"D'autres systèmes de bases de données pourraient mettre à jour ces valeurs "
+"plus fréquemment."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2110
+msgid ""
+"<productname>PostgreSQL</productname> also provides functions that return the"
+" start time of the current statement, as well as the actual current time at "
+"the instant the function is called. The complete list of non-SQL-standard "
+"time functions is:"
+msgstr ""
+"<productname>PostgreSQL</productname> fournit aussi des fonctions qui "
+"renvoient l'heure de début de la requête en cours, ainsi que l'heure actuelle"
+" au moment où la fonction est appelée. La liste complète des fonctions "
+"d'heure, ne faisant pas parti du standard SQL, est la suivante&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2124
+msgid ""
+"<function>transaction_timestamp()</function> is equivalent to "
+"<function>CURRENT_TIMESTAMP</function>, but is named to clearly reflect what "
+"it returns. <function>statement_timestamp()</function> returns the start time"
+" of the current statement (more specifically, the time of receipt of the "
+"latest command message from the client). "
+"<function>statement_timestamp()</function> and "
+"<function>transaction_timestamp()</function> return the same value during the"
+" first statement of a transaction, but might differ during subsequent "
+"statements. <function>clock_timestamp()</function> returns the actual current"
+" time, and therefore its value changes even within a single SQL statement. "
+"<function>timeofday()</function> is a historical "
+"<productname>PostgreSQL</productname> function. Like "
+"<function>clock_timestamp()</function>, it returns the actual current time, "
+"but as a formatted <type>text</type> string rather than a <type>timestamp "
+"with time zone</type> value. <function>now()</function> is a traditional "
+"<productname>PostgreSQL</productname> equivalent to "
+"<function>transaction_timestamp()</function>."
+msgstr ""
+"<function>transaction_timestamp()</function> est équivalent à "
+"<function>CURRENT_TIMESTAMP</function>, mais est nommée ainsi pour refléter "
+"clairement ce qu'il renvoie. <function>statement_timestamp()</function> "
+"renvoie l'heure de début de la requête en cours (plus spécifiquement, l'heure"
+" de réception du dernier message de commande du client). "
+"<function>statement_timestamp()</function> et "
+"<function>transaction_timestamp()</function> renvoient la même valeur lors de"
+" la première requête d'une transaction, mais pourrait différer lors des "
+"requêtes suivantes. <function>clock_timestamp()</function> renvoie l'heure "
+"actuelle, et de ce fait, sa valeur changera y compris au sein d'une même "
+"requête SQL. <function>timeofday()</function> est une fonction historique de "
+"<productname>PostgreSQL</productname>. Tout comme "
+"<function>clock_timestamp()</function>, elle renvoie l'heure actuelle, mais "
+"formatée sous la forme d'une chaîne de type <type>text</type> plutôt que sous"
+" la forme d'une valeur de type <type>timestamp with time zone</type>. "
+"<function>now()</function> est un équivalent historique de "
+"<productname>PostgreSQL</productname> pour "
+"<function>transaction_timestamp()</function>."
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2145
+msgid ""
+"All the date/time data types also accept the special literal value "
+"<literal>now</literal> to specify the current date and time (again, "
+"interpreted as the transaction start time). Thus, the following three all "
+"return the same result:"
+msgstr ""
+"Tous les types de données date/heure acceptent aussi la valeur littérale "
+"spéciale <literal>now</literal> pour indiquer la date et l'heure actuelle "
+"(encore une fois, interprété comme l'heure de début de la transaction). De ce"
+" fait, les trois suivants renvoient tous le même résultat&nbsp;:"
+
+#. sect1/sect2/tip/para
+#: func/func-datetime.sgml:2158
+msgid ""
+"Do not use the third form when specifying a value to be evaluated later, for "
+"example in a <literal>DEFAULT</literal> clause for a table column. The system"
+" will convert <literal>now</literal> to a <type>timestamp</type> as soon as "
+"the constant is parsed, so that when the default value is needed, the time of"
+" the table creation would be used! The first two forms will not be evaluated "
+"until the default value is used, because they are function calls. Thus they "
+"will give the desired behavior of defaulting to the time of row insertion. "
+"(See also <xref linkend=\"datatype-datetime-special-values\"/>.)"
+msgstr ""
+"Ne pas utiliser la troisième forme lors de la spécification d'une valeur à "
+"évaluer ultérieurement, par exemple dans une clause "
+"<literal>DEFAULT</literal> de la colonne d'une table. Le système convertirait"
+" <literal>now</literal> en valeur de type <type>timestamp</type> dès "
+"l'analyse de la constante. À chaque fois que la valeur par défaut est "
+"nécessaire, c'est l'heure de création de la table qui est alors utilisée. Les"
+" deux premières formes ne sont pas évaluées avant l'utilisation de la valeur "
+"par défaut, il s'agit d'appels de fonctions. C'est donc bien le comportement "
+"attendu, l'heure d'insertion comme valeur par défaut, qui est obtenu. (Voir "
+"aussi <xref linkend=\"datatype-datetime-special-values\"/>.)"
+
+#. sect1/sect2/title
+#: func/func-datetime.sgml:2173
+msgid "Delaying Execution"
+msgstr "Retarder l'exécution"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2176
+msgid "pg_sleep"
+msgstr "pg_sleep"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2179
+msgid "pg_sleep_for"
+msgstr "pg_sleep_for"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2182
+msgid "pg_sleep_until"
+msgstr "pg_sleep_until"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2185
+msgid "sleep"
+msgstr "sleep"
+
+#. sect1/sect2/indexterm/primary
+#: func/func-datetime.sgml:2188
+msgid "delay"
+msgstr "delay"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2192
+msgid ""
+"The following functions are available to delay execution of the server "
+"process:"
+msgstr ""
+"Les fonctions suivants sont disponibles pour retarder l'exécution du "
+"traitement du serveur&nbsp;:"
+
+#. sect1/sect2/para
+#: func/func-datetime.sgml:2200
+msgid ""
+"<function>pg_sleep</function> makes the current session's process sleep until"
+" the given number of seconds have elapsed. Fractional-second delays can be "
+"specified. <function>pg_sleep_for</function> is a convenience function to "
+"allow the sleep time to be specified as an <type>interval</type>. "
+"<function>pg_sleep_until</function> is a convenience function for when a "
+"specific wake-up time is desired. For example:"
+msgstr ""
+"<function>pg_sleep</function> cause la pause du processus de la session en "
+"cours pour le nombre indiqué de secondes. Un délai peut être spécifié avec "
+"une partie fractionnelle pour les secondes <function>pg_sleep_for</function> "
+"est une fonction pratique pour indiquer le temps de pause sous la forme d'un "
+"<type>interval</type>. <function>pg_sleep_until</function> est une autre "
+"fonction pratique pour indiquer une heure de réveil, à la place d'une durée "
+"de pause. Par exemple&nbsp;:"
+
+#. sect1/sect2/note/para
+#: func/func-datetime.sgml:2218
+msgid ""
+"The effective resolution of the sleep interval is platform-specific; 0.01 "
+"seconds is a common value. The sleep delay will be at least as long as "
+"specified. It might be longer depending on factors such as server load. In "
+"particular, <function>pg_sleep_until</function> is not guaranteed to wake up "
+"exactly at the specified time, but it will not wake up any earlier."
+msgstr ""
+"La résolution réelle de l'intervalle de pause est spécifique à la "
+"plateforme&nbsp;; 0,01 secondes est une valeur assez générale. La durée de "
+"pause sera au moins aussi longue que celle indiquée. Elle pourra être plus "
+"longue suivant des facteurs comme la charge du serveur. En particulier, "
+"<function>pg_sleep_until</function> ne garantie pas de se réveiller "
+"précisément à l'heure indiquée, mais elle ne se réveillera pas avant."
+
+#. sect1/sect2/warning/para
+#: func/func-datetime.sgml:2228
+msgid ""
+"Make sure that your session does not hold more locks than necessary when "
+"calling <function>pg_sleep</function> or its variants. Otherwise other "
+"sessions might have to wait for your sleeping process, slowing down the "
+"entire system."
+msgstr ""
+"Assurez-vous que votre session ne détient pas plus de verrous que nécessaire "
+"lors de l'appel de <function>pg_sleep</function> ou une de ses variantes. "
+"Sinon, d'autres sessions pourraient avoir à attendre le processus en attente,"
+" ralentissant le système entier."

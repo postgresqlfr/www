@@ -1,0 +1,460 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 37 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-comparisons.sgml:2
+msgid "Row and Array Comparisons"
+msgstr "Comparaisons de ligne et de tableau"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:5
+msgid "IN"
+msgstr "IN"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:9
+msgid "NOT IN"
+msgstr "NOT IN"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:13
+msgid "ANY"
+msgstr "ANY"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:17
+msgid "ALL"
+msgstr "ALL"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:21
+msgid "SOME"
+msgstr "SOME"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:25 func/func-comparisons.sgml:35
+msgid "composite type"
+msgstr "type composé"
+
+#. sect1/indexterm/secondary
+#: func/func-comparisons.sgml:26 func/func-comparisons.sgml:34
+#: func/func-comparisons.sgml:39
+msgid "comparison"
+msgstr "comparaison"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:30
+msgid "row-wise comparison"
+msgstr "comparaison de ligne entière"
+
+#. sect1/indexterm/secondary
+#: func/func-comparisons.sgml:40
+msgid "row constructor"
+msgstr "constructeur de ligne"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:44
+msgid "IS DISTINCT FROM"
+msgstr "IS DISTINCT FROM"
+
+#. sect1/indexterm/primary
+#: func/func-comparisons.sgml:48
+msgid "IS NOT DISTINCT FROM"
+msgstr "IS NOT DISTINCT FROM"
+
+#. sect1/para
+#: func/func-comparisons.sgml:52
+msgid ""
+"This section describes several specialized constructs for making multiple "
+"comparisons between groups of values. These forms are syntactically related "
+"to the subquery forms of the previous section, but do not involve subqueries."
+" The forms involving array subexpressions are "
+"<productname>PostgreSQL</productname> extensions; the rest are "
+"<acronym>SQL</acronym>-compliant. All of the expression forms documented in "
+"this section return Boolean (true/false) results."
+msgstr ""
+"Cette section décrit plusieurs constructions spécialisées pour réaliser "
+"plusieurs comparaisons entre des groupes de valeurs. Ces formes sont "
+"syntaxiquement en relation avec les formes de sous-requêtes de la section "
+"précédente, mais n'impliquent pas de sous-requêtes. Les formes qui impliquent"
+" des sous-expressions de tableau sont des extensions "
+"<productname>PostgreSQL</productname>&nbsp;; le reste est compatible avec la "
+"norme <acronym>SQL</acronym>. Toutes les formes d'expression documentées dans"
+" cette section renvoient des résultats booléens (true/false)."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:64
+msgid "<literal>IN</literal>"
+msgstr "<literal>IN</literal>"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:71
+msgid ""
+"The right-hand side is a parenthesized list of expressions. The result is "
+"<quote>true</quote> if the left-hand expression's result is equal to any of "
+"the right-hand expressions. This is a shorthand notation for"
+msgstr ""
+"Le côté droit est une liste entre parenthèses d'expressions. Le résultat est "
+"<quote>true</quote> si le résultat de l'expression côté gauche est égal à une"
+" des expressions côté droit. Cette notation est un raccourci pour"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:86
+msgid ""
+"Note that if the left-hand expression yields null, or if there are no equal "
+"right-hand values and at least one right-hand expression yields null, the "
+"result of the <token>IN</token> construct will be null, not false. This is in"
+" accordance with SQL's normal rules for Boolean combinations of null values."
+msgstr ""
+"Notez que si l'expression côté gauche renvoie NULL ou s'il n'existe pas de "
+"valeurs identiques côté droit et qu'au moins une expression côté droit "
+"renvoie NULL, le résultat de la construction <token>IN</token> sera NULL, et "
+"non pas false. Ceci est en accord avec les règles SQL habituelles pour les "
+"combinaisons booléennes de valeurs NULL."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:95
+msgid "<literal>NOT IN</literal>"
+msgstr "<literal>NOT IN</literal>"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:102
+msgid ""
+"The right-hand side is a parenthesized list of expressions. The result is "
+"<quote>true</quote> if the left-hand expression's result is unequal to all of"
+" the right-hand expressions. This is a shorthand notation for"
+msgstr ""
+"Le côté droit est une liste entre parenthèses d'expressions. Le résultat est "
+"<quote>true</quote> si le résultat de l'expression côté gauche est différent "
+"à toutes les expressions côté droit. Cette notation est un raccourci pour"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:117
+msgid ""
+"Note that if the left-hand expression yields null, or if there are no equal "
+"right-hand values and at least one right-hand expression yields null, the "
+"result of the <token>NOT IN</token> construct will be null, not true as one "
+"might naively expect. This is in accordance with SQL's normal rules for "
+"Boolean combinations of null values."
+msgstr ""
+"Notez que si l'expression côté gauche renvoie NULL ou s'il n'existe pas de "
+"valeurs identiques côté droit et qu'au moins une expression côté droit "
+"renvoie NULL, le résultat de la construction <token>NOT IN</token> sera NULL,"
+" et non pas true comme on pourrait s'y attendre. Ceci est en accord avec les "
+"règles SQL habituelles pour les combinaisons booléennes de valeurs NULL."
+
+#. sect1/sect2/tip/para
+#: func/func-comparisons.sgml:127
+msgid ""
+"<literal>x NOT IN y</literal> is equivalent to <literal>NOT (x IN "
+"y)</literal> in all cases. However, null values are much more likely to trip "
+"up the novice when working with <token>NOT IN</token> than when working with "
+"<token>IN</token>. It is best to express your condition positively if "
+"possible."
+msgstr ""
+"<literal>x NOT IN y</literal> est équivalent à <literal>NOT (x IN "
+"y)</literal> dans tous les cas. Néanmoins, les valeurs NULL risquent bien "
+"plus souvent de tromper le novice lorsqu'il travaille avec <token>NOT "
+"IN</token> que quand il travaille avec <token>IN</token>. Il est préférable "
+"d'exprimer votre condition de façon positive si possible."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:136
+msgid "<literal>ANY</literal>/<literal>SOME</literal> (array)"
+msgstr "<literal>ANY</literal>/<literal>SOME</literal> (array)"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:144
+msgid ""
+"The right-hand side is a parenthesized expression, which must yield an array "
+"value. The left-hand expression is evaluated and compared to each element of "
+"the array using the given <replaceable>operator</replaceable>, which must "
+"yield a Boolean result. The result of <token>ANY</token> is "
+"<quote>true</quote> if any true result is obtained. The result is "
+"<quote>false</quote> if no true result is found (including the case where the"
+" array has zero elements)."
+msgstr ""
+"Le côté droit est une expression entre parenthèses, qui doit renvoyer une "
+"valeur de type tableau. L'expression côté gauche est évaluée et comparée à "
+"chaque élément du tableau en utilisant l'opérateur "
+"<replaceable>operator</replaceable> indiqué, qui doit renvoyer un résultat "
+"booléen. Le résultat de <token>ANY</token> vaut <quote>true</quote> si aucun "
+"résultat true n'est obtenu. Le résultat vaut <quote>false</quote> si aucun "
+"résultat true n'est trouvé (y compris dans le cas où le tableau a zéro "
+"élément)."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:156
+msgid ""
+"If the array expression yields a null array, the result of <token>ANY</token>"
+" will be null. If the left-hand expression yields null, the result of "
+"<token>ANY</token> is ordinarily null (though a non-strict comparison "
+"operator could possibly yield a different result). Also, if the right-hand "
+"array contains any null elements and no true comparison result is obtained, "
+"the result of <token>ANY</token> will be null, not false (again, assuming a "
+"strict comparison operator). This is in accordance with SQL's normal rules "
+"for Boolean combinations of null values."
+msgstr ""
+"Si l'expression de tableau renvoie un tableau NULL, le résultat de "
+"<token>ANY</token> sera NULL. Si l'expression côté gauche renvoie NULL, le "
+"résultat de <token>ANY</token> est habituellement NULL (bien qu'un opérateur "
+"de comparaison non strict pourrait renvoyer un résultat différent). De plus, "
+"si le tableau côté droit contient des éléments NULL et qu'aucun résultat de "
+"la comparaison ne renvoie true, le résultat d' <token>ANY</token> sera NULL, "
+"et non pas false (encore une fois, en supposant un opérateur de comparaison "
+"strict). Ceci est en accord avec les règles SQL habituelles pour la "
+"combinaison booléenne de valeurs NULL."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:168
+msgid "<token>SOME</token> is a synonym for <token>ANY</token>."
+msgstr "<token>SOME</token> est un synonyme pour <token>ANY</token>."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:173
+msgid "<literal>ALL</literal> (array)"
+msgstr "<literal>ALL</literal> (array)"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:180
+msgid ""
+"The right-hand side is a parenthesized expression, which must yield an array "
+"value. The left-hand expression is evaluated and compared to each element of "
+"the array using the given <replaceable>operator</replaceable>, which must "
+"yield a Boolean result. The result of <token>ALL</token> is "
+"<quote>true</quote> if all comparisons yield true (including the case where "
+"the array has zero elements). The result is <quote>false</quote> if any false"
+" result is found."
+msgstr ""
+"Le côté droit est une expression entre parenthèses, qui doit renvoyer une "
+"valeur de type tableau. L'expression côté gauche est évaluée et comparée à "
+"chaque élément du tableau en utilisant l'opérateur "
+"<replaceable>operator</replaceable> indiqué, qui doit renvoyer un résultat "
+"booléen. Le résultat de <token>ALL</token> vaut <quote>true</quote> si toutes"
+" les comparaisons ramènent true (y compris dans le cas où le tableau a zéro "
+"élément). Le résultat vaut <quote>false</quote> si au moins un résultat false"
+" est trouvé."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:192
+msgid ""
+"If the array expression yields a null array, the result of <token>ALL</token>"
+" will be null. If the left-hand expression yields null, the result of "
+"<token>ALL</token> is ordinarily null (though a non-strict comparison "
+"operator could possibly yield a different result). Also, if the right-hand "
+"array contains any null elements and no false comparison result is obtained, "
+"the result of <token>ALL</token> will be null, not true (again, assuming a "
+"strict comparison operator). This is in accordance with SQL's normal rules "
+"for Boolean combinations of null values."
+msgstr ""
+"Si l'expression de tableau renvoie un tableau NULL, le résultat de "
+"<token>ALL</token> sera NULL. Si l'expression côté gauche renvoie NULL, le "
+"résultat de <token>ALL</token> est habituellement NULL (bien qu'un opérateur "
+"de comparaison non strict pourrait renvoyer un résultat différent). De plus, "
+"si le tableau côté droit contient au moins un élément NULL et qu'aucun "
+"résultat de la comparaison ne renvoie false, le résultat de "
+"<token>ALL</token> sera NULL, et non pas true (encore une fois, en supposant "
+"un opérateur de comparaison strict). Ceci est en accord avec les règles SQL "
+"habituelles pour la combinaison booléenne de valeurs NULL."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:205
+msgid "Row Constructor Comparison"
+msgstr "Comparaison de constructeur de lignes"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:212
+msgid ""
+"Each side is a row constructor, as described in <xref linkend=\"sql-syntax-"
+"row-constructors\"/>. The two row constructors must have the same number of "
+"fields. The given <replaceable>operator</replaceable> is applied to each pair"
+" of corresponding fields. (Since the fields could be of different types, this"
+" means that a different specific operator could be selected for each pair.) "
+"All the selected operators must be members of some B-tree operator class, or "
+"be the negator of an <literal>=</literal> member of a B-tree operator class, "
+"meaning that row constructor comparison is only possible when the "
+"<replaceable>operator</replaceable> is <literal>=</literal>, "
+"<literal>&lt;&gt;</literal>, <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>&gt;</literal>, or "
+"<literal>&gt;=</literal>, or has semantics similar to one of these."
+msgstr ""
+"Chaque côté est un constructeur de lignes, comme décrit dans <xref "
+"linkend=\"sql-syntax-row-constructors\"/>. Les deux constructeurs de lignes "
+"doivent avoir le même nombre de champs. L'<replaceable>operator</replaceable>"
+" indiqué est appliqué à chaque partie de champs correspondants. (Comme les "
+"champs peuvent être de type différent, cela signifie qu'un opérateur "
+"différent spécifique peut être sélectionné pour chaque paire.) Tous les "
+"opérateurs sélectionnés doivent être des membres d'une classe d'opérateurs "
+"B-tree, ou être la négation d'un membre <literal>=</literal> d'une classe "
+"d'opérateurs B-tree, signifiant que la comparaison du constructeur de lignes "
+"est seulement possible quand l'opérateur <replaceable>operator</replaceable> "
+"est <literal>=</literal>, <literal>&lt;&gt;</literal>, "
+"<literal>&lt;</literal>, <literal>&lt;=</literal>, <literal>&gt;</literal> ou"
+" <literal>&gt;=</literal>, ou a une sémantique similaire à l'un d'entre eux."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:233
+msgid ""
+"The <literal>=</literal> and <literal>&lt;&gt;</literal> cases work slightly "
+"differently from the others. Two rows are considered equal if all their "
+"corresponding members are non-null and equal; the rows are unequal if any "
+"corresponding members are non-null and unequal; otherwise the result of the "
+"row comparison is unknown (null)."
+msgstr ""
+"Les cas <literal>=</literal> et <literal>&lt;&gt;</literal> fonctionnent "
+"légèrement différemment des autres. Les deux lignes sont considérées égales "
+"si tous leurs membres correspondant sont non NULL et égaux&nbsp;; les lignes "
+"sont différentes si un des membres correspondant est non NULL et "
+"différent&nbsp;; sinon le résultat de la comparaison est inconnu (NULL)."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:241
+msgid ""
+"For the <literal>&lt;</literal>, <literal>&lt;=</literal>, "
+"<literal>&gt;</literal> and <literal>&gt;=</literal> cases, the row elements "
+"are compared left-to-right, stopping as soon as an unequal or null pair of "
+"elements is found. If either of this pair of elements is null, the result of "
+"the row comparison is unknown (null); otherwise comparison of this pair of "
+"elements determines the result. For example, <literal>ROW(1,2,NULL) &lt; "
+"ROW(1,3,0)</literal> yields true, not null, because the third pair of "
+"elements are not considered."
+msgstr ""
+"Pour les cas <literal>&lt;</literal>, <literal>&lt;=</literal>, "
+"<literal>&gt;</literal> et <literal>&gt;=</literal>, les éléments de ligne "
+"sont comparés de gauche à droite, en s'arrêtant dès qu'une paire d'éléments "
+"différents ou NULL est trouvée. Si un des éléments est NULL, le résultat de "
+"la comparaison est inconnu (NULL)&nbsp;,; sinon la comparaison de cette paire"
+" d'éléments détermine le résultat. Par exemple, <literal>ROW(1,2,NULL) &lt; "
+"ROW(1,3,0)</literal> renvoie true, et non pas NULL, parce que la troisième "
+"paire d'éléments n'est pas considérée."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:257
+msgid ""
+"This construct is similar to a <literal>&lt;&gt;</literal> row comparison, "
+"but it does not yield null for null inputs. Instead, any null value is "
+"considered unequal to (distinct from) any non-null value, and any two nulls "
+"are considered equal (not distinct). Thus the result will either be true or "
+"false, never null."
+msgstr ""
+"Cette construction est similaire à une comparaison de ligne "
+"<literal>&lt;&gt;</literal> mais elle ne renvoie pas NULL pour des entrées "
+"NULL. À la place, toute valeur NULL est considérée différente (distincte de) "
+"toute valeur non NULL, et deux valeurs NULL sont considérées égales (non "
+"distinctes). De ce fait, le résultat sera soit true, soit false, mais jamais "
+"NULL."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:269
+msgid ""
+"This construct is similar to a <literal>=</literal> row comparison, but it "
+"does not yield null for null inputs. Instead, any null value is considered "
+"unequal to (distinct from) any non-null value, and any two nulls are "
+"considered equal (not distinct). Thus the result will always be either true "
+"or false, never null."
+msgstr ""
+"Cette construction est similaire à une comparaison de ligne "
+"<literal>=</literal> mais elle ne renvoie pas NULL pour des entrées NULL. À "
+"la place, toute valeur NULL est considérée différente (distincte de) toute "
+"valeur non NULL, et deux valeurs NULL sont considérés égales (non "
+"distinctes). De ce fait, le résultat sera toujours soit true soit false, mais"
+" jamais NULL."
+
+#. sect1/sect2/title
+#: func/func-comparisons.sgml:279
+msgid "Composite Type Comparison"
+msgstr "Comparaison de type composite"
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:286
+msgid ""
+"The SQL specification requires row-wise comparison to return NULL if the "
+"result depends on comparing two NULL values or a NULL and a non-NULL. "
+"<productname>PostgreSQL</productname> does this only when comparing the "
+"results of two row constructors (as in <xref linkend=\"row-wise-"
+"comparison\"/>) or comparing a row constructor to the output of a subquery "
+"(as in <xref linkend=\"functions-subquery\"/>). In other contexts where two "
+"composite-type values are compared, two NULL field values are considered "
+"equal, and a NULL is considered larger than a non-NULL. This is necessary in "
+"order to have consistent sorting and indexing behavior for composite types."
+msgstr ""
+"La spécification SQL requiert que la comparaison de lignes renvoie NULL si le"
+" résultat depend de la comparaison de deux valeurs NULL, ou d'un NULL et d'un"
+" non NULL. <productname>PostgreSQL</productname> le fait seulement lors de la"
+" comparaison des résultats de deux constructeurs de ligne (comme dans <xref "
+"linkend=\"row-wise-comparison\"/>) ou lors de la comparaison d'un "
+"constructeur de ligne et de la sortie d'une sous-requête (comme dans <xref "
+"linkend=\"functions-subquery\"/>). Dans les autres contextes où les valeurs "
+"de deux types composites sont comparées, deux valeurs NULL sont considérées "
+"égales et un NULL est considéré plus grand qu'un non NULL. Ceci est "
+"nécessaire pour avoir un tri et une indexation cohérentes pour les types "
+"composites."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:299
+msgid ""
+"Each side is evaluated and they are compared row-wise. Composite type "
+"comparisons are allowed when the <replaceable>operator</replaceable> is "
+"<literal>=</literal>, <literal>&lt;&gt;</literal>, <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>&gt;</literal> or "
+"<literal>&gt;=</literal>, or has semantics similar to one of these. (To be "
+"specific, an operator can be a row comparison operator if it is a member of a"
+" B-tree operator class, or is the negator of the <literal>=</literal> member "
+"of a B-tree operator class.) The default behavior of the above operators is "
+"the same as for <literal>IS [ NOT ] DISTINCT FROM</literal> for row "
+"constructors (see <xref linkend=\"row-wise-comparison\"/>)."
+msgstr ""
+"Chaque côté est évalué, puis comparé ligne par ligne. Les comparaisons de "
+"type composite sont autorisées quand l'opérateur "
+"<replaceable>operator</replaceable> vaut <literal>=</literal>, "
+"<literal>&lt;&gt;</literal>, <literal>&lt;</literal>, "
+"<literal>&lt;=</literal>, <literal>&gt;</literal> ou "
+"<literal>&gt;=</literal>, ou a une sémantique similaire à ces derniers. (Pour"
+" être précis, un opérateur peut être un opérateur de comparaison de ligne "
+"s'il est membre d'une classe d'opérateurs B-tree, ou s'il est la négation du "
+"membre <literal>=</literal> d'une classe d'opérateurs B-tree.) Le "
+"comportement par défaut des opérateurs ci-dessus est identique à celui de "
+"<literal>IS [ NOT ] DISTINCT FROM</literal> pour les constructeurs de lignes "
+"(voir <xref linkend=\"row-wise-comparison\"/>)."
+
+#. sect1/sect2/para
+#: func/func-comparisons.sgml:316
+msgid ""
+"To support matching of rows which include elements without a default B-tree "
+"operator class, the following operators are defined for composite type "
+"comparison: <literal>*=</literal>, <literal>*&lt;&gt;</literal>, "
+"<literal>*&lt;</literal>, <literal>*&lt;=</literal>, "
+"<literal>*&gt;</literal>, and <literal>*&gt;=</literal>. These operators "
+"compare the internal binary representation of the two rows. Two rows might "
+"have a different binary representation even though comparisons of the two "
+"rows with the equality operator is true. The ordering of rows under these "
+"comparison operators is deterministic but not otherwise meaningful. These "
+"operators are used internally for materialized views and might be useful for "
+"other specialized purposes such as replication and B-Tree deduplication (see "
+"<xref linkend=\"btree-deduplication\"/>). They are not intended to be "
+"generally useful for writing queries, though."
+msgstr ""
+"Pour supporter la comparaison des lignes qui incluent des éléments sans une "
+"classe d'opérateurs B-tree par défaut, les opérateurs suivants sont définis "
+"pour la comparaison de type composite&nbsp;: <literal>*=</literal>, "
+"<literal>*&lt;&gt;</literal>, <literal>*&lt;</literal>, "
+"<literal>*&lt;=</literal>, <literal>*&gt;</literal> et "
+"<literal>*&gt;=</literal>. Ces opérateurs comparent la représentation binaire"
+" interne de deux lignes. Les deux lignes peuvent avoir une représentation "
+"binaire différente même si la comparaison des deux lignes avec l'opérateur "
+"d'égalité est vraie. L'ordre des lignes sous ces opérateurs de comparaison "
+"est déterministique, mais sans sens. Ces opérateurs sont utilisés en interne "
+"pour les vues matérialisées et peuvent se révéler utile pour d'autres buts "
+"spécialisés tels que la réplication et la déduplication de B-Tree (voir <xref"
+" linkend=\"btree-deduplication\"/>). Ils n'ont pas pour but d'être utilisés "
+"dans l'écriture de requêtes."

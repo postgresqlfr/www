@@ -1,0 +1,183 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 17 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/set_session_auth.sgml:8 ref/set_session_auth.sgml:12
+msgid "SET SESSION AUTHORIZATION"
+msgstr "SET SESSION AUTHORIZATION"
+
+#. refentry/refmeta
+#: ref/set_session_auth.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/set_session_auth.sgml:18
+msgid "<refname>SET SESSION AUTHORIZATION</refname>"
+msgstr "<refname>SET SESSION AUTHORIZATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/set_session_auth.sgml:19
+msgid ""
+"set the session user identifier and the current user identifier of the "
+"current session"
+msgstr ""
+"Initialise l'identifiant de session de l'utilisateur et l'identifiant de "
+"l'utilisateur actuel de la session en cours"
+
+#. refentry/refsect1/title
+#: ref/set_session_auth.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:34
+msgid ""
+"This command sets the session user identifier and the current user identifier"
+" of the current SQL session to be <replaceable "
+"class=\"parameter\">user_name</replaceable>. The user name can be written as "
+"either an identifier or a string literal. Using this command, it is possible,"
+" for example, to temporarily become an unprivileged user and later switch "
+"back to being a superuser."
+msgstr ""
+"Cette commande positionne l'identifiant de session de l'utilisateur et celui "
+"de l'utilisateur courant pour la session SQL en cours à <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable>. Le nom de l'utilisateur "
+"peut être un identifiant ou une chaîne littérale. En utilisant cette "
+"commande, il est possible, par exemple, de devenir temporairement un "
+"utilisateur non privilégié et de redevenir plus tard superutilisateur."
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:43
+msgid ""
+"The session user identifier is initially set to be the (possibly "
+"authenticated) user name provided by the client. The current user identifier "
+"is normally equal to the session user identifier, but might change "
+"temporarily in the context of <literal>SECURITY DEFINER</literal> functions "
+"and similar mechanisms; it can also be changed by <link linkend=\"sql-set-"
+"role\"><command>SET ROLE</command></link>. The current user identifier is "
+"relevant for permission checking."
+msgstr ""
+"L'identifiant de session de l'utilisateur est initialement positionné au nom "
+"de l'utilisateur (éventuellement authentifié) fourni par le client. "
+"L'identifiant de l'utilisateur courant est habituellement identique à "
+"l'identifiant de session de l'utilisateur mais il peut être temporairement "
+"modifié par le contexte de fonctions <literal>SECURITY DEFINER</literal> ou "
+"de mécanismes similaires&nbsp;; il peut aussi être changé par <link "
+"linkend=\"sql-set-role\"><command>SET ROLE</command></link>. L'identifiant de"
+" l'utilisateur courant est essentiel à la vérification des permissions."
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:53
+msgid ""
+"The session user identifier can be changed only if the initial session user "
+"(the <firstterm>authenticated user</firstterm>) has the superuser privilege. "
+"Otherwise, the command is accepted only if it specifies the authenticated "
+"user name."
+msgstr ""
+"L'identifiant de session de l'utilisateur ne peut être changé que si "
+"l'utilisateur de session initial (l'<firstterm>utilisateur "
+"authentifié</firstterm>) dispose des privilèges superutilisateur. Dans le cas"
+" contraire, la commande n'est acceptée que si elle fournit le nom de "
+"l'utilisateur authentifié."
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:60
+msgid ""
+"The <literal>SESSION</literal> and <literal>LOCAL</literal> modifiers act the"
+" same as for the regular <link linkend=\"sql-"
+"set\"><command>SET</command></link> command."
+msgstr ""
+"Les modificateurs <literal>SESSION</literal> et <literal>LOCAL</literal> "
+"agissent de la même façon que pour la commande <link linkend=\"sql-"
+"set\"><command>SET</command></link>."
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:66
+msgid ""
+"The <literal>DEFAULT</literal> and <literal>RESET</literal> forms reset the "
+"session and current user identifiers to be the originally authenticated user "
+"name. These forms can be executed by any user."
+msgstr ""
+"Les formes <literal>DEFAULT</literal> et <literal>RESET</literal> "
+"réinitialisent les identifiants courant et de session de l'utilisateur à ceux"
+" de l'utilisateur originellement authentifié. Tout utilisateur peut les "
+"exécuter."
+
+#. refentry/refsect1/title
+#: ref/set_session_auth.sgml:73
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:76
+msgid ""
+"<command>SET SESSION AUTHORIZATION</command> cannot be used within a "
+"<literal>SECURITY DEFINER</literal> function."
+msgstr ""
+"<command>SET SESSION AUTHORIZATION</command> ne peut pas être utilisé dans "
+"une fonction <literal>SECURITY DEFINER</literal>."
+
+#. refentry/refsect1/title
+#: ref/set_session_auth.sgml:82
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/title
+#: ref/set_session_auth.sgml:102
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:105
+msgid ""
+"The SQL standard allows some other expressions to appear in place of the "
+"literal <replaceable>user_name</replaceable>, but these options are not "
+"important in practice. <productname>PostgreSQL</productname> allows "
+"identifier syntax "
+"(<literal>\"<replaceable>username</replaceable>\"</literal>), which SQL does "
+"not. SQL does not allow this command during a transaction; "
+"<productname>PostgreSQL</productname> does not make this restriction because "
+"there is no reason to. The <literal>SESSION</literal> and "
+"<literal>LOCAL</literal> modifiers are a "
+"<productname>PostgreSQL</productname> extension, as is the "
+"<literal>RESET</literal> syntax."
+msgstr ""
+"Le standard SQL autorise l'apparition de quelques autres expressions à la "
+"place de <replaceable>nom_utilisateur</replaceable>. Dans la pratique, ces "
+"expressions ne sont pas importantes. <productname>PostgreSQL</productname> "
+"autorise la syntaxe de l'identifiant "
+"(<literal>\"<replaceable>nom_utilisateur</replaceable>\"</literal>) alors que"
+" SQL ne le permet pas. SQL n'autorise pas l'exécution de cette commande au "
+"cours d'une transaction&nbsp;; <productname>PostgreSQL</productname> n'impose"
+" pas cette restriction parce qu'il n'y a pas lieu de le faire. Les "
+"modificateurs <literal>SESSION</literal> et <literal>LOCAL</literal> sont des"
+" extensions <productname>PostgreSQL</productname> tout comme la syntaxe "
+"<literal>RESET</literal>."
+
+#. refentry/refsect1/para
+#: ref/set_session_auth.sgml:118
+msgid ""
+"The privileges necessary to execute this command are left implementation-"
+"defined by the standard."
+msgstr ""
+"Le standard laisse la définition des droits nécessaires à l'exécution de "
+"cette commande à l'implantation."
+
+#. refentry/refsect1/title
+#: ref/set_session_auth.sgml:124
+msgid "See Also"
+msgstr "Voir aussi"

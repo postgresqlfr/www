@@ -1,0 +1,1703 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:276
+msgid ""
+"There is a special case for values of the "
+"<structname>pg_proc</structname>.<structfield>proargdefaults</structfield> "
+"field, which is of type <type>pg_node_tree</type>. The real contents of that "
+"type are too complex for hand-written entries, but what we need for "
+"<structfield>proargdefaults</structfield> is typically just a list of Const "
+"nodes. Therefore, the bootstrap backend will interpret a value given for that"
+" field according to text array syntax, and then feed the array element values"
+" to the datatype input routines for the corresponding input parameters' data "
+"types, and finally build Const nodes from the datums."
+msgstr ""
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:922
+msgid ""
+"In most cases a <replaceable class=\"parameter\">value</replaceable> string "
+"is simply fed to the datatype input routine for the column's data type, after"
+" de-quoting if needed. However there are exceptions for certain fields, as "
+"detailed previously."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:832
+#, fuzzy
+#| msgid ""
+#| "The following column types are supported directly by "
+#| "<filename>bootstrap.c</filename>: <type>bool</type>, <type>bytea</type>, "
+#| "<type>char</type> (1 byte), <type>name</type>, <type>int2</type>, "
+#| "<type>int4</type>, <type>regproc</type>, <type>regclass</type>, "
+#| "<type>regtype</type>, <type>text</type>, <type>oid</type>, <type>tid</type>, "
+#| "<type>xid</type>, <type>cid</type>, <type>int2vector</type>, "
+#| "<type>oidvector</type>, <type>_int4</type> (array), <type>_text</type> "
+#| "(array), <type>_oid</type> (array), <type>_char</type> (array), "
+#| "<type>_aclitem</type> (array). Although it is possible to create tables "
+#| "containing columns of other types, this cannot be done until after "
+#| "<structname>pg_type</structname> has been created and filled with appropriate"
+#| " entries. (That effectively means that only these column types can be used in"
+#| " bootstrap catalogs, but non-bootstrap catalogs can contain any built-in "
+#| "type.)"
+msgid ""
+"The following column types are supported directly by "
+"<filename>bootstrap.c</filename>: <type>bool</type>, <type>bytea</type>, "
+"<type>char</type> (1 byte), <type>int2</type>, <type>int4</type>, "
+"<type>int8</type>, <type>float4</type>, <type>float8</type>, "
+"<type>name</type>, <type>regproc</type>, <type>text</type>, "
+"<type>jsonb</type>, <type>oid</type>, <type>pg_node_tree</type>, "
+"<type>int2vector</type>, <type>oidvector</type>, <type>_int4</type> (array), "
+"<type>_text</type> (array), <type>_oid</type> (array), <type>_char</type> "
+"(array), <type>_aclitem</type> (array). Although it is possible to create "
+"tables containing columns of other types, this cannot be done until after "
+"<structname>pg_type</structname> has been created and filled with appropriate"
+" entries. (That effectively means that only these column types can be used in"
+" bootstrap catalogs, but non-bootstrap catalogs can contain any built-in "
+"type.)"
+msgstr ""
+"Les types de colonnes suivants sont supportés directement par "
+"<filename>bootstrap.c</filename>: <type>bool</type>, <type>bytea</type>, "
+"<type>char</type> (1 byte), <type>name</type>, <type>int2</type>, "
+"<type>int4</type>, <type>regproc</type>, <type>regclass</type>, "
+"<type>regtype</type>, <type>text</type>, <type>oid</type>, <type>tid</type>, "
+"<type>xid</type>, <type>cid</type>, <type>int2vector</type>, "
+"<type>oidvector</type>, <type>_int4</type> (array), <type>_text</type> "
+"(array), <type>_oid</type> (array), <type>_char</type> (array), "
+"<type>_aclitem</type> (array). Bien qu'il soit possible de créer des tables "
+"contenant des colonnes d'autres types, cela ne peut pas être réalisé avant "
+"que <structname>pg_type</structname> ne soit créé et rempli avec les entrées "
+"appropriées. (Ce qui signifie en fait que seuls ces types de colonnes peuvent"
+" être utilisés dans les tables utilisant le <quote>bootstrap</quote> mais que"
+" les catalogues ne l'utilisant pas peuvent contenir tout type interne.)"
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:902
+#, fuzzy
+#| msgid ""
+#| "<literal>insert</literal> <literal>(</literal> <optional><replaceable "
+#| "class=\"parameter\">oid_value</replaceable></optional> <replaceable "
+#| "class=\"parameter\">value1</replaceable> <replaceable "
+#| "class=\"parameter\">value2</replaceable> ... <literal>)</literal>"
+msgid ""
+"<literal>insert</literal> <literal>(</literal> <replaceable "
+"class=\"parameter\">value1</replaceable> <replaceable "
+"class=\"parameter\">value2</replaceable> ... <literal>)</literal>"
+msgstr ""
+"<literal>insert</literal> <literal>(</literal> <optional><replaceable "
+"class=\"parameter\">valeur_oid</replaceable></optional> <replaceable "
+"class=\"parameter\">valeur1</replaceable> <replaceable "
+"class=\"parameter\">valeur2</replaceable> ... <literal>)</literal>"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1067
+#, fuzzy
+#| msgid "Define indexes and toast tables."
+msgid "Define indexes and TOAST tables."
+msgstr "Définir les index et les tables TOAST."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 112 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: bki.sgml:4
+msgid "System Catalog Declarations and Initial Contents"
+msgstr "Déclaration du catalogue système et contenu initial"
+
+#. chapter/para
+#: bki.sgml:7
+msgid ""
+"<productname>PostgreSQL</productname> uses many different system catalogs to "
+"keep track of the existence and properties of database objects, such as "
+"tables and functions. Physically there is no difference between a system "
+"catalog and a plain user table, but the backend C code knows the structure "
+"and properties of each catalog, and can manipulate it directly at a low "
+"level. Thus, for example, it is inadvisable to attempt to alter the structure"
+" of a catalog on-the-fly; that would break assumptions built into the C code "
+"about how rows of the catalog are laid out. But the structure of the catalogs"
+" can change between major versions."
+msgstr ""
+"<productname>PostgreSQL</productname> utilise de nombreux catalogues systèmes"
+" différents pour garder la trace de l'existence et les propriétés des objets "
+"des bases de données, tels que les tables et les fonctions. Il n'y a aucune "
+"différence physique entre un catalogue système et une table utilisateur "
+"standard, mais le code C des processus clients connaît la structure et les "
+"propriétés de chaque catalogue, et peut les manipuler directement à un bas "
+"niveau. Ainsi, par exemple, il est déconseillé de tenter de modifier la "
+"structure d'un catalogue à la volée&nbsp;; cela casserait de nombreuses "
+"suppositions inscrites dans le code C sur comment les lignes du catalogues "
+"sont arrangées. Mais les structures des catalogues peuvent changer entre "
+"plusieurs versions majeures."
+
+#. chapter/para
+#: bki.sgml:19
+msgid ""
+"The structures of the catalogs are declared in specially formatted C header "
+"files in the <filename>src/include/catalog/</filename> directory of the "
+"source tree. For each catalog there is a header file named after the catalog "
+"(e.g., <filename>pg_class.h</filename> for "
+"<structname>pg_class</structname>), which defines the set of columns the "
+"catalog has, as well as some other basic properties such as its OID."
+msgstr ""
+"Les structures des catalogues sont déclarées dans des en-têtes de fichiers C "
+"spécialement formatées dans le répertoire "
+"<filename>src/include/catalog/</filename> du code source. Il existe pour "
+"chaque catalogue un fichier d'en-tête nommé d'après le catalogue (par "
+"exemple, <filename>pg_class.h</filename> pour "
+"<structname>pg_class</structname>), qui définit l'ensemble des colonnes que "
+"le catalogue a, ainsi que certaines autres propriétés basiques telles que son"
+" OID."
+
+#. chapter/para
+#: bki.sgml:28
+msgid ""
+"Many of the catalogs have initial data that must be loaded into them during "
+"the <quote>bootstrap</quote> phase of <application>initdb</application>, to "
+"bring the system up to a point where it is capable of executing SQL commands."
+" (For example, <filename>pg_class.h</filename> must contain an entry for "
+"itself, as well as one for each other system catalog and index.) This initial"
+" data is kept in editable form in data files that are also stored in the "
+"<filename>src/include/catalog/</filename> directory. For example, "
+"<filename>pg_proc.dat</filename> describes all the initial rows that must be "
+"inserted into the <structname>pg_proc</structname> catalog."
+msgstr ""
+"Beaucoup des catalogues ont des données initiales qui doivent être chargées à"
+" l'intérieur durant la phase de <quote>bootstrap</quote> "
+"d'<application>initdb</application>, pour amener le système à un point où il "
+"est capable d'exécuter des ordres SQL. (Par exemple, "
+"<filename>pg_class.h</filename> doit contenir une entrée pour lui-même, ainsi"
+" qu'autant d'entrées pour chacun des autres catalogues système et index.) Ces"
+" données initiales sont conservées dans un format éditable dans des fichiers "
+"de données qui sont également stockés dans le répertoire "
+"<filename>src/include/catalog/</filename>. Par exemple, "
+"<filename>pg_proc.dat</filename> décrit toutes les lignes initiales qui "
+"doivent être insérées dans le catalogue <structname>pg_proc</structname>."
+
+#. chapter/para
+#: bki.sgml:41
+msgid ""
+"To create the catalog files and load this initial data into them, a backend "
+"running in bootstrap mode reads a <acronym>BKI</acronym> (Backend Interface) "
+"file containing commands and initial data. The "
+"<filename>postgres.bki</filename> file used in this mode is prepared from the"
+" aforementioned header and data files, while building a "
+"<productname>PostgreSQL</productname> distribution, by a Perl script named "
+"<filename>genbki.pl</filename>. Although it's specific to a particular "
+"<productname>PostgreSQL</productname> release, "
+"<filename>postgres.bki</filename> is platform-independent and is installed in"
+" the <filename>share</filename> subdirectory of the installation tree."
+msgstr ""
+"Pour créer les fichiers de catalogue et y charger ces données initiales, un "
+"processus client fonctionnant en mode <quote>bootstrap</quote> lit un fichier"
+" <acronym>BKI</acronym> (Backend Interface) contenant les commandes et les "
+"données initiales. Le fichier <filename>postgres.bki</filename> utilisé dans "
+"ce mode est préparé à partir des en-têtes et fichiers de données "
+"susmentionnés, en même temps que la création d'une distribution "
+"<productname>PostgreSQL</productname>, par un script Perl nommé "
+"<filename>genbki.pl</filename>. Bien qu'il soit spécifique à une version "
+"précise de <productname>PostgreSQL</productname>, "
+"<filename>postgres.bki</filename> ne dépend pas de la plateforme et est "
+"installé dans le sous-répertoire <filename>share</filename> de l'arborescence"
+" installée."
+
+#. chapter/para
+#: bki.sgml:55
+msgid ""
+"<filename>genbki.pl</filename> also produces a derived header file for each "
+"catalog, for example <filename>pg_class_d.h</filename> for the "
+"<structname>pg_class</structname> catalog. This file contains automatically-"
+"generated macro definitions, and may contain other macros, enum declarations,"
+" and so on that can be useful for client C code that reads a particular "
+"catalog."
+msgstr ""
+"<filename>genbki.pl</filename> produit également des fichiers d'en-tête "
+"dérivés pour chaque catalogue, par exemple <filename>pg_class_d.h</filename> "
+"pour le catalogue <structname>pg_class</structname>. Ce fichier contient des "
+"définitions de macro automatiquement générées, et peut contenir d'autres "
+"macros, déclarations d'énumérations, etc qui peuvent être utiles pour du code"
+" C client qui lit un catalogue en particulier."
+
+#. chapter/para
+#: bki.sgml:64
+msgid ""
+"Most PostgreSQL developers don't need to be directly concerned with the "
+"<acronym>BKI</acronym> file, but almost any nontrivial feature addition in "
+"the backend will require modifying the catalog header files and/or initial "
+"data files. The rest of this chapter gives some information about that, and "
+"for completeness describes the <acronym>BKI</acronym> file format."
+msgstr ""
+"La plupart des développeurs de PostgreSQL n'ont pas besoin de se préoccuper "
+"directement du fichier <acronym>BKI</acronym>, mais presque toutes les "
+"fonctionnalités non triviales ajoutées dans les processus clients "
+"nécessiteront de modifier les fichiers d'en-tête de catalogue et/ou les "
+"fichiers de données initiales. Le reste de ce chapitre donne des informations"
+" sur ce sujet, et par souci de complétude décrit le format de fichier "
+"<acronym>BKI</acronym>."
+
+#. chapter/sect1/title
+#: bki.sgml:73
+msgid "System Catalog Declaration Rules"
+msgstr "Règles de déclaration de catalogue système"
+
+#. chapter/sect1/para
+#: bki.sgml:76
+msgid ""
+"The key part of a catalog header file is a C structure definition describing "
+"the layout of each row of the catalog. This begins with a "
+"<literal>CATALOG</literal> macro, which so far as the C compiler is concerned"
+" is just shorthand for <literal>typedef struct "
+"FormData_<replaceable>catalogname</replaceable></literal>. Each field in the "
+"struct gives rise to a catalog column. Fields can be annotated using the BKI "
+"property macros described in <filename>genbki.h</filename>, for example to "
+"define a default value for a field or mark it as nullable or not nullable. "
+"The <literal>CATALOG</literal> line can also be annotated, with some other "
+"BKI property macros described in <filename>genbki.h</filename>, to define "
+"other properties of the catalog as a whole, such as whether it is a shared "
+"relation."
+msgstr ""
+"La partie cruciale d'un fichier d'en-tête de catalogue est une définition de "
+"structure C décrivant l'agencement de chaque ligne dans le catalogue. Cela "
+"commence avec une macro <literal>CATALOG</literal>, qui, pour autant que le "
+"compilateur C est concerné, est juste un raccourci pour <literal>typedef "
+"struct FormData_<replaceable>catalogname</replaceable></literal>. Chaque "
+"champ dans cette structure donne naissance à une colonne de catalogue. Les "
+"champs peuvent être annotés en utilisant les macros de propriété BKI décrites"
+" dans <filename>genbki.h</filename>, par exemple pour définir une valeur par "
+"défaut pour un champ pour le marquer comme potentiellement NULL ou non. La "
+"ligne <literal>CATALOG</literal> peut également être annotée, avec d'autres "
+"macros de propriété décrites dans <filename>genbki.h</filename>, pour définir"
+" d'autres propriétés du catalogue dans son ensemble, par exemple s'il s'agit "
+"d'une relation partagée."
+
+#. chapter/sect1/para
+#: bki.sgml:92
+msgid ""
+"The system catalog cache code (and most catalog-munging code in general) "
+"assumes that the fixed-length portions of all system catalog tuples are in "
+"fact present, because it maps this C struct declaration onto them. Thus, all "
+"variable-length fields and nullable fields must be placed at the end, and "
+"they cannot be accessed as struct fields. For example, if you tried to set "
+"<structname>pg_type</structname>.<structfield>typrelid</structfield> to be "
+"NULL, it would fail when some piece of code tried to reference "
+"<literal>typetup-&gt;typrelid</literal> (or worse, "
+"<literal>typetup-&gt;typelem</literal>, because that follows "
+"<structfield>typrelid</structfield>). This would result in random errors or "
+"even segmentation violations."
+msgstr ""
+"Le code de cache du catalogue système (et la plupart du code concernant le "
+"catalogue en général) part du principe que la partie de taille fixe de toutes"
+" les lignes de tous les catalogues système sont vraiment présentes, car il "
+"associe cette déclaration de structure C sur elles. Ainsi, tous les champs de"
+" longueur variable et tous les champs potentiellement NULL doivent être "
+"placés à la fin, et ils ne peuvent pas être accédés comme des champs de "
+"structure. Par exemple, si vous essayez de positionner "
+"<structname>pg_type</structname>.<structfield>typrelid</structfield> à NULL, "
+"cela échouerait quand certaines parties du code essaient de référencer "
+"<literal>typetup-&gt;typrelid</literal> (ou pire, "
+"<literal>typetup-&gt;typelem</literal>, car cela suit "
+"<structfield>typrelid</structfield>). Cela aurait pour conséquence des "
+"erreurs aléatoires ou même des erreurs de segmentation."
+
+#. chapter/sect1/para
+#: bki.sgml:107
+msgid ""
+"As a partial guard against this type of error, variable-length or nullable "
+"fields should not be made directly visible to the C compiler. This is "
+"accomplished by wrapping them in <literal>#ifdef CATALOG_VARLEN</literal> ..."
+" <literal>#endif</literal> (where <literal>CATALOG_VARLEN</literal> is a "
+"symbol that is never defined). This prevents C code from carelessly trying to"
+" access fields that might not be there or might be at some other offset. As "
+"an independent guard against creating incorrect rows, we require all columns "
+"that should be non-nullable to be marked so in "
+"<structname>pg_attribute</structname>. The bootstrap code will automatically "
+"mark catalog columns as <literal>NOT NULL</literal> if they are fixed-width "
+"and are not preceded by any nullable or variable-width column. Where this "
+"rule is inadequate, you can force correct marking by using "
+"<literal>BKI_FORCE_NOT_NULL</literal> and <literal>BKI_FORCE_NULL</literal> "
+"annotations as needed."
+msgstr ""
+"Comme protection contre ce type d'erreurs, les champs de longueur variable ou"
+" potentiellement NULL ne devraient pas être fait directement visibles pour le"
+" compilateur C. Cela se fait en les entourant de <literal>#ifdef "
+"CATALOG_VARLEN</literal> ... <literal>#endif</literal> (où "
+"<literal>CATALOG_VARLEN</literal> est un symbole qui n'est jamais défini). "
+"Cela empêche le code C d'imprudemment essayer d'accéder à des champs qui "
+"pourraient ne pas être là ou pourraient être à des décalage différents. Comme"
+" protection contre la création de lignes incorrectes, nous exigeons que "
+"toutes les colonnes qui devraient être non NULL soient marquées comme telles "
+"dans <structname>pg_attribute</structname>. Le code de "
+"<quote>bootstrap</quote> marquera automatiquement les colonnes comme "
+"<literal>NOT NULL</literal> si elles sont de taille fixe et ne sont précédées"
+" d'aucune colonne potentiellement NULL ou à taille variable. Quand cette "
+"règle ne convient pas, vous pouvez forcer un marquage correct en utilisant "
+"les annotations <literal>BKI_FORCE_NOT_NULL</literal> et "
+"<literal>BKI_FORCE_NULL</literal> selon les besoins."
+
+#. chapter/sect1/para
+#: bki.sgml:126
+msgid ""
+"Frontend code should not include any <filename>pg_xxx.h</filename> catalog "
+"header file, as these files may contain C code that won't compile outside the"
+" backend. (Typically, that happens because these files also contain "
+"declarations for functions in <filename>src/backend/catalog/</filename> "
+"files.) Instead, frontend code may include the corresponding generated "
+"<filename>pg_xxx_d.h</filename> header, which will contain OID "
+"<literal>#define</literal>s and any other data that might be of use on the "
+"client side. If you want macros or other code in a catalog header to be "
+"visible to frontend code, write <literal>#ifdef "
+"EXPOSE_TO_CLIENT_CODE</literal> ... <literal>#endif</literal> around that "
+"section to instruct <filename>genbki.pl</filename> to copy that section to "
+"the <filename>pg_xxx_d.h</filename> header."
+msgstr ""
+"Le code client ne devrait pas inclure de fichier d'en-tête de catalogue "
+"<filename>pg_xxx.h</filename>, car ces fichiers peuvent contenir du code C "
+"qui ne compilerait pas en dehors des processus clients. (Typiquement, cela "
+"arrive car ces fichiers contiennent également des déclarations pour des "
+"fonctions dans des fichiers de <filename>src/backend/catalog/</filename>.) À "
+"la place, le client peut inclure les en-têtes correspondantes "
+"<filename>pg_xxx_d.h</filename> générées, qui contiendront les OID définis "
+"par des <literal>#define</literal> et toute autre donnée qui peut être utile "
+"pour le code client. Si vous voulez que des macros ou d'autre code soient "
+"visibles par le code client, écrivez <literal>#ifdef "
+"EXPOSE_TO_CLIENT_CODE</literal> ... <literal>#endif</literal> autour de cette"
+" section pour demander à <filename>genbki.pl</filename> de copier cette "
+"section dans l'en-tête <filename>pg_xxx_d.h</filename>."
+
+#. chapter/sect1/para
+#: bki.sgml:142
+msgid ""
+"A few of the catalogs are so fundamental that they can't even be created by "
+"the <acronym>BKI</acronym> <literal>create</literal> command that's used for "
+"most catalogs, because that command needs to write information into these "
+"catalogs to describe the new catalog. These are called "
+"<firstterm>bootstrap</firstterm> catalogs, and defining one takes a lot of "
+"extra work: you have to manually prepare appropriate entries for them in the "
+"pre-loaded contents of <structname>pg_class</structname> and "
+"<structname>pg_type</structname>, and those entries will need to be updated "
+"for subsequent changes to the catalog's structure. (Bootstrap catalogs also "
+"need pre-loaded entries in <structname>pg_attribute</structname>, but "
+"fortunately <filename>genbki.pl</filename> handles that chore nowadays.) "
+"Avoid making new catalogs be bootstrap catalogs if at all possible."
+msgstr ""
+"Une petite partie des catalogues est tellement fondamentale qu'ils ne peuvent"
+" même pas être créés par la commande <acronym>BKI</acronym> "
+"<literal>create</literal> qui est utilisée pour la plupart des catalogues, "
+"car cette commande a besoin d'écrire des informations dans ces catalogues "
+"pour décrire les nouveaux catalogues. Ceux-ci sont appelés les catalogues "
+"<firstterm>bootstrap</firstterm>, et en définir un nécessite beaucoup de "
+"travail supplémentaire&nbsp;: vous devez manuellement préparer les entrées "
+"appropriées pour eux dans le contenu pré-chargé de "
+"<structname>pg_class</structname> et <structname>pg_type</structname>, et ces"
+" entrées auront besoin d'être modifiées pour les futures changements de la "
+"structure du catalogue. (Les catalogues <quote>bootstrap</quote> nécessitent "
+"également des entrées pré-chargées dans "
+"<structname>pg_attribute</structname>, mais heureusement, "
+"<filename>genbki.pl</filename> gère maintenant cette corvée.) Évitez de faire"
+" des nouveaux catalogues comme catalogue <quote>bootstrap</quote> si cela est"
+" possible."
+
+#. chapter/sect1/title
+#: bki.sgml:159
+msgid "System Catalog Initial Data"
+msgstr "Données initiales du catalogue système"
+
+#. chapter/sect1/para
+#: bki.sgml:162
+msgid ""
+"Each catalog that has any manually-created initial data (some do not) has a "
+"corresponding <literal>.dat</literal> file that contains its initial data in "
+"an editable format."
+msgstr ""
+"Chaque catalogue qui a des données initiales créées manuellement (certains "
+"n'en ont pas) a un fichier <literal>.dat</literal> correspondant qui contient"
+" ses données initiales dans un format éditable."
+
+#. chapter/sect1/sect2/title
+#: bki.sgml:168
+msgid "Data File Format"
+msgstr "Format de fichier de données"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:171
+msgid ""
+"Each <literal>.dat</literal> file contains Perl data structure literals that "
+"are simply eval'd to produce an in-memory data structure consisting of an "
+"array of hash references, one per catalog row. A slightly modified excerpt "
+"from <filename>pg_database.dat</filename> will demonstrate the key features:"
+msgstr ""
+"Chaque fichier <literal>.dat</literal> contient des structures de données "
+"Perl littérales qui sont simplement évaluées pour produire une structure de "
+"données en mémoire qui consiste en un tableau de références de hash, un par "
+"ligne de catalogue. Un extrait de <filename>pg_database.dat</filename> "
+"légèrement modifié va vous décrire les fonctionnalités principales&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:195
+msgid "Points to note:"
+msgstr "Les points à noter&nbsp;:"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:202
+msgid ""
+"The overall file layout is: open square bracket, one or more sets of curly "
+"braces each of which represents a catalog row, close square bracket. Write a "
+"comma after each closing curly brace."
+msgstr ""
+"La structure générale du fichier est&nbsp;: crochet ouvrant, un ensemble ou "
+"plus d'accolades qui chacune représentent une ligne de catalogue, crochet "
+"fermant. Il faut mettre une virgule après chaque accolade fermante."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:210
+msgid ""
+"Within each catalog row, write comma-separated <replaceable>key</replaceable>"
+" <literal>=&gt;</literal> <replaceable>value</replaceable> pairs. The allowed"
+" <replaceable>key</replaceable>s are the names of the catalog's columns, plus"
+" the metadata keys <literal>oid</literal>, <literal>oid_symbol</literal>, "
+"<literal>array_type_oid</literal>, and <literal>descr</literal>. (The use of "
+"<literal>oid</literal> and <literal>oid_symbol</literal> is described in "
+"<xref linkend=\"system-catalog-oid-assignment\"/> below, while "
+"<literal>array_type_oid</literal> is described in <xref linkend=\"system-"
+"catalog-auto-array-types\"/>. <literal>descr</literal> supplies a description"
+" string for the object, which will be inserted into "
+"<structname>pg_description</structname> or "
+"<structname>pg_shdescription</structname> as appropriate.) While the metadata"
+" keys are optional, the catalog's defined columns must all be provided, "
+"except when the catalog's <literal>.h</literal> file specifies a default "
+"value for the column. (In the example above, the "
+"<structfield>datdba</structfield> field has been omitted because "
+"<filename>pg_database.h</filename> supplies a suitable default value for it.)"
+msgstr ""
+"Au sein de chaque ligne de catalogue, écrivez des paires de "
+"<replaceable>clé</replaceable> <literal>=&gt;</literal> "
+"<replaceable>valeur</replaceable> séparées par des virgules. Les "
+"<replaceable>clé</replaceable>s autorisées sont les noms des colonnes du "
+"catalogue, ainsi que les clés de métadonnées <literal>oid</literal>, "
+"<literal>oid_symbol</literal>, <literal>array_type_oid</literal> et "
+"<literal>descr</literal>. (L'utilisation de <literal>oid</literal> et "
+"<literal>oid_symbol</literal> est décrite dans <xref linkend=\"system-"
+"catalog-oid-assignment\"/> ci-dessous, alors que "
+"<literal>array_type_oid</literal> est décrite dans <xref linkend=\"system-"
+"catalog-auto-array-types\"/>. <literal>descr</literal> fournit une chaîne de "
+"texte de description pour l'objet, qui sera insérée dans "
+"<structname>pg_description</structname> ou "
+"<structname>pg_shdescription</structname> selon le cas.) Bien que les clés de"
+" métadonnées soient facultatives, les colonnes définies pour le catalogue "
+"doivent toutes être fournies, sauf pour le cas où le fichier "
+"<literal>.h</literal> du catalogue définit une valeur par défaut pour la "
+"colonne. (Dans l'exemple ci-dessus, le champ "
+"<structfield>datdba</structfield> a été volontairement omis car "
+"<filename>pg_database.h</filename> en fournit une valeur appropriée par "
+"défaut.)"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:235
+msgid ""
+"All values must be single-quoted. Escape single quotes used within a value "
+"with a backslash. Backslashes meant as data can, but need not, be doubled; "
+"this follows Perl's rules for simple quoted literals. Note that backslashes "
+"appearing as data will be treated as escapes by the bootstrap scanner, "
+"according to the same rules as for escape string constants (see <xref "
+"linkend=\"sql-syntax-strings-escape\"/>); for example <literal>\\t</literal> "
+"converts to a tab character. If you actually want a backslash in the final "
+"value, you will need to write four of them: Perl strips two, leaving "
+"<literal>\\\\</literal> for the bootstrap scanner to see."
+msgstr ""
+"Toutes les valeurs doivent être entourées de guillemets simples. Il faut "
+"échapper les guillemets simples utilisés au sein d'une valeur avec un "
+"antislash. Les antislash qui doivent être utilisés comme une donnée peuvent "
+"être doublés, mais cela n'est pas nécessaire&nbsp;; cela correspond aux "
+"règles Perl pour les littéraux entourés d'un guillemet simple. Veuillez noter"
+" que les antislash apparaissant comme données seront traités comme des "
+"échappements par le scanner du <quote>bootstrap</quote>, d'après les mêmes "
+"règles que pour les échappements de chaînes de texte constantes (voir <xref "
+"linkend=\"sql-syntax-strings-escape\"/>)&nbsp;; par exemple "
+"<literal>\\t</literal> est converti en un caractère tabulation. Si vous "
+"voulez un antislash dans la valeur finale, il vous faudra en écrire "
+"quatre&nbsp;: Perl en retire deux, laissant <literal>\\\\</literal> pour le "
+"scanner <quote>bootstrap</quote>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:250
+msgid ""
+"Null values are represented by <literal>_null_</literal>. (Note that there is"
+" no way to create a value that is just that string.)"
+msgstr ""
+"Les valeurs NULL sont représentées par <literal>_null_</literal>. (Veuillez "
+"noter qu'il n'y a aucun moyen de créer une valeur qui est simplement cette "
+"chaîne de texte.)"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:258
+msgid ""
+"Comments are preceded by <literal>#</literal>, and must be on their own "
+"lines."
+msgstr ""
+"Les commentaires sont précédés d'un <literal>#</literal>, et doivent être sur"
+" leur propre ligne."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:265
+msgid ""
+"Field values that are OIDs of other catalog entries should be represented by "
+"symbolic names rather than actual numeric OIDs. (In the example above, "
+"<structfield>dattablespace</structfield> contains such a reference.) This is "
+"described in <xref linkend=\"system-catalog-oid-references\"/> below."
+msgstr ""
+"Les valeurs de champs référençant des OID d'autres entrées de catalogue "
+"devraient être représentées par des macros plutôt que par de vrais nombres "
+"OID. (Dans l'exemple ci-dessus, <structfield>dattablespace</structfield> "
+"contient une telle référence.) Cela est décrit dans <xref linkend=\"system-"
+"catalog-oid-references\"/> ci-dessous."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:291
+msgid ""
+"Since hashes are unordered data structures, field order and line layout "
+"aren't semantically significant. However, to maintain a consistent "
+"appearance, we set a few rules that are applied by the formatting script "
+"<filename>reformat_dat_file.pl</filename>:"
+msgstr ""
+"Puisque les hash sont des structures de données non triées, l'ordre des "
+"champs et des lignes ne sont pas sémantiquement significatifs. Cependant, "
+"pour maintenir un aspect cohérent, nous définissions quelques règles qui sont"
+" appliquées par le script de formatage "
+"<filename>reformat_dat_file.pl</filename>&nbsp;:"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: bki.sgml:300
+msgid ""
+"Within each pair of curly braces, the metadata fields <literal>oid</literal>,"
+" <literal>oid_symbol</literal>, <literal>array_type_oid</literal>, and "
+"<literal>descr</literal> (if present) come first, in that order, then the "
+"catalog's own fields appear in their defined order."
+msgstr ""
+"Au sein de chaque paire d'accolades, les champs de métadonnées "
+"<literal>oid</literal>, <literal>oid_symbol</literal>, "
+"<literal>array_type_oid</literal> et <literal>descr</literal> (si présent) "
+"apparaissent en premier, dans cet ordre, puis les champs propres au catalogue"
+" apparaissent dans leur ordre défini."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: bki.sgml:310
+msgid ""
+"Newlines are inserted between fields as needed to limit line length to 80 "
+"characters, if possible. A newline is also inserted between the metadata "
+"fields and the regular fields."
+msgstr ""
+"Des retours à la ligne sont insérés entre les champs selon le besoin pour "
+"limiter la longueur de ligne à 80 caractères, si cela est possible. Un retour"
+" à la ligne est également inséré entre les champs de métadonnées et les "
+"champs normaux."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: bki.sgml:318
+msgid ""
+"If the catalog's <literal>.h</literal> file specifies a default value for a "
+"column, and a data entry has that same value, "
+"<filename>reformat_dat_file.pl</filename> will omit it from the data file. "
+"This keeps the data representation compact."
+msgstr ""
+"Si le fichier de catalogue <literal>.h</literal> spécifie une valeur par "
+"défaut pour la colonne, et qu'une entrée de donnée a la même valeur, "
+"<filename>reformat_dat_file.pl</filename> omettra cette valeur du fichier de "
+"données. Cela conserve la représentation de données compacte."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para/itemizedlist/listitem/para
+#: bki.sgml:327
+msgid ""
+"<filename>reformat_dat_file.pl</filename> preserves blank lines and comment "
+"lines as-is."
+msgstr ""
+"<filename>reformat_dat_file.pl</filename> conserve les lignes vides et les "
+"commentaires en l'état."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:334
+msgid ""
+"It's recommended to run <filename>reformat_dat_file.pl</filename> before "
+"submitting catalog data patches. For convenience, you can simply change to "
+"<filename>src/include/catalog/</filename> and run <literal>make reformat-dat-"
+"files</literal>."
+msgstr ""
+"Il est recommandé d'exécuter <filename>reformat_dat_file.pl</filename> avant "
+"de soumettre des patchs pour les données de catalogue. Par commodité, vous "
+"pouvez simplement effectuer des changements dans "
+"<filename>src/include/catalog/</filename> et exécuter <literal>make reformat-"
+"dat-files</literal>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:343
+msgid ""
+"If you want to add a new method of making the data representation smaller, "
+"you must implement it in <filename>reformat_dat_file.pl</filename> and also "
+"teach <function>Catalog::ParseData()</function> how to expand the data back "
+"into the full representation."
+msgstr ""
+"Si vous voulez ajouter une nouvelle méthode pour diminuer la taille de de la "
+"représentation des données, vous devez l'implémenter dans "
+"<filename>reformat_dat_file.pl</filename> et également apprendre à "
+"<function>Catalog::ParseData()</function> comment remettre les données dans "
+"leur représentation complète."
+
+#. chapter/sect1/sect2/title
+#: bki.sgml:355
+msgid "OID Assignment"
+msgstr "Affectation d'OID"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:358
+msgid ""
+"A catalog row appearing in the initial data can be given a manually-assigned "
+"OID by writing an <literal>oid =&gt; "
+"<replaceable>nnnn</replaceable></literal> metadata field. Furthermore, if an "
+"OID is assigned, a C macro for that OID can be created by writing an "
+"<literal>oid_symbol =&gt; <replaceable>name</replaceable></literal> metadata "
+"field."
+msgstr ""
+"Il est possible de donner un OID manuellement assigné à une ligne de "
+"catalogue apparaissant dans les données initiales en écrivant un champ de "
+"métadonnées <literal>oid =&gt; <replaceable>nnnn</replaceable></literal>. De "
+"plus, si un OID est assigné, une macro C pour cet OID peut être créée en "
+"écrivant un champ de métadonnée <literal>oid_symbol =&gt; "
+"<replaceable>nom</replaceable></literal>."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:367
+msgid ""
+"Pre-loaded catalog rows must have preassigned OIDs if there are OID "
+"references to them in other pre-loaded rows. A preassigned OID is also needed"
+" if the row's OID must be referenced from C code. If neither case applies, "
+"the <literal>oid</literal> metadata field can be omitted, in which case the "
+"bootstrap code assigns an OID automatically. In practice we usually preassign"
+" OIDs for all or none of the pre-loaded rows in a given catalog, even if only"
+" some of them are actually cross-referenced."
+msgstr ""
+"Les lignes de catalogues préchargées doivent avoir des OID pré-assignés s'il "
+"y a des références d'OID pointant vers elles dans d'autres lignes pré-"
+"chargées. Un OID pré-assigné est également nécessaire si l'OID de la ligne "
+"doit être référencé depuis le code C. Si aucun de ces cas ne s'applique, le "
+"champ de métadonnée <literal>oid</literal> peut être omis, auquel cas le code"
+" de <quote>bootstrap</quote> assignera un OID automatiquement. En pratique, "
+"nous pré-assignons généralement des OID pour soit toutes soit aucune des "
+"lignes d'un catalogue donné, même si seulement une partie des lignes sont "
+"vraiment référencées dans d'autres catalogues."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:379
+msgid ""
+"Writing the actual numeric value of any OID in C code is considered very bad "
+"form; always use a macro, instead. Direct references to "
+"<structname>pg_proc</structname> OIDs are common enough that there's a "
+"special mechanism to create the necessary macros automatically; see "
+"<filename>src/backend/utils/Gen_fmgrtab.pl</filename>. Similarly &mdash; but,"
+" for historical reasons, not done the same way &mdash; there's an automatic "
+"method for creating macros for <structname>pg_type</structname> OIDs. "
+"<literal>oid_symbol</literal> entries are therefore not necessary in those "
+"two catalogs. Likewise, macros for the <structname>pg_class</structname> OIDs"
+" of system catalogs and indexes are set up automatically. For all other "
+"system catalogs, you have to manually specify any macros you need via "
+"<literal>oid_symbol</literal> entries."
+msgstr ""
+"Écrire la vraie valeur numérique d'un OID dans le code C est considéré comme "
+"une très mauvaise pratique&nbsp;; il faut toujours utiliser une macro à la "
+"place. Des références directes à des OID de <structname>pg_proc</structname> "
+"sont suffisamment communes pour qu'il y ait un mécanisme spécial afin de "
+"créer les macros nécessaires automatiquement&nbsp;; voir "
+"<filename>src/backend/utils/Gen_fmgrtab.pl</filename>. De même &mdash; mais, "
+"pour raisons historiques, fait d'une autre manière &mdash; il y a une méthode"
+" automatique pour créer les macros pour les OID de "
+"<structname>pg_type</structname>. Les entrées de "
+"<literal>oid_symbol</literal> ne sont donc pas forcément dans ces deux "
+"catalogues. De la même manière, les macros pour les OID de catalogue système "
+"et index <structname>pg_class</structname> sont positionnés automatiquement. "
+"Pour tous les autres catalogues systèmes, vous devez spécifier manuellement "
+"toute macro dont vous avez besoin avec les entrées "
+"<literal>oid_symbol</literal>."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:396
+msgid ""
+"To find an available OID for a new pre-loaded row, run the script "
+"<filename>src/include/catalog/unused_oids</filename>. It prints inclusive "
+"ranges of unused OIDs (e.g., the output line <literal>45-900</literal> means "
+"OIDs 45 through 900 have not been allocated yet). Currently, OIDs "
+"1&ndash;9999 are reserved for manual assignment; the "
+"<filename>unused_oids</filename> script simply looks through the catalog "
+"headers and <filename>.dat</filename> files to see which ones do not appear. "
+"You can also use the <filename>duplicate_oids</filename> script to check for "
+"mistakes. (<filename>genbki.pl</filename> will assign OIDs for any rows that "
+"didn't get one hand-assigned to them, and it will also detect duplicate OIDs "
+"at compile time.)"
+msgstr ""
+"Pour trouver un OID disponible pour une nouvelle ligne préchargée, exécutez "
+"le script <filename>src/include/catalog/unused_oids</filename>. Il affiche "
+"l'intervalle inclusif d'OID inutilisés (par exemple, la ligne en sortie "
+"<literal>45-900</literal> signifie que les OID 45 jusqu'à 900 n'ont pas "
+"encore été alloués). Pour le moment, les OID 1&ndash;9999 sont réservés pour "
+"des allocations manuelles&nbsp;; le script <filename>unused_oids</filename> "
+"regarde simplement dans les en-têtes de catalogue et les fichiers "
+"<filename>.dat</filename> pour voir lesquels n'apparaissent pas. Vous pouvez "
+"également utiliser le script <filename>duplicate_oids</filename> pour trouver"
+" des erreurs. (<filename>genbki.pl</filename> va allouer des OID à toutes les"
+" lignes qui n'en auraient pas reçu manuellement, et va aussi détecter les OID"
+" dupliqués au moment de la compilation.)"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:411
+msgid ""
+"When choosing OIDs for a patch that is not expected to be committed "
+"immediately, best practice is to use a group of more-or-less consecutive OIDs"
+" starting with some random choice in the range 8000&mdash;9999. This "
+"minimizes the risk of OID collisions with other patches being developed "
+"concurrently. To keep the 8000&mdash;9999 range free for development "
+"purposes, after a patch has been committed to the master git repository its "
+"OIDs should be renumbered into available space below that range. Typically, "
+"this will be done near the end of each development cycle, moving all OIDs "
+"consumed by patches committed in that cycle at the same time. The script "
+"<filename>renumber_oids.pl</filename> can be used for this purpose. If an "
+"uncommitted patch is found to have OID conflicts with some recently-committed"
+" patch, <filename>renumber_oids.pl</filename> may also be useful for "
+"recovering from that situation."
+msgstr ""
+"Lors du choix d'OID pour l'écriture d'un patch qui n'est pas supposé être "
+"validé immédiatement, la bonne pratique est d'utiliser un groupe d'OID plus-"
+"ou-moins consécutifs en commençant par un choix aléatoire dans l'intervalle "
+"8000&mdash;9999. Cela minimise le risque de collisions d'OID avec d'autres "
+"patchs développés en parallèle. Pour garder l'intervalle 8000&mdash;9999 "
+"libre pour le développement, après qu'un patch ait été validé sur le dépôt "
+"git principal, ces OID doivent être renumérotés dans un intervalle inférieur "
+"libre. Typiquement, cela sera fait à l'approche de la fin de chaque cycle de "
+"développement, déplaçant tous les OID consommés par des patchs validés lors "
+"de ce cycle en même temps. Le script <filename>renumber_oids.pl</filename> "
+"peut être utilisé pour faire cela. Si un patch non validé contient des OID en"
+" conflit avec un patch récemment validé, "
+"<filename>renumber_oids.pl</filename> peut aussi être utile pour rétablir une"
+" telle situation."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:428
+msgid ""
+"Because of this convention of possibly renumbering OIDs assigned by patches, "
+"the OIDs assigned by a patch should not be considered stable until the patch "
+"has been included in an official release. We do not change manually-assigned "
+"object OIDs once released, however, as that would create assorted "
+"compatibility problems."
+msgstr ""
+"À cause de cette convention de renumérotation des OID consommés par les "
+"patchs, les OID attribués à un patch ne doivent pas être considérés comme "
+"stables jusqu'à ce que celui-ci ait été inclus dans une version officielle. "
+"Nous ne changeons toutefois pas les OID assignés manuellement une fois la "
+"version sortie, car cela pourrait engendrer des problèmes de compatibilité."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:436
+msgid ""
+"If <filename>genbki.pl</filename> needs to assign an OID to a catalog entry "
+"that does not have a manually-assigned OID, it will use a value in the range "
+"10000&mdash;11999. The server's OID counter is set to 10000 at the start of a"
+" bootstrap run, so that any objects created on-the-fly during bootstrap "
+"processing also receive OIDs in this range. (The usual OID assignment "
+"mechanism takes care of preventing any conflicts.)"
+msgstr ""
+"Si <filename>genbki.pl</filename> a besoin d'assigner un OID à un "
+"enregistrement du catalogue ne pouvant donc être un OID assigné manuellement,"
+" il utilisera une valeur de l'intervalle 10000&mdash;11999. Le compteur des "
+"OID serveur est défini à 10000 au début d'une phase de "
+"<quote>bootstrap</quote>, pour que tout objet créé à la volée lors du "
+"traitement du <quote>bootstrap</quote> reçoive aussi un OID dans cet "
+"intervalle. (Le mécanisme habituel d'attribution des OID fait attention à "
+"prévenir tout conflit.)."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:445
+msgid ""
+"Objects with OIDs below <symbol>FirstUnpinnedObjectId</symbol> (12000) are "
+"considered <quote>pinned</quote>, preventing them from being deleted. (There "
+"are a small number of exceptions, which are hard-wired into "
+"<function>IsPinnedObject()</function>.) <application>initdb</application> "
+"forces the OID counter up to <symbol>FirstUnpinnedObjectId</symbol> as soon "
+"as it's ready to create unpinned objects. Thus objects created during the "
+"later phases of <application>initdb</application>, such as objects created "
+"while running the <filename>information_schema.sql</filename> script, will "
+"not be pinned, while all objects known to <filename>genbki.pl</filename> will"
+" be."
+msgstr ""
+"Les objets dont l'OID est en-dessous de "
+"<symbol>FirstUnpinnedObjectId</symbol> (12000) sont considérés comme "
+"<quote>fixes</quote>, les empêchant d'être supprimés. (Il existe un petit "
+"nombre d'exceptions, qui sont gérées en dur par la fonction "
+"<function>IsPinnedObject()</function>.) <application>initdb</application> "
+"force le compteur d'OID à <symbol>FirstUnpinnedObjectId</symbol> dès qu'il "
+"est prêt à créer des objets non fixes. De ce fait, les objets créés dans les "
+"phases ultérieures de <application>initdb</application>, comme des objets "
+"créés lors de l'exécution du script "
+"<filename>information_schema.sql</filename>, ne seront pas fixes alors que "
+"tous les objets connus de <filename>genbki.pl</filename> le seront."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:459
+msgid ""
+"OIDs assigned during normal database operation are constrained to be 16384 or"
+" higher. This ensures that the range 10000&mdash;16383 is free for OIDs "
+"assigned automatically by <filename>genbki.pl</filename> or during "
+"<application>initdb</application>. These automatically-assigned OIDs are not "
+"considered stable, and may change from one installation to another."
+msgstr ""
+"Les OID assignés durant les opérations normales de la base de données sont "
+"contraints entre 16384 et plus. Cela assure que l'intervalle "
+"10000&mdash;16383 soit libre pour l'assignation automatique d'OID par "
+"<filename>genbki.pl</filename> ou durant l'<quote>initdb</quote>. Ces OID "
+"assignés automatiquement ne sont pas considérés comme stables, et peuvent "
+"changer d'une installation à l'autre."
+
+#. chapter/sect1/sect2/title
+#: bki.sgml:469
+msgid "OID Reference Lookup"
+msgstr "Recherche de référence d'OID"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:472
+msgid ""
+"In principle, cross-references from one initial catalog row to another could "
+"be written just by writing the preassigned OID of the referenced row in the "
+"referencing field. However, that is against project policy, because it is "
+"error-prone, hard to read, and subject to breakage if a newly-assigned OID is"
+" renumbered. Therefore <filename>genbki.pl</filename> provides mechanisms to "
+"write symbolic references instead. The rules are as follows:"
+msgstr ""
+"En principe, la référence d'une ligne de catalogue vers une autre pourrait "
+"être écrite juste en se servant de l'OID pré-assigné de la ligne à référencer"
+" dans le champ la référençant. Cependant, cela va à l'encontre de la "
+"politique du projet, car sujet aux erreurs, difficile à lire et source "
+"d'incohérence si un OID nouvellement assigné est renuméroté. C'est pourquoi "
+"<filename>genbki.pl</filename> fournit un mécanisme de génération de macros à"
+" utiliser à la place. Les règles sont les suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:486
+msgid ""
+"Use of symbolic references is enabled in a particular catalog column by "
+"attaching "
+"<literal>BKI_LOOKUP(<replaceable>lookuprule</replaceable>)</literal> to the "
+"column's definition, where <replaceable>lookuprule</replaceable> is the name "
+"of the referenced catalog, e.g., <literal>pg_proc</literal>. "
+"<literal>BKI_LOOKUP</literal> can be attached to columns of type "
+"<type>Oid</type>, <type>regproc</type>, <type>oidvector</type>, or "
+"<type>Oid[]</type>; in the latter two cases it implies performing a lookup on"
+" each element of the array."
+msgstr ""
+"L'utilisation de références symboliques est activée pour une colonne en "
+"particulier en attachant "
+"<literal>BKI_LOOKUP(<replaceable>lookuprule</replaceable>)</literal> à la "
+"définition de la colonne, où <replaceable>lookuprule</replaceable> est le nom"
+" du catalogue référencé, par exemple <literal>pg_proc</literal>. "
+"<literal>BKI_LOOKUP</literal> peut être attaché aux colonnes de type "
+"<type>Oid</type>, <type>regproc</type>, <type>oidvector</type>, ou "
+"<type>Oid[]</type>&nbsp;; dans les deux derniers cas, cela implique "
+"d'effectuer une recherche pour chaque élément du tableau."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:499
+msgid ""
+"It's also permissible to attach <literal>BKI_LOOKUP(encoding)</literal> to "
+"integer columns to reference character set encodings, which are not currently"
+" represented as catalog OIDs, but have a set of values known to "
+"<filename>genbki.pl</filename>."
+msgstr ""
+"Dans certaines colonnes du catalogue, des entrées à zéro sont permises à la "
+"place d'une référence valide. Si cela est permis, écrivez "
+"<literal>BKI_LOOKUP_OPT</literal> au lieu de <literal>BKI_LOOKUP</literal>. "
+"Ainsi, vous pouvez écrire <literal>0</literal> dans une entrée. (Si la "
+"colonne est déclarée <type>regproc</type>, vous pouvez optionnellement écrire"
+" <literal>-</literal> au lieu de <literal>0</literal>.) En dehors de ce cas "
+"spécial, toutes les entrées dans une colonne <literal>BKI_LOOKUP</literal> "
+"doivent être une référence symbolique. <filename>genbki.pl</filename> vous "
+"avertira à propos des noms non reconnus."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:508
+msgid ""
+"In some catalog columns, it's allowed for entries to be zero instead of a "
+"valid reference. If this is allowed, write <literal>BKI_LOOKUP_OPT</literal> "
+"instead of <literal>BKI_LOOKUP</literal>. Then you can write "
+"<literal>0</literal> for an entry. (If the column is declared "
+"<type>regproc</type>, you can optionally write <literal>-</literal> instead "
+"of <literal>0</literal>.) Except for this special case, all entries in a "
+"<literal>BKI_LOOKUP</literal> column must be symbolic references. "
+"<filename>genbki.pl</filename> will warn about unrecognized names."
+msgstr ""
+"Il est également permis d'attacher <literal>BKI_LOOKUP(encoding)</literal> "
+"aux colonnes de type entier pour référencer les encodages de caractères, ce "
+"qui n'est actuellement pas représenté par des OID de catalogue, mais par un "
+"ensemble de valeurs connues de <filename>genbki.pl</filename>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:523
+msgid ""
+"Most kinds of catalog objects are simply referenced by their names. Note that"
+" type names must exactly match the referenced "
+"<structname>pg_type</structname> entry's <structfield>typname</structfield>; "
+"you do not get to use any aliases such as <literal>integer</literal> for "
+"<literal>int4</literal>."
+msgstr ""
+"La plupart des types d'objets du catalogue sont référencées par leurs noms. "
+"Notez que ces noms doivent être strictement identiques aux entrées "
+"<structfield>typname</structfield> de <structname>pg_type</structname>; vous "
+"ne pouvez pas utiliser d'alias comme <literal>integer</literal> à la place de"
+" <literal>int4</literal>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:534
+msgid ""
+"A function can be represented by its <structfield>proname</structfield>, if "
+"that is unique among the <filename>pg_proc.dat</filename> entries (this works"
+" like regproc input). Otherwise, write it as "
+"<replaceable>proname(argtypename,argtypename,...)</replaceable>, like "
+"regprocedure. The argument type names must be spelled exactly as they are in "
+"the <filename>pg_proc.dat</filename> entry's "
+"<structfield>proargtypes</structfield> field. Do not insert any spaces."
+msgstr ""
+"Une fonction peut être représentée par son "
+"<structfield>proname</structfield>, s'il est unique parmi les entrées de "
+"<filename>pg_proc.dat</filename> (cela fonctionne comme les entrées regproc)."
+" Sinon, écrivez-les sous la forme "
+"<replaceable>proname(argtypename,argtypename,...)</replaceable>, comme pour "
+"<type>regprocedure</type>. Les noms de type des arguments doivent être écrits"
+" exactement comme ils le sont dans les champs "
+"<structfield>proargtypes</structfield> des entrées de "
+"<filename>pg_proc.dat</filename>. N'insérez aucun espace."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:548
+msgid ""
+"Operators are represented by "
+"<replaceable>oprname(lefttype,righttype)</replaceable>, writing the type "
+"names exactly as they appear in the <filename>pg_operator.dat</filename> "
+"entry's <structfield>oprleft</structfield> and "
+"<structfield>oprright</structfield> fields. (Write <literal>0</literal> for "
+"the omitted operand of a unary operator.)"
+msgstr ""
+"Les opérateurs sont représentés par "
+"<replaceable>oprname(lefttype,righttype)</replaceable>, en écrivant les noms "
+"de type exactement comme ils apparaissent dans les "
+"<structfield>oprleft</structfield> et <structfield>oprright</structfield> des"
+" entrées de <filename>pg_operator.dat</filename>. (Écrivez "
+"<literal>0</literal> pour les opérandes omises d'un opérateur unaire.)"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:561
+msgid ""
+"The names of opclasses and opfamilies are only unique within an access "
+"method, so they are represented by "
+"<replaceable>access_method_name</replaceable><literal>/</literal><replaceable>object_name</replaceable>."
+msgstr ""
+"Les noms des classes et familles d'opérateur ne sont uniques qu'au sein d'une"
+" méthode d'accès, elles sont donc représentées avec "
+"<replaceable>nom_methode_acces</replaceable><literal>/</literal><replaceable>nom_objet</replaceable>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: bki.sgml:569
+msgid ""
+"In none of these cases is there any provision for schema-qualification; all "
+"objects created during bootstrap are expected to be in the "
+"<literal>pg_catalog</literal> schema."
+msgstr ""
+"Il n'est prévu de qualification par le schéma pour aucun de ces cas&nbsp;; "
+"tous les objets créés durant le <quote>bootstrap</quote> sont prévus pour "
+"être dans le schéma <literal>pg_catalog</literal>."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:577
+msgid ""
+"<filename>genbki.pl</filename> resolves all symbolic references while it "
+"runs, and puts simple numeric OIDs into the emitted BKI file. There is "
+"therefore no need for the bootstrap backend to deal with symbolic references."
+msgstr ""
+"<filename>genbki.pl</filename> résout toutes les références symboliques "
+"pendant son exécution, et inscrit de simples OID numériques dans les fichiers"
+" BKI émis. Le processus client de <quote>bootstrap</quote> n'a donc pas "
+"besoin de gérer les références symboliques."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:584
+msgid ""
+"It's desirable to mark OID reference columns with "
+"<literal>BKI_LOOKUP</literal> or <literal>BKI_LOOKUP_OPT</literal> even if "
+"the catalog has no initial data that requires lookup. This allows "
+"<filename>genbki.pl</filename> to record the foreign key relationships that "
+"exist in the system catalogs. That information is used in the regression "
+"tests to check for incorrect entries. See also the macros "
+"<literal>DECLARE_FOREIGN_KEY</literal>, "
+"<literal>DECLARE_FOREIGN_KEY_OPT</literal>, "
+"<literal>DECLARE_ARRAY_FOREIGN_KEY</literal>, and "
+"<literal>DECLARE_ARRAY_FOREIGN_KEY_OPT</literal>, which are used to declare "
+"foreign key relationships that are too complex for "
+"<literal>BKI_LOOKUP</literal> (typically, multi-column foreign keys)."
+msgstr ""
+"Il est recommandé de marquer les colonnes de référence OID avec "
+"<literal>BKI_LOOKUP</literal> ou <literal>BKI_LOOKUP_OPT</literal> même si le"
+" catalogue n'a pas de données initiales nécessitant une recherche. Ceci "
+"permet à <filename>genbki.pl</filename> d'enregistrer les clés étrangères des"
+" relations qui existent dans le catalogue système. Cette information est "
+"utilisée dans les tests de régression pour vérifier les entrées incorrectes. "
+"Voir aussi les macros <literal>DECLARE_FOREIGN_KEY</literal>, "
+"<literal>DECLARE_FOREIGN_KEY_OPT</literal>, "
+"<literal>DECLARE_ARRAY_FOREIGN_KEY</literal>, et "
+"<literal>DECLARE_ARRAY_FOREIGN_KEY_OPT</literal>, qui sont utilisées pour "
+"déclarer les clés étrangères des relations qui sont trop complexes pour "
+"<literal>BKI_LOOKUP</literal> (typiquement, des clés étrangères multi-"
+"colonnes)."
+
+#. chapter/sect1/sect2/title
+#: bki.sgml:601
+msgid "Automatic Creation of Array Types"
+msgstr "Création automatique des types de tableau"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:604
+msgid ""
+"Most scalar data types should have a corresponding array type (that is, a "
+"standard varlena array type whose element type is the scalar type, and which "
+"is referenced by the <structfield>typarray</structfield> field of the scalar "
+"type's <structname>pg_type</structname> entry). "
+"<filename>genbki.pl</filename> is able to generate the "
+"<structname>pg_type</structname> entry for the array type automatically in "
+"most cases."
+msgstr ""
+"La plupart des types de données scalaires devraient avoir un type tableau "
+"correspondant (en fait, un type de tableau <quote>varlena</quote> standard, "
+"dont le type d'élément est un scalaire référencé par le champ "
+"<structfield>typarray</structfield> de l'entrée de type scalaire de "
+"<structname>pg_type</structname>). <filename>genbki.pl</filename> est capable"
+" de générer l'entrée de <structname>pg_type</structname> pour le type de "
+"tableau automatiquement dans la plupart des cas."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:614
+msgid ""
+"To use this facility, just write an <literal>array_type_oid =&gt; "
+"<replaceable>nnnn</replaceable></literal> metadata field in the scalar type's"
+" <structname>pg_type</structname> entry, specifying the OID to use for the "
+"array type. You may then omit the <structfield>typarray</structfield> field, "
+"since it will be filled automatically with that OID."
+msgstr ""
+"Pour se servir de cette fonctionnalité, il suffit d'inscrire un champ de "
+"méta-données <literal>array_type_oid=&gt; "
+"<replaceable>nnnn</replaceable></literal> dans l'entrée de type scalaire de "
+"<structname>pg_type</structname>, spécifiant l'OID à utiliser pour le type de"
+" tableau. Vous pouvez ensuite omettre le champ "
+"<structfield>typarray</structfield>, puisque l'OID y sera automatiquement "
+"renseigné."
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:623
+msgid ""
+"The generated array type's name is the scalar type's name with an underscore "
+"prepended. The array entry's other fields are filled from "
+"<literal>BKI_ARRAY_DEFAULT(<replaceable>value</replaceable>)</literal> "
+"annotations in <filename>pg_type.h</filename>, or if there isn't one, copied "
+"from the scalar type. (There's also a special case for "
+"<structfield>typalign</structfield>.) Then the "
+"<structfield>typelem</structfield> and <structfield>typarray</structfield> "
+"fields of the two entries are set to cross-reference each other."
+msgstr ""
+"Le nom du type de tableau généré est le nom du type scalaire préfixé du tiret"
+" bas. Les autres champs du type de tableau sont remplis par les annotations "
+"<literal>BKI_ARRAY_DEFAULT(<replaceable>value</replaceable>)</literal> de "
+"<filename>pg_type.h</filename>, ou s'il n'y en a pas, copiés du type "
+"scalaire. (Il y a aussi un cas particulier pour "
+"<structfield>typalign</structfield>.) Ensuite, les champs "
+"<structfield>typelem</structfield> et <structfield>typarray</structfield> des"
+" deux enregistrements sont positionnés afin de se référencer l'un et l'autre."
+
+#. chapter/sect1/sect2/title
+#: bki.sgml:636
+msgid "Recipes for Editing Data Files"
+msgstr "Recettes pour éditer les fichiers de données"
+
+#. chapter/sect1/sect2/para
+#: bki.sgml:639
+msgid ""
+"Here are some suggestions about the easiest ways to perform common tasks when"
+" updating catalog data files."
+msgstr ""
+"Voici quelques suggestions pour les moyens les plus simples d'effectuer des "
+"tâches communes lors de la mise à jour de fichiers de données du catalogue."
+
+#. chapter/sect1/sect2/formalpara/title
+#: bki.sgml:644
+msgid "Add a new column with a default to a catalog:"
+msgstr ""
+"Ajouter une nouvelle colonne avec valeur par défaut à un catalogue&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:646
+msgid ""
+"Add the column to the header file with a "
+"<literal>BKI_DEFAULT(<replaceable>value</replaceable>)</literal> annotation. "
+"The data file need only be adjusted by adding the field in existing rows "
+"where a non-default value is needed."
+msgstr ""
+"Ajoutez la colonne au fichier d'en-tête avec une annotation "
+"<literal>BKI_DEFAULT(<replaceable>valeur</replaceable>)</literal> Le fichier "
+"de données ne doit être ajusté en ajoutant le champ dans les lignes "
+"existantes que quand il est nécessaire d'avoir autre chose que la valeur par "
+"défaut."
+
+#. chapter/sect1/sect2/formalpara/title
+#: bki.sgml:654
+msgid "Add a default value to an existing column that doesn't have one:"
+msgstr ""
+"Ajouter une valeur par défaut à une colonne existante qui n'en a pas&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:657
+msgid ""
+"Add a <literal>BKI_DEFAULT</literal> annotation to the header file, then run "
+"<literal>make reformat-dat-files</literal> to remove now-redundant field "
+"entries."
+msgstr ""
+"Ajoutez une annotation <literal>BKI_DEFAULT</literal> au fichier d'en-tête, "
+"puis exécutez <literal>make reformat-dat-files</literal> pour supprimer les "
+"entrées de champ qui sont maintenant redondantes."
+
+#. chapter/sect1/sect2/formalpara/title
+#: bki.sgml:664
+msgid "Remove a column, whether it has a default or not:"
+msgstr "Ajouter une colonne, qu'elle ait une valeur par défaut ou non&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:666
+msgid ""
+"Remove the column from the header, then run <literal>make reformat-dat-"
+"files</literal> to remove now-useless field entries."
+msgstr ""
+"Supprimez la colonne de l'en-tête, puis exécutez <literal>make reformat-dat-"
+"files</literal> pour supprimer les entrées du champ maintenant inutiles."
+
+#. chapter/sect1/sect2/formalpara/title
+#: bki.sgml:672
+msgid "Change or remove an existing default value:"
+msgstr "Changer ou supprimer une valeur par défaut existante&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:674
+msgid ""
+"You cannot simply change the header file, since that will cause the current "
+"data to be interpreted incorrectly. First run <literal>make expand-dat-"
+"files</literal> to rewrite the data files with all default values inserted "
+"explicitly, then change or remove the <literal>BKI_DEFAULT</literal> "
+"annotation, then run <literal>make reformat-dat-files</literal> to remove "
+"superfluous fields again."
+msgstr ""
+"Vous ne pouvez pas simplement changer le fichier d'en-tête, puisque cela "
+"aurait pour conséquence une mauvaise interprétation des données actuelles. "
+"Tout d'abord, exécutez <literal>make expand-dat-files</literal> pour réécrire"
+" les fichiers de données avec toutes les valeurs par défaut insérées "
+"explicitement, puis modifiez ou supprimez l'annotation "
+"<literal>BKI_DEFAULT</literal>, puis exécutez <literal>make reformat-dat-"
+"files</literal> pour supprimer à nouveau les champs superflus."
+
+#. chapter/sect1/sect2/formalpara/title
+#: bki.sgml:684
+msgid "Ad-hoc bulk editing:"
+msgstr "Édition en masse ad hoc&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:686
+msgid ""
+"<filename>reformat_dat_file.pl</filename> can be adapted to perform many "
+"kinds of bulk changes. Look for its block comments showing where one-off code"
+" can be inserted. In the following example, we are going to consolidate two "
+"Boolean fields in <structname>pg_proc</structname> into a char field:"
+msgstr ""
+"<filename>reformat_dat_file.pl</filename> peut être modifié pour effectuer "
+"différents types de changements en masse. Cherchez les commentaires de blocs "
+"montrant où du code unique peut être inséré. Dans l'exemple suivant, nous "
+"allons consolider deux champs booléens de <structname>pg_proc</structname> en"
+" un champ de type char&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:695
+msgid "Add the new column, with a default, to <filename>pg_proc.h</filename>:"
+msgstr ""
+"Ajout de la nouvelle colonne, avec une valeur par défaut, à "
+"<filename>pg_proc.h</filename>:"
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:706
+msgid ""
+"Create a new script based on <filename>reformat_dat_file.pl</filename> to "
+"insert appropriate values on-the-fly:"
+msgstr ""
+"Création d'un nouveau script basé sur "
+"<filename>reformat_dat_file.pl</filename> pour insérer les valeurs "
+"appropriées à la volée&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:730
+msgid "Run the new script:"
+msgstr "Lancement du nouveau script&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:735
+msgid ""
+"At this point <filename>pg_proc.dat</filename> has all three columns, "
+"<structfield>prokind</structfield>, <structfield>proisagg</structfield>, and "
+"<structfield>proiswindow</structfield>, though they will appear only in rows "
+"where they have non-default values."
+msgstr ""
+"À cette étape, <filename>pg_proc.dat</filename> a la totalité des trois "
+"colonnes, <structfield>prokind</structfield>, "
+"<structfield>proisagg</structfield> et "
+"<structfield>proiswindow</structfield>, bien qu'elles n'apparaîtront que dans"
+" les lignes où elles ont des valeurs qui ne sont pas la valeur par défaut."
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:745
+msgid "Remove the old columns from <filename>pg_proc.h</filename>:"
+msgstr ""
+"Suppression de l'ancienne colonne de <filename>pg_proc.h</filename>&nbsp;:"
+
+#. chapter/sect1/sect2/formalpara/para/orderedlist/listitem/para
+#: bki.sgml:758
+msgid ""
+"Finally, run <literal>make reformat-dat-files</literal> to remove the useless"
+" old entries from <filename>pg_proc.dat</filename>."
+msgstr ""
+"Finalement, exécution de <literal>make reformat-dat-files</literal> pour "
+"supprimer les anciennes entrées inutiles de <filename>pg_proc.dat</filename>."
+
+#. chapter/sect1/sect2/formalpara/para
+#: bki.sgml:764
+msgid ""
+"For further examples of scripts used for bulk editing, see "
+"<filename>convert_oid2name.pl</filename> and "
+"<filename>remove_pg_type_oid_symbols.pl</filename> attached to this message: "
+"<ulink url=\"https://www.postgresql.org/message-"
+"id/CAJVSVGVX8gXnPm+Xa=DxR7kFYprcQ1tNcCT5D0O3ShfnM6jehA@mail.gmail.com\"></ulink>"
+msgstr ""
+"Pour plus d'exemples de scripts utilisés pour l'édition en masse, voir "
+"<filename>convert_oid2name.pl</filename> et "
+"<filename>remove_pg_type_oid_symbols.pl</filename> joints au message "
+"suivant&nbsp;: <ulink url=\"https://www.postgresql.org/message-"
+"id/CAJVSVGVX8gXnPm+Xa=DxR7kFYprcQ1tNcCT5D0O3ShfnM6jehA@mail.gmail.com\"></ulink>"
+
+#. chapter/sect1/title
+#: bki.sgml:775
+msgid "<acronym>BKI</acronym> File Format"
+msgstr "Format des fichiers <acronym>BKI</acronym>"
+
+#. chapter/sect1/para
+#: bki.sgml:778
+msgid ""
+"This section describes how the <productname>PostgreSQL</productname> backend "
+"interprets <acronym>BKI</acronym> files. This description will be easier to "
+"understand if the <filename>postgres.bki</filename> file is at hand as an "
+"example."
+msgstr ""
+"Cette section décrit l'interprétation des fichiers <acronym>BKI</acronym> par"
+" le moteur de <productname>PostgreSQL</productname>. Cette description est "
+"plus facile à comprendre si le fichier <filename>postgres.bki</filename> est "
+"utilisé comme exemple."
+
+#. chapter/sect1/para
+#: bki.sgml:785
+msgid ""
+"<acronym>BKI</acronym> input consists of a sequence of commands. Commands are"
+" made up of a number of tokens, depending on the syntax of the command. "
+"Tokens are usually separated by whitespace, but need not be if there is no "
+"ambiguity. There is no special command separator; the next token that "
+"syntactically cannot belong to the preceding command starts a new one. "
+"(Usually you would put a new command on a new line, for clarity.) Tokens can "
+"be certain key words, special characters (parentheses, commas, etc.), "
+"identifiers, numbers, or single-quoted strings. Everything is case sensitive."
+msgstr ""
+"L'entrée de <acronym>BKI</acronym> représente une séquence de commandes. Les "
+"commandes sont constituées de lexèmes (<foreignphrase>tokens</foreignphrase>)"
+" dont le nombre dépend de la syntaxe de la commande. Les lexèmes sont "
+"habituellement séparés par des espaces fines, mais en l'absence d'ambiguïté "
+"ce n'est pas nécessaire. Il n'y a pas de séparateur spécial pour les "
+"commandes&nbsp;; le prochain lexème qui ne peut syntaxiquement pas appartenir"
+" à la commande qui précède en lance une autre. (En général, il est "
+"préférable, pour des raisons de clarté, de placer toute nouvelle commande sur"
+" une nouvelle ligne.) Les lexèmes peuvent être des mots clés, des caractères "
+"spéciaux (parenthèses, virgules, etc.), identifiants, nombres ou chaînes de "
+"caractères entre guillemets simples. Tous sont sensibles à la casse."
+
+#. chapter/sect1/para
+#: bki.sgml:797
+msgid "Lines starting with <literal>#</literal> are ignored."
+msgstr "Les lignes qui débutent par <literal>#</literal> sont ignorées."
+
+#. chapter/sect1/title
+#: bki.sgml:803
+msgid "<acronym>BKI</acronym> Commands"
+msgstr "Commandes <acronym>BKI</acronym>"
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:808
+msgid ""
+"<literal>create</literal> <replaceable "
+"class=\"parameter\">tablename</replaceable> <replaceable "
+"class=\"parameter\">tableoid</replaceable> "
+"<optional><literal>bootstrap</literal></optional> "
+"<optional><literal>shared_relation</literal></optional> "
+"<optional><literal>rowtype_oid</literal> "
+"<replaceable>oid</replaceable></optional> (<replaceable "
+"class=\"parameter\">name1</replaceable> = <replaceable "
+"class=\"parameter\">type1</replaceable> <optional><literal>FORCE NOT "
+"NULL</literal> | <literal>FORCE NULL</literal> </optional> <optional>, "
+"<replaceable class=\"parameter\">name2</replaceable> = <replaceable "
+"class=\"parameter\">type2</replaceable> <optional><literal>FORCE NOT "
+"NULL</literal> | <literal>FORCE NULL</literal> </optional>, ...</optional>)"
+msgstr ""
+"<literal>create</literal> <replaceable "
+"class=\"parameter\">tablename</replaceable> <replaceable "
+"class=\"parameter\">tableoid</replaceable> "
+"<optional><literal>bootstrap</literal></optional> "
+"<optional><literal>shared_relation</literal></optional> "
+"<optional><literal>rowtype_oid</literal> "
+"<replaceable>oid</replaceable></optional> (<replaceable "
+"class=\"parameter\">name1</replaceable> = <replaceable "
+"class=\"parameter\">type1</replaceable> <optional>FORCE NOT NULL | FORCE NULL"
+" </optional> <optional>, <replaceable class=\"parameter\">name2</replaceable>"
+" = <replaceable class=\"parameter\">type2</replaceable> <optional>FORCE NOT "
+"NULL | FORCE NULL </optional>, ...</optional>)"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:825
+msgid ""
+"Create a table named <replaceable "
+"class=\"parameter\">tablename</replaceable>, and having the OID <replaceable "
+"class=\"parameter\">tableoid</replaceable>, with the columns given in "
+"parentheses."
+msgstr ""
+"Crée une table nommée <replaceable "
+"class=\"parameter\">nomtable</replaceable>, possédant l'OID <replaceable "
+"class=\"parameter\">tableoid</replaceable> et composée des colonnes données "
+"entre parenthèses."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:851
+msgid ""
+"When <literal>bootstrap</literal> is specified, the table will only be "
+"created on disk; nothing is entered into <structname>pg_class</structname>, "
+"<structname>pg_attribute</structname>, etc., for it. Thus the table will not "
+"be accessible by ordinary SQL operations until such entries are made the hard"
+" way (with <literal>insert</literal> commands). This option is used for "
+"creating <structname>pg_class</structname> etc. themselves."
+msgstr ""
+"Quand <literal>bootstrap</literal> est précisé, la table est uniquement "
+"construite sur disque&nbsp;; rien n'est entré dans "
+"<structname>pg_class</structname>, <structname>pg_attribute</structname>, "
+"etc, pour cette table. Du coup, la table n'est pas accessible par les "
+"opérations SQL standard tant que ces entrées ne sont pas réalisées en dur (à "
+"l'aide de commandes <literal>insert</literal>). Cette option est utilisée "
+"pour créer <structname>pg_class</structname>, etc."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:862
+msgid ""
+"The table is created as shared if <literal>shared_relation</literal> is "
+"specified. The table's row type OID (<structname>pg_type</structname> OID) "
+"can optionally be specified via the <literal>rowtype_oid</literal> clause; if"
+" not specified, an OID is automatically generated for it. (The "
+"<literal>rowtype_oid</literal> clause is useless if "
+"<literal>bootstrap</literal> is specified, but it can be provided anyway for "
+"documentation.)"
+msgstr ""
+"La table est créée partagée si <literal>shared_relation</literal> est "
+"indiqué. L'OID du type de ligne de la table (OID de "
+"<structname>pg_type</structname>) peut en option être indiquée via la clause "
+"<literal>rowtype_oid</literal>&nbsp;; dans le cas contraire, un OID est "
+"automatiquement généré pour lui. (La clause <literal>rowtype_oid</literal> "
+"est inutile si <literal>bootstrap</literal> est spécifié, mais il peut "
+"néanmoins être fourni pour documentation.)"
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:875
+msgid ""
+"<literal>open</literal> <replaceable "
+"class=\"parameter\">tablename</replaceable>"
+msgstr ""
+"<literal>open</literal> <replaceable "
+"class=\"parameter\">nomtable</replaceable>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:880
+msgid ""
+"Open the table named <replaceable class=\"parameter\">tablename</replaceable>"
+" for insertion of data. Any currently open table is closed."
+msgstr ""
+"Ouvre la table nommée <replaceable class=\"parameter\">nomtable</replaceable>"
+" pour l'ajout de données. Toute table alors ouverte est fermée."
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:889
+msgid ""
+"<literal>close</literal> <replaceable "
+"class=\"parameter\">tablename</replaceable>"
+msgstr ""
+"<literal>close</literal> <replaceable "
+"class=\"parameter\">nomtable</replaceable>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:894
+msgid ""
+"Close the open table. The name of the table must be given as a cross-check."
+msgstr ""
+"Ferme la table ouverte. Le nom de la table peut être indiqué pour "
+"vérification mais ce n'est pas nécessaire."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:907
+msgid ""
+"Insert a new row into the open table using <replaceable "
+"class=\"parameter\">value1</replaceable>, <replaceable "
+"class=\"parameter\">value2</replaceable>, etc., for its column values."
+msgstr ""
+"Insère une nouvelle ligne dans la table ouverte en utilisant <replaceable "
+"class=\"parameter\">valeur1</replaceable>, <replaceable "
+"class=\"parameter\">valeur2</replaceable>, etc., comme valeurs de colonnes."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:914
+msgid ""
+"NULL values can be specified using the special key word "
+"<literal>_null_</literal>. Values that do not look like identifiers or digit "
+"strings must be single-quoted. (To include a single quote in a value, write "
+"it twice. Escape-string-style backslash escapes are allowed in the string, "
+"too.)"
+msgstr ""
+"La valeur NULL peut être indiquée en utilisant le mot clé spécial "
+"<literal>_null_</literal>. Les valeurs qui ne ressemblent pas à des "
+"identifiants ou à des chaînes de nombres doivent être placées entre "
+"guillemets simples. (Pour inclure un guillemet simple dans une valeur, "
+"écrivez la deux fois. Les caractères d'échappement de chaîne (les antislash) "
+"sont aussi autorisés dans une chaîne.)"
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:932
+msgid ""
+"<literal>declare</literal> <optional><literal>unique</literal></optional> "
+"<literal>index</literal> <replaceable "
+"class=\"parameter\">indexname</replaceable> <replaceable "
+"class=\"parameter\">indexoid</replaceable> <literal>on</literal> <replaceable"
+" class=\"parameter\">tablename</replaceable> <literal>using</literal> "
+"<replaceable class=\"parameter\">amname</replaceable> <literal>(</literal> "
+"<replaceable class=\"parameter\">opclass1</replaceable> <replaceable "
+"class=\"parameter\">name1</replaceable> <optional>, ...</optional> "
+"<literal>)</literal>"
+msgstr ""
+"<literal>declare</literal> <optional><literal>unique</literal></optional> "
+"<literal>index</literal> <replaceable "
+"class=\"parameter\">nomindex</replaceable> <replaceable "
+"class=\"parameter\">oidindex</replaceable> <literal>on</literal> <replaceable"
+" class=\"parameter\">nomtable</replaceable> <literal>using</literal> "
+"<replaceable class=\"parameter\">nomam</replaceable> <literal>(</literal> "
+"<replaceable class=\"parameter\">classeop1</replaceable> <replaceable "
+"class=\"parameter\">nom1</replaceable> <optional>, ...</optional> "
+"<literal>)</literal>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:944
+msgid ""
+"Create an index named <replaceable "
+"class=\"parameter\">indexname</replaceable>, having OID <replaceable "
+"class=\"parameter\">indexoid</replaceable>, on the table named <replaceable "
+"class=\"parameter\">tablename</replaceable>, using the <replaceable "
+"class=\"parameter\">amname</replaceable> access method. The fields to index "
+"are called <replaceable class=\"parameter\">name1</replaceable>, <replaceable"
+" class=\"parameter\">name2</replaceable> etc., and the operator classes to "
+"use are <replaceable class=\"parameter\">opclass1</replaceable>, <replaceable"
+" class=\"parameter\">opclass2</replaceable> etc., respectively. The index "
+"file is created and appropriate catalog entries are made for it, but the "
+"index contents are not initialized by this command."
+msgstr ""
+"Crée un index nommé <replaceable class=\"parameter\">nomindex</replaceable>, "
+"d'OID <replaceable class=\"parameter\">indexoid</replaceable>, sur la table "
+"nommée <replaceable class=\"parameter\">nomtable</replaceable> en utilisant "
+"la méthode d'accès nommée <replaceable "
+"class=\"parameter\">nomam</replaceable>. Les champs à indexer sont appelés "
+"<replaceable class=\"parameter\">nom1</replaceable>, <replaceable "
+"class=\"parameter\">nom2</replaceable> etc., et les classes d'opérateurs à "
+"utiliser sont respectivement <replaceable "
+"class=\"parameter\">classeop1</replaceable>, <replaceable "
+"class=\"parameter\">classeop2</replaceable> etc. Le fichier index est créé et"
+" les entrées appropriées du catalogue sont ajoutées pour lui, mais le contenu"
+" de l'index n'est pas initialisé par cette commande."
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:964
+msgid ""
+"<literal>declare toast</literal> <replaceable "
+"class=\"parameter\">toasttableoid</replaceable> <replaceable "
+"class=\"parameter\">toastindexoid</replaceable> <literal>on</literal> "
+"<replaceable class=\"parameter\">tablename</replaceable>"
+msgstr ""
+"<literal>declare toast</literal> <replaceable "
+"class=\"parameter\">toasttableoid</replaceable> <replaceable "
+"class=\"parameter\">toastindexoid</replaceable> <literal>on</literal> "
+"<replaceable class=\"parameter\">nomtable</replaceable>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:972
+msgid ""
+"Create a TOAST table for the table named <replaceable "
+"class=\"parameter\">tablename</replaceable>. The TOAST table is assigned OID "
+"<replaceable class=\"parameter\">toasttableoid</replaceable> and its index is"
+" assigned OID <replaceable class=\"parameter\">toastindexoid</replaceable>. "
+"As with <literal>declare index</literal>, filling of the index is postponed."
+msgstr ""
+"Crée une table TOAST pour la table nommée <replaceable "
+"class=\"parameter\">nomtable</replaceable>. La table TOAST se voit affecter "
+"l'OID <replaceable class=\"parameter\">toasttableoid</replaceable> et son "
+"index l'OID <replaceable class=\"parameter\">toastindexoid</replaceable>. "
+"Comme avec <literal>declare index</literal>, le remplissage de l'index est "
+"reporté."
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: bki.sgml:985 bki.sgml:1072
+msgid "<literal>build indices</literal>"
+msgstr "<literal>build indices</literal>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: bki.sgml:989
+msgid "Fill in the indices that have previously been declared."
+msgstr "Remplit les index précédemment déclarés."
+
+#. chapter/sect1/title
+#: bki.sgml:998
+msgid "Structure of the Bootstrap <acronym>BKI</acronym> File"
+msgstr ""
+"Structure du fichier <acronym>BKI</acronym> de <quote>bootstrap</quote>"
+
+#. chapter/sect1/para
+#: bki.sgml:1001
+msgid ""
+"The <literal>open</literal> command cannot be used until the tables it uses "
+"exist and have entries for the table that is to be opened. (These minimum "
+"tables are <structname>pg_class</structname>, "
+"<structname>pg_attribute</structname>, <structname>pg_proc</structname>, and "
+"<structname>pg_type</structname>.) To allow those tables themselves to be "
+"filled, <literal>create</literal> with the <literal>bootstrap</literal> "
+"option implicitly opens the created table for data insertion."
+msgstr ""
+"La commande <literal>open</literal> ne peut pas être utilisée avant que les "
+"tables qu'elle utilise n'existent et n'aient des entrées pour la table à "
+"ouvrir. (Ces tables minimales sont <structname>pg_class</structname>, "
+"<structname>pg_attribute</structname>, <structname>pg_proc</structname> et "
+"<structname>pg_type</structname>.) Pour permettre le remplissage de ces "
+"tables elles-mêmes, <literal>create</literal> utilisé avec l'option "
+"<literal>bootstrap</literal> ouvre implicitement la table créée pour "
+"l'insertion de données."
+
+#. chapter/sect1/para
+#: bki.sgml:1011
+msgid ""
+"Also, the <literal>declare index</literal> and <literal>declare "
+"toast</literal> commands cannot be used until the system catalogs they need "
+"have been created and filled in."
+msgstr ""
+"De la même façon, les commandes <literal>declare index</literal> et "
+"<literal>declare toast</literal> ne peuvent pas être utilisées tant que les "
+"catalogues systèmes dont elles ont besoin n'ont pas été créés et remplis."
+
+#. chapter/sect1/para
+#: bki.sgml:1017
+msgid ""
+"Thus, the structure of the <filename>postgres.bki</filename> file has to be:"
+msgstr ""
+"Du coup, la structure du fichier <filename>postgres.bki</filename> doit "
+"être&nbsp;:"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1022
+msgid "<literal>create bootstrap</literal> one of the critical tables"
+msgstr "<literal>create bootstrap</literal> une des tables critiques"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1027
+msgid "<literal>insert</literal> data describing at least the critical tables"
+msgstr ""
+"<literal>insert</literal> les données décrivant au moins les tables critiques"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1032 bki.sgml:1057
+msgid "<literal>close</literal>"
+msgstr "<literal>close</literal>"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1037
+msgid "Repeat for the other critical tables."
+msgstr "À répéter pour les autres tables critiques."
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1042
+msgid ""
+"<literal>create</literal> (without <literal>bootstrap</literal>) a "
+"noncritical table"
+msgstr ""
+"<literal>create</literal> (sans <literal>bootstrap</literal>) une table non "
+"critique"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1047
+msgid "<literal>open</literal>"
+msgstr "<literal>open</literal>"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1052
+msgid "<literal>insert</literal> desired data"
+msgstr "<literal>insert</literal> les données souhaitées"
+
+#. chapter/sect1/para/orderedlist/listitem/para
+#: bki.sgml:1062
+msgid "Repeat for the other noncritical tables."
+msgstr "À répéter pour les autres tables non critiques."
+
+#. chapter/sect1/para
+#: bki.sgml:1079
+msgid "There are doubtless other, undocumented ordering dependencies."
+msgstr "Il existe, sans doute, d'autres dépendances d'ordre non documentées."
+
+#. chapter/sect1/title
+#: bki.sgml:1084
+msgid "BKI Example"
+msgstr "Exemple BKI"
+
+#. chapter/sect1/para
+#: bki.sgml:1087
+msgid ""
+"The following sequence of commands will create the table "
+"<literal>test_table</literal> with OID 420, having three columns "
+"<literal>oid</literal>, <literal>cola</literal> and <literal>colb</literal> "
+"of type <type>oid</type>, <type>int4</type> and <type>text</type>, "
+"respectively, and insert two rows into the table:"
+msgstr ""
+"La séquence de commandes suivante crée la table <literal>test_table</literal>"
+" avec l'OID 420, trois colonnes <literal>oid</literal>, "
+"<literal>cola</literal> et <literal>colb</literal> de types respectifs "
+"<type>oid</type>, <type>int4</type> et <type>text</type> et insère deux "
+"lignes dans la table&nbsp;:"

@@ -1,0 +1,66 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 4 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: notation.sgml:4
+msgid "Conventions"
+msgstr "Conventions"
+
+#. sect1/para
+#: notation.sgml:7
+msgid ""
+"The following conventions are used in the synopsis of a command: brackets "
+"(<literal>[</literal> and <literal>]</literal>) indicate optional parts. "
+"Braces (<literal>{</literal> and <literal>}</literal>) and vertical lines "
+"(<literal>|</literal>) indicate that you must choose one alternative. Dots "
+"(<literal>...</literal>) mean that the preceding element can be repeated. All"
+" other symbols, including parentheses, should be taken literally."
+msgstr ""
+"Les conventions suivantes sont utilisées dans le synopsis d'une "
+"commande&nbsp;: les crochets (<literal>[</literal> et <literal>]</literal>) "
+"indiquent des parties optionnelles. Les accolades (<literal>{</literal> et "
+"<literal>}</literal>) et les barres verticales (<literal>|</literal>) "
+"indiquent un choix entre plusieurs options. Les points de suspension "
+"(<literal>...</literal>) signifient que l'élément précédent peut être répété."
+" Tous les autres symboles, ceci incluant les parenthèses, devraient être "
+"acceptés directement."
+
+#. sect1/para
+#: notation.sgml:18
+msgid ""
+"Where it enhances the clarity, SQL commands are preceded by the prompt "
+"<literal>=&gt;</literal>, and shell commands are preceded by the prompt "
+"<literal>$</literal>. Normally, prompts are not shown, though."
+msgstr ""
+"Lorsque cela améliore la clarté, les commandes SQL sont précédées d'une "
+"invite <literal>=&gt;</literal>, tandis que les commandes shell le sont par "
+"<literal>$</literal>. Dans le cadre général, les invites ne sont pas "
+"indiquées."
+
+#. sect1/para
+#: notation.sgml:24
+msgid ""
+"An <firstterm>administrator</firstterm> is generally a person who is in "
+"charge of installing and running the server. A <firstterm>user</firstterm> "
+"could be anyone who is using, or wants to use, any part of the "
+"<productname>PostgreSQL</productname> system. These terms should not be "
+"interpreted too narrowly; this book does not have fixed presumptions about "
+"system administration procedures."
+msgstr ""
+"Un <firstterm>administrateur</firstterm> est généralement une personne en "
+"charge de l'installation et de la bonne marche du serveur. Un "
+"<firstterm>utilisateur</firstterm> est une personne qui utilise ou veut "
+"utiliser une partie quelconque du système "
+"<productname>PostgreSQL</productname>. Ces termes ne doivent pas être pris "
+"trop à la lettre&nbsp;; cet ouvrage n'a pas d'avis figé sur les procédures "
+"d'administration système."

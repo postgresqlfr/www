@@ -1,0 +1,564 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:254
+#, fuzzy
+#| msgid ""
+#| "<literal>overlay(B'01010101010101010' placing B'11111' from 2 for "
+#| "3)</literal> <returnvalue>0111110101010101010</returnvalue>"
+msgid ""
+"<literal>overlay(B'01010101010101010' PLACING B'11111' FROM 2 FOR "
+"3)</literal> <returnvalue>0111110101010101010</returnvalue>"
+msgstr ""
+"<literal>overlay(B'01010101010101010' placing B'11111' from 2 for "
+"3)</literal> <returnvalue>0111110101010101010</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:272
+#, fuzzy
+#| msgid ""
+#| "<literal>position(B'010' in B'000001101011')</literal> "
+#| "<returnvalue>8</returnvalue>"
+msgid ""
+"<literal>position(B'010' IN B'000001101011')</literal> "
+"<returnvalue>8</returnvalue>"
+msgstr ""
+"<literal>position(B'010' in B'000001101011')</literal> "
+"<returnvalue>8</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:293
+#, fuzzy
+#| msgid ""
+#| "<literal>substring(B'110010111111' from 3 for 2)</literal> "
+#| "<returnvalue>00</returnvalue>"
+msgid ""
+"<literal>substring(B'110010111111' FROM 3 FOR 2)</literal> "
+"<returnvalue>00</returnvalue>"
+msgstr ""
+"<literal>substring(B'110010111111' from 3 for 2)</literal> "
+"<returnvalue>00</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 67 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-bitstring.sgml:2
+msgid "Bit String Functions and Operators"
+msgstr "Fonctions et opérateurs pour les chaînes de bit"
+
+#. sect1/indexterm/primary
+#: func/func-bitstring.sgml:5
+msgid "bit strings"
+msgstr "chaînes de bit"
+
+#. sect1/indexterm/secondary
+#: func/func-bitstring.sgml:6
+msgid "functions"
+msgstr "fonctions"
+
+#. sect1/para
+#: func/func-bitstring.sgml:10
+msgid ""
+"This section describes functions and operators for examining and manipulating"
+" bit strings, that is values of the types <type>bit</type> and <type>bit "
+"varying</type>. (While only type <type>bit</type> is mentioned in these "
+"tables, values of type <type>bit varying</type> can be used interchangeably.)"
+" Bit strings support the usual comparison operators shown in <xref "
+"linkend=\"functions-comparison-op-table\"/>, as well as the operators shown "
+"in <xref linkend=\"functions-bit-string-op-table\"/>."
+msgstr ""
+"Cette section décrit les fonctions et opérateurs pour examiner et manipuler "
+"les chaînes de bit, c'est-à-dire des valeurs de type <type>bit</type> et "
+"<type>bit varying</type>. (Alors que seul le type <type>bit</type> est "
+"mentionné dans ces tables, les valeurs de type <type>bit varying</type> "
+"peuvent être utilisées de façon interchangeable.) Les chaînes de bit "
+"supportent les opérateurs de comparaison habituels indiqués dans <xref "
+"linkend=\"functions-comparison-op-table\"/>, ainsi que les opérateurs montrés"
+" dans <xref linkend=\"functions-bit-string-op-table\"/>."
+
+#. sect1/table/title
+#: func/func-bitstring.sgml:21
+msgid "Bit String Operators"
+msgstr "Opérateurs pour les chaînes de bit"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-bitstring.sgml:26
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-bitstring.sgml:29 func/func-bitstring.sgml:155
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-bitstring.sgml:32 func/func-bitstring.sgml:158
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:40
+msgid ""
+"<type>bit</type> <literal>||</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>||</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:44
+msgid "Concatenation"
+msgstr "Concaténation"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:47
+msgid ""
+"<literal>B'10001' || B'011'</literal> <returnvalue>10001011</returnvalue>"
+msgstr ""
+"<literal>B'10001' || B'011'</literal> <returnvalue>10001011</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:54
+msgid ""
+"<type>bit</type> <literal>&amp;</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>&amp;</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:58
+msgid "Bitwise AND (inputs must be of equal length)"
+msgstr "AND bit à bit (les arguments doivent être de même longueur)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:61
+msgid ""
+"<literal>B'10001' &amp; B'01101'</literal> <returnvalue>00001</returnvalue>"
+msgstr ""
+"<literal>B'10001' &amp; B'01101'</literal> <returnvalue>00001</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:68
+msgid ""
+"<type>bit</type> <literal>|</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>|</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:72
+msgid "Bitwise OR (inputs must be of equal length)"
+msgstr "OR bit à bit (les arguments doivent être de même longueur)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:75
+msgid "<literal>B'10001' | B'01101'</literal> <returnvalue>11101</returnvalue>"
+msgstr ""
+"<literal>B'10001' | B'01101'</literal> <returnvalue>11101</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:82
+msgid ""
+"<type>bit</type> <literal>#</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>#</literal> <type>bit</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:86
+msgid "Bitwise exclusive OR (inputs must be of equal length)"
+msgstr "OR exclusif bit à bit (les arguments doivent être de même longueur)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:89
+msgid "<literal>B'10001' # B'01101'</literal> <returnvalue>11100</returnvalue>"
+msgstr ""
+"<literal>B'10001' # B'01101'</literal> <returnvalue>11100</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:96
+msgid "<literal>~</literal> <type>bit</type> <returnvalue>bit</returnvalue>"
+msgstr "<literal>~</literal> <type>bit</type> <returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:100
+msgid "Bitwise NOT"
+msgstr "NOT bit à bit"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:103
+msgid "<literal>~ B'10001'</literal> <returnvalue>01110</returnvalue>"
+msgstr "<literal>~ B'10001'</literal> <returnvalue>01110</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:110
+msgid ""
+"<type>bit</type> <literal>&lt;&lt;</literal> <type>integer</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>&lt;&lt;</literal> <type>integer</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:114
+msgid "Bitwise shift left (string length is preserved)"
+msgstr "Décalage à gauche bit à bit (la longueur de la chaîne est préservée)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:118
+msgid "<literal>B'10001' &lt;&lt; 3</literal> <returnvalue>01000</returnvalue>"
+msgstr ""
+"<literal>B'10001' &lt;&lt; 3</literal> <returnvalue>01000</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:125
+msgid ""
+"<type>bit</type> <literal>&gt;&gt;</literal> <type>integer</type> "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<type>bit</type> <literal>&gt;&gt;</literal> <type>integer</type> "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:129
+msgid "Bitwise shift right (string length is preserved)"
+msgstr "Décalage à droite bit à bit (la longueur de la chaîne est préservée)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:133
+msgid "<literal>B'10001' &gt;&gt; 2</literal> <returnvalue>00100</returnvalue>"
+msgstr ""
+"<literal>B'10001' &gt;&gt; 2</literal> <returnvalue>00100</returnvalue>"
+
+#. sect1/para
+#: func/func-bitstring.sgml:142
+msgid ""
+"Some of the functions available for binary strings are also available for bit"
+" strings, as shown in <xref linkend=\"functions-bit-string-table\"/>."
+msgstr ""
+"Certaines des fonctions disponibles pour les chaînes binaires sont aussi "
+"disponibles pour les chaînes de bit, comme indiquées dans <xref "
+"linkend=\"functions-bit-string-table\"/>."
+
+#. sect1/table/title
+#: func/func-bitstring.sgml:147
+msgid "Bit String Functions"
+msgstr "Fonctions pour les chaînes de bit"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-bitstring.sgml:152
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:167
+msgid "bit_count"
+msgstr "bit_count"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:169
+msgid ""
+"<function>bit_count</function> ( <type>bit</type> ) "
+"<returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>bit_count</function> ( <type>bit</type> ) "
+"<returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:173
+msgid ""
+"Returns the number of bits set in the bit string (also known as "
+"<quote>popcount</quote>)."
+msgstr ""
+"Retourne le nombre de bits initialisés dans la chaîne de bits (aussi appelée "
+"<quote>popcount</quote>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:177
+msgid "<literal>bit_count(B'10111')</literal> <returnvalue>4</returnvalue>"
+msgstr "<literal>bit_count(B'10111')</literal> <returnvalue>4</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:185
+msgid "bit_length"
+msgstr "bit_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:187
+msgid ""
+"<function>bit_length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>bit_length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:191 func/func-bitstring.sgml:212
+msgid "Returns number of bits in the bit string."
+msgstr "Renvoie le nombre de bits d'une chaîne de bit."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:194
+msgid "<literal>bit_length(B'10111')</literal> <returnvalue>5</returnvalue>"
+msgstr "<literal>bit_length(B'10111')</literal> <returnvalue>5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:202 func/func-bitstring.sgml:206
+msgid "length"
+msgstr "longueur"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:205
+msgid "bit string"
+msgstr "chaîne de bits"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:208
+msgid ""
+"<function>length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:215
+msgid "<literal>length(B'10111')</literal> <returnvalue>5</returnvalue>"
+msgstr "<literal>length(B'10111')</literal> <returnvalue>5</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:223
+msgid "octet_length"
+msgstr "octet_length"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:225
+msgid ""
+"<function>octet_length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>octet_length</function> ( <type>bit</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:229
+msgid "Returns number of bytes in the bit string."
+msgstr "Renvoie le nombre d'octets d'une chaîne de bit."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:232
+msgid ""
+"<literal>octet_length(B'1011111011')</literal> <returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>octet_length(B'1011111011')</literal> <returnvalue>2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:240
+msgid "overlay"
+msgstr "overlay"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:242
+msgid ""
+"<function>overlay</function> ( <parameter>bits</parameter> <type>bit</type> "
+"<literal>PLACING</literal> <parameter>newsubstring</parameter> "
+"<type>bit</type> <literal>FROM</literal> <parameter>start</parameter> "
+"<type>integer</type> <optional> <literal>FOR</literal> "
+"<parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>overlay</function> ( <parameter>bits</parameter> <type>bit</type> "
+"<literal>PLACING</literal> <parameter>newsubstring</parameter> "
+"<type>bit</type> <literal>FROM</literal> <parameter>start</parameter> "
+"<type>integer</type> <optional> <literal>FOR</literal> "
+"<parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:246
+msgid ""
+"Replaces the substring of <parameter>bits</parameter> that starts at the "
+"<parameter>start</parameter>'th bit and extends for "
+"<parameter>count</parameter> bits with <parameter>newsubstring</parameter>. "
+"If <parameter>count</parameter> is omitted, it defaults to the length of "
+"<parameter>newsubstring</parameter>."
+msgstr ""
+"Remplace la sous-chaîne de <parameter>bits</parameter> commençant au "
+"<parameter>start</parameter>-ième bit et s'étendant sur "
+"<parameter>count</parameter> bits avec <parameter>newsubstring</parameter>. "
+"Si <parameter>count</parameter> est omis, sa valeur par défaut est la "
+"longueur de <parameter>newsubstring</parameter>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:262
+msgid "position"
+msgstr "position"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:264
+msgid ""
+"<function>position</function> ( <parameter>substring</parameter> "
+"<type>bit</type> <literal>IN</literal> <parameter>bits</parameter> "
+"<type>bit</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>position</function> ( <parameter>substring</parameter> "
+"<type>bit</type> <literal>IN</literal> <parameter>bits</parameter> "
+"<type>bit</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:268
+msgid ""
+"Returns first starting index of the specified "
+"<parameter>substring</parameter> within <parameter>bits</parameter>, or zero "
+"if it's not present."
+msgstr ""
+"Renvoie la position de départ de <parameter>substring</parameter> dans "
+"<parameter>bits</parameter>, ou zéro s'il n'est pas présent."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:280
+msgid "substring"
+msgstr "substring"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:282
+msgid ""
+"<function>substring</function> ( <parameter>bits</parameter> <type>bit</type>"
+" <optional> <literal>FROM</literal> <parameter>start</parameter> "
+"<type>integer</type> </optional> <optional> <literal>FOR</literal> "
+"<parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>substring</function> ( <parameter>bits</parameter> <type>bit</type>"
+" <optional> <literal>FROM</literal> <parameter>start</parameter> "
+"<type>integer</type> </optional> <optional> <literal>FOR</literal> "
+"<parameter>count</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:286
+msgid ""
+"Extracts the substring of <parameter>bits</parameter> starting at the "
+"<parameter>start</parameter>'th bit if that is specified, and stopping after "
+"<parameter>count</parameter> bits if that is specified. Provide at least one "
+"of <parameter>start</parameter> and <parameter>count</parameter>."
+msgstr ""
+"Extrait la sous-chaîne de <parameter>bits</parameter> commençant au "
+"<parameter>start</parameter>-ième bit s'il est précisé, et s'arrêtant après "
+"<parameter>count</parameter> bits s'il est précisé. Il est requis qu'au moins"
+" soit <parameter>start</parameter> soit <parameter>count</parameter> soient "
+"renseignés."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:301
+msgid "get_bit"
+msgstr "get_bit"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:303
+msgid ""
+"<function>get_bit</function> ( <parameter>bits</parameter> <type>bit</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>get_bit</function> ( <parameter>bits</parameter> <type>bit</type>, "
+"<parameter>n</parameter> <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:308
+msgid ""
+"Extracts <parameter>n</parameter>'th bit from bit string; the first "
+"(leftmost) bit is bit 0."
+msgstr ""
+"Extrait le <parameter>n</parameter>-ième bit de la chaîne de bits. Le premier"
+" bit (le plus à gauche) est le bit 0."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:312
+msgid ""
+"<literal>get_bit(B'101010101010101010', 6)</literal> "
+"<returnvalue>1</returnvalue>"
+msgstr ""
+"<literal>get_bit(B'101010101010101010', 6)</literal> "
+"<returnvalue>1</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-bitstring.sgml:320
+msgid "set_bit"
+msgstr "set_bit"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:322
+msgid ""
+"<function>set_bit</function> ( <parameter>bits</parameter> <type>bit</type>, "
+"<parameter>n</parameter> <type>integer</type>, "
+"<parameter>newvalue</parameter> <type>integer</type> ) "
+"<returnvalue>bit</returnvalue>"
+msgstr ""
+"<function>set_bit</function> ( <parameter>bits</parameter> <type>bit</type>, "
+"<parameter>n</parameter> <type>integer</type>, "
+"<parameter>newvalue</parameter> <type>integer</type> ) "
+"<returnvalue>bit</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:328
+msgid ""
+"Sets <parameter>n</parameter>'th bit in bit string to "
+"<parameter>newvalue</parameter>; the first (leftmost) bit is bit 0."
+msgstr ""
+"Initialise le <parameter>n</parameter>-ième bit dans la chaîne de bit avec "
+"<parameter>newvalue</parameter>. Le premier bit (le plus à gauche) est le bit"
+" 0."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-bitstring.sgml:333
+msgid ""
+"<literal>set_bit(B'101010101010101010', 6, 0)</literal> "
+"<returnvalue>101010001010101010</returnvalue>"
+msgstr ""
+"<literal>set_bit(B'101010101010101010', 6, 0)</literal> "
+"<returnvalue>101010001010101010</returnvalue>"
+
+#. sect1/para
+#: func/func-bitstring.sgml:342
+msgid ""
+"In addition, it is possible to cast integral values to and from type "
+"<type>bit</type>. Casting an integer to <type>bit(n)</type> copies the "
+"rightmost <literal>n</literal> bits. Casting an integer to a bit string width"
+" wider than the integer itself will sign-extend on the left. Some examples:"
+msgstr ""
+"De plus, il est possible de convertir les valeurs intégrales à partir ou vers"
+" le type <type>bit</type>. Convertir un entier en <type>bit(n)</type> copie "
+"les <literal>n</literal> bits les plus à droite. Convertir un entier en une "
+"chaîne de bits, dont la largeur est plus importante que l'entier lui-même, "
+"l'étendra sur la gauche. Quelques exemples&nbsp;:"
+
+#. sect1/para
+#: func/func-bitstring.sgml:354
+msgid ""
+"Note that casting to just <quote>bit</quote> means casting to "
+"<literal>bit(1)</literal>, and so will deliver only the least significant bit"
+" of the integer."
+msgstr ""
+"Il faut noter que la conversion vers simplement <quote>bit</quote> signifie "
+"une conversion vers <literal>bit(1)</literal>, et ne renverra donc que le bit"
+" le moins significatif de l'entier."

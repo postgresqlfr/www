@@ -1,0 +1,393 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 6 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:69
+msgid ""
+"The first two variants modify which tables/schemas are part of the "
+"publication. The <literal>ADD</literal> and <literal>DROP</literal> clauses "
+"will add and remove one or more tables/schemas from the publication."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:75
+msgid ""
+"The third variant either modifies the included tables/schemas or marks the "
+"publication as <literal>FOR ALL SEQUENCES</literal> or <literal>FOR ALL "
+"TABLES</literal>, optionally using <literal>EXCEPT</literal> to exclude "
+"specific tables. The <literal>SET ALL TABLES</literal> clause can transform "
+"an empty publication, or one defined for <literal>ALL SEQUENCES</literal> (or"
+" both <literal>ALL TABLES</literal> and <literal>ALL SEQUENCES</literal>), "
+"into a publication defined for ALL TABLES. Likewise, <literal>SET ALL "
+"SEQUENCES</literal> can convert an empty publication, or one defined for "
+"<literal>ALL TABLES</literal> (or both <literal>ALL TABLES</literal> and "
+"<literal>ALL SEQUENCES</literal>), into a publication defined for "
+"<literal>ALL SEQUENCES</literal>. In addition, <literal>SET ALL "
+"TABLES</literal> can be used to update the tables specified in the "
+"<literal>EXCEPT</literal> clause of a <literal>FOR ALL TABLES</literal> "
+"publication. If <literal>EXCEPT</literal> is specified with a list of tables,"
+" the existing exclusion list is replaced with the specified tables. If "
+"<literal>EXCEPT</literal> is omitted, the existing exclusion list is cleared."
+" The <literal>SET</literal> clause, when used with a publication defined with"
+" <literal>FOR TABLE</literal> or <literal>FOR TABLES IN SCHEMA</literal>, "
+"replaces the list of tables/schemas in the publication with the specified "
+"list; the existing tables or schemas that were present in the publication "
+"will be removed."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:100
+msgid ""
+"Note that adding, dropping, or setting tables or schemas in a publication "
+"that is already subscribed to will require an <link linkend=\"sql-"
+"altersubscription-params-refresh-publication\"> <literal>ALTER SUBSCRIPTION "
+"... REFRESH PUBLICATION</literal></link> action on the subscribing side in "
+"order to become effective. Likewise altering a publication to set "
+"<literal>ALL TABLES</literal>, to change the <literal>EXCEPT</literal> list, "
+"or to set <literal>ALL SEQUENCES</literal> also requires the subscriber to "
+"refresh the publication. Note also that <literal>DROP TABLES IN "
+"SCHEMA</literal> will not drop any schema tables that were specified using "
+"<link linkend=\"sql-createpublication-params-for-table\"><literal>FOR "
+"TABLE</literal></link>/ <literal>ADD TABLE</literal>."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:126
+msgid ""
+"You must own the publication to use <command>ALTER PUBLICATION</command>. "
+"Adding a table to a publication additionally requires owning that table. The "
+"<literal>ADD TABLES IN SCHEMA</literal>, <literal>SET TABLES IN "
+"SCHEMA</literal>, <literal>SET ALL TABLES</literal>, and <literal>SET ALL "
+"SEQUENCES</literal> to a publication requires the invoking user to be a "
+"superuser. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the database. Also, the new owner of a"
+" <link linkend=\"sql-createpublication-params-for-tables-in-"
+"schema\"><literal>FOR TABLES IN SCHEMA</literal></link> or <link "
+"linkend=\"sql-createpublication-params-for-all-tables\"><literal>FOR ALL "
+"TABLES</literal></link> or <link linkend=\"sql-createpublication-params-for-"
+"all-sequences\"><literal>FOR ALL SEQUENCES</literal></link> publication must "
+"be a superuser. However, a superuser can change the ownership of a "
+"publication regardless of these restrictions."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:271
+msgid ""
+"Replace the table list in the publication's <literal>EXCEPT</literal> clause:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:277
+msgid ""
+"Reset the publication to be a <literal>FOR ALL TABLES</literal> publication "
+"with no excluded tables:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:206
+#, fuzzy
+#| msgid ""
+#| "This clause alters publication parameters originally set by <xref "
+#| "linkend=\"sql-createpublication\"/>. See there for more information."
+msgid ""
+"This clause alters publication parameters originally set by <xref "
+"linkend=\"sql-createpublication\"/>. See there for more information. This "
+"clause is not applicable to sequences."
+msgstr ""
+"Cette clause change les paramètres de la publication positionnés à l'origine "
+"par <xref linkend=\"sql-createpublication\"/>. Consulter cette page pour plus"
+" d'information."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 34 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_publication.sgml:8 ref/alter_publication.sgml:12
+msgid "ALTER PUBLICATION"
+msgstr "ALTER PUBLICATION"
+
+#. refentry/refmeta
+#: ref/alter_publication.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_publication.sgml:18
+msgid "<refname>ALTER PUBLICATION</refname>"
+msgstr "<refname>ALTER PUBLICATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_publication.sgml:19
+msgid "change the definition of a publication"
+msgstr "change la définition d'une publication"
+
+#. refentry/refsect1/title
+#: ref/alter_publication.sgml:61
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:64
+msgid ""
+"The command <command>ALTER PUBLICATION</command> can change the attributes of"
+" a publication."
+msgstr ""
+"La commande <command>ALTER PUBLICATION</command> peut modifier les attributs "
+"d'une publication."
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:115
+msgid ""
+"The fourth variant of this command listed in the synopsis can change all of "
+"the publication properties specified in <xref linkend=\"sql-"
+"createpublication\"/>. Properties not mentioned in the command retain their "
+"previous settings."
+msgstr ""
+"La quatrième variante de cette commande listée dans le synopsis peut changer "
+"toutes les propriétés de la publication spécifiées dans <xref linkend=\"sql-"
+"createpublication\"/>. Les propriétés qui ne sont pas mentionnées dans la "
+"commande restent à leurs anciennes valeurs."
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:122
+msgid ""
+"The remaining variants change the owner and the name of the publication."
+msgstr ""
+"Les variantes suivantes modifient le propriétaire et le nom de la "
+"publication."
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:144
+msgid ""
+"Adding/Setting any schema when the publication also publishes a table with a "
+"column list, and vice versa is not supported."
+msgstr ""
+"Ajouter/configurer tout schéma quand la publication quand la publication "
+"publie aussi une table avec une liste de colonnes et vice-verse n'est pas "
+"supporté."
+
+#. refentry/refsect1/title
+#: ref/alter_publication.sgml:150
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:154
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:157
+msgid "The name of an existing publication whose definition is to be altered."
+msgstr ""
+"Le nom d'une publication existante dont la définition doit être modifiée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:163
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:166
+msgid ""
+"Name of an existing table. If <literal>ONLY</literal> is specified before the"
+" table name, only that table is affected. If <literal>ONLY</literal> is not "
+"specified, the table and all its descendant tables (if any) are affected. "
+"Optionally, <literal>*</literal> can be specified after the table name to "
+"explicitly indicate that descendant tables are included."
+msgstr ""
+"Nom d'une table existante. Si <literal>ONLY</literal> est spécifié avant le "
+"nom de la table, seule cette table est affectée. Si <literal>ONLY</literal> "
+"n'est pas spécifié, la table et toutes les tables descendantes (s'il y en a) "
+"sont affectées. <literal>*</literal> peut être spécifié de manière "
+"facultative après le nom de la table pour indiquer explicitement que les "
+"tables descendantes doivent être inclues."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:174
+msgid ""
+"Optionally, a column list can be specified. See <xref linkend=\"sql-"
+"createpublication\"/> for details. Note that a subscription having several "
+"publications in which the same table has been published with different column"
+" lists is not supported. See <xref linkend=\"logical-replication-col-list-"
+"combining\"/> for details of potential problems when altering column lists."
+msgstr ""
+"En supplément, une liste de colonnes peut être indiquée. Voir <xref "
+"linkend=\"sql-createpublication\"/> pour les détails. Notez qu'une "
+"souscription ayant plusieurs publications pour lesquelles la même table a été"
+" publié avec des listes de colonnes différentes n'est pas supporté. Voir "
+"<xref linkend=\"logical-replication-col-list-combining\"/> pour des détails "
+"sur des problèmes potentiels lors de la modification des listes de colonnes."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:183
+msgid ""
+"If the optional <literal>WHERE</literal> clause is specified, rows for which "
+"the <replaceable class=\"parameter\">expression</replaceable> evaluates to "
+"false or null will not be published. Note that parentheses are required "
+"around the expression. The <replaceable "
+"class=\"parameter\">expression</replaceable> is evaluated with the role used "
+"for the replication connection."
+msgstr ""
+"Si la clause optionnelle <literal>WHERE</literal> est indiquée, les lignes "
+"pour lesquelles <replaceable class=\"parameter\">expression</replaceable> est"
+" évaluée à false ou NULL ne seront pas publiées. Notez que des parenthèses "
+"sont requises autour de l'expression. <replaceable "
+"class=\"parameter\">expression</replaceable> est évalué avec le rôle utilisé "
+"pour la connexion de réplication."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:194
+msgid "<replaceable class=\"parameter\">schema_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_schéma</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:197
+msgid "Name of an existing schema."
+msgstr "Nom d'un schéma existant."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:203
+msgid ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">publication_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">param_publication</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/caution/para
+#: ref/alter_publication.sgml:212
+msgid ""
+"Altering the <literal>publish_via_partition_root</literal> parameter can lead"
+" to data loss or duplication at the subscriber because it changes the "
+"identity and schema of the published tables. Note this happens only when a "
+"partition root table is specified as the replication target."
+msgstr ""
+"Modifier le paramètre <literal>publish_via_partition_root</literal> peut "
+"amener à des pertes ou duplications de données sur l'abonné parce que cela "
+"change l'identité et le schéma des tables publiées. Note que ceci arrive "
+"seulement quand une partition racine est indiquée comme cible de réplication."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/caution/para
+#: ref/alter_publication.sgml:218
+msgid ""
+"This problem can be avoided by refraining from modifying partition leaf "
+"tables after the <command>ALTER PUBLICATION ... SET</command> until the <link"
+" linkend=\"sql-altersubscription\"><command>ALTER SUBSCRIPTION ... REFRESH "
+"PUBLICATION</command></link> is executed and by only refreshing using the "
+"<literal>copy_data = off</literal> option."
+msgstr ""
+"Ce problème peut être évité en évitant de modifier les partitions enfants "
+"après la commande <command>ALTER PUBLICATION ... SET</command> jusqu'à "
+"l'exécution de la commande <link linkend=\"sql-"
+"altersubscription\"><command>ALTER SUBSCRIPTION ... REFRESH "
+"PUBLICATION</command></link> et seulement en rafraichissant avec l'option "
+"<literal>copy_data = off</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:229
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:232
+msgid "The user name of the new owner of the publication."
+msgstr "Le nom d'utilisateur du nouveau propriétaire de la publication."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_publication.sgml:238
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_publication.sgml:241
+msgid "The new name for the publication."
+msgstr "Le nouveau nom de la publication."
+
+#. refentry/refsect1/title
+#: ref/alter_publication.sgml:249
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:252
+msgid "Change the publication to publish only deletes and updates:"
+msgstr ""
+"Changer la publication pour ne publier que les suppressions et les mises à "
+"jour&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:259
+msgid "Add some tables to the publication:"
+msgstr "Ajouter des tables à la publication&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:265
+msgid "Change the set of columns published for a table:"
+msgstr "Modifier l'ensemble de colonnes publiées pour une table&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:284
+msgid ""
+"Add schemas <structname>marketing</structname> and "
+"<structname>sales</structname> to the publication "
+"<structname>sales_publication</structname>:"
+msgstr ""
+"Ajouter les schémas <structname>marketing</structname> et "
+"<structname>sales</structname> à la publication "
+"<structname>sales_publication</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:293
+msgid ""
+"Add tables <structname>users</structname>, "
+"<structname>departments</structname> and schema "
+"<structname>production</structname> to the publication "
+"<structname>production_publication</structname>:"
+msgstr ""
+"Ajouter les tables <structname>users</structname>, "
+"<structname>departments</structname> et le schéma "
+"<structname>production</structname> à la publication "
+"<structname>production_publication</structname>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_publication.sgml:303
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_publication.sgml:306
+msgid ""
+"<command>ALTER PUBLICATION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>ALTER PUBLICATION</command> est une extension "
+"<productname>PostgreSQL</productname> au standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_publication.sgml:312
+msgid "See Also"
+msgstr "Voir aussi"

@@ -2,7 +2,7 @@
 title: "36.12. Agrégats utilisateur"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Agrégats utilisateur</span><div class="supported-versions">Supported Versions: <a href="../18/xaggr.html">18</a> / <strong>17</strong> / <a href="../16/xaggr.html">16</a> / <a href="../15/xaggr.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-optimization.html" title="36.11. Informations d'optimisation de fonction">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 36. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xtypes.html" title="36.13. Types utilisateur">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">36.11. Informations d'optimisation de fonction </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 17.11">Sommaire</a></td><td width="40%" align="right" valign="top"> 36.13. Types utilisateur</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 17.11</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Agrégats utilisateur</span><div class="supported-versions">Supported Versions: <a href="../18/xaggr.html">18</a> / <strong>17</strong> / <a href="../16/xaggr.html">16</a> / <a href="../15/xaggr.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="xfunc-optimization.html" title="36.11. Informations d&#x27;optimisation de fonction"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 36.11. Informations d&#x27;optimisation de fonction</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 17.11"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 36. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/17/xaggr.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xtypes.html" title="36.13. Types utilisateur">36.13. Types utilisateur <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 36\.12\. Agrégats utilisateur { id="XAGGR" }
 
@@ -37,23 +37,34 @@ title: "36.12. Agrégats utilisateur"
   <code class="function">sum</code> qui opère sur un type de données de nombres
   complexes, il suffira de décrire la fonction d'addition pour ce type de donnée.
   La définition de l'agrégat sera :
-  </p><pre class="programlisting">CREATE AGGREGATE somme (complex)
+  </p></div>
+
+```sql
+CREATE AGGREGATE somme (complex)
 (
     sfunc = ajout_complexe,
     stype = complexe,
     initcond = '(0,0)'
 );
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
 
   que nous pourrions utiliser ainsi :
 
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 SELECT somme(a) FROM test_complexe;
 
    somme
 -----------
  (34,53.9)
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
 
   (Notez que nous nous reposons sur une surcharge de fonction : il existe
   plus d'un agrégat nommé <code class="function">sum</code> mais
@@ -91,14 +102,20 @@ SELECT somme(a) FROM test_complexe;
   tableau. Par exemple, l'implémentation intégrée de
   <code class="function">avg(float8)</code> ressemble à :
 
-  </p><pre class="programlisting">CREATE AGGREGATE avg (float8)
+  </p></div>
+
+```sql
+CREATE AGGREGATE avg (float8)
 (
     sfunc = float8_accum,
     stype = float8[],
     finalfunc = float8_avg,
     initcond = '{0,0,0}'
 );
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
  </p><div class="note"><h3 class="title">Note</h3><p>
    <code class="function">float8_accum</code> nécessite un tableau à trois éléments,
    et non pas seulement deux, car il accumule la somme des carrés, ainsi que
@@ -154,7 +171,9 @@ SELECT somme(a) FROM test_complexe;
    Comme exemple, nous pouvons étendre l'agrégat <code class="function">sum</code> donné
    ci-dessus pour supporter le mode d'agrégat en déplacement, comme ceci :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE AGGREGATE somme (complex)
 (
     sfunc = ajout_complexe,
@@ -165,7 +184,10 @@ CREATE AGGREGATE somme (complex)
     mstype = complexe,
     minitcond = '(0,0)'
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Les paramètres dont les noms commencent par un <code class="literal">m</code> définissent
    l'implémentation des agrégats en mouvement. En dehors de la fonction de
@@ -197,7 +219,9 @@ CREATE AGGREGATE somme (complex)
    <code class="type">float8</code>. Une déclaration naïve de
    <code class="function">sum(<code class="type">float8</code>)</code> pourrait être :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE AGGREGATE unsafe_sum (float8)
 (
     stype = float8,
@@ -206,17 +230,25 @@ CREATE AGGREGATE unsafe_sum (float8)
     msfunc = float8pl,
     minvfunc = float8mi
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Cependant, cet agrégat peut renvoyer des résultats très différents qu'il ne
    l'aurait fait sans fonction de transition inverse. Considérez par exemple :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT
   unsafe_sum(x) OVER (ORDER BY n ROWS BETWEEN CURRENT ROW AND 1 FOLLOWING)
 FROM (VALUES (1, 1.0e20::float8),
              (2, 1.0::float8)) AS v (n,x);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Cette requête renvoie <code class="literal">0</code> en deuxième résultat, plutôt que
    la réponse attendue, <code class="literal">1</code>. La raison vient de la précision
@@ -239,13 +271,19 @@ FROM (VALUES (1, 1.0e20::float8),
    ainsi à une unique définition de fonction de servir pour de multiples types
    de données en entrée. Voici un exemple d'agrégat polymorphe :
 
-   </p><pre class="programlisting">CREATE AGGREGATE array_accum (anycompatible)
+   </p></div>
+
+```sql
+CREATE AGGREGATE array_accum (anycompatible)
 (
     sfunc = array_append,
     stype = anycompatiblearray,
     initcond = '{}'
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Dans ce cas, le type d'état effectif pour tout appel d'agrégat est le type
    tableau avec comme éléments le type effectif d'entrée. Le comportement de
@@ -255,8 +293,11 @@ FROM (VALUES (1, 1.0e20::float8),
    avoir cette définition.)
   </p><p>
    Voici le résultat pour deux types de données différents en arguments :
-   </p><pre class="programlisting">SELECT attrelid::regclass, array_accum(attname)
-FROM pg_attribute WHERE attnum &gt; 0
+   </p></div>
+
+```sql
+SELECT attrelid::regclass, array_accum(attname)
+FROM pg_attribute WHERE attnum > 0
 AND attrelid = 'pg_tablespace'::regclass GROUP BY attrelid;
    attrelid    |              array_accum
 ---------------+---------------------------------------
@@ -265,14 +306,17 @@ AND attrelid = 'pg_tablespace'::regclass GROUP BY attrelid;
 
 SELECT attrelid::regclass, array_accum(atttypid::regtype)
     FROM pg_attribute
-    WHERE attnum &gt; 0 AND attrelid = 'pg_tablespace'::regclass
+    WHERE attnum > 0 AND attrelid = 'pg_tablespace'::regclass
     GROUP BY attrelid;
 
    attrelid    |        array_accum
 ---------------+---------------------------
  pg_tablespace | {name,oid,aclitem[],text[]}
 (1 row)
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    D'habitude, une fonction d'agrégat avec un type de résultat polymorphique
    a un type d'état polymorphique, comme dans l'exemple ci-dessus. C'est
@@ -293,7 +337,9 @@ SELECT attrelid::regclass, array_accum(atttypid::regtype)
    entrée de l'agrégat. Par exemple, la définition de l'agrégat interne
    <code class="function">array_agg</code> est équivalent à :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE FUNCTION array_agg_transfn(internal, anynonarray)
   RETURNS internal ...;
 CREATE FUNCTION array_agg_finalfn(internal, anynonarray)
@@ -306,7 +352,10 @@ CREATE AGGREGATE array_agg (anynonarray)
     finalfunc = array_agg_finalfn,
     finalfunc_extra
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Dans cet exemple, l'option <code class="literal">finalfunc_extra</code> spécifie que
    la fonction finale reçoit, en plus de la valeur d'état, tout argument
@@ -360,7 +409,9 @@ SELECT myaggregate(a, b, c ORDER BY a) FROM ...
    par exemple le rang ou le centile. Par exemple, la définition interne de
    <code class="function">percentile_disc</code> est équivalent à :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE FUNCTION ordered_set_transition(internal, anyelement)
   RETURNS internal ...;
 CREATE FUNCTION percentile_disc_final(internal, float8, anyelement)
@@ -373,19 +424,27 @@ CREATE AGGREGATE percentile_disc (float8 ORDER BY anyelement)
     finalfunc = percentile_disc_final,
     finalfunc_extra
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Cet agrégat prend un argument direct <code class="type">float8</code> (la fraction du
    percentile) et une entrée agrégée qui peut être de toute type de données
    triées. Il pourrait être utilisé pour obtenir le revenu médian des ménages
    comme ceci :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY revenu) FROM menages;
  percentile_disc
 -----------------
            50489
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Ici, <code class="literal">0.5</code> est un argument direct ; cela n'aurait pas
    de sens que la fraction de centile soit une valeur variant suivant les
@@ -558,4 +617,4 @@ SELECT percentile_disc(0.5) WITHIN GROUP (ORDER BY revenu) FROM menages;
    l'ordre de tri qu'elles sont supposées implémenter. Des exemples sont
    disponibles dans le fichier <code class="filename">orderedsetaggs.c</code> du code
    source de <span class="productname">PostgreSQL</span>.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="xfunc-optimization.html" title="36.11. Informations d&#x27;optimisation de fonction"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 36.11. Informations d&#x27;optimisation de fonction</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 17.11"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 36. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/17/xaggr.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xtypes.html" title="36.13. Types utilisateur">36.13. Types utilisateur <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/17/xaggr.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/xaggr.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,1678 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/simplesect/para
+#: sources.sgml:928
+msgid ""
+"For example <literal>typeof()</literal> and "
+"<literal>__builtin_constant_p</literal> are currently used, even though they "
+"are from newer revisions of the C standard and a "
+"<productname>GCC</productname> extension respectively. If not available we do"
+" not use them."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para
+#: sources.sgml:159
+#, fuzzy
+#| msgid ""
+#| "This illustrates the use of format codes to embed run-time values into a "
+#| "message text. Also, an optional <quote>hint</quote> message is provided. The "
+#| "auxiliary function calls can be written in any order, but conventionally "
+#| "<function>errcode</function> and <function>errmsg</function> appear first."
+msgid ""
+"This illustrates the use of format codes to embed run-time values into a "
+"message text. Also, optional <quote>detail</quote> and <quote>hint</quote> "
+"messages are provided. The auxiliary function calls can be written in any "
+"order, but conventionally <function>errcode</function> and "
+"<function>errmsg</function> appear first."
+msgstr ""
+"Cela illustre l'utilisation des codes de formatage pour intégrer des valeurs "
+"d'exécution dans un message texte. Un message <quote>conseil</quote>, "
+"optionnel, est également fourni. Les appels de fonction auxiliaire peuvent "
+"être écrits dans n'importe quel ordre, bien que la convention soit de faire "
+"apparaître <function>errcode</function> et <function>errmsg</function> en "
+"premier."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:910
+#, fuzzy
+#| msgid ""
+#| "Code in <productname>PostgreSQL</productname> should only rely on language "
+#| "features available in the C99 standard. That means a conforming C99 compiler "
+#| "has to be able to compile postgres, at least aside from a few platform "
+#| "dependent pieces."
+msgid ""
+"Code in <productname>PostgreSQL</productname> should only rely on language "
+"features available in the C11 standard. That means a conforming C11 compiler "
+"has to be able to compile postgres, at least aside from a few platform "
+"dependent pieces."
+msgstr ""
+"Le code dans <productname>PostgreSQL</productname> devrait seulement se baser"
+" sur les fonctionnalités disponibles dans le standard C99. Ceci signifie "
+"qu'un compilateur se conformant au standard C99 doit être capable de compiler"
+" PostgreSQL, à l'exception possible de quelques parties dépendantes de la "
+"plateforme."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:916
+#, fuzzy
+#| msgid ""
+#| "A few features included in the C99 standard are, at this time, not permitted "
+#| "to be used in core <productname>PostgreSQL</productname> code. This currently"
+#| " includes variable length arrays, intermingled declarations and code, "
+#| "<literal>//</literal> comments, universal character names. Reasons for that "
+#| "include portability and historical practices."
+msgid ""
+"A few features included in the C11 standard are, at this time, not permitted "
+"to be used in core <productname>PostgreSQL</productname> code. This currently"
+" includes variable length arrays, intermingled declarations and code, "
+"<literal>//</literal> comments, universal character names. Reasons for that "
+"include portability and historical practices."
+msgstr ""
+"Certaines fonctionnalités incluses dans le standard C99 ne sont actuellement "
+"pas autorisées dans le code principal de "
+"<productname>PostgreSQL</productname>. Ceci inclut actuellement les tableaux "
+"de longueur variable, les déclarations mêlées dans le code, les commentaires "
+"<literal>//</literal>, les noms de caractères universels. Les raisons "
+"incluent entre autre la portabilité et les pratiques historiques."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 148 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: sources.sgml:4
+msgid "PostgreSQL Coding Conventions"
+msgstr "Conventions de codage pour PostgreSQL"
+
+#. chapter/sect1/title
+#: sources.sgml:7 sources.sgml:492
+msgid "Formatting"
+msgstr "Formatage"
+
+#. chapter/sect1/para
+#: sources.sgml:10
+msgid ""
+"Source code formatting uses 4 column tab spacing, with tabs preserved (i.e., "
+"tabs are not expanded to spaces). Each logical indentation level is one "
+"additional tab stop."
+msgstr ""
+"Le formatage du code source utilise un espacement de quatre colonnes pour les"
+" tabulations, avec préservation de celles-ci (c'est-à-dire que les "
+"tabulations ne sont pas converties en espaces). Chaque niveau logique "
+"d'indentation est une tabulation supplémentaire."
+
+#. chapter/sect1/para
+#: sources.sgml:16
+msgid ""
+"Layout rules (brace positioning, etc.) follow BSD conventions. In particular,"
+" curly braces for the controlled blocks of <literal>if</literal>, "
+"<literal>while</literal>, <literal>switch</literal>, etc. go on their own "
+"lines."
+msgstr ""
+"Les règles de disposition (positionnement des parenthèses, etc.) suivent les "
+"conventions BSD. En particulier, les accolades pour les blocs de contrôle "
+"<literal>if</literal>, <literal>while</literal>, <literal>switch</literal>, "
+"etc. ont leur propre ligne."
+
+#. chapter/sect1/para
+#: sources.sgml:22
+msgid ""
+"Limit line lengths so that the code is readable in an 80-column window. (This"
+" doesn't mean that you must never go past 80 columns. For instance, breaking "
+"a long error message string in arbitrary places just to keep the code within "
+"80 columns is probably not a net gain in readability.)"
+msgstr ""
+"Limiter la longueur des lignes pour que le code soit lisible avec une fenêtre"
+" de 80 colonnes. (Cela ne signifie pas que vous ne devez jamais dépasser 80 "
+"colonnes. Par exemple, diviser un long message d'erreur en plusieurs morceaux"
+" arbitraires pour respecter la consigne des 80 colonnes ne sera probablement "
+"pas un grand gain en lisibilité.)"
+
+#. chapter/sect1/para
+#: sources.sgml:29
+msgid ""
+"To maintain a consistent coding style, do not use C++ style comments "
+"(<literal>//</literal> comments). <application>pgindent</application> will "
+"replace them with <literal>/* ... */</literal>."
+msgstr ""
+"Pour maintenir un style de codage cohérent, ne pas utiliser les commentaires "
+"style C++ (<literal>//</literal>). <application>pgindent</application> les "
+"remplacera par <literal>/* ... */</literal>."
+
+#. chapter/sect1/para
+#: sources.sgml:35
+msgid "The preferred style for multi-line comment blocks is"
+msgstr "Le style préféré pour les blocs multilignes de commentaires est&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:42
+msgid ""
+"Note that comment blocks that begin in column 1 will be preserved as-is by "
+"<application>pgindent</application>, but it will re-flow indented comment "
+"blocks as though they were plain text. If you want to preserve the line "
+"breaks in an indented block, add dashes like this:"
+msgstr ""
+"Notez que les blocs de commentaire commençant en colonne 1 seront préservés "
+"par <application>pgindent</application>, mais qu'il déplacera (au niveau de "
+"la colonne) les blocs de commentaires indentés comme tout autre texte. Si "
+"vous voulez préserver les retours à la ligne dans un bloc indenté, ajoutez "
+"des tirets comme ceci&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:56
+msgid ""
+"While submitted patches do not absolutely have to follow these formatting "
+"rules, it's a good idea to do so. Your code will get run through "
+"<application>pgindent</application> before the next release, so there's no "
+"point in making it look nice under some other set of formatting conventions. "
+"A good rule of thumb for patches is <quote>make the new code look like the "
+"existing code around it</quote>."
+msgstr ""
+"Bien que les correctifs (patchs) soumis ne soient absolument pas tenus de "
+"suivre ces règles de formatage, il est recommandé de le faire. Le code est "
+"passé dans <application>pgindent</application> avant la sortie de la "
+"prochaine version, donc il n'y a pas de raison de l'écrire avec une autre "
+"convention de formatage. Une bonne règle pour les correctifs est de "
+"<quote>faire en sorte que le nouveau code ressemble au code existant qui "
+"l'entoure</quote>."
+
+#. chapter/sect1/para
+#: sources.sgml:65
+msgid ""
+"The <filename>src/tools/editors</filename> directory contains sample settings"
+" files that can be used with the <productname>Emacs</productname>, "
+"<productname>xemacs</productname> or <productname>vim</productname> editors "
+"to help ensure that they format code according to these conventions."
+msgstr ""
+"Le répertoire <filename>src/tools/editors</filename> contient des fichiers "
+"d'exemples de configuration qui peuvent être employés avec les éditeurs "
+"<productname>Emacs</productname>, <productname>xemacs</productname> ou "
+"<productname>vim</productname> pour valider que le format du code écrit "
+"respecte ces conventions."
+
+#. chapter/sect1/para
+#: sources.sgml:73
+msgid ""
+"If you'd like to run <application>pgindent</application> locally to help make"
+" your code match project style, see the "
+"<filename>src/tools/pgindent</filename> directory."
+msgstr ""
+"Si vous voulez exécuter <application>pgindent</application> localement pour "
+"aider à rendre votre code plus proche du style du projet, voir le répertoire "
+"<filename>src/tools/pgindent</filename>."
+
+#. chapter/sect1/para
+#: sources.sgml:79
+msgid ""
+"The text browsing tools <application>more</application> and "
+"<application>less</application> can be invoked as:"
+msgstr ""
+"Les outils de parcours de texte <application>more</application> et "
+"<application>less</application> peuvent être appelés de la manière "
+"suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:85
+msgid "to make them show tabs appropriately."
+msgstr "pour qu'ils affichent correctement les tabulations."
+
+#. chapter/sect1/title
+#: sources.sgml:90
+msgid "Reporting Errors Within the Server"
+msgstr "Reporter les erreurs dans le serveur"
+
+#. chapter/sect1/indexterm/primary
+#: sources.sgml:93
+msgid "ereport"
+msgstr "ereport"
+
+#. chapter/sect1/indexterm/primary
+#: sources.sgml:96
+msgid "elog"
+msgstr "elog"
+
+#. chapter/sect1/para
+#: sources.sgml:100
+msgid ""
+"Error, warning, and log messages generated within the server code should be "
+"created using <function>ereport</function>, or its older cousin "
+"<function>elog</function>. The use of this function is complex enough to "
+"require some explanation."
+msgstr ""
+"Les messages d'erreur, d'alertes et de traces produites dans le code du "
+"serveur doivent être créés avec <function>ereport</function> ou son ancien "
+"cousin <function>elog</function>. L'utilisation de cette fonction est "
+"suffisamment complexe pour nécessiter quelques explications."
+
+#. chapter/sect1/para
+#: sources.sgml:107
+msgid ""
+"There are two required elements for every message: a severity level (ranging "
+"from <literal>DEBUG</literal> to <literal>PANIC</literal>, defined in "
+"<filename>src/include/utils/elog.h</filename>) and a primary message text. In"
+" addition there are optional elements, the most common of which is an error "
+"identifier code that follows the SQL spec's SQLSTATE conventions. "
+"<function>ereport</function> itself is just a shell macro that exists mainly "
+"for the syntactic convenience of making message generation look like a single"
+" function call in the C source code. The only parameter accepted directly by "
+"<function>ereport</function> is the severity level. The primary message text "
+"and any optional message elements are generated by calling auxiliary "
+"functions, such as <function>errmsg</function>, within the "
+"<function>ereport</function> call."
+msgstr ""
+"Il y a deux éléments requis pour chaque message&nbsp;: un niveau de sévérité "
+"(allant de <literal>DEBUG</literal> à <literal>PANIC</literal>, défini dans "
+"<filename>src/include/utils/elog.h</filename>) et un message texte primaire. "
+"De plus, il y a des éléments optionnels, le plus commun d'entre eux est le "
+"code identifiant de l'erreur qui suit les conventions SQLSTATE des "
+"spécifications SQL. <function>ereport</function> en elle-même n'est qu'une "
+"macro shell qui existe principalement pour des convenances syntaxiques "
+"faisant ressembler la génération de messages à un seul appel d'une fonction "
+"dans un code source C. Le seul paramètre directement accepté par "
+"<function>ereport</function> est le niveau de sévérité. Le message texte "
+"primaire et les autres éléments de messages optionnels sont produits par "
+"appel de fonctions auxiliaires, comme <function>errmsg</function>, dans "
+"l'appel à <function>ereport</function>."
+
+#. chapter/sect1/para
+#: sources.sgml:123
+msgid "A typical call to <function>ereport</function> might look like this:"
+msgstr ""
+"Un appel typique à <function>ereport</function> peut ressembler à&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:129
+msgid ""
+"This specifies error severity level <literal>ERROR</literal> (a run-of-the-"
+"mill error). The <function>errcode</function> call specifies the SQLSTATE "
+"error code using a macro defined in "
+"<filename>src/include/utils/errcodes.h</filename>. The "
+"<function>errmsg</function> call provides the primary message text."
+msgstr ""
+"Le niveau de sévérité de l'erreur est ainsi positionné à "
+"<literal>ERROR</literal> (une erreur banale). L'appel à "
+"<function>errcode</function> précise l'erreur SQLSTATE en utilisant une macro"
+" définie dans <filename>src/include/utils/errcodes.h</filename>. L'appel à "
+"<function>errmsg</function> fournit le message texte primaire."
+
+#. chapter/sect1/para
+#: sources.sgml:136
+msgid ""
+"You will also frequently see this older style, with an extra set of "
+"parentheses surrounding the auxiliary function calls:"
+msgstr ""
+"Vous verrez aussi fréquemment cet ancien style, avec un ensemble "
+"supplémentaire de parenthèses entourant les appels de fonction "
+"auxiliaire&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:143
+msgid ""
+"The extra parentheses were required before "
+"<productname>PostgreSQL</productname> version 12, but are now optional."
+msgstr ""
+"Les parenthèses supplémentaires sont nécessaires pour les versions de "
+"<productname>PostgreSQL</productname> antérieures à la version 12, et sont "
+"depuis optionnelles."
+
+#. chapter/sect1/para
+#: sources.sgml:149
+msgid "Here is a more complex example:"
+msgstr "Exemple plus complexe&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:168
+msgid ""
+"If the severity level is <literal>ERROR</literal> or higher, "
+"<function>ereport</function> aborts execution of the current query and does "
+"not return to the caller. If the severity level is lower than "
+"<literal>ERROR</literal>, <function>ereport</function> returns normally."
+msgstr ""
+"Si le niveau de sévérité est <literal>ERROR</literal> ou plus, "
+"<function>ereport</function> annule l'exécution de la requête en cours et ne "
+"rend pas la main à l'appelant. Si le niveau de sévérité est moins "
+"qu'<literal>ERROR</literal>, <function>ereport</function> rend la main "
+"normalement."
+
+#. chapter/sect1/para
+#: sources.sgml:175
+msgid "The available auxiliary routines for <function>ereport</function> are:"
+msgstr ""
+"Les routines auxiliaires disponibles pour <function>ereport</function> "
+"sont&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:179
+msgid ""
+"<function>errcode(sqlerrcode)</function> specifies the SQLSTATE error "
+"identifier code for the condition. If this routine is not called, the error "
+"identifier defaults to <literal>ERRCODE_INTERNAL_ERROR</literal> when the "
+"error severity level is <literal>ERROR</literal> or higher, "
+"<literal>ERRCODE_WARNING</literal> when the error level is "
+"<literal>WARNING</literal>, otherwise (for <literal>NOTICE</literal> and "
+"below) <literal>ERRCODE_SUCCESSFUL_COMPLETION</literal>. While these defaults"
+" are often convenient, always think whether they are appropriate before "
+"omitting the <function>errcode()</function> call."
+msgstr ""
+"<function>errcode(sqlerrcode)</function> précise le code SQLSTATE de "
+"l'identifiant erreur pour la condition. Si cette routine n'est pas appelée, "
+"l'identifiant l'erreur est, par défaut, "
+"<literal>ERRCODE_INTERNAL_ERROR</literal> quand le niveau de sévérité de "
+"l'erreur est <literal>ERROR</literal> ou plus haut, "
+"<literal>ERRCODE_WARNING</literal> quand le niveau d'erreur est "
+"<literal>WARNING</literal> et "
+"<literal>ERRCODE_SUCCESSFUL_COMPLETION</literal> pour "
+"<literal>NOTICE</literal> et inférieur. Bien que ces valeurs par défaut "
+"soient souvent commodes, il faut se demander si elles sont appropriées avant "
+"d'omettre l'appel à <function>errcode()</function>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:192
+msgid ""
+"<function>errmsg(const char *msg, ...)</function> specifies the primary error"
+" message text, and possibly run-time values to insert into it. Insertions are"
+" specified by <function>sprintf</function>-style format codes. In addition to"
+" the standard format codes accepted by <function>sprintf</function>, the "
+"format code <literal>%m</literal> can be used to insert the error message "
+"returned by <function>strerror</function> for the current value of "
+"<literal>errno</literal>."
+msgstr ""
+"<function>errmsg(const char *msg, ...)</function> indique le message texte "
+"primaire de l'erreur et les possibles valeurs d'exécutions à y insérer. Les "
+"insertions sont précisées par les codes de formatage dans le style "
+"<function>sprintf</function>. En plus des codes de formatage standard "
+"acceptés par <function>sprintf</function>, le code <literal>%m</literal> peut"
+" être utilisé pour insérer le message d'erreur retourné par "
+"<function>strerror</function> pour la valeur courante de "
+"<literal>errno</literal>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para/footnote/para
+#: sources.sgml:200
+msgid ""
+"That is, the value that was current when the <function>ereport</function> "
+"call was reached; changes of <literal>errno</literal> within the auxiliary "
+"reporting routines will not affect it. That would not be true if you were to "
+"write <literal>strerror(errno)</literal> explicitly in "
+"<function>errmsg</function>'s parameter list; accordingly, do not do so."
+msgstr ""
+"C'est-à-dire la valeur qui était courante quand l'appel à "
+"<function>ereport</function> a été atteinte&nbsp;; les changements "
+"d'<literal>errno</literal> dans les routines auxiliaires de rapports ne "
+"l'affecteront pas. Cela ne sera pas vrai si vous devez écrire explicitement "
+"<literal>strerror(errno)</literal> dans la liste de paramètres de "
+"<function>errmsg</function>&nbsp;; en conséquence ne faites pas comme ça."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:207
+msgid ""
+"<literal>%m</literal> does not require any corresponding entry in the "
+"parameter list for <function>errmsg</function>. Note that the message string "
+"will be run through <function>gettext</function> for possible localization "
+"before format codes are processed."
+msgstr ""
+"<literal>%m</literal> ne nécessite aucune entrée correspondante dans la liste"
+" de paramètres pour <function>errmsg</function>. Notez que la chaîne de "
+"caractères du message sera passée à travers <function>gettext</function> pour"
+" une possible adaptation linguistique avant que les codes de formatage ne "
+"soient exécutés."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:215
+msgid ""
+"<function>errmsg_internal(const char *msg, ...)</function> is the same as "
+"<function>errmsg</function>, except that the message string will not be "
+"translated nor included in the internationalization message dictionary. This "
+"should be used for <quote>cannot happen</quote> cases that are probably not "
+"worth expending translation effort on."
+msgstr ""
+"<function>errmsg_internal(const char *msg, ...)</function> fait la même chose"
+" que <function>errmsg</function> à l'exception que la chaîne de caractères du"
+" message ne sera ni traduite ni incluse dans le dictionnaire de messages "
+"d'internationalisation. Cela devrait être utilisé pour les cas qui <quote>ne "
+"peuvent pas arriver</quote> et pour lesquels il n'est probablement pas "
+"intéressant de déployer un effort de traduction."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:224
+msgid ""
+"<function>errmsg_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> is like <function>errmsg</function>, but "
+"with support for various plural forms of the message. "
+"<replaceable>fmt_singular</replaceable> is the English singular format, "
+"<replaceable>fmt_plural</replaceable> is the English plural format, "
+"<replaceable>n</replaceable> is the integer value that determines which "
+"plural form is needed, and the remaining arguments are formatted according to"
+" the selected format string. For more information see <xref linkend=\"nls-"
+"guidelines\"/>."
+msgstr ""
+"<function>errmsg_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> est identique à <function>errmsg</function> "
+"mais avec le support pour plusieurs formes de pluriel du message. "
+"<replaceable>fmt_singular</replaceable> est le format singulier de l'anglais,"
+" <replaceable>fmt_plural</replaceable> est le format pluriel en anglais, "
+"<replaceable>n</replaceable> est la valeur entière qui détermine la forme "
+"utilisée. Les arguments restants sont formatés suivant la chaîne de format "
+"sélectionnée. Pour plus d'informations, voir <xref linkend=\"nls-"
+"guidelines\"/>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:237
+msgid ""
+"<function>errdetail(const char *msg, ...)</function> supplies an optional "
+"<quote>detail</quote> message; this is to be used when there is additional "
+"information that seems inappropriate to put in the primary message. The "
+"message string is processed in just the same way as for "
+"<function>errmsg</function>."
+msgstr ""
+"<function>errdetail(const char *msg, ...)</function> fournit un message "
+"<quote>détail</quote> optionnel&nbsp;; cela est utilisé quand il y a des "
+"informations supplémentaires qu'il semble inadéquat de mettre dans le message"
+" primaire. La chaîne de caractères du message est traitée de la même manière "
+"que celle de <function>errmsg</function>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:246
+msgid ""
+"<function>errdetail_internal(const char *msg, ...)</function> is the same as "
+"<function>errdetail</function>, except that the message string will not be "
+"translated nor included in the internationalization message dictionary. This "
+"should be used for detail messages that are not worth expending translation "
+"effort on, for instance because they are too technical to be useful to most "
+"users."
+msgstr ""
+"<function>errdetail_internal(const char *msg, ...)</function> est identique à"
+" <function>errdetail</function>, sauf que le message ne sera ni traduit ni "
+"inclut dans le dictionnaire des messages à traduire. Elle doit être utilisée "
+"pour les messages de niveau détail pour lequel un effort de traduction est "
+"inutile, par exemple parce qu'ils sont trop techniques pour que cela soit "
+"utile à la majorité des utilisateurs."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:256
+msgid ""
+"<function>errdetail_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> is like <function>errdetail</function>, but "
+"with support for various plural forms of the message. For more information "
+"see <xref linkend=\"nls-guidelines\"/>."
+msgstr ""
+"<function>errdetail_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> est identique à "
+"<function>errdetail</function> mais avec le support de plusieurs formes de "
+"pluriel pour le message. Pour plus d'information, voir <xref linkend=\"nls-"
+"guidelines\"/>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:264
+msgid ""
+"<function>errdetail_log(const char *msg, ...)</function> is the same as "
+"<function>errdetail</function> except that this string goes only to the "
+"server log, never to the client. If both <function>errdetail</function> (or "
+"one of its equivalents above) and <function>errdetail_log</function> are used"
+" then one string goes to the client and the other to the log. This is useful "
+"for error details that are too security-sensitive or too bulky to include in "
+"the report sent to the client."
+msgstr ""
+"<function>errdetail_log(const char *msg, ...)</function> est identique à "
+"<function>errdetail</function> sauf que cette chaîne ne va que dans les "
+"traces du serveur. Elle n'est jamais envoyée au client. Si "
+"<function>errdetail</function> (ou un de ses équivalents ci-dessus) et "
+"<function>errdetail_log</function> sont utilisées ensemble, alors une chaîne "
+"est envoyés au client et l'autre dans les traces du serveur. C'est utile pour"
+" les détails d'erreur qui concernent la sécurité ou qui sont trop techniques "
+"pour être inclus dans le rapport envoyé au client."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:276
+msgid ""
+"<function>errdetail_log_plural(const char *fmt_singular, const char "
+"*fmt_plural, unsigned long n, ...)</function> is like "
+"<function>errdetail_log</function>, but with support for various plural forms"
+" of the message. For more information see <xref linkend=\"nls-guidelines\"/>."
+msgstr ""
+"<function>errdetail_log_plural(const char *fmt_singular, const char "
+"*fmt_plural, unsigned long n, ...)</function> est identique à "
+"<function>errdetail_log</function>, mais avec le support de plusieurs formes "
+"de pluriel pour le message. Pour plus d'informations, voir <xref "
+"linkend=\"nls-guidelines\"/>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:285
+msgid ""
+"<function>errhint(const char *msg, ...)</function> supplies an optional "
+"<quote>hint</quote> message; this is to be used when offering suggestions "
+"about how to fix the problem, as opposed to factual details about what went "
+"wrong. The message string is processed in just the same way as for "
+"<function>errmsg</function>."
+msgstr ""
+"<function>errhint(const char *msg, ...)</function> fournit un message "
+"<quote>conseil</quote> optionnel&nbsp;; cela est utilisé pour offrir des "
+"suggestions sur la façon de régler un problème, par opposition aux détails "
+"effectifs au sujet de ce qui a mal tourné. La chaîne de caractères du message"
+" est traitée de la même manière que celle de <function>errmsg</function>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:295
+msgid ""
+"<function>errhint_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> is like <function>errhint</function>, but "
+"with support for various plural forms of the message. For more information "
+"see <xref linkend=\"nls-guidelines\"/>."
+msgstr ""
+"<function>errhint_plural(const char *fmt_singular, const char *fmt_plural, "
+"unsigned long n, ...)</function> est identique à "
+"<function>errhint</function>, mais avec le support de plusieurs formes "
+"plurielles du message. Pour plus d'informations, voir <xref linkend=\"nls-"
+"guidelines\"/>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:303
+msgid ""
+"<function>errcontext(const char *msg, ...)</function> is not normally called "
+"directly from an <function>ereport</function> message site; rather it is used"
+" in <literal>error_context_stack</literal> callback functions to provide "
+"information about the context in which an error occurred, such as the current"
+" location in a PL function. The message string is processed in just the same "
+"way as for <function>errmsg</function>. Unlike the other auxiliary functions,"
+" this can be called more than once per <function>ereport</function> call; the"
+" successive strings thus supplied are concatenated with separating newlines."
+msgstr ""
+"<function>errcontext(const char *msg, ...)</function> n'est normalement pas "
+"appelée directement depuis un site de message de <function>ereport</function>"
+" mais plutôt elle est utilisée dans les fonctions de rappels "
+"<literal>error_context_stack</literal> pour fournir des informations à propos"
+" du contexte dans lequel une erreur s'est produite, comme les endroits "
+"courants dans la fonction PL. La chaîne de caractères du message est traitée "
+"de la même manière que celle de <function>errmsg</function>. À l'inverse des "
+"autres fonctions auxiliaires, celle-ci peut être appelée plus d'une fois dans"
+" un appel de <function>ereport</function>&nbsp;; les chaînes successives "
+"ainsi fournies sont concaténées et séparées pas des caractères d'interlignes "
+"(NL)."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:316
+msgid ""
+"<function>errposition(int cursorpos)</function> specifies the textual "
+"location of an error within a query string. Currently it is only useful for "
+"errors detected in the lexical and syntactic analysis phases of query "
+"processing."
+msgstr ""
+"<function>errposition(int cursorpos)</function> spécifie l'endroit textuel "
+"d'une erreur dans la chaîne de caractères de la requête. Actuellement, c'est "
+"seulement utile pour les erreurs détectées dans les phases d'analyses "
+"lexicales et syntaxiques du traitement de la requête."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:324
+msgid ""
+"<function>errtable(Relation rel)</function> specifies a relation whose name "
+"and schema name should be included as auxiliary fields in the error report."
+msgstr ""
+"<function>errtable(Relation rel)</function> spécifie une relation dont le nom"
+" et le schéma doivent être inclus comme champs auxiliaires du rapport "
+"d'erreur."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:331
+msgid ""
+"<function>errtablecol(Relation rel, int attnum)</function> specifies a column"
+" whose name, table name, and schema name should be included as auxiliary "
+"fields in the error report."
+msgstr ""
+"<function>errtablecol(Relation rel, int attnum)</function> indique une "
+"colonne dont le nom, le nom de la table et le nom du schéma doivent être "
+"inclus comme champs auxiliaires du rapport d'erreur."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:338
+msgid ""
+"<function>errtableconstraint(Relation rel, const char *conname)</function> "
+"specifies a table constraint whose name, table name, and schema name should "
+"be included as auxiliary fields in the error report. Indexes should be "
+"considered to be constraints for this purpose, whether or not they have an "
+"associated <structname>pg_constraint</structname> entry. Be careful to pass "
+"the underlying heap relation, not the index itself, as "
+"<literal>rel</literal>."
+msgstr ""
+"<function>errtableconstraint(Relation rel, const char *conname)</function> "
+"spécifie une contrainte de table dont le nom, le nom de la table et le nom du"
+" schéma doivent être inclus comme champs du rapport d'erreur. Les index "
+"doivent être considérés comme des contraintes dans ce but, qu'ils soient ou "
+"non associés à une entrée dans <structname>pg_constraint</structname>. Faites"
+" attention à fournir la relation principale sous-jacente et non pas l'index "
+"lui-même, via <literal>rel</literal>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:349
+msgid ""
+"<function>errdatatype(Oid datatypeOid)</function> specifies a data type whose"
+" name and schema name should be included as auxiliary fields in the error "
+"report."
+msgstr ""
+"<function>errdatatype(Oid datatypeOid)</function> spécifie un type de données"
+" dont le nom et le nom du schéma doivent être inclus comme champs auxiliaires"
+" dans le rapport d'erreur."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:356
+msgid ""
+"<function>errdomainconstraint(Oid datatypeOid, const char "
+"*conname)</function> specifies a domain constraint whose name, domain name, "
+"and schema name should be included as auxiliary fields in the error report."
+msgstr ""
+"<function>errdomainconstraint(Oid datatypeOid, const char "
+"*conname)</function> spécifie une contrainte de domaine dont le nom, le nom "
+"du domaine et le nom du schéma doivent être inclus comme champs auxiliaires "
+"du rapport d'erreur."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:363
+msgid ""
+"<function>errcode_for_file_access()</function> is a convenience function that"
+" selects an appropriate SQLSTATE error identifier for a failure in a file-"
+"access-related system call. It uses the saved <literal>errno</literal> to "
+"determine which error code to generate. Usually this should be used in "
+"combination with <literal>%m</literal> in the primary error message text."
+msgstr ""
+"<function>errcode_for_file_access()</function> est une fonction commode qui "
+"sélectionne l'identifiant d'erreur SQLSTATE approprié pour une défaillance "
+"dans l'appel système relatif à l'accès d'un fichier. Elle utilise le "
+"<literal>errno</literal> sauvegardé pour déterminer quel code d'erreur "
+"générer. Habituellement cela devrait être utilisé en combinaison avec "
+"<literal>%m</literal> dans le texte du message d'erreur primaire."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:373
+msgid ""
+"<function>errcode_for_socket_access()</function> is a convenience function "
+"that selects an appropriate SQLSTATE error identifier for a failure in a "
+"socket-related system call."
+msgstr ""
+"<function>errcode_for_socket_access()</function> est une fonction commode qui"
+" sélectionne l'identifiant d'erreur SQLSTATE approprié pour une défaillance "
+"dans l'appel système relatif à un socket."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:380
+msgid ""
+"<function>errhidestmt(bool hide_stmt)</function> can be called to specify "
+"suppression of the <literal>STATEMENT:</literal> portion of a message in the "
+"postmaster log. Generally this is appropriate if the message text includes "
+"the current statement already."
+msgstr ""
+"<function>errhidestmt(bool hide_stmt)</function> peut être appelé pour "
+"indiquer la suppression de la portion <literal>STATEMENT:</literal> d'un "
+"message dans le journal applicatif de postmaster. Habituellement, c'est "
+"approprié si le texte du message contient déjà l'instruction en cours."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: sources.sgml:388
+msgid ""
+"<function>errhidecontext(bool hide_ctx)</function> can be called to specify "
+"suppression of the <literal>CONTEXT:</literal> portion of a message in the "
+"postmaster log. This should only be used for verbose debugging messages where"
+" the repeated inclusion of context would bloat the log too much."
+msgstr ""
+"<function>errhidecontext(bool hide_ctx)</function> peut être appelé pour "
+"spécifier la suppression de la portion <literal>CONTEXT:</literal> d'un "
+"message dans les traces de postmaster. Ceci devrait seulement être utilisé "
+"pour les messages verbeux de débogage où l'inclusion répétée de contexte "
+"ferait grossir les journaux trop fortement."
+
+#. chapter/sect1/note/para
+#: sources.sgml:400
+msgid ""
+"At most one of the functions <function>errtable</function>, "
+"<function>errtablecol</function>, <function>errtableconstraint</function>, "
+"<function>errdatatype</function>, or <function>errdomainconstraint</function>"
+" should be used in an <function>ereport</function> call. These functions "
+"exist to allow applications to extract the name of a database object "
+"associated with the error condition without having to examine the "
+"potentially-localized error message text. These functions should be used in "
+"error reports for which it's likely that applications would wish to have "
+"automatic error handling. As of <productname>PostgreSQL</productname> 9.3, "
+"complete coverage exists only for errors in SQLSTATE class 23 (integrity "
+"constraint violation), but this is likely to be expanded in future."
+msgstr ""
+"Au moins une des fonctions <function>errtable</function>, "
+"<function>errtablecol</function>, <function>errtableconstraint</function>, "
+"<function>errdatatype</function> ou <function>errdomainconstraint</function> "
+"doivent être utilisées dans un appel à <function>ereport</function>. Ces "
+"fonctions existent pour permettre aux applications d'extraire le nom de "
+"l'objet de la base associé à l'erreur sans avoir à examiner le texte du "
+"messahe d'erreur potentiellement traduit. Ces fonctions doivent être "
+"utilisées dans les rapports d'erreur pour lesquels il est probable que les "
+"applications voudraient une gestion automatique des erreurs. À partir de "
+"<productname>PostgreSQL</productname> 9.3, une couverture complète existe "
+"pour les erreurs de la classe SQLSTATE 23 (violation des contraintes "
+"d'intégrité), mais il est probable que cette couverture soit étendue dans les"
+" prochaines versions."
+
+#. chapter/sect1/para
+#: sources.sgml:416
+msgid ""
+"There is an older function <function>elog</function> that is still heavily "
+"used. An <function>elog</function> call:"
+msgstr ""
+"Il y a une plus ancienne fonction nommée <function>elog</function>, qui est "
+"toujours largement utilisée. Un appel à <function>elog</function>&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:421
+msgid "is exactly equivalent to:"
+msgstr "est strictement équivalent à&nbsp;:"
+
+#. chapter/sect1/para
+#: sources.sgml:425
+msgid ""
+"Notice that the SQLSTATE error code is always defaulted, and the message "
+"string is not subject to translation. Therefore, <function>elog</function> "
+"should be used only for internal errors and low-level debug logging. Any "
+"message that is likely to be of interest to ordinary users should go through "
+"<function>ereport</function>. Nonetheless, there are enough internal "
+"<quote>cannot happen</quote> error checks in the system that "
+"<function>elog</function> is still widely used; it is preferred for those "
+"messages for its notational simplicity."
+msgstr ""
+"Le code d'erreur SQLSTATE est toujours celui par défaut, la chaîne de "
+"caractères du message n'est pas sujette à traduction. Par conséquent, "
+"<function>elog</function> ne devrait être utilisé que pour les erreurs "
+"internes et l'enregistrement de trace de débogage de bas niveau. N'importe "
+"quel message susceptible d'intéresser les utilisateurs ordinaires devrait "
+"passer par <function>ereport</function>. Néanmoins, il y a suffisamment de "
+"contrôles des erreurs internes qui <quote>ne peuvent pas arriver</quote> dans"
+" le système, pour que <function>elog</function> soit toujours largement "
+"utilisée&nbsp;; elle est préférée pour ces messages du fait de sa simplicité "
+"d'écriture."
+
+#. chapter/sect1/para
+#: sources.sgml:436
+msgid ""
+"Advice about writing good error messages can be found in <xref "
+"linkend=\"error-style-guide\"/>."
+msgstr ""
+"Des conseils sur l'écriture de bons messages d'erreur peuvent être trouvés "
+"dans la <xref linkend=\"error-style-guide\"/>."
+
+#. chapter/sect1/title
+#: sources.sgml:442
+msgid "Error Message Style Guide"
+msgstr "Guide de style des messages d'erreur"
+
+#. chapter/sect1/para
+#: sources.sgml:445
+msgid ""
+"This style guide is offered in the hope of maintaining a consistent, user-"
+"friendly style throughout all the messages generated by "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Ce guide de style est fourni dans l'espoir de maintenir une cohérence et un "
+"style facile à comprendre dans tous les messages générés par "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:451
+msgid "What Goes Where"
+msgstr "Ce qui va où"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:454
+msgid ""
+"The primary message should be short, factual, and avoid reference to "
+"implementation details such as specific function names. <quote>Short</quote> "
+"means <quote>should fit on one line under normal conditions</quote>. Use a "
+"detail message if needed to keep the primary message short, or if you feel a "
+"need to mention implementation details such as the particular system call "
+"that failed. Both primary and detail messages should be factual. Use a hint "
+"message for suggestions about what to do to fix the problem, especially if "
+"the suggestion might not always be applicable."
+msgstr ""
+"Le message primaire devrait être court, factuel et éviter les références aux "
+"détails d'exécution comme le nom de fonction spécifique. <quote>Court</quote>"
+" veut dire <quote>devrait tenir sur une ligne dans des conditions "
+"normales</quote>. Utilisez un message détail si nécessaire pour garder le "
+"message primaire court ou si vous sentez le besoin de mentionner les détails "
+"de l'implémentation comme un appel système particulier qui échoue. Les "
+"messages primaires et détails doivent être factuels. Utilisez un message "
+"conseil pour les suggestions à propos de quoi faire pour fixer le problème, "
+"spécialement si la suggestion ne pourrait pas toujours être applicable."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:466
+msgid "For example, instead of:"
+msgstr "Par exemple, au lieu de&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:471
+msgid "write:"
+msgstr "écrivez&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:480
+msgid ""
+"Rationale: keeping the primary message short helps keep it to the point, and "
+"lets clients lay out screen space on the assumption that one line is enough "
+"for error messages. Detail and hint messages can be relegated to a verbose "
+"mode, or perhaps a pop-up error-details window. Also, details and hints would"
+" normally be suppressed from the server log to save space. Reference to "
+"implementation details is best avoided since users aren't expected to know "
+"the details."
+msgstr ""
+"Raisonnement&nbsp;: garder le message primaire court aide à le garder au "
+"point et laisse les clients présenter un espace à l'écran sur la supposition "
+"qu'une ligne est suffisante pour les messages d'erreurs. Les messages détails"
+" et conseils peuvent être relégués à un mode verbeux ou peut-être dans une "
+"fenêtre pop-up détaillant l'erreur. De plus, les détails et les conseils "
+"devront normalement être supprimés des traces du serveur pour gagner de "
+"l'espace. La référence aux détails d'implémentation est à éviter puisque les "
+"utilisateurs ne sont pas supposés connaître tous les détails."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:495
+msgid ""
+"Don't put any specific assumptions about formatting into the message texts. "
+"Expect clients and the server log to wrap lines to fit their own needs. In "
+"long messages, newline characters (\\n) can be used to indicate suggested "
+"paragraph breaks. Don't end a message with a newline. Don't use tabs or other"
+" formatting characters. (In error context displays, newlines are "
+"automatically added to separate levels of context such as function calls.)"
+msgstr ""
+"N'émettez pas d'hypothèses spécifiques à propos du formatage dans les "
+"messages textes. Attendez-vous à ce que les clients et les traces du serveur "
+"enveloppent les lignes pour correspondre à leurs propres besoins. Dans les "
+"longs messages, les caractères d'interlignes (\\n) peuvent être utilisés pour"
+" indiquer les coupures suggérées d'un paragraphe. Ne terminez pas un message "
+"avec un caractère d'interlignes. N'utilisez pas des tabulations ou d'autres "
+"caractères de formatage (dans les affichages des contextes d'erreurs, les "
+"caractères d'interlignes sont automatiquement ajoutés pour séparer les "
+"niveaux d'un contexte comme dans les appels aux fonctions)."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:505
+msgid ""
+"Rationale: Messages are not necessarily displayed on terminal-type displays. "
+"In GUI displays or browsers these formatting instructions are at best "
+"ignored."
+msgstr ""
+"Raisonnement&nbsp;: les messages ne sont pas nécessairement affichés dans un "
+"affichage de type terminal. Dans les interfaces graphiques ou les "
+"navigateurs, ces instructions de formatage sont, au mieux, ignorées."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:513
+msgid "Quotation Marks"
+msgstr "Guillemets"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:516
+msgid ""
+"English text should use double quotes when quoting is appropriate. Text in "
+"other languages should consistently use one kind of quotes that is consistent"
+" with publishing customs and computer output of other programs."
+msgstr ""
+"Les textes en anglais devraient utiliser des guillemets doubles quand la mise"
+" entre guillemets est appropriée. Les textes dans les autres langues "
+"devraient uniformément employer un genre de guillemets qui est conforme aux "
+"coutumes de publication et à la sortie visuelle des autres programmes."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:522
+msgid ""
+"Rationale: The choice of double quotes over single quotes is somewhat "
+"arbitrary, but tends to be the preferred use. Some have suggested choosing "
+"the kind of quotes depending on the type of object according to SQL "
+"conventions (namely, strings single quoted, identifiers double quoted). But "
+"this is a language-internal technical issue that many users aren't even "
+"familiar with, it won't scale to other kinds of quoted terms, it doesn't "
+"translate to other languages, and it's pretty pointless, too."
+msgstr ""
+"Raisonnement&nbsp;: le choix des guillemets doubles sur celui des guillemets "
+"simples est quelque peu arbitraire mais tend à être l'utilisation préférée. "
+"Certains ont suggéré de choisir le type de guillemets en fonction du type "
+"d'objets des conventions SQL (notamment, les chaînes de caractères entre "
+"guillemets simples, les identifiants entre guillemets doubles). Mais ceci est"
+" un point technique à l'intérieur du langage avec lequel beaucoup "
+"d'utilisateurs ne sont pas familiers&nbsp;; les conventions SQL ne prennent "
+"pas en compte les autres genres de termes entre guillemets, ne sont pas "
+"traduites dans d'autres langues et manquent un peu de sens aussi."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:534
+msgid "Use of Quotes"
+msgstr "Utilisation des guillemets"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:537
+msgid ""
+"Always use quotes to delimit file names, user-supplied identifiers, "
+"configuration variable names, and other variables that might contain words. "
+"Do not use them to mark up variables that will not contain words (for "
+"example, operator names)."
+msgstr ""
+"Utilisez toujours les guillemets pour délimiter les noms de fichiers, les "
+"identifiants fournis par les utilisateurs, les noms de variables de "
+"configuration, et les autres variables qui peuvent contenir des mots. Ne les "
+"utilisez pas pour marquer des variables qui ne contiennent pas de mots (par "
+"exemple, les noms d'opérateurs)."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:544
+msgid ""
+"There are functions in the backend that will double-quote their own output as"
+" needed (for example, <function>format_type_be()</function>). Do not put "
+"additional quotes around the output of such functions."
+msgstr ""
+"Il y a des fonctions au niveau du serveur qui vont, au besoin, mettre entre "
+"guillemets leur propre flux de sortie (par exemple, "
+"<function>format_type_be()</function>). Ne mettez pas de guillemets "
+"supplémentaires autour du flux de sortie de ce genre de fonctions."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:550
+msgid ""
+"Rationale: Objects can have names that create ambiguity when embedded in a "
+"message. Be consistent about denoting where a plugged-in name starts and "
+"ends. But don't clutter messages with unnecessary or duplicate quote marks."
+msgstr ""
+"Raisonnement&nbsp;: les objets peuvent avoir un nom qui crée une ambiguïté "
+"une fois incorporé dans un message. Soyez prudent en indiquant où un nom "
+"commence et finit. Mais n'encombrez pas les messages avec des guillemets qui "
+"ne sont pas nécessaires ou qui sont dupliqués."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:559
+msgid "Grammar and Punctuation"
+msgstr "Grammaire et ponctuation"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:562
+msgid ""
+"The rules are different for primary error messages and for detail/hint "
+"messages:"
+msgstr ""
+"Les règles sont différentes pour les messages d'erreur primaires et pour les "
+"messages détails/conseils&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:567
+msgid ""
+"Primary error messages: Do not capitalize the first letter. Do not end a "
+"message with a period. Do not even think about ending a message with an "
+"exclamation point."
+msgstr ""
+"Messages d'erreur primaires&nbsp;: ne mettez pas en majuscule la première "
+"lettre. Ne terminez pas un message avec un point. Ne pensez même pas à finir "
+"un message avec un point d'exclamation."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:573
+msgid ""
+"Detail and hint messages: Use complete sentences, and end each with a period."
+" Capitalize the first word of sentences. Put two spaces after the period if "
+"another sentence follows (for English text; might be inappropriate in other "
+"languages)."
+msgstr ""
+"Messages détails et conseils&nbsp;: utilisez des phrases complètes et toutes "
+"terminées par des points. Mettez en majuscule le premier mot des phrases. "
+"Placez deux espaces après le point si une autre phrase suit (pour un texte en"
+" anglais... cela pourrait être différent dans une autre langue)."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:580
+msgid ""
+"Error context strings: Do not capitalize the first letter and do not end the "
+"string with a period. Context strings should normally not be complete "
+"sentences."
+msgstr ""
+"Chaînes de contexte d'erreur: Ne mettez pas en majuscule la première lettre "
+"et ne terminez pas la chaîne avec un point. Les chaînes de contexte ne sont "
+"normalement pas des phrases complètes."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:586
+msgid ""
+"Rationale: Avoiding punctuation makes it easier for client applications to "
+"embed the message into a variety of grammatical contexts. Often, primary "
+"messages are not grammatically complete sentences anyway. (And if they're "
+"long enough to be more than one sentence, they should be split into primary "
+"and detail parts.) However, detail and hint messages are longer and might "
+"need to include multiple sentences. For consistency, they should follow "
+"complete-sentence style even when there's only one sentence."
+msgstr ""
+"Raisonnement&nbsp;: éviter la ponctuation rend plus facile, pour les "
+"applications clientes, l'intégration du message dans des contextes "
+"grammaticaux variés. Souvent, les messages primaires ne sont de toute façon "
+"pas des phrases complètes (et s'ils sont assez longs pour être sur plusieurs "
+"phrases, ils devraient être divisés en une partie primaire et une partie "
+"détail). Cependant, les messages détails et conseils sont longs et peuvent "
+"avoir besoin d'inclure de nombreuses phrases. Pour la cohérence, ils "
+"devraient suivre le style des phrases complètes même s'il y a seulement une "
+"phrase."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:598
+msgid "Upper Case vs. Lower Case"
+msgstr "Majuscule contre minuscule"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:601
+msgid ""
+"Use lower case for message wording, including the first letter of a primary "
+"error message. Use upper case for SQL commands and key words if they appear "
+"in the message."
+msgstr ""
+"Utilisez les minuscules pour les mots d'un message, inclus la première lettre"
+" d'un message d'erreur primaire. Utilisez les majuscules pour les commandes "
+"et les mots-clé SQL s'ils apparaissent dans le message."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:607
+msgid ""
+"Rationale: It's easier to make everything look more consistent this way, "
+"since some messages are complete sentences and some not."
+msgstr ""
+"Raisonnement&nbsp;: il est plus facile de rendre toutes les choses plus "
+"cohérentes au regard de cette façon, puisque certains messages sont des "
+"phrases complètes et d'autres non."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:614
+msgid "Avoid Passive Voice"
+msgstr "Éviter la voix passive"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:617
+msgid ""
+"Use the active voice. Use complete sentences when there is an acting subject "
+"(<quote>A could not do B</quote>). Use telegram style without subject if the "
+"subject would be the program itself; do not use <quote>I</quote> for the "
+"program."
+msgstr ""
+"Utilisez la voix active. Utilisez des phrases complètes quand il y a un sujet"
+" (<quote>A ne peut pas faire B</quote>). Utilisez le style télégramme, sans "
+"sujet, si le sujet est le programme lui-même&nbsp;; n'utilisez pas "
+"<quote>Je</quote> pour le programme."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:624
+msgid "Rationale: The program is not human. Don't pretend otherwise."
+msgstr ""
+"Raisonnement&nbsp;: le programme n'est pas humain. Ne prétendez pas autre "
+"chose."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:630
+msgid "Present vs. Past Tense"
+msgstr "Présent contre passé"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:633
+msgid ""
+"Use past tense if an attempt to do something failed, but could perhaps "
+"succeed next time (perhaps after fixing some problem). Use present tense if "
+"the failure is certainly permanent."
+msgstr ""
+"Utilisez le passé si une tentative de faire quelque chose échouait, mais "
+"pourrait peut-être réussir la prochaine fois (peut-être après avoir corriger "
+"certains problèmes). Utilisez le présent si l'échec est sans doute permanent."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:639
+msgid ""
+"There is a nontrivial semantic difference between sentences of the form:"
+msgstr ""
+"Il y a une différence sémantique non triviale entre les phrases de la "
+"forme&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:643
+msgid "and:"
+msgstr "et&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:647
+msgid ""
+"The first one means that the attempt to open the file failed. The message "
+"should give a reason, such as <quote>disk full</quote> or <quote>file doesn't"
+" exist</quote>. The past tense is appropriate because next time the disk "
+"might not be full anymore or the file in question might exist."
+msgstr ""
+"La première forme signifie que la tentative d'ouverture du fichier a échoué. "
+"Le message devrait donner une raison comme <quote>disque plein</quote> ou "
+"<quote>le fichier n'existe pas</quote>. Le passé est approprié parce que la "
+"prochaine fois le disque peut ne plus être plein ou le fichier en question "
+"peut exister."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:655
+msgid ""
+"The second form indicates that the functionality of opening the named file "
+"does not exist at all in the program, or that it's conceptually impossible. "
+"The present tense is appropriate because the condition will persist "
+"indefinitely."
+msgstr ""
+"La seconde forme indique que la fonctionnalité d'ouvrir le fichier nommé "
+"n'existe pas du tout dans le programme ou que c'est conceptuellement "
+"impossible. Le présent est approprié car la condition persistera "
+"indéfiniment."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:662
+msgid ""
+"Rationale: Granted, the average user will not be able to draw great "
+"conclusions merely from the tense of the message, but since the language "
+"provides us with a grammar we should use it correctly."
+msgstr ""
+"Raisonnement&nbsp;: d'accord, l'utilisateur moyen ne sera pas capable de "
+"tirer de grandes conclusions simplement à partir du temps du message mais, "
+"puisque la langue nous fournit une grammaire, nous devons l'utiliser "
+"correctement."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:670
+msgid "Type of the Object"
+msgstr "Type de l'objet"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:673
+msgid "When citing the name of an object, state what kind of object it is."
+msgstr "En citant le nom d'un objet, spécifiez quel genre d'objet c'est."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:677
+msgid ""
+"Rationale: Otherwise no one will know what <quote>foo.bar.baz</quote> refers "
+"to."
+msgstr ""
+"Raisonnement&nbsp;: sinon personne ne saura ce qu'est "
+"<quote>foo.bar.baz</quote>."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:684
+msgid "Brackets"
+msgstr "Crochets"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:687
+msgid ""
+"Square brackets are only to be used (1) in command synopses to denote "
+"optional arguments, or (2) to denote an array subscript."
+msgstr ""
+"Les crochets sont uniquement utilisés (1) dans les synopsis des commandes "
+"pour indiquer des arguments optionnels ou (2) pour indiquer l'indice "
+"inférieur d'un tableau."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:692
+msgid ""
+"Rationale: Anything else does not correspond to widely-known customary usage "
+"and will confuse people."
+msgstr ""
+"Raisonnement&nbsp;: rien de ce qui ne correspond pas à l'utilisation "
+"habituelle, largement connue troublera les gens."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:699
+msgid "Assembling Error Messages"
+msgstr "Assembler les messages d'erreur"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:702
+msgid ""
+"When a message includes text that is generated elsewhere, embed it in this "
+"style:"
+msgstr ""
+"Quand un message inclut du texte produit ailleurs, il est intégré dans ce "
+"style&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:710
+msgid ""
+"Rationale: It would be difficult to account for all possible error codes to "
+"paste this into a single smooth sentence, so some sort of punctuation is "
+"needed. Putting the embedded text in parentheses has also been suggested, but"
+" it's unnatural if the embedded text is likely to be the most important part "
+"of the message, as is often the case."
+msgstr ""
+"Raisonnement&nbsp;: il serait difficile d'expliquer tous les codes d'erreurs "
+"possibles pour coller ceci dans une unique phrase douce, ainsi une certaine "
+"forme de ponctuation est nécessaire. Mettre le texte inclus entre parenthèses"
+" a été également suggéré, mais ce n'est pas naturel si le texte inclus est "
+"susceptible d'être la partie la plus importante du message, comme c'est "
+"souvent le cas."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:720
+msgid "Reasons for Errors"
+msgstr "Raisons pour les erreurs"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:723
+msgid ""
+"Messages should always state the reason why an error occurred. For example:"
+msgstr ""
+"Les messages devraient toujours indiquer la raison pour laquelle une erreur "
+"s'est produite. Par exemple&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:729
+msgid "If no reason is known you better fix the code."
+msgstr "Si aucune raison n'est connue, vous feriez mieux de corriger le code."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:735
+msgid "Function Names"
+msgstr "Nom des fonctions"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:738
+msgid ""
+"Don't include the name of the reporting routine in the error text. We have "
+"other mechanisms for finding that out when needed, and for most users it's "
+"not helpful information. If the error text doesn't make as much sense without"
+" the function name, reword it."
+msgstr ""
+"N'incluez pas le nom de la routine de rapport dans le texte de l'erreur. Nous"
+" avons d'autres mécanismes pour trouver cela quand c'est nécessaire et, pour "
+"la plupart des utilisateurs, ce n'est pas une information utile. Si le texte "
+"de l'erreur n'a plus beaucoup de sens sans le nom de la fonction, reformulez-"
+"le."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:749
+msgid ""
+"Avoid mentioning called function names, either; instead say what the code was"
+" trying to do:"
+msgstr ""
+"Évitez de mentionner le nom des fonctions appelées, au lieu de cela dites ce "
+"que le code essayait de faire&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:755
+msgid ""
+"If it really seems necessary, mention the system call in the detail message. "
+"(In some cases, providing the actual values passed to the system call might "
+"be appropriate information for the detail message.)"
+msgstr ""
+"Si cela semble vraiment nécessaire, mentionnez l'appel système dans le "
+"message détail (dans certains cas, fournir les valeurs réelles passées à "
+"l'appel système pourrait être une information appropriée pour le message "
+"détail)."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:761
+msgid "Rationale: Users don't know what all those functions do."
+msgstr ""
+"Raisonnement&nbsp;: les utilisateurs ne savent pas tout ce que ces fonctions "
+"font."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:767
+msgid "Tricky Words to Avoid"
+msgstr "Mots délicats à éviter"
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:770
+msgid "Unable"
+msgstr "Incapable"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:772
+msgid ""
+"<quote>Unable</quote> is nearly the passive voice. Better use "
+"<quote>cannot</quote> or <quote>could not</quote>, as appropriate."
+msgstr ""
+"<quote>Incapable</quote> est presque la voix passive. Une meilleure "
+"utilisation est <quote>ne pouvait pas</quote> ou <quote>ne pourrait "
+"pas</quote> selon les cas."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:778
+msgid "Bad"
+msgstr "Mauvais"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:780
+msgid ""
+"Error messages like <quote>bad result</quote> are really hard to interpret "
+"intelligently. It's better to write why the result is <quote>bad</quote>, "
+"e.g., <quote>invalid format</quote>."
+msgstr ""
+"Les messages d'erreur comme <quote>mauvais résultat</quote> sont vraiment "
+"difficile à interpréter intelligemment. Cela est mieux d'écrire pourquoi le "
+"résultat est <quote>mauvais</quote>, par exemple, <quote>format "
+"invalide</quote>."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:787
+msgid "Illegal"
+msgstr "Illégal"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:789
+msgid ""
+"<quote>Illegal</quote> stands for a violation of the law, the rest is "
+"<quote>invalid</quote>. Better yet, say why it's invalid."
+msgstr ""
+"<quote>Illégal</quote> représente une violation de la loi, le reste est "
+"<quote>invalide</quote>. Meilleur encore, dites pourquoi cela est invalide."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:795
+msgid "Unknown"
+msgstr "Inconnu"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:797
+msgid ""
+"Try to avoid <quote>unknown</quote>. Consider <quote>error: unknown "
+"response</quote>. If you don't know what the response is, how do you know "
+"it's erroneous? <quote>Unrecognized</quote> is often a better choice. Also, "
+"be sure to include the value being complained of."
+msgstr ""
+"Essayez d'éviter <quote>inconnu</quote>. Considérez <quote>erreur : réponse "
+"inconnue</quote>. Si vous ne savez pas qu'elle est la réponse, comment savez-"
+"vous que cela est incorrect&nbsp;? <quote>Non reconnu</quote> est souvent un "
+"meilleur choix. En outre, assurez-vous d'inclure la valeur pour laquelle il y"
+" a un problème."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:809
+msgid "Find vs. Exists"
+msgstr "Trouver contre Exister"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:811
+msgid ""
+"If the program uses a nontrivial algorithm to locate a resource (e.g., a path"
+" search) and that algorithm fails, it is fair to say that the program "
+"couldn't <quote>find</quote> the resource. If, on the other hand, the "
+"expected location of the resource is known but the program cannot access it "
+"there then say that the resource doesn't <quote>exist</quote>. Using "
+"<quote>find</quote> in this case sounds weak and confuses the issue."
+msgstr ""
+"Si le programme emploie un algorithme non trivial pour localiser une "
+"ressource (par exemple, une recherche de chemin) et que l'algorithme échoue, "
+"il est juste de dire que le programme n'a pas pû <quote>trouver</quote> la "
+"ressource. D'un autre côté, si l'endroit prévu pour la ressource est connu "
+"mais que le programme ne peut pas accéder à celle-ci, alors dites que la "
+"ressource n'<quote>existe</quote> pas. Utilisez <quote>trouvez</quote> dans "
+"ce cas-là semble faible et embrouille le problème."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:821
+msgid "May vs. Can vs. Might"
+msgstr "May vs. Can vs. Might"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:823
+msgid ""
+"<quote>May</quote> suggests permission (e.g., \"You may borrow my rake.\"), "
+"and has little use in documentation or error messages. <quote>Can</quote> "
+"suggests ability (e.g., \"I can lift that log.\"), and <quote>might</quote> "
+"suggests possibility (e.g., \"It might rain today.\"). Using the proper word "
+"clarifies meaning and assists translation."
+msgstr ""
+"<quote>May</quote> suggère un droit (par exemple <foreignphrase>You may "
+"borrow my rake.</foreignphrase>) et a peu d'utilité dans la documentation et "
+"dans les messages d'erreur. <quote>Can</quote> suggère une capacité (par "
+"exemple <foreignphrase>I can lift that log.</foreignphrase>), et "
+"<quote>might</quote> suggère une possibilité (par exemple <foreignphrase>It "
+"might rain today.</foreignphrase>). Utiliser le bon mot clarifie la "
+"signification et aide les traducteurs."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:833
+msgid "Contractions"
+msgstr "Contractions"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:835
+msgid ""
+"Avoid contractions, like <quote>can't</quote>; use <quote>cannot</quote> "
+"instead."
+msgstr ""
+"Éviter les contractions comme <quote>can't</quote>&nbsp;; utilisez "
+"<quote>cannot</quote> à la place."
+
+#. chapter/sect1/simplesect/formalpara/title
+#: sources.sgml:841
+msgid "Non-negative"
+msgstr "Non négatif"
+
+#. chapter/sect1/simplesect/formalpara/para
+#: sources.sgml:843
+msgid ""
+"Avoid <quote>non-negative</quote> as it is ambiguous about whether it accepts"
+" zero. It's better to use <quote>greater than zero</quote> or <quote>greater "
+"than or equal to zero</quote>."
+msgstr ""
+"Éviter <quote>non-negative</quote> car c'est ambigu sur l'acceptation ou non "
+"de zéro. Il est préférable d'utiliser <quote>greater than zero</quote> ou "
+"<quote>greater than or equal to zero</quote>."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:853
+msgid "Proper Spelling"
+msgstr "Orthographe appropriée"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:856
+msgid "Spell out words in full. For instance, avoid:"
+msgstr "Orthographiez les mots en entier. Par exemple, évitez&nbsp;:"
+
+#. chapter/sect1/simplesect/para/itemizedlist/listitem/para
+#: sources.sgml:860
+msgid "spec"
+msgstr "spec (NdT&nbsp;: spécification)"
+
+#. chapter/sect1/simplesect/para/itemizedlist/listitem/para
+#: sources.sgml:865
+msgid "stats"
+msgstr "stats (NdT&nbsp;: statistiques)"
+
+#. chapter/sect1/simplesect/para/itemizedlist/listitem/para
+#: sources.sgml:870
+msgid "parens"
+msgstr "params (NdT&nbsp;: paramètres)"
+
+#. chapter/sect1/simplesect/para/itemizedlist/listitem/para
+#: sources.sgml:875
+msgid "auth"
+msgstr "auth (NdT&nbsp;: authentification)"
+
+#. chapter/sect1/simplesect/para/itemizedlist/listitem/para
+#: sources.sgml:880
+msgid "xact"
+msgstr "xact (NdT&nbsp;: transaction)"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:887
+msgid "Rationale: This will improve consistency."
+msgstr "Raisonnement&nbsp;: cela améliore la cohérence."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:893
+msgid "Localization"
+msgstr "Localisation"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:896
+msgid ""
+"Keep in mind that error message texts need to be translated into other "
+"languages. Follow the guidelines in <xref linkend=\"nls-guidelines\"/> to "
+"avoid making life difficult for translators."
+msgstr ""
+"Gardez à l'esprit que les textes des messages d'erreur ont besoin d'être "
+"traduit en d'autres langues. Suivez les directives dans la <xref "
+"linkend=\"nls-guidelines\"/> pour éviter de rendre la vie difficile aux "
+"traducteurs."
+
+#. chapter/sect1/title
+#: sources.sgml:905
+msgid "Miscellaneous Coding Conventions"
+msgstr "Conventions diverses de codage"
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:908
+msgid "C Standard"
+msgstr "Standard C"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:924
+msgid ""
+"Features from later revisions of the C standard or compiler specific features"
+" can be used, if a fallback is provided."
+msgstr ""
+"Les fonctionnalités des révisions ultérieures du standard C ou du compilateur"
+" peuvent être utilisées si un contournement est fourni."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:937
+msgid "Function-Like Macros and Inline Functions"
+msgstr "Macros du style fonctions et fonctions inline"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:939
+msgid ""
+"Both macros with arguments and <literal>static inline</literal> functions may"
+" be used. The latter are preferable if there are multiple-evaluation hazards "
+"when written as a macro, as e.g., the case with"
+msgstr ""
+"Les macros avec arguments et les fonctions <literal>static inline</literal> "
+"peuvent être utilisés. Ces dernières sont préférables s'il y a un risque de "
+"multiples évaluations si elles sont écrites en tant que macro, comme le cas "
+"avec&nbsp;"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:946
+msgid ""
+"or when the macro would be very long. In other cases it's only possible to "
+"use macros, or at least easier. For example because expressions of various "
+"types need to be passed to the macro."
+msgstr ""
+"ou quand la macro deviendrait très longue. Dans d'autres cas, il est possible"
+" d'utiliser des macros ou au moins plus facilement. Par exemple parce que des"
+" expressions de types divers ont besoin d'être passées à la macro."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:951
+msgid ""
+"When the definition of an inline function references symbols (i.e., "
+"variables, functions) that are only available as part of the backend, the "
+"function may not be visible when included from frontend code."
+msgstr ""
+"Quand la définition d'une fonction inline référence des symboles (autrement "
+"dit des variables, des fonctions) uniquement disponibles dans le moteur, la "
+"fonction pourrait ne pas être visible lorsqu'elle est incluse dans le code "
+"frontend."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:967
+msgid ""
+"In this example <literal>CurrentMemoryContext</literal>, which is only "
+"available in the backend, is referenced and the function thus hidden with a "
+"<literal>#ifndef FRONTEND</literal>. This rule exists because some compilers "
+"emit references to symbols contained in inline functions even if the function"
+" is not used."
+msgstr ""
+"Dans cet exemple, <literal>CurrentMemoryContext</literal>, qui est seulement "
+"disponible dans le moteur, est référencé et la fonction est donc cachée avec "
+"un <literal>#ifndef FRONTEND</literal>. Cette règle existe parce que certains"
+" compilateurs émettent des références aux symboles contenus dans les "
+"fonctions inline même si la fonction n'est pas utilisée."
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:976
+msgid "Writing Signal Handlers"
+msgstr "Écrire des gestionnaires de signaux"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:978
+msgid ""
+"To be suitable to run inside a signal handler code has to be written very "
+"carefully. The fundamental problem is that, unless blocked, a signal handler "
+"can interrupt code at any time. If code inside the signal handler uses the "
+"same state as code outside chaos may ensue. As an example consider what "
+"happens if a signal handler tries to acquire a lock that's already held in "
+"the interrupted code."
+msgstr ""
+"Pour pouvoir être exécuté à l'intérieur d'un gestionnaire de signal, le code "
+"doit être écrit avec beaucoup d'attention. Le problème fondamental est qu'une"
+" gestion de signal peut interrompre le code à tout moment, sauf s'il est "
+"bloqué. Si le code à l'intérieur d'un gestionnaire de signal utilise le même "
+"état que le code en dehors, un grand chaos peut survenir. Comme exemple, "
+"pensez à ce qui arriverait si un gestionnaire de signal essaie d'obtenir un "
+"verrou qui est déjà détenu par le code interrompu."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:987
+msgid ""
+"Barring special arrangements code in signal handlers may only call async-"
+"signal safe functions (as defined in POSIX) and access variables of type "
+"<literal>volatile sig_atomic_t</literal>. A few functions in "
+"<command>postgres</command> are also deemed signal safe, importantly "
+"<function>SetLatch()</function>."
+msgstr ""
+"En dehors d'arrangements spéciaux, le code dans les gestionnaires de signaux "
+"doit seulement appeler des fonctions saines de signal asynchrone (d'après la "
+"définition de POSIX) et accèder à des variables de type <literal>volatile "
+"sig_atomic_t</literal>. Quelques fonctions dans <command>postgres</command> "
+"sont aussi déclarées comme saines pour les signaux, notamment "
+"<literal>SetLatch()</literal>."
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:994
+msgid ""
+"In most cases signal handlers should do nothing more than note that a signal "
+"has arrived, and wake up code running outside of the handler using a latch. "
+"An example of such a handler is the following:"
+msgstr ""
+"Dans la plupart des cas, les gestionnaires de signaux ne devraient rien faire"
+" de plus que de noter qu'un signal est arrivé, et réveiller du code à "
+"l'extérieur du gestionnaire en utilisant un "
+"<foreignphrase>latch</foreignphrase>. Voici un exemple d'un tel "
+"gestionnaire&nbsp;:"
+
+#. chapter/sect1/simplesect/title
+#: sources.sgml:1010
+msgid "Calling Function Pointers"
+msgstr "Appeler des pointeurs de fonction"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:1013
+msgid ""
+"For clarity, it is preferred to explicitly dereference a function pointer "
+"when calling the pointed-to function if the pointer is a simple variable, for"
+" example:"
+msgstr ""
+"Pour plus de clarté, il est préféré de déréférencer explicitement un pointeur"
+" de fonction lors de l'appel de cette fonction si le pointeur est une simple "
+"variable, par exemple&nbsp;:"
+
+#. chapter/sect1/simplesect/para
+#: sources.sgml:1019
+msgid ""
+"(even though <literal>emit_log_hook(edata)</literal> would also work). When "
+"the function pointer is part of a structure, then the extra punctuation can "
+"and usually should be omitted, for example:"
+msgstr ""
+"(même si <literal>emit_log_hook(edata)</literal> fonctionnerait aussi). Quand"
+" le pointeur de fonction fait partie d'une structure, la ponctuation "
+"supplémentaire peut et devrait habituellement être omise. Par exemple&nbsp;:"

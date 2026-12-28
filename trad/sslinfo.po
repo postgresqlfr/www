@@ -1,0 +1,352 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 45 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: sslinfo.sgml:4
+msgid "sslinfo &mdash; obtain client SSL information"
+msgstr "sslinfo &mdash; obtenir des informations SSL du client"
+
+#. sect1/indexterm/primary
+#: sslinfo.sgml:7
+msgid "sslinfo"
+msgstr "sslinfo"
+
+#. sect1/para
+#: sslinfo.sgml:11
+msgid ""
+"The <filename>sslinfo</filename> module provides information about the SSL "
+"certificate that the current client provided when connecting to "
+"<productname>PostgreSQL</productname>. The module is useless (most functions "
+"will return NULL) if the current connection does not use SSL."
+msgstr ""
+"Le module <filename>sslinfo</filename> fournit des informations sur le "
+"certificat SSL que le client actuel a fourni lors de sa connexion à "
+"<productname>PostgreSQL</productname>. Le module est inutile (la plupart des "
+"fonctions renvoient NULL) si la connexion actuelle n'utilise pas SSL."
+
+#. sect1/para
+#: sslinfo.sgml:18
+msgid ""
+"Some of the information available through this module can also be obtained "
+"using the built-in system view <link linkend=\"monitoring-pg-stat-ssl-view\">"
+" <structname>pg_stat_ssl</structname></link>."
+msgstr ""
+"Certaines des informations disponibles dans ce module peuvent aussi être "
+"obtenues en utilisant la vue système interne <link linkend=\"monitoring-pg-"
+"stat-ssl-view\"><structname>pg_stat_ssl</structname> </link>."
+
+#. sect1/para
+#: sslinfo.sgml:24
+msgid ""
+"This extension won't build at all unless the installation was configured with"
+" <literal>--with-ssl=openssl</literal>."
+msgstr ""
+"Cette extension ne se construira pas du tout sauf si l'installation était "
+"configurée avec <literal>--with-ssl=openssl</literal>."
+
+#. sect1/sect2/title
+#: sslinfo.sgml:29
+msgid "Functions Provided"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:34
+msgid "<function>ssl_is_used() returns boolean</function>"
+msgstr "<function>ssl_is_used() returns boolean</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:36
+msgid "ssl_is_used"
+msgstr "ssl_is_used"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:41
+msgid ""
+"Returns true if current connection to server uses SSL, and false otherwise."
+msgstr "Renvoie TRUE si la connexion actuelle au serveur utilise SSL."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:49
+msgid "<function>ssl_version() returns text</function>"
+msgstr "<function>ssl_version() returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:51
+msgid "ssl_version"
+msgstr "ssl_version"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:56
+msgid ""
+"Returns the name of the protocol used for the SSL connection (e.g., TLSv1.0, "
+"TLSv1.1, TLSv1.2 or TLSv1.3)."
+msgstr ""
+"Renvoie le nom du protocole utilisé pour la connexion SSL (c'est-à-dire "
+"TLSv1.0, TLSv1.1, TLSv1.2 ou TLSv1.3)."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:64
+msgid "<function>ssl_cipher() returns text</function>"
+msgstr "<function>ssl_cipher() returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:66
+msgid "ssl_cipher"
+msgstr "ssl_cipher"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:71
+msgid ""
+"Returns the name of the cipher used for the SSL connection (e.g., DHE-RSA-"
+"AES256-SHA)."
+msgstr ""
+"Renvoie le nom du chiffrement utilisé pour la connexion SSL (par exemple DHE-"
+"RSA-AES256-SHA)."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:79
+msgid "<function>ssl_client_cert_present() returns boolean</function>"
+msgstr "<function>ssl_client_cert_present() returns boolean</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:81
+msgid "ssl_client_cert_present"
+msgstr "ssl_client_cert_present"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:86
+msgid ""
+"Returns true if current client has presented a valid SSL client certificate "
+"to the server, and false otherwise. (The server might or might not be "
+"configured to require a client certificate.)"
+msgstr ""
+"Renvoie TRUE si le client actuel a présenté un certificat client SSL au "
+"serveur. (Le serveur pourrait être configuré pour réclamer un certificat "
+"client.)"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:95
+msgid "<function>ssl_client_serial() returns numeric</function>"
+msgstr "<function>ssl_client_serial() returns numeric</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:97
+msgid "ssl_client_serial"
+msgstr "ssl_client_serial"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:102
+msgid ""
+"Returns serial number of current client certificate. The combination of "
+"certificate serial number and certificate issuer is guaranteed to uniquely "
+"identify a certificate (but not its owner &mdash; the owner ought to "
+"regularly change their keys, and get new certificates from the issuer)."
+msgstr ""
+"Renvoie un numéro de série du certificat actuel du client. La combinaison du "
+"numéro de série de certificat et du créateur du certificat garantit une "
+"identification unique du certificat (mais pas son propriétaire &mdash; le "
+"propriétaire doit régulièrement changer ses clés et obtenir de nouveaux "
+"certificats à partir du créateur)."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:110
+msgid ""
+"So, if you run your own CA and allow only certificates from this CA to be "
+"accepted by the server, the serial number is the most reliable (albeit not "
+"very mnemonic) means to identify a user."
+msgstr ""
+"Donc, si vous utilisez votre propre CA et autorisez seulement les certificats"
+" de ce CA par le serveur, le numéro de série est le moyen le plus fiable "
+"(bien que difficile à retenir) pour identifier un utilisateur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:119
+msgid "<function>ssl_client_dn() returns text</function>"
+msgstr "<function>ssl_client_dn() returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:121
+msgid "ssl_client_dn"
+msgstr "ssl_client_dn"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:126
+msgid ""
+"Returns the full subject of the current client certificate, converting "
+"character data into the current database encoding. It is assumed that if you "
+"use non-ASCII characters in the certificate names, your database is able to "
+"represent these characters, too. If your database uses the SQL_ASCII "
+"encoding, non-ASCII characters in the name will be represented as UTF-8 "
+"sequences."
+msgstr ""
+"Renvoie le sujet complet du certificat actuel du client, convertissant des "
+"données dans l'encodage actuel de la base de données. Nous supposons que si "
+"vous utilisez des caractères non ASCII dans le nom des certificats, votre "
+"base de données est capable de représenter ces caractères aussi. Si votre "
+"base de données utilise l'encodage SQL_ASCII, les caractères non ASCII seront"
+" représentés par des séquences UTF-8."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:135
+msgid ""
+"The result looks like <literal>/CN=Somebody /C=Some country/O=Some "
+"organization</literal>."
+msgstr ""
+"Le résultat ressemble à ceci&nbsp;: <literal>/CN=Somebody /C=Some "
+"country/O=Some organization</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:142
+msgid "<function>ssl_issuer_dn() returns text</function>"
+msgstr "<function>ssl_issuer_dn() returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:144
+msgid "ssl_issuer_dn"
+msgstr "ssl_issuer_dn"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:149
+msgid ""
+"Returns the full issuer name of the current client certificate, converting "
+"character data into the current database encoding. Encoding conversions are "
+"handled the same as for <function>ssl_client_dn</function>."
+msgstr ""
+"Renvoie le nom complet du créateur du certificat actuel du client, "
+"convertissant les données caractères dans l'encodage actuel de la base de "
+"données. Les conversions d'encodage sont gérées de la même façon que pour "
+"<function>ssl_client_dn</function>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:154
+msgid ""
+"The combination of the return value of this function with the certificate "
+"serial number uniquely identifies the certificate."
+msgstr ""
+"La combinaison de la valeur en retour de cette fonction avec le numéro de "
+"série du certificat identifie de façon unique le certificat."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:158
+msgid ""
+"This function is really useful only if you have more than one trusted CA "
+"certificate in your server's certificate authority file, or if this CA has "
+"issued some intermediate certificate authority certificates."
+msgstr ""
+"Cette fonction est réellement utile si vous avez plus d'un certificat d'un CA"
+" de confiance dans le fichier d'autorité de certificat de votre serveur, ou "
+"si ce CA a envoyé quelques certificats intermédiaires d'autorité."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:167
+msgid "<function>ssl_client_dn_field(fieldname text) returns text</function>"
+msgstr "<function>ssl_client_dn_field(fieldname text) returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:169
+msgid "ssl_client_dn_field"
+msgstr "ssl_client_dn_field"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:174
+msgid ""
+"This function returns the value of the specified field in the certificate "
+"subject, or NULL if the field is not present. Field names are string "
+"constants that are converted into ASN1 object identifiers using the "
+"<productname>OpenSSL</productname> object database. The following values are "
+"acceptable:"
+msgstr ""
+"Cette fonction renvoie la valeur du champ spécifié dans le sujet du "
+"certificat, ou NULL si le champ n'est pas présent. Les noms du champ sont des"
+" constantes de chaîne qui sont converties dans des identifiants d'objet ASN1 "
+"en utilisant la base de données des objets "
+"<productname>OpenSSL</productname>. Les valeurs suivantes sont "
+"acceptables&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:204
+msgid ""
+"All of these fields are optional, except "
+"<structfield>commonName</structfield>. It depends entirely on your CA's "
+"policy which of them would be included and which wouldn't. The meaning of "
+"these fields, however, is strictly defined by the X.500 and X.509 standards, "
+"so you cannot just assign arbitrary meaning to them."
+msgstr ""
+"Tous ces champs sont optionnels, sauf <structfield>commonName</structfield>. "
+"L'inclusion des champs dépend entièrement de la politique de votre CA. Par "
+"contre, la signification des champs est strictement définie par les standards"
+" X.500 et X.509, donc vous ne pouvez pas leur donner des significations "
+"arbitraires."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:216
+msgid "<function>ssl_issuer_field(fieldname text) returns text</function>"
+msgstr "<function>ssl_issuer_field(fieldname text) returns text</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:218
+msgid "ssl_issuer_field"
+msgstr "ssl_issuer_field"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:223
+msgid ""
+"Same as <function>ssl_client_dn_field</function>, but for the certificate "
+"issuer rather than the certificate subject."
+msgstr ""
+"Identique à <function>ssl_client_dn_field</function>, mais pour le créateur "
+"du certificat, plutôt que pour le sujet du certificat."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: sslinfo.sgml:231
+msgid "<function>ssl_extension_info() returns setof record</function>"
+msgstr "<function>ssl_extension_info() returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: sslinfo.sgml:233
+msgid "ssl_extension_info"
+msgstr "ssl_extension_info"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: sslinfo.sgml:238
+msgid ""
+"Provide information about extensions of client certificate: extension name, "
+"extension value, and if it is a critical extension."
+msgstr ""
+"Fournit des informations sur les extensions des certificats clients&nbsp;: "
+"nom de l'extension, valeur de l'extension, et s'il s'agit d'une extension "
+"critique."
+
+#. sect1/sect2/title
+#: sslinfo.sgml:247
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: sslinfo.sgml:250
+msgid "Victor Wagner <email>vitus@cryptocom.ru</email>, Cryptocom LTD"
+msgstr "Victor Wagner <email>vitus@cryptocom.ru</email>, Cryptocom LTD"
+
+#. sect1/sect2/para
+#: sslinfo.sgml:254
+msgid "Dmitry Voronin <email>carriingfate92@yandex.ru</email>"
+msgstr "Dmitry Voronin <email>carriingfate92@yandex.ru</email>"
+
+#. sect1/sect2/para
+#: sslinfo.sgml:258
+msgid ""
+"E-Mail of Cryptocom OpenSSL development group: "
+"<email>openssl@cryptocom.ru</email>"
+msgstr ""
+"E-Mail du groupe de développement Cryptocom OpenSSL&nbsp;: "
+"<email>openssl@cryptocom.ru</email>"

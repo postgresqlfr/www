@@ -1,0 +1,288 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. book/part/partintro/para
+#: postgres.sgml:52
+#, fuzzy
+#| msgid ""
+#| "After you have successfully completed this tutorial you will want to read the"
+#| " <xref linkend=\"sql\"/> section to gain a better understanding of the SQL "
+#| "language, or <xref linkend=\"client-interfaces\"/> for information about "
+#| "developing applications with <productname>PostgreSQL</productname>. Those who"
+#| " provision and manage their own PostgreSQL installation should also read "
+#| "<xref linkend=\"admin\"/>."
+msgid ""
+"After you have successfully completed this tutorial, you will want to read "
+"the <xref linkend=\"sql\"/> section to gain a better understanding of the SQL"
+" language, or <xref linkend=\"client-interfaces\"/> for information about "
+"developing applications with <productname>PostgreSQL</productname>. Those who"
+" provision and manage their own PostgreSQL installation should also read "
+"<xref linkend=\"admin\"/>."
+msgstr ""
+"À la suite de ce tutoriel, la lecture de la <xref linkend=\"sql\"/> permettra"
+" d'acquérir une connaissance plus complète du langage SQL, celle de la <xref "
+"linkend=\"client-interfaces\"/> des informations sur le développement "
+"d'applications avec <productname>PostgreSQL</productname>. Ceux qui montent "
+"et gèrent leur propre serveur devraient aussi lire la <xref "
+"linkend=\"admin\"/>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#: postgres.sgml:8
+msgid "%version;"
+msgstr "%version;"
+
+#: postgres.sgml:10
+msgid "%filelist;"
+msgstr "%filelist;"
+
+#. book/title
+#: postgres.sgml:25
+msgid "PostgreSQL &version; Documentation"
+msgstr "Documentation PostgreSQL &version;"
+
+#. book
+#: postgres.sgml:27
+msgid ""
+"<bookinfo> <corpauthor>The PostgreSQL Global Development Group</corpauthor> "
+"<productname>PostgreSQL</productname> "
+"<productnumber>&version;</productnumber> &legal; </bookinfo> &intro;"
+msgstr ""
+"<bookinfo> <corpauthor>The PostgreSQL Global Development Group</corpauthor> "
+"<productname>PostgreSQL</productname> "
+"<productnumber>&version;</productnumber> &legal; </bookinfo> &intro;"
+
+#. book/part/title
+#: postgres.sgml:37
+msgid "Tutorial"
+msgstr "Tutoriel"
+
+#. book/part/partintro/para
+#: postgres.sgml:41
+msgid ""
+"Welcome to the <productname>PostgreSQL</productname> Tutorial. The tutorial "
+"is intended to give an introduction to <productname>PostgreSQL</productname>,"
+" relational database concepts, and the SQL language. We assume some general "
+"knowledge about how to use computers and no particular Unix or programming "
+"experience is required. This tutorial is intended to provide hands-on "
+"experience with important aspects of the "
+"<productname>PostgreSQL</productname> system. It makes no attempt to be a "
+"comprehensive treatment of the topics it covers."
+msgstr ""
+"Bienvenue dans le tutoriel de <productname>PostgreSQL</productname>. Le "
+"tutoriel présente une courte introduction à "
+"<productname>PostgreSQL</productname>, aux concepts des bases de données "
+"relationnelles et au langage SQL. Seules sont nécessaires des connaissances "
+"générales sur l'utilisation des ordinateurs et aucune expérience particulière"
+" d'Unix ou en programmation n'est requise. Ce tutoriel a pour but de fournir "
+"une expérience directe sur les aspects importants du système "
+"<productname>PostgreSQL</productname>. Il ne tente pas de traiter "
+"l'intégralité des thèmes qu'il couvre."
+
+#. book/part/title
+#: postgres.sgml:68
+msgid "The SQL Language"
+msgstr "Langage SQL"
+
+#. book/part/partintro/para
+#: postgres.sgml:72
+msgid ""
+"This part describes the use of the <acronym>SQL</acronym> language in "
+"<productname>PostgreSQL</productname>. We start with describing the general "
+"syntax of <acronym>SQL</acronym>, then how to create tables, how to populate "
+"the database, and how to query it. The middle part lists the available data "
+"types and functions for use in <acronym>SQL</acronym> commands. Lastly, we "
+"address several aspects of importance for tuning a database."
+msgstr ""
+"Cette partie présente l'utilisation du langage <acronym>SQL</acronym> dans "
+"<productname>PostgreSQL</productname>. Nous commençons par la syntaxe "
+"générale du <acronym>SQL</acronym>, nous expliquons comment créer des tables,"
+" remplir la base, et comment l'interroger. La partie centrale liste les types"
+" de données et les fonctions disponibles, et leur utilisation dans les "
+"requêtes <acronym>SQL</acronym>. Le reste traite de divers points importants "
+"dans le paramétrage en vue de performances optimales."
+
+#. book/part/partintro/para
+#: postgres.sgml:82
+msgid ""
+"The information is arranged so that a novice user can follow it from start to"
+" end and gain a full understanding of the topics without having to refer "
+"forward too many times. The chapters are intended to be self-contained, so "
+"that advanced users can read the chapters individually as they choose. The "
+"information is presented in narrative form with topical units. Readers "
+"looking for a complete description of a particular command are encouraged to "
+"review the <xref linkend=\"reference\"/>."
+msgstr ""
+"Cette partie est organisée de telle manière qu'un utilisateur novice puisse "
+"la suivre du début à la fin, et gagner une compréhension complète des sujets "
+"sans avoir à effectuer de fréquents sauts entre les chapitres. Les chapitres "
+"sont indépendants pour qu'un utilisateur expérimenté puisse ne lire que les "
+"chapitres qui l'intéressent. L'information est présentée dans un style "
+"narratif par unité thématique. Les lecteurs cherchant la description complète"
+" d'une commande particulière sont encouragés à se référer à la <xref "
+"linkend=\"reference\"/>."
+
+#. book/part/partintro/para
+#: postgres.sgml:93
+msgid ""
+"Readers should know how to connect to a <productname>PostgreSQL</productname>"
+" database and issue <acronym>SQL</acronym> commands. Readers that are "
+"unfamiliar with these issues are encouraged to read <xref "
+"linkend=\"tutorial\"/> first. <acronym>SQL</acronym> commands are typically "
+"entered using the <productname>PostgreSQL</productname> interactive terminal "
+"<application>psql</application>, but other programs that have similar "
+"functionality can be used as well."
+msgstr ""
+"Les lecteurs doivent savoir se connecter à une base "
+"<productname>PostgreSQL</productname> et y exécuter des commandes "
+"<acronym>SQL</acronym>. Ceux peu familiers avec ces prérequis sont encouragés"
+" à lire préalablement la <xref linkend=\"tutorial\"/>. Les commandes "
+"<acronym>SQL</acronym> sont généralement saisies à partir du terminal "
+"interactif de <productname>PostgreSQL</productname>, "
+"<application>psql</application>, mais d'autres programmes aux fonctionnalités"
+" similaires peuvent aussi être utilisés."
+
+#. book/part/title
+#: postgres.sgml:120
+msgid "Server Administration"
+msgstr "Administration du serveur"
+
+#. book/part/partintro/para
+#: postgres.sgml:124
+msgid ""
+"This part covers topics that are of interest to a "
+"<productname>PostgreSQL</productname> administrator. This includes "
+"installation, configuration of the server, management of users and databases,"
+" and maintenance tasks. Anyone running <productname>PostgreSQL</productname> "
+"server, even for personal use, but especially in production, should be "
+"familiar with these topics."
+msgstr ""
+"Cette partie couvre des sujets intéressant un administrateur de bases de "
+"données <productname>PostgreSQL</productname>, dont l'installation, la mise "
+"en place et la configuration du serveur, la gestion des utilisateurs et des "
+"bases de données, et la maintenance. Tout administrateur d'un serveur "
+"<productname>PostgreSQL</productname>, même pour un usage personnel, mais "
+"plus particulièrement en production, doit être familier des sujets abordés "
+"dans cette partie."
+
+#. book/part/partintro/para
+#: postgres.sgml:134
+msgid ""
+"The information attempts to be in the order in which a new user should read "
+"it. The chapters are self-contained and can be read individually as desired. "
+"The information is presented in a narrative form in topical units. Readers "
+"looking for a complete description of a command are encouraged to review the "
+"<xref linkend=\"reference\"/>."
+msgstr ""
+"Les informations sont à peu près ordonnées de sorte qu'un nouvel utilisateur "
+"puisse les lire linéairement du début à la fin. Cependant, les chapitres sont"
+" indépendants et peuvent être lus séparément. L'information est présentée "
+"dans un style narratif, regroupée en unités thématiques. Les lecteurs "
+"cherchant une description complète d'une commande particulière sont "
+"encouragés à se référer à la <xref linkend=\"reference\"/>."
+
+#. book/part/partintro/para
+#: postgres.sgml:143
+msgid ""
+"The first few chapters are written so they can be understood without "
+"prerequisite knowledge, so new users who need to set up their own server can "
+"begin their exploration. The rest of this part is about tuning and "
+"management; that material assumes that the reader is familiar with the "
+"general use of the <productname>PostgreSQL</productname> database system. "
+"Readers are encouraged review the <xref linkend=\"tutorial\"/> and <xref "
+"linkend=\"sql\"/> parts for additional information."
+msgstr ""
+"Les premiers chapitres peuvent être compris sans connaissances préalables. "
+"Ainsi, les nouveaux utilisateurs installant leur propre serveur peuvent "
+"commencer leur exploration. Le reste du chapitre concerne l'optimisation "
+"(<foreignphrase>tuning</foreignphrase>) et la gestion, et suppose que le "
+"lecteur est familier avec l'utilisation du système de bases de données "
+"<productname>PostgreSQL</productname>. Les lecteurs sont encouragés à "
+"regarder la <xref linkend=\"tutorial\"/> et la <xref linkend=\"sql\"/> pour "
+"des informations complémentaires."
+
+#. book/part/title
+#: postgres.sgml:174
+msgid "Client Interfaces"
+msgstr "Interfaces client"
+
+#. book/part/partintro/para
+#: postgres.sgml:178
+msgid ""
+"This part describes the client programming interfaces distributed with "
+"<productname>PostgreSQL</productname>. Each of these chapters can be read "
+"independently. There are many external programming interfaces for client "
+"programs that are distributed separately. They contain their own "
+"documentation (<xref linkend=\"external-projects\"/> lists some of the more "
+"popular ones). Readers of this part should be familiar with using "
+"<acronym>SQL</acronym> to manipulate and query the database (see <xref "
+"linkend=\"sql\"/>) and of course with the programming language of their "
+"choice."
+msgstr ""
+"Cette partie décrit les interfaces de programmation client distribuées avec "
+"<productname>PostgreSQL</productname>. Chaque chapitre peut être lu "
+"indépendamment. Il y a beaucoup d'interfaces de programmation pour des "
+"clients, chacune distribuée séparément avec sa propre documentation (<xref "
+"linkend=\"external-projects\"/> liste certaines des plus populaires). Les "
+"lecteurs de cette partie doivent être familiers de l'utilisation du "
+"<acronym>SQL</acronym> pour manipuler et d'interroger une base (voir la <xref"
+" linkend=\"sql\"/>), et bien sûr du langage de programmation de leur choix."
+
+#. book/part/title
+#: postgres.sgml:198
+msgid "Server Programming"
+msgstr "Programmation serveur"
+
+#. book/part/partintro/para
+#: postgres.sgml:202
+msgid ""
+"This part is about extending the server functionality with user-defined "
+"functions, data types, triggers, etc. These are advanced topics which should "
+"be approached only after all the other user documentation about "
+"<productname>PostgreSQL</productname> has been understood. Later chapters in "
+"this part describe the server-side programming languages available in the "
+"<productname>PostgreSQL</productname> distribution as well as general issues "
+"concerning server-side programming. It is essential to read at least the "
+"earlier sections of <xref linkend=\"extend\"/> (covering functions) before "
+"diving into the material about server-side programming."
+msgstr ""
+"Cette partie traite des possibilités d'extension des fonctionnalités du "
+"serveur par l'ajout de fonctions utilisateur, de types de données, de "
+"triggers, etc. Il est préférable de n'aborder ces sujets avancés qu'après "
+"avoir compris tout le reste de la documentation. Les derniers chapitres "
+"décrivent les langages de programmation serveur disponibles avec "
+"<productname>PostgreSQL</productname> ainsi que les problèmes généraux de la "
+"programmation côté serveur. Il est essentiel de lire au minimum les premières"
+" sections du <xref linkend=\"extend\"/> (sur les fonctions) avant de se "
+"plonger dans la programmation côté serveur."
+
+#. book/part/title
+#: postgres.sgml:239
+msgid "Internals"
+msgstr "Fonctionnement Interne"
+
+#. book/part/partintro/para
+#: postgres.sgml:243
+msgid ""
+"This part contains assorted information that might be of use to "
+"<productname>PostgreSQL</productname> developers."
+msgstr "Cette partie contient diverses informations utiles aux développeurs."
+
+#. book/part/title
+#: postgres.sgml:272
+msgid "Appendixes"
+msgstr "Annexes"

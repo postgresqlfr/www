@@ -3,7 +3,7 @@ title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
 ---
 
 <div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="performance-tips.html">Conseils sur les performances</a></span> » <span class="breadcrumb-node">Contrôler le planificateur avec des clauses <code class="literal">JOIN</code>
-   explicites</span><div class="supported-versions">Supported Versions: <a href="../18/explicit-joins.html">18</a> / <a href="../17/explicit-joins.html">17</a> / <a href="../16/explicit-joins.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="populate.html" title="14.4. Remplir une base de données">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">14.2. Statistiques utilisées par le planificateur </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 14.4. Remplir une base de données</td></tr></table></div></div>
+   explicites</span><div class="supported-versions">Supported Versions: <a href="../18/explicit-joins.html">18</a> / <a href="../17/explicit-joins.html">17</a> / <a href="../16/explicit-joins.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 14.2. Statistiques utilisées par le planificateur</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/explicit-joins.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="populate.html" title="14.4. Remplir une base de données">14.4. Remplir une base de données <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 14\.3\. Contrôler le planificateur avec des clauses <code class="literal">JOIN</code> explicites { id="EXPLICIT-JOINS" }
 
@@ -14,7 +14,13 @@ title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
   </p><p>
    Dans une simple requête de jointure, telle que :
 
-   </p><pre class="programlisting">SELECT * FROM a, b, c WHERE a.id = b.id AND b.ref = c.id;</pre><p>
+   </p></div>
+
+```sql
+SELECT * FROM a, b, c WHERE a.id = b.id AND b.ref = c.id;
+```
+
+<div class="pgContent"><p>
 
    le planificateur est libre de joindre dans n'importe quel ordre les tables indiquées.
    Par exemple, il peut générer un plan de requête joignant
@@ -52,7 +58,13 @@ title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
    moins libre qu'avec des jointures internes. Par exemple,
    considérez :
 
-   </p><pre class="programlisting">SELECT * FROM a LEFT JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);</pre><p>
+   </p></div>
+
+```sql
+SELECT * FROM a LEFT JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);
+```
+
+<div class="pgContent"><p>
 
    Bien qu'à première vue les conditions de cette requête semblent
    similaires à l'exemple précédent, les sémantiques sont différentes, car
@@ -64,7 +76,13 @@ title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
    planificateur peut arriver à déterminer que plus d'un ordre de
    jointure est sûr. Par exemple, étant donné :
 
-   </p><pre class="programlisting">SELECT * FROM a LEFT JOIN b ON (a.bid = b.id) LEFT JOIN c ON (a.cid = c.id);</pre><p>
+   </p></div>
+
+```sql
+SELECT * FROM a LEFT JOIN b ON (a.bid = b.id) LEFT JOIN c ON (a.cid = c.id);
+```
+
+<div class="pgContent"><p>
 
    il est valide de joindre A en premier soit à B, soit à C. Actuellement, seul
    un <code class="literal">FULL JOIN</code> contraint complètement l'ordre de
@@ -84,9 +102,15 @@ title: "14.3. Contrôler le planificateur avec des clauses JOIN explicites"
    Par exemple, ces trois
    requêtes sont logiquement équivalentes :
 
-   </p><pre class="programlisting">SELECT * FROM a, b, c WHERE a.id = b.id AND b.ref = c.id;
+   </p></div>
+
+```sql
+SELECT * FROM a, b, c WHERE a.id = b.id AND b.ref = c.id;
 SELECT * FROM a CROSS JOIN b CROSS JOIN c WHERE a.id = b.id AND b.ref = c.id;
-SELECT * FROM a JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);</pre><p>
+SELECT * FROM a JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);
+```
+
+<div class="pgContent"><p>
 
    Mais si nous disons au planificateur d'honorer l'ordre des
    <code class="literal">JOIN</code>, la deuxième et la troisième prendront moins de
@@ -104,7 +128,13 @@ SELECT * FROM a JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);</pre><p>
    <code class="literal">JOIN</code> parmi les éléments d'une liste
    <code class="literal">FROM</code>. Par exemple, considérez :
 
-</p><pre class="programlisting">SELECT * FROM a CROSS JOIN b, c, d, e WHERE ...;</pre><p>
+</p></div>
+
+```sql
+SELECT * FROM a CROSS JOIN b, c, d, e WHERE ...;
+```
+
+<div class="pgContent"><p>
 
    Avec <code class="varname">join_collapse_limit</code> = 1, le planificateur est
    forcé de joindre A à B avant la jointure aux autres tables, mais
@@ -122,10 +152,16 @@ SELECT * FROM a JOIN (b JOIN c ON (b.ref = c.id)) ON (a.id = b.id);</pre><p>
    regroupement de sous-requêtes dans leurs requêtes parentes. Par exemple,
    considérez :
 
-   </p><pre class="programlisting">SELECT *
+   </p></div>
+
+```sql
+SELECT *
 FROM x, y,
     (SELECT * FROM a, b, c WHERE quelquechose) AS ss
-WHERE quelquechosedautre;</pre><p>
+WHERE quelquechosedautre;
+```
+
+<div class="pgContent"><p>
 
    Cette situation peut apparaître lors de l'utilisation d'une vue contenant
    une jointure ; la règle <code class="literal">SELECT</code> de la vue sera
@@ -133,7 +169,13 @@ WHERE quelquechosedautre;</pre><p>
    comme celle ci-dessus. Normalement, le planificateur essaiera
    de regrouper la sous-requête avec son parent, donnant :
 
-   </p><pre class="programlisting">SELECT * FROM x, y, a, b, c WHERE quelquechose AND quelquechosedautre;</pre><p>
+   </p></div>
+
+```sql
+SELECT * FROM x, y, a, b, c WHERE quelquechose AND quelquechosedautre;
+```
+
+<div class="pgContent"><p>
 
    Ceci donne généralement un meilleur plan que planifier séparément
    la sous-requête. (Par exemple, grâce aux clauses <code class="literal">WHERE</code>
@@ -162,4 +204,4 @@ WHERE quelquechosedautre;</pre><p>
    pouvez les définir différemment en essayant de configurer
    finement la relation entre le temps de planification et le temps
    d'exécution.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="planner-stats.html" title="14.2. Statistiques utilisées par le planificateur"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 14.2. Statistiques utilisées par le planificateur</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="performance-tips.html" title="Chapitre 14. Conseils sur les performances"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/explicit-joins.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="populate.html" title="14.4. Remplir une base de données">14.4. Remplir une base de données <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/explicit-joins.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/perform.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,487 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 55 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_table_as.sgml:8 ref/create_table_as.sgml:12
+msgid "CREATE TABLE AS"
+msgstr "CREATE TABLE AS"
+
+#. refentry/refmeta
+#: ref/create_table_as.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_table_as.sgml:18
+msgid "<refname>CREATE TABLE AS</refname>"
+msgstr "<refname>CREATE TABLE AS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_table_as.sgml:19
+msgid "define a new table from the results of a query"
+msgstr "Définir une nouvelle table à partir des résultats d'une requête"
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:40
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:43
+msgid ""
+"<command>CREATE TABLE AS</command> creates a table and fills it with data "
+"computed by a <command>SELECT</command> command. The table columns have the "
+"names and data types associated with the output columns of the "
+"<command>SELECT</command> (except that you can override the column names by "
+"giving an explicit list of new column names)."
+msgstr ""
+"<command>CREATE TABLE AS</command> crée une table et y insère les données "
+"récupérées par une commande <command>SELECT</command>. Les colonnes de la "
+"table ont les noms et les types de données associés aux colonnes en sortie du"
+" <command>SELECT</command> (les noms des colonnes peuvent toutefois être "
+"surchargés)."
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:52
+msgid ""
+"<command>CREATE TABLE AS</command> bears some resemblance to creating a view,"
+" but it is really quite different: it creates a new table and evaluates the "
+"query just once to fill the new table initially. The new table will not track"
+" subsequent changes to the source tables of the query. In contrast, a view "
+"re-evaluates its defining <command>SELECT</command> statement whenever it is "
+"queried."
+msgstr ""
+"<command>CREATE TABLE AS</command> semble posséder des similitudes avec la "
+"création d'une vue mais est, en fait, assez différente&nbsp;: elle crée une "
+"nouvelle table et n'évalue la requête qu'une seule fois, pour le chargement "
+"initial de la nouvelle table. Les modifications ultérieures de la table "
+"source ne sont pas prises en compte. Au contraire, une vue réévalue "
+"l'instruction <command>SELECT</command> de définition à chaque appel."
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:62
+msgid ""
+"<command>CREATE TABLE AS</command> requires <literal>CREATE</literal> "
+"privilege on the schema used for the table."
+msgstr ""
+"<command>CREATE TABLE AS</command> nécessite le droit "
+"<literal>CREATE</literal> sur le schéma utilisé par la table."
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:68
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:72
+msgid "<literal>GLOBAL</literal> or <literal>LOCAL</literal>"
+msgstr "<literal>GLOBAL</literal> ou <literal>LOCAL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:75
+msgid ""
+"Ignored for compatibility. Use of these keywords is deprecated; refer to "
+"<xref linkend=\"sql-createtable\"/> for details."
+msgstr ""
+"Ignoré. Ces mots clés sont obsolètes, ils ne sont conservés que pour la "
+"compatibilité (cf. <xref linkend=\"sql-createtable\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:84
+msgid "<literal>TEMPORARY</literal> or <literal>TEMP</literal>"
+msgstr "<literal>TEMPORARY</literal> ou <literal>TEMP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:87
+msgid ""
+"If specified, the table is created as a temporary table. Refer to <xref "
+"linkend=\"sql-createtable\"/> for details."
+msgstr ""
+"Si spécifié, la table est temporaire (cf. <xref linkend=\"sql-"
+"createtable\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:94
+msgid "<literal>UNLOGGED</literal>"
+msgstr "<literal>UNLOGGED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:97
+msgid ""
+"If specified, the table is created as an unlogged table. Refer to <xref "
+"linkend=\"sql-createtable\"/> for details."
+msgstr ""
+"Si spécifié, la table est créée comme une table non tracée dans les journaux "
+"de transactions. Voir <xref linkend=\"sql-createtable\"/> pour plus de "
+"détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:104
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:107
+msgid ""
+"Do not throw an error if a relation with the same name already exists; simply"
+" issue a notice and leave the table unmodified."
+msgstr ""
+"Ne renvoie pas une erreur si une relation de même nom existe déjà. Un message"
+" d'avertissement est renvoyé dans ce cas et la table n'est pas modifiée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:114
+msgid "<replaceable>table_name</replaceable>"
+msgstr "<replaceable>nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:117
+msgid "The name (optionally schema-qualified) of the table to be created."
+msgstr ""
+"Le nom de la table distante à créer. Il est aussi possible de spécifier le "
+"schéma qui contient cette table."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:123
+msgid "<replaceable>column_name</replaceable>"
+msgstr "<replaceable>nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:126
+msgid ""
+"The name of a column in the new table. If column names are not provided, they"
+" are taken from the output column names of the query."
+msgstr ""
+"Le nom d'une colonne dans la nouvelle table. Si les noms de colonnes ne sont "
+"pas précisés, ils sont issus des noms des colonnes en sortie de la requête."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:133
+msgid ""
+"<literal>USING <replaceable "
+"class=\"parameter\">method</replaceable></literal>"
+msgstr ""
+"<literal>USING <replaceable "
+"class=\"parameter\">méthode</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:136
+msgid ""
+"This optional clause specifies the table access method to use to store the "
+"contents for the new table; the method needs be an access method of type "
+"<literal>TABLE</literal>. See <xref linkend=\"tableam\"/> for more "
+"information. If this option is not specified, the default table access method"
+" is chosen for the new table. See <xref linkend=\"guc-default-table-access-"
+"method\"/> for more information."
+msgstr ""
+"Cette clause facultative permet de spécifier la méthode d'accès utilisée pour"
+" stocker le contenu de la nouvelle table. La méthode doit être une méthode "
+"d'accès de type <literal>TABLE</literal>. Voir <xref linkend=\"tableam\"/> "
+"pour plus d'informations. Si cette option n'est pas indiquée, la méthode "
+"d'accès par défaut est choisie pour la nouvelle table. Voir <xref "
+"linkend=\"guc-default-table-access-method\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:147
+msgid ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">storage_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">paramètre_stockage</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:150
+msgid ""
+"This clause specifies optional storage parameters for the new table; see "
+"<xref linkend=\"sql-createtable-storage-parameters\"/> in the <xref "
+"linkend=\"sql-createtable\"/> documentation for more information. For "
+"backward-compatibility the <literal>WITH</literal> clause for a table can "
+"also include <literal>OIDS=FALSE</literal> to specify that rows of the new "
+"table should contain no OIDs (object identifiers), "
+"<literal>OIDS=TRUE</literal> is not supported anymore."
+msgstr ""
+"Cette clause indique les paramètres de stockage optionnels pour la nouvelle "
+"table&nbsp;; voir <xref linkend=\"sql-createtable-storage-parameters\"/> pour"
+" plus d'informations. Par souci de rétrocompatibilité, la clause "
+"<literal>WITH</literal> pour une table peut aussi inclure "
+"<literal>OIDS=FALSE</literal> pour spécifier que les lignes de la table ne "
+"doivent pas comporter d'OID (object identifiers), "
+"<literal>OIDS=TRUE</literal> n'étant plus supporté."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:162
+msgid "<literal>WITHOUT OIDS</literal>"
+msgstr "<literal>WITHOUT OIDS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:165
+msgid ""
+"This is backward-compatible syntax for declaring a table <literal>WITHOUT "
+"OIDS</literal>, creating a table <literal>WITH OIDS</literal> is not "
+"supported anymore."
+msgstr ""
+"Il s'agit de la syntaxe rétro-compatible pour déclarer une table sans "
+"utiliser d'OID (identifiants d'objets), il n'est plus possible de créer une "
+"table avec l'option <literal>WITH OIDS</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:173
+msgid "<literal>ON COMMIT</literal>"
+msgstr "<literal>ON COMMIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:176
+msgid ""
+"The behavior of temporary tables at the end of a transaction block can be "
+"controlled using <literal>ON COMMIT</literal>. The three options are:"
+msgstr ""
+"Le comportement des tables temporaires à la fin d'un bloc de transactions est"
+" contrôlé à l'aide de la clause <literal>ON COMMIT</literal>. Les trois "
+"options sont&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:182
+msgid "<literal>PRESERVE ROWS</literal>"
+msgstr "<literal>PRESERVE ROWS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:185
+msgid ""
+"No special action is taken at the ends of transactions. This is the default "
+"behavior."
+msgstr ""
+"Aucune action n'est entreprise à la fin des transactions. Comportement par "
+"défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:192
+msgid "<literal>DELETE ROWS</literal>"
+msgstr "<literal>DELETE ROWS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:195
+msgid ""
+"All rows in the temporary table will be deleted at the end of each "
+"transaction block. Essentially, an automatic <link linkend=\"sql-"
+"truncate\"><command>TRUNCATE</command></link> is done at each commit."
+msgstr ""
+"Toutes les lignes de la table temporaire seront supprimées à la fin de chaque"
+" bloc de transaction. Habituellement, un <link linkend=\"sql-"
+"truncate\"><command>TRUNCATE</command></link> automatique est effectué à "
+"chaque COMMIT."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:204
+msgid "<literal>DROP</literal>"
+msgstr "<literal>DROP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:207
+msgid ""
+"The temporary table will be dropped at the end of the current transaction "
+"block."
+msgstr ""
+"La table temporaire sera supprimée à la fin du bloc de transaction en cours."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:217
+msgid ""
+"<literal>TABLESPACE <replaceable "
+"class=\"parameter\">tablespace_name</replaceable></literal>"
+msgstr ""
+"<literal>TABLESPACE <replaceable "
+"class=\"parameter\">nom_tablespace</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:220
+msgid ""
+"The <replaceable class=\"parameter\">tablespace_name</replaceable> is the "
+"name of the tablespace in which the new table is to be created. If not "
+"specified, <xref linkend=\"guc-default-tablespace\"/> is consulted, or <xref "
+"linkend=\"guc-temp-tablespaces\"/> if the table is temporary."
+msgstr ""
+"L'<replaceable class=\"parameter\">nom_espace_logique</replaceable> est le "
+"nom du tablespace dans lequel est créée la nouvelle table. S'il n'est pas "
+"indiqué, <xref linkend=\"guc-default-tablespace\"/> est consulté, sauf si la "
+"table est temporaire auquel cas <xref linkend=\"guc-temp-tablespaces\"/> est "
+"utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:230
+msgid "<replaceable>query</replaceable>"
+msgstr "<replaceable>query</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:233
+msgid ""
+"A <link linkend=\"sql-select\"><command>SELECT</command></link>, <link "
+"linkend=\"sql-table\"><command>TABLE</command></link>, or <link "
+"linkend=\"sql-values\"><command>VALUES</command></link> command, or an <link "
+"linkend=\"sql-execute\"><command>EXECUTE</command></link> command that runs a"
+" prepared <command>SELECT</command>, <command>TABLE</command>, or "
+"<command>VALUES</command> query."
+msgstr ""
+"Une commande <link linkend=\"sql-select\"><command>SELECT</command></link>, "
+"<link linkend=\"sql-table\"><command>TABLE</command></link>, ou <link "
+"linkend=\"sql-values\"><command>VALUES</command></link>, voire un <link "
+"linkend=\"sql-execute\"><command>EXECUTE</command></link> qui exécute un "
+"<command>SELECT</command> préparé, <command>TABLE</command> ou une requête "
+"<command>VALUES</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_table_as.sgml:243
+msgid "<literal>WITH [ NO ] DATA</literal>"
+msgstr "<literal>WITH [ NO ] DATA</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_table_as.sgml:246
+msgid ""
+"This clause specifies whether or not the data produced by the query should be"
+" copied into the new table. If not, only the table structure is copied. The "
+"default is to copy the data."
+msgstr ""
+"Cette clause indique si les données produites par la requêtes doivent être "
+"copiées dans la nouvelle table. Si non, seule la structure de la table est "
+"copiée. La valeur par défaut est de copier les données."
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:257
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:260
+msgid ""
+"This command is functionally similar to <xref linkend=\"sql-selectinto\"/>, "
+"but it is preferred since it is less likely to be confused with other uses of"
+" the <command>SELECT INTO</command> syntax. Furthermore, <command>CREATE "
+"TABLE AS</command> offers a superset of the functionality offered by "
+"<command>SELECT INTO</command>."
+msgstr ""
+"Cette commande est fonctionnellement équivalente à <xref linkend=\"sql-"
+"selectinto\"/>. Elle lui est cependant préférée car elle présente moins de "
+"risques de confusion avec les autres utilisations de la syntaxe "
+"<command>SELECT INTO</command>. De plus, <command>CREATE TABLE AS</command> "
+"offre plus de fonctionnalités que <command>SELECT INTO</command>."
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:270
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:273
+msgid ""
+"Create a new table <structname>films_recent</structname> consisting of only "
+"recent entries from the table <structname>films</structname>:"
+msgstr ""
+"Créer une table <structname>films_recent</structname> contenant les entrées "
+"récentes de la table <structname>films</structname> :"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:283
+msgid ""
+"To copy a table completely, the short form using the <literal>TABLE</literal>"
+" command can also be used:"
+msgstr ""
+"Pour copier une table complètement, la forme courte utilisant la clause "
+"<literal>TABLE</literal> peut aussi être utilisée&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:293
+msgid ""
+"Create a new temporary table <structname>films_recent</structname>, "
+"consisting of only recent entries from the table "
+"<structname>films</structname>, using a prepared statement. The new table "
+"will be dropped at commit:"
+msgstr ""
+"Créer une nouvelle table temporaire <structname>films_recents</structname> "
+"consistant des seules entrées récentes provenant de la table "
+"<structname>films</structname> en utilisant une instruction préparée. La "
+"nouvelle table sera supprimée à la validation (COMMIT)&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:306
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_table_as.sgml:309
+msgid ""
+"<command>CREATE TABLE AS</command> conforms to the <acronym>SQL</acronym> "
+"standard. The following are nonstandard extensions:"
+msgstr ""
+"<command>CREATE TABLE AS</command> est conforme au standard "
+"<acronym>SQL</acronym>. Voici les extensions non standard&nbsp;:"
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_table_as.sgml:315
+msgid ""
+"The standard requires parentheses around the subquery clause; in "
+"<productname>PostgreSQL</productname>, these parentheses are optional."
+msgstr ""
+"Le standard requiert des parenthèses autour de la clause de la sous-"
+"requête&nbsp;; elles sont optionnelles dans "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_table_as.sgml:323
+msgid ""
+"In the standard, the <literal>WITH [ NO ] DATA</literal> clause is required; "
+"in PostgreSQL it is optional."
+msgstr ""
+"Dans le standard, la clause <literal>WITH [ NO ] DATA</literal> est requise "
+"alors que PostgreSQL la rend optionnelle."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_table_as.sgml:329
+msgid ""
+"<productname>PostgreSQL</productname> handles temporary tables in a way "
+"rather different from the standard; see <xref linkend=\"sql-createtable\"/> "
+"for details."
+msgstr ""
+"<productname>PostgreSQL</productname> gère les tables temporaires d'une façon"
+" bien différente de celle du standard&nbsp;; voir <xref linkend=\"sql-"
+"createtable\"/> pour les détails."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_table_as.sgml:338
+msgid ""
+"The <literal>WITH</literal> clause is a <productname>PostgreSQL</productname>"
+" extension; storage parameters are not in the standard."
+msgstr ""
+"La clause <literal>WITH</literal> est une extension "
+"<productname>PostgreSQL</productname>&nbsp;; les paramètres de stockage ne "
+"sont pas dans le standard."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/create_table_as.sgml:345
+msgid ""
+"The <productname>PostgreSQL</productname> concept of tablespaces is not part "
+"of the standard. Hence, the clause <literal>TABLESPACE</literal> is an "
+"extension."
+msgstr ""
+"Le concept <productname>PostgreSQL</productname> des tablespaces ne fait pas "
+"partie du standard. Du coup, la clause <literal>TABLESPACE</literal> est une "
+"extension."
+
+#. refentry/refsect1/title
+#: ref/create_table_as.sgml:354
+msgid "See Also"
+msgstr "Voir aussi"

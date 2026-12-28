@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_rule.sgml:8 ref/drop_rule.sgml:12
+msgid "DROP RULE"
+msgstr "DROP RULE"
+
+#. refentry/refmeta
+#: ref/drop_rule.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_rule.sgml:18
+msgid "<refname>DROP RULE</refname>"
+msgstr "<refname>DROP RULE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_rule.sgml:19
+msgid "remove a rewrite rule"
+msgstr "Supprimer une règle de réécriture"
+
+#. refentry/refsect1/title
+#: ref/drop_rule.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_rule.sgml:32
+msgid "<command>DROP RULE</command> drops a rewrite rule."
+msgstr "<command>DROP RULE</command> supprime une règle de réécriture."
+
+#. refentry/refsect1/title
+#: ref/drop_rule.sgml:37
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_rule.sgml:42
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_rule.sgml:45
+msgid ""
+"Do not throw an error if the rule does not exist. A notice is issued in this "
+"case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_rule.sgml:52
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_rule.sgml:55
+msgid "The name of the rule to drop."
+msgstr "Le nom de la règle à supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_rule.sgml:61
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_rule.sgml:64
+msgid ""
+"The name (optionally schema-qualified) of the table or view that the rule "
+"applies to."
+msgstr ""
+"Le nom (potentiellement qualifié du schéma) de la table ou de la vue sur "
+"laquelle s'applique la règle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_rule.sgml:71
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_rule.sgml:74
+msgid ""
+"Automatically drop objects that depend on the rule, and in turn all objects "
+"that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de la règle sont automatiquement supprimés, ainsi "
+"que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_rule.sgml:82
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_rule.sgml:85
+msgid ""
+"Refuse to drop the rule if any objects depend on it. This is the default."
+msgstr ""
+"La règle n'est pas supprimée si un objet en dépend. Comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_rule.sgml:94
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_rule.sgml:97
+msgid "To drop the rewrite rule <literal>newrule</literal>:"
+msgstr ""
+"Suppression de la règle de réécriture <literal>nouvellerègle</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_rule.sgml:105
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_rule.sgml:108
+msgid ""
+"<command>DROP RULE</command> is a <productname>PostgreSQL</productname> "
+"language extension, as is the entire query rewrite system."
+msgstr ""
+"<command>DROP RULE</command> est une extension du langage par "
+"<productname>PostgreSQL</productname> comme tout le système de réécriture des"
+" requêtes."
+
+#. refentry/refsect1/title
+#: ref/drop_rule.sgml:115
+msgid "See Also"
+msgstr "Voir aussi"

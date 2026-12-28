@@ -1,0 +1,1541 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_index.sgml:901
+msgid ""
+"To create a unique B-tree index on the column "
+"<structfield>title</structfield> in the table <structname>films</structname>:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:909
+msgid ""
+"To create a unique B-tree index on the column "
+"<structfield>title</structfield> with included columns "
+"<structfield>director</structfield> and <structfield>rating</structfield> in "
+"the table <structname>films</structname>:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/create_index.sgml:963
+#, fuzzy
+#| msgid ""
+#| "To create an index on the column <literal>code</literal> in the table "
+#| "<literal>films</literal> and have the index reside in the tablespace "
+#| "<literal>indexspace</literal>:"
+msgid ""
+"To create an index on the column <structfield>code</structfield> in the table"
+" <structname>films</structname> and have the index reside in the tablespace "
+"<literal>indexspace</literal>:"
+msgstr ""
+"Créer un index sur la colonne <literal>code</literal> de la table "
+"<literal>films</literal> et donner à l'index l'emplacement du tablespace "
+"<literal>espaceindex</literal>&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 139 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_index.sgml:8 ref/create_index.sgml:12
+msgid "CREATE INDEX"
+msgstr "CREATE INDEX"
+
+#. refentry/refmeta
+#: ref/create_index.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_index.sgml:18
+msgid "<refname>CREATE INDEX</refname>"
+msgstr "<refname>CREATE INDEX</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_index.sgml:19
+msgid "define a new index"
+msgstr "Définir un nouvel index"
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:35
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:38
+msgid ""
+"<command>CREATE INDEX</command> constructs an index on the specified "
+"column(s) of the specified relation, which can be a table or a materialized "
+"view. Indexes are primarily used to enhance database performance (though "
+"inappropriate use can result in slower performance)."
+msgstr ""
+"<command>CREATE INDEX</command> construit un index sur le (ou les) colonne(s)"
+" spécifiée(s) de la relation spécifiée, qui peut être une table ou une vue "
+"matérialisée. Les index sont principalement utilisés pour améliorer les "
+"performances de la base de données (bien qu'une utilisation inappropriée "
+"puisse produire l'effet inverse)."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:45
+msgid ""
+"The key field(s) for the index are specified as column names, or "
+"alternatively as expressions written in parentheses. Multiple fields can be "
+"specified if the index method supports multicolumn indexes."
+msgstr ""
+"Les champs clé pour l'index sont spécifiés à l'aide de noms des colonnes ou "
+"par des expressions écrites entre parenthèses. Plusieurs champs peuvent être "
+"spécifiés si la méthode d'indexation supporte les index multi-colonnes."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:52
+msgid ""
+"An index field can be an expression computed from the values of one or more "
+"columns of the table row. This feature can be used to obtain fast access to "
+"data based on some transformation of the basic data. For example, an index "
+"computed on <literal>upper(col)</literal> would allow the clause "
+"<literal>WHERE upper(col) = 'JIM'</literal> to use an index."
+msgstr ""
+"Un champ d'index peut être une expression calculée à partir des valeurs d'une"
+" ou plusieurs colonnes de la ligne de table. Cette fonctionnalité peut être "
+"utilisée pour obtenir un accès rapide à des données obtenues par "
+"transformation des données basiques. Par exemple, un index calculé sur "
+"<literal>upper(col)</literal> autorise la clause <literal>WHERE upper(col) = "
+"'JIM'</literal> à utiliser un index."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:61
+msgid ""
+"<productname>PostgreSQL</productname> provides the index methods B-tree, "
+"hash, GiST, SP-GiST, GIN, and BRIN. Users can also define their own index "
+"methods, but that is fairly complicated."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit les méthodes d'indexation "
+"B-tree (NDT&nbsp;: arbres balancés), hash (NDT&nbsp;: hachage), GiST "
+"(NDT&nbsp;: arbres de recherche généralisés), SP-GiST, GIN et BRIN. Il est "
+"possible, bien que compliqué, de définir des méthodes d'indexation "
+"utilisateur."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:67
+msgid ""
+"When the <literal>WHERE</literal> clause is present, a <firstterm>partial "
+"index</firstterm> is created. A partial index is an index that contains "
+"entries for only a portion of a table, usually a portion that is more useful "
+"for indexing than the rest of the table. For example, if you have a table "
+"that contains both billed and unbilled orders where the unbilled orders take "
+"up a small fraction of the total table and yet that is an often used section,"
+" you can improve performance by creating an index on just that portion. "
+"Another possible application is to use <literal>WHERE</literal> with "
+"<literal>UNIQUE</literal> to enforce uniqueness over a subset of a table. See"
+" <xref linkend=\"indexes-partial\"/> for more discussion."
+msgstr ""
+"Lorsque la clause <literal>WHERE</literal> est présente, un <firstterm>index "
+"partiel</firstterm> est créé. Un index partiel est un index ne contenant des "
+"entrées que pour une portion d'une table, habituellement la portion sur "
+"laquelle l'indexation est la plus utile. Par exemple, si une table contient "
+"des ordres facturés et d'autres qui ne le sont pas, et que les ordres non "
+"facturés n'occupent qu'une petite fraction du total de la table, qui plus est"
+" fréquemment utilisée, les performances sont améliorées par la création d'un "
+"index sur cette portion. Une autre application possible est l'utilisation de "
+"la clause <literal>WHERE</literal> en combinaison avec "
+"<literal>UNIQUE</literal> pour assurer l'unicité sur un sous-ensemble d'une "
+"table. Voir <xref linkend=\"indexes-partial\"/> pour plus de renseignements."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:81
+msgid ""
+"The expression used in the <literal>WHERE</literal> clause can refer only to "
+"columns of the underlying table, but it can use all columns, not just the "
+"ones being indexed. Presently, subqueries and aggregate expressions are also "
+"forbidden in <literal>WHERE</literal>. The same restrictions apply to index "
+"fields that are expressions."
+msgstr ""
+"L'expression utilisée dans la clause <literal>WHERE</literal> peut ne faire "
+"référence qu'à des colonnes de la table sous-jacente, mais elle peut utiliser"
+" toutes les colonnes, pas uniquement celles indexées. Actuellement, les sous-"
+"requêtes et les expressions d'agrégats sont aussi interdites dans la clause "
+"<literal>WHERE</literal>. Les mêmes restrictions s'appliquent aux champs "
+"d'index qui sont des expressions."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:89
+msgid ""
+"All functions and operators used in an index definition must be "
+"<quote>immutable</quote>, that is, their results must depend only on their "
+"arguments and never on any outside influence (such as the contents of another"
+" table or the current time). This restriction ensures that the behavior of "
+"the index is well-defined. To use a user-defined function in an index "
+"expression or <literal>WHERE</literal> clause, remember to mark the function "
+"immutable when you create it."
+msgstr ""
+"Toutes les fonctions et opérateurs utilisés dans la définition d'index "
+"doivent être <quote>immutable</quote> (NDT&nbsp;: immuable), c'est-à-dire que"
+" leur résultat ne doit dépendre que de leurs arguments et jamais d'une "
+"influence externe (telle que le contenu d'une autre table ou l'heure). Cette "
+"restriction permet de s'assurer que le comportement de l'index est "
+"strictement défini. Pour utiliser une fonction utilisateur dans une "
+"expression d'index ou dans une clause <literal>WHERE</literal>, cette "
+"fonction doit être marquée immutable lors de sa création."
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:100
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:104
+msgid "<literal>UNIQUE</literal>"
+msgstr "<literal>UNIQUE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:107
+msgid ""
+"Causes the system to check for duplicate values in the table when the index "
+"is created (if data already exist) and each time data is added. Attempts to "
+"insert or update data which would result in duplicate entries will generate "
+"an error."
+msgstr ""
+"Le système vérifie la présence de valeurs dupliquées dans la table à la "
+"création de l'index (si des données existent déjà) et à chaque fois qu'une "
+"donnée est ajoutée. Les tentatives d'insertion ou de mises à jour qui "
+"résultent en des entrées dupliquées engendrent une erreur."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:115
+msgid ""
+"Additional restrictions apply when unique indexes are applied to partitioned "
+"tables; see <xref linkend=\"sql-createtable\" />."
+msgstr ""
+"Des restrictions supplémentaires s'appliquent quand des index uniques sont "
+"appliquées aux tables partitionnées. Voir <xref linkend=\"sql-createtable\" "
+"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:122
+msgid "<literal>CONCURRENTLY</literal>"
+msgstr "<literal>CONCURRENTLY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:125
+msgid ""
+"When this option is used, <productname>PostgreSQL</productname> will build "
+"the index without taking any locks that prevent concurrent inserts, updates, "
+"or deletes on the table; whereas a standard index build locks out writes (but"
+" not reads) on the table until it's done. There are several caveats to be "
+"aware of when using this option &mdash; see <xref linkend=\"sql-createindex-"
+"concurrently\"/> below."
+msgstr ""
+"Quand cette option est utilisée, <productname>PostgreSQL</productname> "
+"construira l'index sans prendre de verrous qui bloquent les insertions, mises"
+" à jour, suppression en parallèle sur cette table&nbsp;; la construction d'un"
+" index standard verrouille les écritures (mais pas les lectures) sur la table"
+" jusqu'à la fin de la construction. Il est nécessaire d'avoir quelques "
+"connaissances avant d'utiliser cette option &mdash; voir <xref linkend=\"sql-"
+"createindex-concurrently\"/>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:133
+msgid ""
+"For temporary tables, <command>CREATE INDEX</command> is always non-"
+"concurrent, as no other session can access them, and non-concurrent index "
+"creation is cheaper."
+msgstr ""
+"Pour les tables temporaires, <command>CREATE INDEX</command> est toujours non"
+" concurrent car aucune autre session n'y a accès, et la création d'index non "
+"concurrent est moins coûteuse."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:141
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:144
+msgid ""
+"Do not throw an error if a relation with the same name already exists. A "
+"notice is issued in this case. Note that there is no guarantee that the "
+"existing index is anything like the one that would have been created. Index "
+"name is required when <literal>IF NOT EXISTS</literal> is specified."
+msgstr ""
+"Ne renvoie pas une erreur si une relation existe avec le même nom. Un message"
+" est renvoyé dans ce cas. Notez qu'il n'existe pas de garantie que l'index "
+"existant ressemble à celui qui aurait été créé. Le nom d'index est requis "
+"quand <literal>IF NOT EXISTS</literal> est spécifié."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:153
+msgid "<literal>INCLUDE</literal>"
+msgstr "<literal>INCLUDE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:156
+msgid ""
+"The optional <literal>INCLUDE</literal> clause specifies a list of columns "
+"which will be included in the index as <firstterm>non-key</firstterm> "
+"columns. A non-key column cannot be used in an index scan search "
+"qualification, and it is disregarded for purposes of any uniqueness or "
+"exclusion constraint enforced by the index. However, an index-only scan can "
+"return the contents of non-key columns without having to visit the index's "
+"table, since they are available directly from the index entry. Thus, addition"
+" of non-key columns allows index-only scans to be used for queries that "
+"otherwise could not use them."
+msgstr ""
+"La clause optionnelle <literal>INCLUDE</literal> indique une liste de "
+"colonnes qui seront incluses dans l'index comme des colonnes <firstterm>non "
+"clés</firstterm>. Une colonne non clé ne peut pas être utilisée dans la "
+"qualification d'une recherche par parcours d'index, et elle est ignorée pour "
+"la contrainte d'unicité ou d'exclusion assurée par l'index. Néanmoins, un "
+"parcours d'index couvrant peut renvoyer le contenu des colonnes non clés sans"
+" avoir à visiter la table de l'index car il est directement disponible dans "
+"l'index. De façon, l'ajout de colonnes non clés autorise l'utilisation de "
+"parcours d'index couvrants pour les requêtes qui, autrement, ne les auraient "
+"pas utilisés."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:169
+msgid ""
+"It's wise to be conservative about adding non-key columns to an index, "
+"especially wide columns. If an index tuple exceeds the maximum size allowed "
+"for the index type, data insertion will fail. In any case, non-key columns "
+"duplicate data from the index's table and bloat the size of the index, thus "
+"potentially slowing searches. Furthermore, B-tree deduplication is never used"
+" with indexes that have a non-key column."
+msgstr ""
+"Il est conseillé de rester prudent sur l'ajout de colonnes non clés dans un "
+"index, tout spécialement pour les colonnes larges. Si un enregistrement d'un "
+"index dépasse la taille maximale autorisée pour le type de l'index "
+"l'insertion de données échouera. Dans tous les cas, les colonnes non clés "
+"dupliquent les données de la table et augmentent la taille de l'index, "
+"ralentissant potentiellement les recherches. De plus, la déduplication des "
+"index B-tree n'est jamais utilisé avec les index qui ont une colonne qui ne "
+"fait partie de la clé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:179
+msgid ""
+"Columns listed in the <literal>INCLUDE</literal> clause don't need "
+"appropriate operator classes; the clause can include columns whose data types"
+" don't have operator classes defined for a given access method."
+msgstr ""
+"Les colonnes listées dans la clause <literal>INCLUDE</literal> n'ont pas "
+"besoin de classes d'opérateurs appropriées. La clause peut contenir les "
+"colonnes dont les types de données n'ont pas de classes d'opérateurs définis "
+"pour une méthode d'accès donnée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:186
+msgid ""
+"Expressions are not supported as included columns since they cannot be used "
+"in index-only scans."
+msgstr ""
+"Les expressions ne sont pas supportées comme colonnes incluses car elles ne "
+"peuvent pas être utilisées dans des parcours d'index couvrants."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:191
+msgid ""
+"Currently, the B-tree, GiST and SP-GiST index access methods support this "
+"feature. In these indexes, the values of columns listed in the "
+"<literal>INCLUDE</literal> clause are included in leaf tuples which "
+"correspond to heap tuples, but are not included in upper-level index entries "
+"used for tree navigation."
+msgstr ""
+"Actuellement, seules les méthodes d'accès B-tree, GiST et SP-GiST tirent "
+"parti de cette fonctionnalité. Pour ces index, les valeurs des colonnes "
+"listées dans la clause <literal>INCLUDE</literal> sont incluses dans les "
+"enregistrements feuilles qui correspondent à des enregistrements de lignes de"
+" table, mais ne sont pas incluses dans les enregistrements de plus haut "
+"niveau."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:201
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:204
+msgid ""
+"The name of the index to be created. No schema name can be included here; the"
+" index is always created in the same schema as its parent table. The name of "
+"the index must be distinct from the name of any other relation (table, "
+"sequence, index, view, materialized view, or foreign table) in that schema. "
+"If the name is omitted, <productname>PostgreSQL</productname> chooses a "
+"suitable name based on the parent table's name and the indexed column "
+"name(s)."
+msgstr ""
+"Le nom de l'index à créer. Aucun nom de schéma ne peut être inclus ici&nbsp;;"
+" l'index est toujours créé dans le même schéma que sa table parent. Le nom de"
+" l'index doit être distinct du nom de toute autre relation (table, séquence, "
+"index, vue, vue matérialisée, ou table distante) pour ce schéma. Si le nom "
+"est omis, <productname>PostgreSQL</productname> choisit un nom convenable "
+"basé sur le nom de la table parent et celui des colonnes indexées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:217
+msgid "<literal>ONLY</literal>"
+msgstr "<literal>ONLY</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:220
+msgid ""
+"Indicates not to recurse creating indexes on partitions, if the table is "
+"partitioned. The default is to recurse."
+msgstr ""
+"Indique de ne pas faire de récursion pour la création des index sur les "
+"partitions si la table est partitionnée. Par défaut, la récursion a lieu."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:227
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:230
+msgid "The name (possibly schema-qualified) of the table to be indexed."
+msgstr ""
+"Le nom de la table à indexer (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:236
+msgid "<replaceable class=\"parameter\">method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:239
+msgid ""
+"The name of the index method to be used. Choices are "
+"<literal>btree</literal>, <literal>hash</literal>, <literal>gist</literal>, "
+"<literal>spgist</literal>, <literal>gin</literal>, <literal>brin</literal>, "
+"or user-installed access methods like <link linkend=\"bloom\">bloom</link>. "
+"The default method is <literal>btree</literal>."
+msgstr ""
+"Le nom de la méthode à utiliser pour l'index. Les choix sont "
+"<literal>btree</literal>, <literal>hash</literal>, <literal>gist</literal>, "
+"<literal>spgist</literal>, <literal>gin</literal> et <literal>brin</literal>."
+" ou les méthodes d'accès installées par l'utilisateur comme <link "
+"linkend=\"bloom\">bloom</link>. La méthode par défaut est "
+"<literal>btree</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:250
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:253
+msgid "The name of a column of the table."
+msgstr "Le nom d'une colonne de la table."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:259
+msgid "<replaceable class=\"parameter\">expression</replaceable>"
+msgstr "<replaceable class=\"parameter\">expression</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:262
+msgid ""
+"An expression based on one or more columns of the table. The expression "
+"usually must be written with surrounding parentheses, as shown in the syntax."
+" However, the parentheses can be omitted if the expression has the form of a "
+"function call."
+msgstr ""
+"Une expression basée sur une ou plusieurs colonnes de la table. L'expression "
+"doit habituellement être écrite entre parenthèses, comme la syntaxe le "
+"précise. Néanmoins, les parenthèses peuvent être omises si l'expression a la "
+"forme d'un appel de fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:271
+msgid "<replaceable class=\"parameter\">collation</replaceable>"
+msgstr "<replaceable class=\"parameter\">collation</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:274
+msgid ""
+"The name of the collation to use for the index. By default, the index uses "
+"the collation declared for the column to be indexed or the result collation "
+"of the expression to be indexed. Indexes with non-default collations can be "
+"useful for queries that involve expressions using non-default collations."
+msgstr ""
+"Le nom du collationnement à utiliser pour l'index. Par défaut, l'index "
+"utilise le collationnement déclaré pour la colonne à indexer ou le "
+"collationnement résultant de l'expression à indexer. Les index avec des "
+"collationnements spécifiques peuvent être utiles pour les requêtes qui "
+"impliquent des expressions utilisant des collationnements spécifiques."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:284
+msgid "<replaceable class=\"parameter\">opclass</replaceable>"
+msgstr "<replaceable class=\"parameter\">classeop</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:287
+msgid "The name of an operator class. See below for details."
+msgstr "Le nom d'une classe d'opérateurs. Voir plus bas pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:293
+msgid "<replaceable class=\"parameter\">opclass_parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">opclass_parameter</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:296
+msgid "The name of an operator class parameter. See below for details."
+msgstr "The name of an operator class parameter. See below for details."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:302
+msgid "<literal>ASC</literal>"
+msgstr "<literal>ASC</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:305
+msgid "Specifies ascending sort order (which is the default)."
+msgstr "Spécifie un ordre de tri ascendant (valeur par défaut)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:311
+msgid "<literal>DESC</literal>"
+msgstr "<literal>DESC</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:314
+msgid "Specifies descending sort order."
+msgstr "Spécifie un ordre de tri descendant."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:320
+msgid "<literal>NULLS FIRST</literal>"
+msgstr "<literal>NULLS FIRST</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:323
+msgid ""
+"Specifies that nulls sort before non-nulls. This is the default when "
+"<literal>DESC</literal> is specified."
+msgstr ""
+"Spécifie que les valeurs NULL sont présentées avant les valeurs non NULL. "
+"Ceci est la valeur par défaut quand <literal>DESC</literal> est indiqué."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:330
+msgid "<literal>NULLS LAST</literal>"
+msgstr "<literal>NULLS LAST</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:333
+msgid ""
+"Specifies that nulls sort after non-nulls. This is the default when "
+"<literal>DESC</literal> is not specified."
+msgstr ""
+"Spécifie que les valeurs NULL sont présentées après les valeurs non NULL. "
+"Ceci est la valeur par défaut quand <literal>ASC</literal> est indiqué."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:340
+msgid "<literal>NULLS DISTINCT</literal>"
+msgstr "<literal>NULLS DISTINCT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:341
+msgid "<literal>NULLS NOT DISTINCT</literal>"
+msgstr "<literal>NULLS NOT DISTINCT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:344
+msgid ""
+"Specifies whether for a unique index, null values should be considered "
+"distinct (not equal). The default is that they are distinct, so that a unique"
+" index could contain multiple null values in a column."
+msgstr ""
+"Spécifique pour un index d'unicité si les valeurs NULL doivent être "
+"considérées comme distinctes (différentes). Par défaut, elles sont "
+"considérées distinctes, pour qu'un index d'unicité permette de stocker "
+"plusieurs valeurs NULL dans la colonne associée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:352
+msgid "<replaceable class=\"parameter\">storage_parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">paramètre_stockage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:355
+msgid ""
+"The name of an index-method-specific storage parameter. See <xref "
+"linkend=\"sql-createindex-storage-parameters\"/> below for details."
+msgstr ""
+"Le nom d'un paramètre de stockage spécifique à la méthode d'indexage. Voir "
+"<xref linkend=\"sql-createindex-storage-parameters\"/> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:363
+msgid "<replaceable class=\"parameter\">tablespace_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:366
+msgid ""
+"The tablespace in which to create the index. If not specified, <xref "
+"linkend=\"guc-default-tablespace\"/> is consulted, or <xref linkend=\"guc-"
+"temp-tablespaces\"/> for indexes on temporary tables."
+msgstr ""
+"Le tablespace dans lequel créer l'index. S'il n'est pas précisé, <xref "
+"linkend=\"guc-default-tablespace\"/> est consulté, sauf si la table est "
+"temporaire auquel cas <xref linkend=\"guc-temp-tablespaces\"/> est utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_index.sgml:375
+msgid "<replaceable class=\"parameter\">predicate</replaceable>"
+msgstr "<replaceable class=\"parameter\">prédicat</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:378
+msgid "The constraint expression for a partial index."
+msgstr "L'expression de la contrainte pour un index partiel."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_index.sgml:386
+msgid "Index Storage Parameters"
+msgstr "Paramètres de stockage des index"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:389
+msgid ""
+"The optional <literal>WITH</literal> clause specifies <firstterm>storage "
+"parameters</firstterm> for the index. Each index method has its own set of "
+"allowed storage parameters."
+msgstr ""
+"La clause <literal>WITH</literal> optionnelle spécifie des "
+"<firstterm>paramètres de stockage</firstterm> pour l'index. Chaque méthode "
+"d'indexage peut avoir son propre ensemble de paramètres de stockage."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:395
+msgid ""
+"The B-tree, hash, GiST and SP-GiST index methods all accept this parameter:"
+msgstr ""
+"Les méthodes d'index B-tree, hash, GiST et SP-GiST acceptent toutes ce "
+"paramètre&nbsp;:"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:401
+msgid "<literal>fillfactor</literal> (<type>integer</type>)"
+msgstr "<literal>fillfactor</literal> (<type>integer</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:403
+msgid "<varname>fillfactor</varname> storage parameter"
+msgstr "paramètre de stockage <varname>fillfactor</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:408
+msgid ""
+"Controls how full the index method will try to pack index pages. For B-trees,"
+" leaf pages are filled to this percentage during initial index builds, and "
+"also when extending the index at the right (adding new largest key values). "
+"If pages subsequently become completely full, they will be split, leading to "
+"fragmentation of the on-disk index structure. B-trees use a default "
+"fillfactor of 90, but any integer value from 10 to 100 can be selected."
+msgstr ""
+"Contrôle à quel point les pages d'index seront remplies par la méthode "
+"d'indexage. Pour les B-tree, les pages enfants sont remplies jusqu'à ce "
+"pourcentage lors de la construction initiale de l'index, et aussi lors de "
+"l'extension de l'index sur la droite (ajoutant les valeurs de clé les plus "
+"importantes). Si les pages deviennent ensuite totalement remplies, elles "
+"seront partagées, amenant une fragmentation de la structure sur disque de "
+"l'index. Les arbres B-tree utilisent un facteur de remplissage de 90% par "
+"défaut mais toute valeur entière comprise entre 10 et 100 peut être choisie."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:418
+msgid ""
+"B-tree indexes on tables where many inserts and/or updates are anticipated "
+"can benefit from lower fillfactor settings at <command>CREATE INDEX</command>"
+" time (following bulk loading into the table). Values in the range of 50 - 90"
+" can usefully <quote>smooth out</quote> the <emphasis>rate</emphasis> of page"
+" splits during the early life of the B-tree index (lowering fillfactor like "
+"this may even lower the absolute number of page splits, though this effect is"
+" highly workload dependent). The B-tree bottom-up index deletion technique "
+"described in <xref linkend=\"btree-deletion\"/> is dependent on having some "
+"<quote>extra</quote> space on pages to store <quote>extra</quote> tuple "
+"versions, and so can be affected by fillfactor (though the effect is usually "
+"not significant)."
+msgstr ""
+"Les index B-tree sur des tables où de nombreuses insertions et/ou mises à "
+"jour sont prévues peuvent bénéficier d'un facteur de remplissage plus bas "
+"lors du <command>CREATE INDEX</command> (suivant le chargement en masse dans "
+"la table). Les valeurs dans l'intervalle 50 - 90 peut utilement "
+"<quote>diminuer</quote> le <emphasis>taux</emphasis> de division de blocs au "
+"début de la vie de l'index B-tree (baisser ainsi le facteur de remplissage "
+"peut même diminuer le nombre absolu de divisions de blocs, bien que cet effet"
+" est fortement dépendant de la charge de travail). La technique de "
+"suppression de l'index B-Tree du bas vers le haut décrite dans <xref "
+"linkend=\"btree-deletion\"/> est dépendent sur la place "
+"<quote>supplémentaire</quote> disponible dans les blocs pour des versions "
+"<quote>supplémentaires</quote> de lignes, et ainsi peut être affectée par le "
+"facteur de remplissage (bien que l'effet n'est habituellement pas "
+"significatif)."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:432
+msgid ""
+"In other specific cases it might be useful to increase fillfactor to 100 at "
+"<command>CREATE INDEX</command> time as a way of maximizing space "
+"utilization. You should only consider this when you are completely sure that "
+"the table is static (i.e. that it will never be affected by either inserts or"
+" updates). A fillfactor setting of 100 otherwise risks "
+"<emphasis>harming</emphasis> performance: even a few updates or inserts will "
+"cause a sudden flood of page splits."
+msgstr ""
+"Dans les autres cas spécifiques, il pourrait être utile d'augmenter le "
+"facteur de remplissage à 100 au moment du <command>CREATE INDEX</command> "
+"comme moyen de maximiser l'utilisation de l'espace. Vous devez seulement le "
+"considérer quand vous êtes complètement sûr que la table est statique "
+"(autrement dit qu'elle ne sera jamais affectée par des insertions ou des "
+"mises à jour). Une configuration du facteur de remplissage à 100 risque "
+"autrement de <emphasis>baisser</emphasis> les performances&nbsp;: même un "
+"petit nombre de mises à jour ou d'insertions peut causer une soudaine "
+"explosion des divisions de blocs."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:441
+msgid ""
+"The other index methods use fillfactor in different but roughly analogous "
+"ways; the default fillfactor varies between methods."
+msgstr ""
+"Les autres méthodes d'index utilisent le facteur de remplissage de façon "
+"différente mais grossièrement identique&nbsp;; le facteur de remplissage par "
+"défaut varie suivant les méthodes."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:449
+msgid "B-tree indexes additionally accept this parameter:"
+msgstr "Les index B-tree acceptent aussi ce paramètre&nbsp;:"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:454
+msgid "<literal>deduplicate_items</literal> (<type>boolean</type>)"
+msgstr "<literal>deduplicate_items</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:456
+msgid "<varname>deduplicate_items</varname> storage parameter"
+msgstr "<varname>deduplicate_items</varname> storage parameter"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:461
+msgid ""
+"Controls usage of the B-tree deduplication technique described in <xref "
+"linkend=\"btree-deduplication\"/>. Set to <literal>ON</literal> or "
+"<literal>OFF</literal> to enable or disable the optimization. (Alternative "
+"spellings of <literal>ON</literal> and <literal>OFF</literal> are allowed as "
+"described in <xref linkend=\"config-setting\"/>.) The default is "
+"<literal>ON</literal>."
+msgstr ""
+"Contrôle l'utilisation de la technique de déduplication pour les index B-tree"
+" décrite dans <xref linkend=\"btree-deduplication\"/>. Configurer à "
+"<literal>ON</literal> ou <literal>OFF</literal> pour activer ou désactiver "
+"l'optimisation. (Les écritures alternatives de <literal>ON</literal> et "
+"<literal>OFF</literal> sont autorisées comme décrit dans <xref "
+"linkend=\"config-setting\"/>.) La valeur par défaut est "
+"<literal>ON</literal>."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/note/para
+#: ref/create_index.sgml:472
+msgid ""
+"Turning <literal>deduplicate_items</literal> off via <command>ALTER "
+"INDEX</command> prevents future insertions from triggering deduplication, but"
+" does not in itself make existing posting list tuples use the standard tuple "
+"representation."
+msgstr ""
+"Configurer <literal>deduplicate_items</literal> à off via <command>ALTER "
+"INDEX</command> empêche le déclenchement de la déduplication pour les "
+"insertions futures, mais cela ne change pas le contenu actuel de l'index."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:483
+msgid "GiST indexes additionally accept this parameter:"
+msgstr "Les index GiST acceptent en option ce paramètre&nbsp;:"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:488
+msgid "<literal>buffering</literal> (<type>enum</type>)"
+msgstr "<literal>buffering</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:490
+msgid "<varname>buffering</varname> storage parameter"
+msgstr "paramètre de stockage <varname>buffering</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:495
+msgid ""
+"Controls whether the buffered build technique described in <xref "
+"linkend=\"gist-buffering-build\"/> is used to build the index. With "
+"<literal>OFF</literal> buffering is disabled, with <literal>ON</literal> it "
+"is enabled, and with <literal>AUTO</literal> it is initially disabled, but is"
+" turned on on-the-fly once the index size reaches <xref linkend=\"guc-"
+"effective-cache-size\"/>. The default is <literal>AUTO</literal>. Note that "
+"if sorted build is possible, it will be used instead of buffered build unless"
+" <literal>buffering=ON</literal> is specified."
+msgstr ""
+"Contrôle si la technique de construction par tampon décrite dans <xref "
+"linkend=\"gist-buffering-build\"/> est utilisé pour construire l'index. À "
+"<literal>OFF</literal>, cette technique est désactivée. À "
+"<literal>ON</literal>, elle est activée. À <literal>AUTO</literal>, elle est "
+"initialement désactivée mais peut être activée quand la taille de l'index "
+"atteint <xref linkend=\"guc-effective-cache-size\"/>. La valeur par défaut "
+"est <literal>AUTO</literal>. Notez que si la construction triée est possible,"
+" elle sera utilisée à la place de la construction par tampon à moins que "
+"<literal>buffering=ON</literal> ne soit spécifié."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:510
+msgid "GIN indexes accept these parameters:"
+msgstr "Les index GIN acceptent ces paramètres&nbsp;:"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:515
+msgid "<literal>fastupdate</literal> (<type>boolean</type>)"
+msgstr "<literal>fastupdate</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:517
+msgid "<varname>fastupdate</varname> storage parameter"
+msgstr "paramètre de stockage <varname>fastupdate</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:522
+msgid ""
+"Controls usage of the fast update technique described in <xref linkend=\"gin-"
+"fast-update\"/>. <literal>ON</literal> enables fast update, "
+"<literal>OFF</literal> disables it. The default is <literal>ON</literal>."
+msgstr ""
+"Contrôle l'utilisation de la technique de mise à jour rapide décrite dans "
+"<xref linkend=\"gin-fast-update\"/>. C'est un paramètre booléen&nbsp;: "
+"<literal>ON</literal> active la mise à jour rapide, <literal>OFF</literal> la"
+" désactive. La valeur par défaut est <literal>ON</literal>."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/note/para
+#: ref/create_index.sgml:530
+msgid ""
+"Turning <literal>fastupdate</literal> off via <command>ALTER INDEX</command> "
+"prevents future insertions from going into the list of pending index entries,"
+" but does not in itself flush existing entries. You might want to "
+"<command>VACUUM</command> the table or call the "
+"<function>gin_clean_pending_list</function> function afterward to ensure the "
+"pending list is emptied."
+msgstr ""
+"Désactiver <literal>fastupdate</literal> via <command>ALTER INDEX</command> "
+"empêche les insertions futures d'aller dans la liste d'entrées d'index à "
+"traiter, mais ne nettoie pas les entrées existantes de cette liste. Vous "
+"voudrez peut être ensuite exécuter un <command>VACUUM</command> sur la table "
+"ou exécuter la fonction <function>gin_clean_pending_list</function>, afin de "
+"garantir que la liste à traiter soit vidée."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:544
+msgid "<literal>gin_pending_list_limit</literal> (<type>integer</type>)"
+msgstr "<literal>gin_pending_list_limit</literal> (<type>integer</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:546
+msgid "<varname>gin_pending_list_limit</varname>"
+msgstr "<varname>gin_pending_list_limit</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/secondary
+#: ref/create_index.sgml:547
+msgid "storage parameter"
+msgstr "paramètre de stockage"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:552
+msgid ""
+"Overrides the global setting of <xref linkend=\"guc-gin-pending-list-"
+"limit\"/> for this index. This value is specified in kilobytes."
+msgstr ""
+"Surcharge la configuration globale du paramètre <xref linkend=\"guc-gin-"
+"pending-list-limit\"/>. Cette valeur est spécifiée en ko."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:561
+msgid "<acronym>BRIN</acronym> indexes accept these parameters:"
+msgstr "Les index <acronym>BRIN</acronym> acceptent ces paramètres&nbsp;:"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:566
+msgid "<literal>pages_per_range</literal> (<type>integer</type>)"
+msgstr "<literal>pages_per_range</literal> (<type>integer</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:568
+msgid "<varname>pages_per_range</varname> storage parameter"
+msgstr "paramètre de stockage <varname>pages_per_range</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:573
+msgid ""
+"Defines the number of table blocks that make up one block range for each "
+"entry of a <acronym>BRIN</acronym> index (see <xref linkend=\"brin-intro\"/> "
+"for more details). The default is <literal>128</literal>."
+msgstr ""
+"Définit le nombre de blocs de table qui sera résumé en un intervalle de blocs"
+" pour chaque entrée dans un index <acronym>BRIN</acronym> (voir <xref "
+"linkend=\"brin-intro\"/> pour plus de détails). La valeur par défaut est "
+"<literal>128</literal>."
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term
+#: ref/create_index.sgml:581
+msgid "<literal>autosummarize</literal> (<type>boolean</type>)"
+msgstr "<literal>autosummarize</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/term/indexterm/primary
+#: ref/create_index.sgml:583
+msgid "<varname>autosummarize</varname> storage parameter"
+msgstr "paramètre de stockage <varname>autosummarize</varname>"
+
+#. refentry/refsect1/refsect2/variablelist/varlistentry/listitem/para
+#: ref/create_index.sgml:588
+msgid ""
+"Defines whether a summarization run is queued for the previous page range "
+"whenever an insertion is detected on the next one (see <xref linkend=\"brin-"
+"operation\"/> for more details). The default is <literal>off</literal>."
+msgstr ""
+"Définit si le lancement d'un calcul de résumé doit être mis en queue pour "
+"l'intervalle de blocs précédent chaque fois qu'une insertion est détectée sur"
+" l'intervalle suivant (voir <xref linkend=\"brin-operation\"/> pour plus de "
+"détails. La valeur par défaut est <literal>off</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/create_index.sgml:599
+msgid "Building Indexes Concurrently"
+msgstr "Construire des index en parallèle"
+
+#. refentry/refsect1/refsect2/indexterm/primary
+#: ref/create_index.sgml:602
+msgid "index"
+msgstr "index"
+
+#. refentry/refsect1/refsect2/indexterm/secondary
+#: ref/create_index.sgml:603
+msgid "building concurrently"
+msgstr "construction en parallèle"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:607
+msgid ""
+"Creating an index can interfere with regular operation of a database. "
+"Normally <productname>PostgreSQL</productname> locks the table to be indexed "
+"against writes and performs the entire index build with a single scan of the "
+"table. Other transactions can still read the table, but if they try to "
+"insert, update, or delete rows in the table they will block until the index "
+"build is finished. This could have a severe effect if the system is a live "
+"production database. Very large tables can take many hours to be indexed, and"
+" even for smaller tables, an index build can lock out writers for periods "
+"that are unacceptably long for a production system."
+msgstr ""
+"Créer un index peut interférer avec les opérations normales d'une base de "
+"données. Habituellement, <productname>PostgreSQL</productname> verrouille la "
+"table à indexer pour la protéger des écritures et construit l'index complet "
+"avec un seul parcours de la table. Les autres transactions peuvent toujours "
+"lire la table mais s'ils essaient d'insérer, mettre à jour, supprimer des "
+"lignes dans la table, elles seront bloquées jusqu'à la fin de la construction"
+" de l'index. Ceci peut avoir un effet sérieux si le système est une base en "
+"production. Les très grosses tables peuvent demander plusieurs heures pour "
+"être indexées. Même pour les petites tables, une construction d'index peut "
+"bloquer les processus qui voudraient écrire dans la table pendant des "
+"périodes longues sur un système de production."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:619
+msgid ""
+"<productname>PostgreSQL</productname> supports building indexes without "
+"locking out writes. This method is invoked by specifying the "
+"<literal>CONCURRENTLY</literal> option of <command>CREATE INDEX</command>. "
+"When this option is used, <productname>PostgreSQL</productname> must perform "
+"two scans of the table, and in addition it must wait for all existing "
+"transactions that could potentially modify or use the index to terminate. "
+"Thus this method requires more total work than a standard index build and "
+"takes significantly longer to complete. However, since it allows normal "
+"operations to continue while the index is built, this method is useful for "
+"adding new indexes in a production environment. Of course, the extra CPU and "
+"I/O load imposed by the index creation might slow other operations."
+msgstr ""
+"<productname>PostgreSQL</productname> supporte la construction des index sans"
+" verrouillage des écritures. Cette méthode est appelée en précisant l'option "
+"<literal>CONCURRENTLY</literal> de <command>CREATE INDEX</command>. Quand "
+"cette option est utilisée, <productname>PostgreSQL</productname> doit "
+"réaliser deux parcours de table et, en plus, il doit attendre que toutes les "
+"transactions existantes qui peuvent modifier ou utiliser cet index se "
+"terminent. Du coup, cette méthode requiert plus de temps qu'une construction "
+"standard de l'index et est bien plus longue à se terminer. Néanmoins, comme "
+"cela autorise la poursuite des opérations pendant la construction de l'index,"
+" cette méthode est utile pour ajouter de nouveaux index dans un environnement"
+" en production. Bien sûr, la charge CPU et I/O supplémentaire imposée par la "
+"création de l'index peut ralentir les autres opérations."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:634
+msgid ""
+"In a concurrent index build, the index is actually entered as an "
+"<quote>invalid</quote> index into the system catalogs in one transaction, "
+"then two table scans occur in two more transactions. Before each table scan, "
+"the index build must wait for existing transactions that have modified the "
+"table to terminate. After the second scan, the index build must wait for any "
+"transactions that have a snapshot (see <xref linkend=\"mvcc\"/>) predating "
+"the second scan to terminate, including transactions used by any phase of "
+"concurrent index builds on other tables, if the indexes involved are partial "
+"or have columns that are not simple column references. Then finally the index"
+" can be marked <quote>valid</quote> and ready for use, and the "
+"<command>CREATE INDEX</command> command terminates. Even then, however, the "
+"index may not be immediately usable for queries: in the worst case, it cannot"
+" be used as long as transactions exist that predate the start of the index "
+"build."
+msgstr ""
+"Dans la construction en parallèle d'un index, l'index est enregistré sous la "
+"forme d'un index <quote>invalide</quote> dans les catalogues systèmes dans "
+"une transaction, puis les deux parcours de table interviennent dans deux "
+"transactions supplémentaires. Avant chaque parcours de table, la construction"
+" de l'index doit attendre la fin des transactions en cours qui ont modifié la"
+" table. Après le deuxième parcours, la construction doit attendre la fin de "
+"toute transactions ayant une image de base (un snapshot, voir <xref "
+"linkend=\"mvcc\"/>) datant d'avant le deuxième parcours pour se terminer, "
+"ceci incluant les transactions utilisées par toute phase des constructions "
+"concurrentes d'index sur les autres tables, si les index impliqués sont "
+"partiels ou ont des colonnes qui ne sont pas des références de colonne "
+"simple. Ensuite, l'index peut être marqué comme <quote>valide</quote> et "
+"utilisable, et la commande <command>CREATE INDEX</command> se termine. "
+"Néanmoins, même après cela, l'index pourrait ne pas être immédiatement "
+"utilisable pour les autres requêtes&nbsp;: dans le pire des cas, il ne peut "
+"pas être utilisé tant que des transactions datant d'avant le début de la "
+"création de l'index existent."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:652
+msgid ""
+"If a problem arises while scanning the table, such as a deadlock or a "
+"uniqueness violation in a unique index, the <command>CREATE INDEX</command> "
+"command will fail but leave behind an <quote>invalid</quote> index. This "
+"index will be ignored for querying purposes because it might be incomplete; "
+"however it will still consume update overhead. The "
+"<application>psql</application> <command>\\d</command> command will report "
+"such an index as <literal>INVALID</literal>:"
+msgstr ""
+"Si un problème survient lors du parcours de la table, comme un deadlock ou "
+"une violation d'unicité dans un index unique, la commande <command>CREATE "
+"INDEX</command> échouera mais laissera derrière un index "
+"<quote>invalide</quote>. Cet index sera ignoré par les requêtes car il "
+"pourrait être incomplet&nbsp;; néanmoins il consommera quand même du temps "
+"lors des mises à jour de l'index. La commande <command>\\d</command> de "
+"<application>psql</application> rapportera cet index comme "
+"<literal>INVALID</literal>&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:669
+msgid ""
+"The recommended recovery method in such cases is to drop the index and try "
+"again to perform <command>CREATE INDEX CONCURRENTLY</command>. (Another "
+"possibility is to rebuild the index with <command>REINDEX INDEX "
+"CONCURRENTLY</command>)."
+msgstr ""
+"La méthode de récupération recommandée dans de tels cas est de supprimer "
+"l'index et de tenter de nouveau un <command>CREATE INDEX "
+"CONCURRENTLY</command>. (Une autre possibilité est de reconstruire l'index "
+"avec <command>REINDEX CONCURRENTLY</command>.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:676
+msgid ""
+"Another caveat when building a unique index concurrently is that the "
+"uniqueness constraint is already being enforced against other transactions "
+"when the second table scan begins. This means that constraint violations "
+"could be reported in other queries prior to the index becoming available for "
+"use, or even in cases where the index build eventually fails. Also, if a "
+"failure does occur in the second scan, the <quote>invalid</quote> index "
+"continues to enforce its uniqueness constraint afterwards."
+msgstr ""
+"Lors de la construction d'un index unique en parallèle, la contrainte "
+"d'unicité est déjà placée pour les autres transactions quand le deuxième "
+"parcours de table commence. Cela signifie que des violations de contraintes "
+"pourraient être rapportées dans les autres requêtes avant que l'index ne soit"
+" disponible, voire même dans des cas où la construction de l'index va "
+"échouer. De plus, si un échec survient dans le deuxième parcours, l'index "
+"<quote>invalide</quote> continue à forcer la contrainte d'unicité."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:686
+msgid ""
+"Concurrent builds of expression indexes and partial indexes are supported. "
+"Errors occurring in the evaluation of these expressions could cause behavior "
+"similar to that described above for unique constraint violations."
+msgstr ""
+"Les constructions en parallèle d'index avec expression et d'index partiels "
+"sont supportées. Les erreurs survenant pendant l'évaluation de ces "
+"expressions pourraient causer un comportement similaire à celui décrit ci-"
+"dessus pour les violations de contraintes d'unicité."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:692
+msgid ""
+"Regular index builds permit other regular index builds on the same table to "
+"occur simultaneously, but only one concurrent index build can occur on a "
+"table at a time. In either case, schema modification of the table is not "
+"allowed while the index is being built. Another difference is that a regular "
+"<command>CREATE INDEX</command> command can be performed within a transaction"
+" block, but <command>CREATE INDEX CONCURRENTLY</command> cannot."
+msgstr ""
+"Les constructions d'index standards permettent d'autres constructions d'index"
+" en simultanée sur la même table mais seul une construction d'index en "
+"parallèle peut survenir sur une table à un même moment. Dans les deux cas, la"
+" modification du schéma de la table n'est pas autorisé pendant la "
+"construction de l'index. Une autre différence est qu'une commande "
+"<command>CREATE INDEX</command> normale peut être réalisée à l'intérieur d'un"
+" bloc de transactions alors que <command>CREATE INDEX CONCURRENTLY</command> "
+"ne le peut pas."
+
+#. refentry/refsect1/refsect2/para
+#: ref/create_index.sgml:702
+msgid ""
+"Concurrent builds for indexes on partitioned tables are currently not "
+"supported. However, you may concurrently build the index on each partition "
+"individually and then finally create the partitioned index non-concurrently "
+"in order to reduce the time where writes to the partitioned table will be "
+"locked out. In this case, building the partitioned index is a metadata only "
+"operation."
+msgstr ""
+"Les constructions en parallèle des index sur les tables partitionnées ne sont"
+" pas actuellement supportées. Néanmoins, vous pouvez construire l'index en "
+"parallèle sur chaque partition individuel, puis créer l'index partitionné "
+"sans CONCURRENTLY pour réduire le temps où les écritures seront bloquées sur "
+"la table partitionnée. Dans ce cas, construire l'index partitionné est une "
+"opération sur les méta-données uniquement."
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:714
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:717
+msgid ""
+"See <xref linkend=\"indexes\"/> for information about when indexes can be "
+"used, when they are not used, and in which particular situations they can be "
+"useful."
+msgstr ""
+"Une <firstterm>classe d'opérateurs</firstterm> with optional parameters peut "
+"être spécifiée pour chaque colonne d'un index. La classe d'opérateurs "
+"identifie les opérateurs à utiliser par l'index pour cette colonne. Par "
+"exemple, un index B-tree sur des entiers codés sur quatre octets utilise la "
+"classe <literal>int4_ops</literal>, qui contient des fonctions de comparaison"
+" pour les entiers sur quatre octets. En pratique, la classe d'opérateurs par "
+"défaut pour le type de données de la colonne est généralement suffisant. Les "
+"classes d'opérateurs trouvent leur intérêt principal dans l'existence, pour "
+"certains types de données, de plusieurs ordonnancements significatifs."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:723
+msgid ""
+"Currently, only the B-tree, GiST, GIN, and BRIN index methods support "
+"multiple-key-column indexes. Whether there can be multiple key columns is "
+"independent of whether <literal>INCLUDE</literal> columns can be added to the"
+" index. Indexes can have up to 32 columns, including "
+"<literal>INCLUDE</literal> columns. (This limit can be altered when building "
+"<productname>PostgreSQL</productname>.) Only B-tree currently supports unique"
+" indexes."
+msgstr ""
+"Soit l'exemple d'un type de données <quote>nombre complexe</quote> qui doit "
+"être classé par sa valeur absolue ou par sa partie réelle. Cela peut être "
+"réalisé par la définition de deux classes d'opérateurs pour le type de "
+"données, puis par la sélection de la classe appropriée lors de la création "
+"d'un index."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:734
+msgid ""
+"An <firstterm>operator class</firstterm> with optional parameters can be "
+"specified for each column of an index. The operator class identifies the "
+"operators to be used by the index for that column. For example, a B-tree "
+"index on four-byte integers would use the <literal>int4_ops</literal> class; "
+"this operator class includes comparison functions for four-byte integers. In "
+"practice the default operator class for the column's data type is usually "
+"sufficient. The main point of having operator classes is that for some data "
+"types, there could be more than one meaningful ordering. For example, we "
+"might want to sort a complex-number data type either by absolute value or by "
+"real part. We could do this by defining two operator classes for the data "
+"type and then selecting the proper class when creating an index. More "
+"information about operator classes is in <xref linkend=\"indexes-opclass\"/> "
+"and in <xref linkend=\"xindex\"/>."
+msgstr ""
+"De plus amples informations sur les classes d'opérateurs sont disponibles "
+"dans <xref linkend=\"indexes-opclass\"/> et dans <xref linkend=\"xindex\"/>."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:752
+msgid ""
+"When <literal>CREATE INDEX</literal> is invoked on a partitioned table, the "
+"default behavior is to recurse to all partitions to ensure they all have "
+"matching indexes. Each partition is first checked to determine whether an "
+"equivalent index already exists, and if so, that index will become attached "
+"as a partition index to the index being created, which will become its parent"
+" index. If no matching index exists, a new index will be created and "
+"automatically attached; the name of the new index in each partition will be "
+"determined as if no index name had been specified in the command. If the "
+"<literal>ONLY</literal> option is specified, no recursion is done, and the "
+"index is marked invalid. (<command>ALTER INDEX ... ATTACH PARTITION</command>"
+" marks the index valid, once all partitions acquire matching indexes.) Note, "
+"however, that any partition that is created in the future using "
+"<command>CREATE TABLE ... PARTITION OF</command> will automatically have a "
+"matching index, regardless of whether <literal>ONLY</literal> is specified."
+msgstr ""
+"Quand <literal>CREATE INDEX</literal> est appelé sur une table partitionnée, "
+"le comportement par défaut est de vérifier que toutes les partitions ont un "
+"index correspondant. Chaque partition est tout d'abord vérifiée pour "
+"déterminer si un index équivalent existe déjà. Si c'est le cas, cet index "
+"sera attaché comme index la partition avec l'index en cours de création, qui "
+"deviendra son index parent. Si aucun index correspondant n'existe, un nouvel "
+"index sera créé et attaché automatiquement. Le nom du nouvel index dans "
+"chaque partition sera déterminé comme si aucun nom d'index n'avait été "
+"spécifié dans la commande. Si l'option <literal>ONLY</literal> est indiquée, "
+"aucune récursion n'est réalisée et l'index est marqué invalide. "
+"(<command>ALTER INDEX ... ATTACH PARTITION</command> marque l'index comme "
+"valide une fois que toutes les partitions ont acquis l'index correspondant.) "
+"Néanmoins, notez que toute partition créée dans le futur en utilisant "
+"<command>CREATE TABLE ... PARTITION OF</command> contiendra automatiquement "
+"l'index correspondant que cette option soit spécifiée ou non."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:774
+msgid ""
+"For index methods that support ordered scans (currently, only B-tree), the "
+"optional clauses <literal>ASC</literal>, <literal>DESC</literal>, "
+"<literal>NULLS FIRST</literal>, and/or <literal>NULLS LAST</literal> can be "
+"specified to modify the sort ordering of the index. Since an ordered index "
+"can be scanned either forward or backward, it is not normally useful to "
+"create a single-column <literal>DESC</literal> index &mdash; that sort "
+"ordering is already available with a regular index. The value of these "
+"options is that multicolumn indexes can be created that match the sort "
+"ordering requested by a mixed-ordering query, such as <literal>SELECT ... "
+"ORDER BY x ASC, y DESC</literal>. The <literal>NULLS</literal> options are "
+"useful if you need to support <quote>nulls sort low</quote> behavior, rather "
+"than the default <quote>nulls sort high</quote>, in queries that depend on "
+"indexes to avoid sorting steps."
+msgstr ""
+"Pour les méthodes d'indexage qui supportent les parcours ordonnés "
+"(actuellement seulement pour les B-tree), les clauses optionnelles "
+"<literal>ASC</literal>, <literal>DESC</literal>, <literal>NULLS "
+"FIRST</literal> et/ou <literal>NULLS LAST</literal> peuvent être spécifiées "
+"pour modifier l'ordre de tri normal de l'index. Comme un index ordonné peut "
+"être parcouru en avant et en arrière, il n'est habituellement pas utile de "
+"créer un index <literal>DESC</literal> sur une colonne &mdash; ce tri est "
+"déjà disponible avec un index standard. L'intérêt de ces options se révèle "
+"avec les index multi-colonnes. Ils peuvent être créés pour correspondre à un "
+"tri particulier demandé par une requête, comme <literal>SELECT ... ORDER BY x"
+" ASC, y DESC</literal>. Les options <literal>NULLS</literal> sont utiles si "
+"vous avez besoin de supporter le comportement <quote>nulls sort low</quote>, "
+"plutôt que le <quote>nulls sort high</quote> par défaut, dans les requêtes "
+"qui dépendent des index pour éviter l'étape du tri."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:789
+msgid ""
+"The system regularly collects statistics on all of a table's columns. Newly-"
+"created non-expression indexes can immediately use these statistics to "
+"determine an index's usefulness. For new expression indexes, it is necessary "
+"to run <link linkend=\"sql-analyze\"><command>ANALYZE</command></link> or "
+"wait for the <link linkend=\"autovacuum\">autovacuum daemon</link> to analyze"
+" the table to generate statistics for these indexes."
+msgstr ""
+"Le système récupère régulièrement des statistiques sur toutes les colonnes "
+"d'une table. Les index nouvellement créés et sans expression peuvent "
+"immédiatement utiliser ces statistiques pour déterminer l'utilité d'un index."
+" Pour les nouveaux index à expression, il est nécessaire d'exécuter <link "
+"linkend=\"sql-analyze\"><command>ANALYZE</command></link> ou d'attendre que "
+"le the <link linkend=\"autovacuum\">processus en tâche de fond "
+"autovacuum</link> analyse la table pour générer des statistiques pour ces "
+"index."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:799
+msgid ""
+"While <command>CREATE INDEX</command> is running, the <xref linkend=\"guc-"
+"search-path\"/> is temporarily changed to <literal>pg_catalog, "
+"pg_temp</literal>."
+msgstr ""
+"Tant que <command>CREATE INDEX</command> s'exécute, le paramètre <xref "
+"linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog,pg_temp</literal>."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:805
+msgid ""
+"For most index methods, the speed of creating an index is dependent on the "
+"setting of <xref linkend=\"guc-maintenance-work-mem\"/>. Larger values will "
+"reduce the time needed for index creation, so long as you don't make it "
+"larger than the amount of memory really available, which would drive the "
+"machine into swapping."
+msgstr ""
+"Pour la plupart des méthodes d'indexation, la vitesse de création d'un index "
+"est dépendante du paramètre <xref linkend=\"guc-maintenance-work-mem\"/>. Une"
+" plus grande valeur réduit le temps nécessaire à la création d'index, tant "
+"qu'elle ne dépasse pas la quantité de mémoire vraiment disponible, afin "
+"d'éviter que la machine ne doive paginer."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:813
+msgid ""
+"<productname>PostgreSQL</productname> can build indexes while leveraging "
+"multiple CPUs in order to process the table rows faster. This feature is "
+"known as <firstterm>parallel index build</firstterm>. For index methods that "
+"support building indexes in parallel (currently, B-tree, GIN, and BRIN), "
+"<varname>maintenance_work_mem</varname> specifies the maximum amount of "
+"memory that can be used by each index build operation as a whole, regardless "
+"of how many worker processes were started. Generally, a cost model "
+"automatically determines how many worker processes should be requested, if "
+"any."
+msgstr ""
+"<productname>PostgreSQL</productname> peut construire des index en utilisant "
+"plusieurs CPU pour traiter plus rapidement les lignes de la table. Cette "
+"fonctionnalité est connue sous le nom de <firstterm>construction d'index "
+"parallélisée</firstterm>. Pour les méthodes d'indexage qui supportent la "
+"construction d'index en parallèle (actuellement pour les B-tree, les GIN et "
+"les BRIN), <varname>maintenance_work_mem</varname> indique la quantité "
+"maximale de mémoire pouvant être utilisée pour chaque opération de "
+"construction d'index, quelque soit le nombre de processus workers démarrés. "
+"Habituellement, un modèle de coût détermine automatiquement le nombre de "
+"workers à exécuter."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:826
+msgid ""
+"Parallel index builds may benefit from increasing "
+"<varname>maintenance_work_mem</varname> where an equivalent serial index "
+"build will see little or no benefit. Note that "
+"<varname>maintenance_work_mem</varname> may influence the number of worker "
+"processes requested, since parallel workers must have at least a "
+"<literal>32MB</literal> share of the total "
+"<varname>maintenance_work_mem</varname> budget. There must also be a "
+"remaining <literal>32MB</literal> share for the leader process. Increasing "
+"<xref linkend=\"guc-max-parallel-maintenance-workers\"/> may allow more "
+"workers to be used, which will reduce the time needed for index creation, so "
+"long as the index build is not already I/O bound. Of course, there should "
+"also be sufficient CPU capacity that would otherwise lie idle."
+msgstr ""
+"Les constructions d'index parallélisées pourraient bénéficier d'une "
+"augmentation du <varname>maintenance_work_mem</varname>, là où une "
+"construction équivalente mais non parallélisée ne verrait que peu ou pas de "
+"bénéfices. Notez que <varname>maintenance_work_mem</varname> peut influencer "
+"le nombre de processus workers demandés car les workers parallélisés doivent "
+"avoir au moins <literal>32 Mo</literal> provenant du "
+"<varname>maintenance_work_mem</varname> global. Il doit aussi rester "
+"<literal>32 Mo</literal> pour le processus leader. Augmenter <xref "
+"linkend=\"guc-max-parallel-maintenance-workers\"/> pourrait permettre "
+"l'utilisation d'un plus grand nombre de workers, ce qui réduirait le temps "
+"nécessaire pour la création de l'index, à condition que cette création ne "
+"soit pas déjà freiné par les disques. Bien sûr, il doit rester suffisamment "
+"de CPU qui auraient été autrement inutilisés."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:842
+msgid ""
+"Setting a value for <literal>parallel_workers</literal> via <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> directly "
+"controls how many parallel worker processes will be requested by a "
+"<command>CREATE INDEX</command> against the table. This bypasses the cost "
+"model completely, and prevents <varname>maintenance_work_mem</varname> from "
+"affecting how many parallel workers are requested. Setting "
+"<literal>parallel_workers</literal> to 0 via <command>ALTER TABLE</command> "
+"will disable parallel index builds on the table in all cases."
+msgstr ""
+"Configurer une valeur pour <literal>parallel_workers</literal> via <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE</command></link> contrôle "
+"directement le nombre de processus workers parallélisés réclamé par un "
+"<command>CREATE INDEX</command> sur la table. Ceci contourne complètement le "
+"modèle de coût, et empêche <varname>maintenance_work_mem</varname> d'affcter "
+"le nombre demandé de workers parallélisés. Configurer "
+"<literal>parallel_workers</literal> à 0 via <command>ALTER TABLE</command> "
+"désactivera les constructions d'index parallélisées sur la table dans tous "
+"les cas."
+
+#. refentry/refsect1/tip/para
+#: ref/create_index.sgml:855
+msgid ""
+"You might want to reset <literal>parallel_workers</literal> after setting it "
+"as part of tuning an index build. This avoids inadvertent changes to query "
+"plans, since <literal>parallel_workers</literal> affects "
+"<emphasis>all</emphasis> parallel table scans."
+msgstr ""
+"Vous pourriez vouloir réinitialiser <literal>parallel_workers</literal> après"
+" l'avoir configuré pour permettre une construction d'index. Ceci évite des "
+"changements inattendus dans les plans de requêtes, vu que "
+"<literal>parallel_workers</literal> affecte <emphasis>tous</emphasis> les "
+"parcours parallélisés de table."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:864
+msgid ""
+"While <command>CREATE INDEX</command> with the "
+"<literal>CONCURRENTLY</literal> option supports parallel builds without "
+"special restrictions, only the first table scan is actually performed in "
+"parallel."
+msgstr ""
+"Bien que <command>CREATE INDEX</command> avec l'option "
+"<literal>CONCURRENTLY</literal> accepte les constructions parallélisées sans "
+"restrictions particulières, seul le premier parcours de table est réellement "
+"exécuté en parallèle."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:871
+msgid ""
+"Use <link linkend=\"sql-dropindex\"><command>DROP INDEX</command></link> to "
+"remove an index."
+msgstr ""
+"<link linkend=\"sql-dropindex\"><command>DROP INDEX</command></link> est "
+"utilisé pour supprimer un index."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:876
+msgid ""
+"Like any long-running transaction, <command>CREATE INDEX</command> on a table"
+" can affect which tuples can be removed by concurrent "
+"<command>VACUUM</command> on any other table."
+msgstr ""
+"Comme pour toute transaction longue, <command>CREATE INDEX</command> sur une "
+"table peut affecter les lignes pouvant être supprimées par un "
+"<command>VACUUM</command> concurrent sur toute autre table."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:882
+msgid ""
+"Prior releases of <productname>PostgreSQL</productname> also had an R-tree "
+"index method. This method has been removed because it had no significant "
+"advantages over the GiST method. If <literal>USING rtree</literal> is "
+"specified, <command>CREATE INDEX</command> will interpret it as "
+"<literal>USING gist</literal>, to simplify conversion of old databases to "
+"GiST."
+msgstr ""
+"Les versions précédentes de <productname>PostgreSQL</productname> ont aussi "
+"une méthode d'index R-tree. Cette méthode a été supprimée car elle n'a pas "
+"d'avantages par rapport à la méthode GiST. Si <literal>USING rtree</literal> "
+"est indiqué, <command>CREATE INDEX</command> l'interprétera comme "
+"<literal>USING gist</literal> pour simplifier la conversions des anciennes "
+"bases à GiST."
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:891
+msgid ""
+"Each backend running <command>CREATE INDEX</command> will report its progress"
+" in the <structname>pg_stat_progress_create_index</structname> view. See "
+"<xref linkend=\"create-index-progress-reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant un <command>CREATE INDEX</command> indiquera sa "
+"progression dans la vue "
+"<structname>pg_stat_progress_create_index</structname>. Voir <xref "
+"linkend=\"create-index-progress-reporting\"/> pour les détails."
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:898
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:918
+msgid "To create a B-Tree index with deduplication disabled:"
+msgstr "To create a B-Tree index with deduplication disabled:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:925
+msgid ""
+"To create an index on the expression <literal>lower(title)</literal>, "
+"allowing efficient case-insensitive searches:"
+msgstr ""
+"Pour créer un index sur l'expression <literal>lower(titre)</literal>, "
+"permettant une recherche efficace quelque soit la casse&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:930
+msgid ""
+"(In this example we have chosen to omit the index name, so the system will "
+"choose a name, typically <literal>films_lower_idx</literal>.)"
+msgstr ""
+"(dans cet exemple, nous avons choisi d'omettre le nom de l'index, donc le "
+"système choisira un nom, typiquement <literal>films_lower_idx</literal>.)"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:935
+msgid "To create an index with non-default collation:"
+msgstr "Pour créer un index avec un collationnement spécifique&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:942
+msgid "To create an index with non-default sort ordering of nulls:"
+msgstr ""
+"Pour créer un index avec un ordre de tri des valeurs NULL différent du "
+"standard&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:949
+msgid "To create an index with non-default fill factor:"
+msgstr "Pour créer un index avec un facteur de remplissage différent&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:956
+msgid "To create a <acronym>GIN</acronym> index with fast updates disabled:"
+msgstr ""
+"Pour créer un index <acronym>GIN</acronym> avec les mises à jour rapides "
+"désactivées&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:972
+msgid ""
+"To create a GiST index on a point attribute so that we can efficiently use "
+"box operators on the result of the conversion function:"
+msgstr ""
+"Pour créer un index GiST sur un attribut point, de façon à ce que nous "
+"puissions utiliser rapidement les opérateurs box sur le résultat de la "
+"fonction de conversion&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:984
+msgid "To create an index without locking out writes to the table:"
+msgstr ""
+"Pour créer un index sans verrouiller les écritures dans la table&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:992
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_index.sgml:995
+msgid ""
+"<command>CREATE INDEX</command> is a <productname>PostgreSQL</productname> "
+"language extension. There are no provisions for indexes in the SQL standard."
+msgstr ""
+"<command>CREATE INDEX</command> est une extension du langage "
+"<productname>PostgreSQL</productname>. Les index n'existent pas dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_index.sgml:1002
+msgid "See Also"
+msgstr "Voir aussi"

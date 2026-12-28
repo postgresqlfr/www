@@ -1,0 +1,3726 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 6 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: queries.sgml:146
+msgid ""
+"You can write <literal>*</literal> after the table name to explicitly specify"
+" that descendant tables are included, which is the opposite of "
+"<literal>ONLY</literal>. There is no real reason to write "
+"<literal>*</literal> any more, because searching descendant tables has been "
+"the default behavior since <productname>PostgreSQL</productname> version 10. "
+"However, it remains supported for compatibility with older releases."
+msgstr ""
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term/indexterm/secondary
+#: queries.sgml:185
+msgid "cross"
+msgstr ""
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term/indexterm/primary
+#: queries.sgml:246
+msgid "outer join"
+msgstr ""
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term/indexterm/primary
+#: queries.sgml:296
+msgid "left join"
+msgstr ""
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term/indexterm/primary
+#: queries.sgml:319
+msgid "right join"
+msgstr ""
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:423
+msgid "and <structname>t2</structname>:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term/indexterm/primary
+#: queries.sgml:189
+#, fuzzy
+#| msgid "Cross join"
+msgid "cross join"
+msgstr "Jointure croisée (cross join)"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1082
+#, fuzzy
+#| msgid ""
+#| "In the second query, we could not have written <literal>SELECT * FROM test1 "
+#| "GROUP BY x</literal>, because there is no single value for the column "
+#| "<literal>y</literal> that could be associated with each group. The grouped-by"
+#| " columns can be referenced in the select list since they have a single value "
+#| "in each group."
+msgid ""
+"In the second query, we could not have written <literal>SELECT * FROM test1 "
+"GROUP BY x</literal>, because there is no single value for the column "
+"<structfield>y</structfield> that could be associated with each group. The "
+"grouped-by columns can be referenced in the select list since they have a "
+"single value in each group."
+msgstr ""
+"Dans la seconde requête, nous n'aurions pas pu écrire <literal>SELECT * FROM "
+"test1 GROUP BY x</literal> parce qu'il n'existe pas une seule valeur pour la "
+"colonne <literal>y</literal> pouvant être associée avec chaque autre groupe. "
+"Les colonnes de regroupement peuvent être référencées dans la liste de "
+"sélection, car elles ont une valeur constante unique par groupe."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1149
+#, fuzzy
+#| msgid ""
+#| "In strict SQL, <literal>GROUP BY</literal> can only group by columns of the "
+#| "source table but <productname>PostgreSQL</productname> extends this to also "
+#| "allow <literal>GROUP BY</literal> to group by columns in the select list. "
+#| "Grouping by value expressions instead of simple column names is also allowed."
+msgid ""
+"In strict SQL, <literal>GROUP BY</literal> can only group by columns of the "
+"source table, but <productname>PostgreSQL</productname> extends this to also "
+"allow <literal>GROUP BY</literal> to group by columns in the select list. "
+"Grouping by value expressions instead of simple column names is also allowed "
+"(but <literal>GROUP BY</literal> expressions cannot contain aggregate "
+"functions or window functions)."
+msgstr ""
+"En SQL strict, <literal>GROUP BY</literal> peut seulement grouper les "
+"colonnes de la table source, mais <productname>PostgreSQL</productname> étend"
+" ceci en autorisant <literal>GROUP BY</literal> à grouper aussi les colonnes "
+"de la liste de sélection. Grouper par expressions de valeurs au lieu de "
+"simples noms de colonnes est aussi permis."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 323 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: queries.sgml:4
+msgid "Queries"
+msgstr "Requêtes"
+
+#. chapter/indexterm/primary
+#: queries.sgml:7
+msgid "query"
+msgstr "requête"
+
+#. chapter/indexterm/primary
+#: queries.sgml:11 queries.sgml:1494
+msgid "SELECT"
+msgstr "SELECT"
+
+#. chapter/para
+#: queries.sgml:15
+msgid ""
+"The previous chapters explained how to create tables, how to fill them with "
+"data, and how to manipulate that data. Now we finally discuss how to retrieve"
+" the data from the database."
+msgstr ""
+"Les précédents chapitres ont expliqué comment créer des tables, comment les "
+"remplir avec des données et comment manipuler ces données. Maintenant, nous "
+"discutons enfin de la façon de récupérer ces données depuis la base de "
+"données."
+
+#. chapter/sect1/title
+#: queries.sgml:22
+msgid "Overview"
+msgstr "Aperçu"
+
+#. chapter/sect1/para
+#: queries.sgml:25
+msgid ""
+"The process of retrieving or the command to retrieve data from a database is "
+"called a <firstterm>query</firstterm>. In SQL the <link linkend=\"sql-"
+"select\"><command>SELECT</command></link> command is used to specify queries."
+" The general syntax of the <command>SELECT</command> command is"
+msgstr ""
+"Le processus et la commande de récupération des données sont appelés une "
+"<firstterm>requête</firstterm>. En SQL, la commande <link linkend=\"sql-"
+"select\"><command>SELECT</command></link> est utilisée pour spécifier des "
+"requêtes. La syntaxe générale de la commande <command>SELECT</command> est"
+
+#. chapter/sect1/para
+#: queries.sgml:33
+msgid ""
+"The following sections describe the details of the select list, the table "
+"expression, and the sort specification. <literal>WITH</literal> queries are "
+"treated last since they are an advanced feature."
+msgstr ""
+"Les sections suivantes décrivent le détail de la liste de sélection, "
+"l'expression des tables et la spécification du tri. Les requêtes "
+"<literal>WITH</literal> sont traitées en dernier, car il s'agit d'une "
+"fonctionnalité avancée."
+
+#. chapter/sect1/para
+#: queries.sgml:39
+msgid "A simple kind of query has the form:"
+msgstr "Un type de requête simple est de la forme&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:43
+msgid ""
+"Assuming that there is a table called <literal>table1</literal>, this command"
+" would retrieve all rows and all user-defined columns from "
+"<literal>table1</literal>. (The method of retrieval depends on the client "
+"application. For example, the <application>psql</application> program will "
+"display an ASCII-art table on the screen, while client libraries will offer "
+"functions to extract individual values from the query result.) The select "
+"list specification <literal>*</literal> means all columns that the table "
+"expression happens to provide. A select list can also select a subset of the "
+"available columns or make calculations using the columns. For example, if "
+"<literal>table1</literal> has columns named <literal>a</literal>, "
+"<literal>b</literal>, and <literal>c</literal> (and perhaps others) you can "
+"make the following query:"
+msgstr ""
+"En supposant qu'il existe une table appelée <literal>table1</literal>, cette "
+"commande récupérera toutes les lignes et toutes les colonnes, définies par "
+"l'utilisateur, de <literal>table1</literal>. La méthode de récupération "
+"dépend de l'application cliente. Par exemple, le programme "
+"<application>psql</application> affichera une table, façon art ASCII, alors "
+"que les bibliothèques du client offriront des fonctions d'extraction de "
+"valeurs individuelles à partir du résultat de la requête. "
+"<literal>*</literal> comme liste de sélection signifie que toutes les "
+"colonnes de l'expression de table seront récupérées. Une liste de sélection "
+"peut aussi être un sous-ensemble des colonnes disponibles ou effectuer un "
+"calcul en utilisant les colonnes. Par exemple, si <literal>table1</literal> "
+"dispose des colonnes nommées <literal>a</literal>, <literal>b</literal> et "
+"<literal>c</literal> (et peut-être d'autres), vous pouvez lancer la requête "
+"suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:60
+msgid ""
+"(assuming that <literal>b</literal> and <literal>c</literal> are of a "
+"numerical data type). See <xref linkend=\"queries-select-lists\"/> for more "
+"details."
+msgstr ""
+"(en supposant que <literal>b</literal> et <literal>c</literal> soient de type"
+" numérique). Voir la <xref linkend=\"queries-select-lists\"/> pour plus de "
+"détails."
+
+#. chapter/sect1/para
+#: queries.sgml:66
+msgid ""
+"<literal>FROM table1</literal> is a simple kind of table expression: it reads"
+" just one table. In general, table expressions can be complex constructs of "
+"base tables, joins, and subqueries. But you can also omit the table "
+"expression entirely and use the <command>SELECT</command> command as a "
+"calculator:"
+msgstr ""
+"<literal>FROM table1</literal> est un type très simple d'expression de "
+"tables&nbsp;: il lit une seule table. En général, les expressions de tables "
+"sont des constructions complexes de tables de base, de jointures et de sous-"
+"requêtes. Mais vous pouvez aussi entièrement omettre l'expression de table et"
+" utiliser la commande <command>SELECT</command> comme une calculatrice&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:74
+msgid ""
+"This is more useful if the expressions in the select list return varying "
+"results. For example, you could call a function this way:"
+msgstr ""
+"Ceci est plus utile si les expressions de la liste de sélection renvoient des"
+" résultats variants. Par exemple, vous pouvez appeler une fonction de cette "
+"façon&nbsp;:"
+
+#. chapter/sect1/title
+#: queries.sgml:84
+msgid "Table Expressions"
+msgstr "Expressions de table"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:87
+msgid "table expression"
+msgstr "expression de table"
+
+#. chapter/sect1/para
+#: queries.sgml:91
+msgid ""
+"A <firstterm>table expression</firstterm> computes a table. The table "
+"expression contains a <literal>FROM</literal> clause that is optionally "
+"followed by <literal>WHERE</literal>, <literal>GROUP BY</literal>, and "
+"<literal>HAVING</literal> clauses. Trivial table expressions simply refer to "
+"a table on disk, a so-called base table, but more complex expressions can be "
+"used to modify or combine base tables in various ways."
+msgstr ""
+"Une <firstterm>expression de table</firstterm> calcule une table. "
+"L'expression de table contient une clause <literal>FROM</literal> qui peut "
+"être suivie des clauses <literal>WHERE</literal>, <literal>GROUP BY</literal>"
+" et <literal>HAVING</literal>. Les expressions triviales de table font "
+"simplement référence à une table sur le disque, une table de base, mais des "
+"expressions plus complexes peuvent être utilisées pour modifier ou combiner "
+"des tables de base de différentes façons."
+
+#. chapter/sect1/para
+#: queries.sgml:101
+msgid ""
+"The optional <literal>WHERE</literal>, <literal>GROUP BY</literal>, and "
+"<literal>HAVING</literal> clauses in the table expression specify a pipeline "
+"of successive transformations performed on the table derived in the "
+"<literal>FROM</literal> clause. All these transformations produce a virtual "
+"table that provides the rows that are passed to the select list to compute "
+"the output rows of the query."
+msgstr ""
+"Les clauses optionnelles <literal>WHERE</literal>, <literal>GROUP "
+"BY</literal> et <literal>HAVING</literal> dans l'expression de table "
+"spécifient un tube de transformations successives réalisées sur la table "
+"dérivée de la clause <literal>FROM</literal>. Toutes ces transformations "
+"produisent une table virtuelle fournissant les lignes à passer à la liste de "
+"sélection qui choisira les lignes à afficher de la requête."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:110
+msgid "The <literal>FROM</literal> Clause"
+msgstr "Clause <literal>FROM</literal>"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:113
+msgid ""
+"The <link linkend=\"sql-from\"><literal>FROM</literal></link> clause derives "
+"a table from one or more other tables given in a comma-separated table "
+"reference list."
+msgstr ""
+"La clause <link linkend=\"sql-from\"><literal>FROM</literal></link> dérive "
+"une table à partir d'une ou plusieurs tables données dans une liste de "
+"référence dont les tables sont séparées par des virgules."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:120
+msgid ""
+"A table reference can be a table name (possibly schema-qualified), or a "
+"derived table such as a subquery, a <literal>JOIN</literal> construct, or "
+"complex combinations of these. If more than one table reference is listed in "
+"the <literal>FROM</literal> clause, the tables are cross-joined (that is, the"
+" Cartesian product of their rows is formed; see below). The result of the "
+"<literal>FROM</literal> list is an intermediate virtual table that can then "
+"be subject to transformations by the <literal>WHERE</literal>, <literal>GROUP"
+" BY</literal>, and <literal>HAVING</literal> clauses and is finally the "
+"result of the overall table expression."
+msgstr ""
+"Une référence de table pourrait être un nom de table (avec en option le nom "
+"du schéma) ou de table dérivée, telle qu'une sous-requête, une construction "
+"<literal>JOIN</literal> ou une combinaison complexe de ces possibilités. Si "
+"plus d'une référence de table est listée dans la clause "
+"<literal>FROM</literal>, les tables sont jointes en croisé (autrement dit, "
+"cela réalise un produit cartésien de leurs lignes&nbsp;; voir ci-dessous). Le"
+" résultat de la liste <literal>FROM</literal> est une table virtuelle "
+"intermédiaire pouvant être sujette aux transformations des clauses "
+"<literal>WHERE</literal>, <literal>GROUP BY</literal> et "
+"<literal>HAVING</literal>, et est finalement le résultat des expressions de "
+"table."
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:133
+msgid "ONLY"
+msgstr "ONLY"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:137
+msgid ""
+"When a table reference names a table that is the parent of a table "
+"inheritance hierarchy, the table reference produces rows of not only that "
+"table but all of its descendant tables, unless the key word "
+"<literal>ONLY</literal> precedes the table name. However, the reference "
+"produces only the columns that appear in the named table &mdash; any columns "
+"added in subtables are ignored."
+msgstr ""
+"Lorsqu'une référence de table nomme une table qui est la table parent d'une "
+"table suivant la hiérarchie de l'héritage, la référence de table produit les "
+"lignes non seulement de la table, mais aussi des descendants de cette table, "
+"sauf si le mot-clé <literal>ONLY</literal> précède le nom de la table. "
+"Néanmoins, la référence produit seulement les colonnes qui apparaissent dans "
+"la table nommée... Toute colonne ajoutée dans une sous-table est ignorée."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:156
+msgid "Joined Tables"
+msgstr "Tables jointes"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:159 queries.sgml:184 queries.sgml:241 queries.sgml:291
+#: queries.sgml:314 queries.sgml:385
+msgid "join"
+msgstr "jointure"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:163
+msgid ""
+"A joined table is a table derived from two other (real or derived) tables "
+"according to the rules of the particular join type. Inner, outer, and cross-"
+"joins are available. The general syntax of a joined table is"
+msgstr ""
+"Une table jointe est une table dérivée de deux autres tables (réelles ou "
+"dérivées) suivant les règles du type de jointure particulier. Les jointures "
+"internes (inner), externes (outer) et croisées (cross) sont disponibles. La "
+"syntaxe générale d'une table jointe est&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:170
+msgid ""
+"Joins of all types can be chained together, or nested: either or both "
+"<replaceable>T1</replaceable> and <replaceable>T2</replaceable> can be joined"
+" tables. Parentheses can be used around <literal>JOIN</literal> clauses to "
+"control the join order. In the absence of parentheses, "
+"<literal>JOIN</literal> clauses nest left-to-right."
+msgstr ""
+"Des jointures de tous types peuvent être chaînées ensemble ou "
+"imbriquées&nbsp;: une des deux tables ou les deux tables peuvent être des "
+"tables jointes. Des parenthèses peuvent être utilisées autour des clauses "
+"<literal>JOIN</literal> pour contrôler l'ordre de jointure. Dans l'absence "
+"des parenthèses, les clauses <literal>JOIN</literal> s'imbriquent de gauche à"
+" droite."
+
+#. chapter/sect1/sect2/sect3/variablelist/title
+#: queries.sgml:179
+msgid "Join Types"
+msgstr "Types de jointures"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term
+#: queries.sgml:182
+msgid "Cross join"
+msgstr "Jointure croisée (cross join)"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:199
+msgid ""
+"For every possible combination of rows from <replaceable>T1</replaceable> and"
+" <replaceable>T2</replaceable> (i.e., a Cartesian product), the joined table "
+"will contain a row consisting of all columns in <replaceable>T1</replaceable>"
+" followed by all columns in <replaceable>T2</replaceable>. If the tables have"
+" N and M rows respectively, the joined table will have N * M rows."
+msgstr ""
+"Pour chaque combinaison possible de lignes provenant de "
+"<replaceable>T1</replaceable> et <replaceable>T2</replaceable> (c'est-à-dire "
+"un produit cartésien), la table jointe contiendra une ligne disposant de "
+"toutes les colonnes de <replaceable>T1</replaceable> suivies par toutes les "
+"colonnes de <replaceable>T2</replaceable>. Si les tables ont respectivement N"
+" et M lignes, la table jointe en aura N * M."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:210
+msgid ""
+"<literal>FROM <replaceable>T1</replaceable> CROSS JOIN "
+"<replaceable>T2</replaceable></literal> is equivalent to <literal>FROM "
+"<replaceable>T1</replaceable> INNER JOIN <replaceable>T2</replaceable> ON "
+"TRUE</literal> (see below). It is also equivalent to <literal>FROM "
+"<replaceable>T1</replaceable>, <replaceable>T2</replaceable></literal>."
+msgstr ""
+"<literal>FROM <replaceable>T1</replaceable> CROSS JOIN "
+"<replaceable>T2</replaceable></literal> est équivalent à <literal>FROM "
+"<replaceable>T1</replaceable> INNER JOIN <replaceable>T2</replaceable> ON "
+"TRUE</literal> (voir ci-dessous). C'est aussi équivalent à&nbsp;: "
+"<literal>FROM <replaceable>T1</replaceable>, "
+"<replaceable>T2</replaceable></literal>."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/note/para
+#: queries.sgml:219
+msgid ""
+"This latter equivalence does not hold exactly when more than two tables "
+"appear, because <literal>JOIN</literal> binds more tightly than comma. For "
+"example <literal>FROM <replaceable>T1</replaceable> CROSS JOIN "
+"<replaceable>T2</replaceable> INNER JOIN <replaceable>T3</replaceable> ON "
+"<replaceable>condition</replaceable></literal> is not the same as "
+"<literal>FROM <replaceable>T1</replaceable>, <replaceable>T2</replaceable> "
+"INNER JOIN <replaceable>T3</replaceable> ON "
+"<replaceable>condition</replaceable></literal> because the "
+"<replaceable>condition</replaceable> can reference "
+"<replaceable>T1</replaceable> in the first case but not the second."
+msgstr ""
+"Cette dernière équivalence ne convient pas exactement quand plusieurs tables "
+"apparaissent, car <literal>JOIN</literal> lie de façon plus profonde que la "
+"virgule. Par exemple, <literal>FROM <replaceable>T1</replaceable> CROSS JOIN "
+"<replaceable>T2</replaceable> INNER JOIN <replaceable>T3</replaceable> ON "
+"<replaceable>condition</replaceable></literal> n'est pas identique à "
+"<literal>FROM <replaceable>T1</replaceable>, <replaceable>T2</replaceable> "
+"INNER JOIN <replaceable>T3</replaceable> ON "
+"<replaceable>condition</replaceable></literal>, car "
+"<replaceable>condition</replaceable> peut faire référence à "
+"<replaceable>T1</replaceable> dans le premier cas, mais pas dans le second."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term
+#: queries.sgml:239
+msgid "Qualified joins"
+msgstr "Jointures qualifiées (qualified joins)"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/term/indexterm/secondary
+#: queries.sgml:242
+msgid "outer"
+msgstr "externe"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:258
+msgid ""
+"The words <literal>INNER</literal> and <literal>OUTER</literal> are optional "
+"in all forms. <literal>INNER</literal> is the default; "
+"<literal>LEFT</literal>, <literal>RIGHT</literal>, and "
+"<literal>FULL</literal> imply an outer join."
+msgstr ""
+"Les mots <literal>INNER</literal> et <literal>OUTER</literal> sont optionnels"
+" dans toutes les formes. <literal>INNER</literal> est la valeur par "
+"défaut&nbsp;; <literal>LEFT</literal>, <literal>RIGHT</literal> et "
+"<literal>FULL</literal> impliquent une jointure externe."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:266
+msgid ""
+"The <firstterm>join condition</firstterm> is specified in the "
+"<literal>ON</literal> or <literal>USING</literal> clause, or implicitly by "
+"the word <literal>NATURAL</literal>. The join condition determines which rows"
+" from the two source tables are considered to <quote>match</quote>, as "
+"explained in detail below."
+msgstr ""
+"La <firstterm>condition de la jointure</firstterm> est spécifiée dans la "
+"clause <literal>ON</literal> ou <literal>USING</literal>, ou implicitement "
+"par le mot <literal>NATURAL</literal>. La condition de jointure détermine les"
+" lignes des deux tables sources considérées comme "
+"<quote>correspondante</quote>, comme l'explique le paragraphe ci-dessous."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:274
+msgid "The possible types of qualified join are:"
+msgstr "Les types possibles de jointures qualifiées sont&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: queries.sgml:278
+msgid "<literal>INNER JOIN</literal>"
+msgstr "<literal>INNER JOIN</literal>"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: queries.sgml:282
+msgid ""
+"For each row R1 of T1, the joined table has a row for each row in T2 that "
+"satisfies the join condition with R1."
+msgstr ""
+"Pour chaque ligne R1 de T1, la table jointe a une ligne pour chaque ligne de "
+"T2 satisfaisant la condition de jointure avec R1."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: queries.sgml:289
+msgid "<literal>LEFT OUTER JOIN</literal>"
+msgstr "<literal>LEFT OUTER JOIN</literal>"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term/indexterm/secondary
+#: queries.sgml:292
+msgid "left"
+msgstr "left"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: queries.sgml:302
+msgid ""
+"First, an inner join is performed. Then, for each row in T1 that does not "
+"satisfy the join condition with any row in T2, a joined row is added with "
+"null values in columns of T2. Thus, the joined table always has at least one "
+"row for each row in T1."
+msgstr ""
+"Tout d'abord, une jointure interne est réalisée. Puis, pour chaque ligne de "
+"T1 qui ne satisfait pas la condition de jointure avec les lignes de T2, une "
+"ligne jointe est ajoutée avec des valeurs NULL dans les colonnes de T2. Du "
+"coup, la table jointe a toujours au moins une ligne pour chaque ligne de T1, "
+"quelles que soient les conditions."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: queries.sgml:312
+msgid "<literal>RIGHT OUTER JOIN</literal>"
+msgstr "<literal>RIGHT OUTER JOIN</literal>"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term/indexterm/secondary
+#: queries.sgml:315
+msgid "right"
+msgstr "right"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: queries.sgml:325
+msgid ""
+"First, an inner join is performed. Then, for each row in T2 that does not "
+"satisfy the join condition with any row in T1, a joined row is added with "
+"null values in columns of T1. This is the converse of a left join: the result"
+" table will always have a row for each row in T2."
+msgstr ""
+"Tout d'abord, une jointure interne est réalisée. Puis, pour chaque ligne de "
+"T2 qui ne satisfait pas la condition de jointure avec les lignes de T1, une "
+"ligne jointe est ajoutée avec des valeurs NULL dans les colonnes de T1. C'est"
+" l'inverse d'une jointure gauche&nbsp;: la table résultante aura toujours une"
+" ligne pour chaque ligne de T2, quelles que soient les conditions."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: queries.sgml:335
+msgid "<literal>FULL OUTER JOIN</literal>"
+msgstr "<literal>FULL OUTER JOIN</literal>"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: queries.sgml:339
+msgid ""
+"First, an inner join is performed. Then, for each row in T1 that does not "
+"satisfy the join condition with any row in T2, a joined row is added with "
+"null values in columns of T2. Also, for each row of T2 that does not satisfy "
+"the join condition with any row in T1, a joined row with null values in the "
+"columns of T1 is added."
+msgstr ""
+"Tout d'abord, une jointure interne est réalisée. Puis, pour chaque ligne de "
+"T1 qui ne satisfait pas la condition de jointure avec les lignes de T2, une "
+"ligne jointe est ajoutée avec des valeurs NULL dans les colonnes de T2. De "
+"plus, pour chaque ligne de T2 qui ne satisfait pas la condition de jointure "
+"avec les lignes de T1, une ligne jointe est ajoutée avec des valeurs NULL "
+"dans les colonnes de T1."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:352
+msgid ""
+"The <literal>ON</literal> clause is the most general kind of join condition: "
+"it takes a Boolean value expression of the same kind as is used in a "
+"<literal>WHERE</literal> clause. A pair of rows from "
+"<replaceable>T1</replaceable> and <replaceable>T2</replaceable> match if the "
+"<literal>ON</literal> expression evaluates to true."
+msgstr ""
+"La clause <literal>ON</literal> est le type de condition de jointure le plus "
+"utilisé&nbsp;: elle prend une valeur booléenne du même type que celle "
+"utilisée dans une clause <literal>WHERE</literal>. Une paire de lignes "
+"provenant de <replaceable>T1</replaceable> et de "
+"<replaceable>T2</replaceable> correspondent si l'expression de la clause "
+"<literal>ON</literal> vaut true."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:360
+msgid ""
+"The <literal>USING</literal> clause is a shorthand that allows you to take "
+"advantage of the specific situation where both sides of the join use the same"
+" name for the joining column(s). It takes a comma-separated list of the "
+"shared column names and forms a join condition that includes an equality "
+"comparison for each one. For example, joining <replaceable>T1</replaceable> "
+"and <replaceable>T2</replaceable> with <literal>USING (a, b)</literal> "
+"produces the join condition <literal>ON <replaceable>T1</replaceable>.a = "
+"<replaceable>T2</replaceable>.a AND <replaceable>T1</replaceable>.b = "
+"<replaceable>T2</replaceable>.b</literal>."
+msgstr ""
+"La clause <literal>USING</literal> est un raccourci qui vous permet de "
+"prendre avantage d'une situation spécifique où les deux côtés de la jointure "
+"utilisent le même nom pour la colonne jointe. Elle prend une liste de noms de"
+" colonnes partagées, en séparant les noms par des virgules et forme une "
+"condition de jointure qui inclut une comparaison d'égalité entre chaque. Par "
+"exemple, joindre <replaceable>T1</replaceable> et "
+"<replaceable>T2</replaceable> avec <literal>USING (a, b)</literal> produit la"
+" même condition de jointure que la condition <literal>ON "
+"<replaceable>T1</replaceable>.a = <replaceable>T2</replaceable>.a AND "
+"<replaceable>T1</replaceable>.b = <replaceable>T2</replaceable>.b</literal>."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:373
+msgid ""
+"Furthermore, the output of <literal>JOIN USING</literal> suppresses redundant"
+" columns: there is no need to print both of the matched columns, since they "
+"must have equal values. While <literal>JOIN ON</literal> produces all columns"
+" from <replaceable>T1</replaceable> followed by all columns from "
+"<replaceable>T2</replaceable>, <literal>JOIN USING</literal> produces one "
+"output column for each of the listed column pairs (in the listed order), "
+"followed by any remaining columns from <replaceable>T1</replaceable>, "
+"followed by any remaining columns from <replaceable>T2</replaceable>."
+msgstr ""
+"De plus, la sortie de <literal>JOIN USING</literal> supprime les colonnes "
+"redondantes&nbsp;: il n'est pas nécessaire d'imprimer les colonnes de "
+"correspondance, puisqu'elles doivent avoir des valeurs identiques. Alors que "
+"<literal>JOIN ON</literal> produit toutes les colonnes de "
+"<replaceable>T2</replaceable>, <literal>JOIN USING</literal> produit une "
+"seule colonne pour chaque paire de colonnes listées (dans l'ordre listé), "
+"suivi par chaque colonne restante provenant de <replaceable>T1</replaceable>,"
+" suivi par chaque colonne restante provenant de "
+"<replaceable>T2</replaceable>."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/indexterm/secondary
+#: queries.sgml:386
+msgid "natural"
+msgstr "natural"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para/indexterm/primary
+#: queries.sgml:389
+msgid "natural join"
+msgstr "natural join"
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/para
+#: queries.sgml:391
+msgid ""
+"Finally, <literal>NATURAL</literal> is a shorthand form of "
+"<literal>USING</literal>: it forms a <literal>USING</literal> list consisting"
+" of all column names that appear in both input tables. As with "
+"<literal>USING</literal>, these columns appear only once in the output table."
+" If there are no common column names, <literal>NATURAL JOIN</literal> behaves"
+" like <literal>CROSS JOIN</literal>."
+msgstr ""
+"Enfin, <literal>NATURAL</literal> est un raccourci de "
+"<literal>USING</literal>&nbsp;: il forme une liste <literal>USING</literal> "
+"constituée de tous les noms de colonnes apparaissant dans les deux tables en "
+"entrée. Comme avec <literal>USING</literal>, ces colonnes apparaissent une "
+"fois seulement dans la table en sortie. S'il n'existe aucun nom commun de "
+"colonne, <literal>NATURAL JOIN</literal> se comporte comme <literal>CROSS "
+"JOIN</literal>."
+
+#. chapter/sect1/sect2/sect3/variablelist/varlistentry/listitem/note/para
+#: queries.sgml:402
+msgid ""
+"<literal>USING</literal> is reasonably safe from column changes in the joined"
+" relations since only the listed columns are combined. "
+"<literal>NATURAL</literal> is considerably more risky since any schema "
+"changes to either relation that cause a new matching column name to be "
+"present will cause the join to combine that new column as well."
+msgstr ""
+"<literal>USING</literal> est raisonnablement protégé contre les changements "
+"de colonnes dans les relations jointes, car seuls les noms de colonnes listés"
+" sont combinés. <literal>NATURAL</literal> est considéré comme plus risqué, "
+"car toute modification de schéma causant l'apparition d'un nouveau nom de "
+"colonne correspondant fera en sorte de joindre la nouvelle colonne."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:415
+msgid ""
+"To put this together, assume we have tables <structname>t1</structname>:"
+msgstr ""
+"Pour rassembler tout ceci, supposons que nous avons une table "
+"<structname>t1</structname>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:431
+msgid "then we get the following results for the various joins:"
+msgstr ""
+"Nous obtenons les résultats suivants pour les différentes jointures&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:504
+msgid ""
+"The join condition specified with <literal>ON</literal> can also contain "
+"conditions that do not relate directly to the join. This can prove useful for"
+" some queries but needs to be thought out carefully. For example:"
+msgstr ""
+"La condition de jointure spécifiée avec <literal>ON</literal> peut aussi "
+"contenir des conditions sans relation directe avec la jointure. Ceci est "
+"utile pour quelques requêtes, mais son utilisation doit avoir été réfléchie. "
+"Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:517
+msgid ""
+"Notice that placing the restriction in the <literal>WHERE</literal> clause "
+"produces a different result:"
+msgstr ""
+"Notez que placer la restriction dans la clause <literal>WHERE</literal> donne"
+" un résultat différent&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:526
+msgid ""
+"This is because a restriction placed in the <literal>ON</literal> clause is "
+"processed <emphasis>before</emphasis> the join, while a restriction placed in"
+" the <literal>WHERE</literal> clause is processed <emphasis>after</emphasis> "
+"the join. That does not matter with inner joins, but it matters a lot with "
+"outer joins."
+msgstr ""
+"Ceci est dû au fait qu'une restriction placée dans la clause "
+"<literal>ON</literal> est traitée <emphasis>avant</emphasis> la jointure, "
+"alors qu'une restriction placée dans la clause <literal>WHERE</literal> est "
+"traitée <emphasis>après</emphasis> la jointure. Ceci n'a pas d'importance "
+"avec les jointures internes, mais en a une grande avec les jointures "
+"externes."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:536
+msgid "Table and Column Aliases"
+msgstr "Alias de table et de colonne"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:539 queries.sgml:545 queries.sgml:1563
+msgid "alias"
+msgstr "alias"
+
+#. chapter/sect1/sect2/sect3/indexterm/secondary
+#: queries.sgml:540 queries.sgml:684 queries.sgml:849
+msgid "in the FROM clause"
+msgstr "dans la clause FROM"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:544
+msgid "label"
+msgstr "label"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:549
+msgid ""
+"A temporary name can be given to tables and complex table references to be "
+"used for references to the derived table in the rest of the query. This is "
+"called a <firstterm>table alias</firstterm>."
+msgstr ""
+"Un nom temporaire peut être donné aux tables et aux références de tables "
+"complexes, nom qui sera ensuite utilisé pour référencer la table dérivée dans"
+" la suite de la requête. Cela s'appelle un <firstterm>alias de "
+"table</firstterm>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:556
+msgid "To create a table alias, write"
+msgstr "Pour créer un alias de table, écrivez"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:560
+msgid "or"
+msgstr "ou&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:564
+msgid ""
+"The <literal>AS</literal> key word is optional noise. "
+"<replaceable>alias</replaceable> can be any identifier."
+msgstr ""
+"Le mot-clé <literal>AS</literal> n'est pas obligatoire. "
+"<replaceable>alias</replaceable> peut être tout identifiant."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:569
+msgid ""
+"A typical application of table aliases is to assign short identifiers to long"
+" table names to keep the join clauses readable. For example:"
+msgstr ""
+"Une application typique des alias de table est l'affectation d'identifiants "
+"courts pour les noms de tables longs, ce qui permet de garder des clauses de "
+"jointures lisibles. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:578
+msgid ""
+"The alias becomes the new name of the table reference so far as the current "
+"query is concerned &mdash; it is not allowed to refer to the table by the "
+"original name elsewhere in the query. Thus, this is not valid:"
+msgstr ""
+"L'alias devient le nouveau nom de la table en ce qui concerne la requête en "
+"cours &mdash; il n'est pas autorisé de faire référence à la table par son nom"
+" original où que ce soit dans la requête. Du coup, ceci n'est pas "
+"valide&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:588
+msgid ""
+"Table aliases are mainly for notational convenience, but it is necessary to "
+"use them when joining a table to itself, e.g.:"
+msgstr ""
+"Les alias de table sont disponibles principalement pour aider à l'écriture de"
+" requête, mais ils deviennent nécessaires pour joindre une table avec elle-"
+"même, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:596
+msgid ""
+"Parentheses are used to resolve ambiguities. In the following example, the "
+"first statement assigns the alias <literal>b</literal> to the second instance"
+" of <literal>my_table</literal>, but the second statement assigns the alias "
+"to the result of the join:"
+msgstr ""
+"Les parenthèses sont utilisées pour résoudre les ambiguïtés. Dans l'exemple "
+"suivant, la première instruction affecte l'alias <literal>b</literal> à la "
+"deuxième instance de <literal>ma_table</literal>, mais la deuxième "
+"instruction affecte l'alias au résultat de la jonction&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:607
+msgid ""
+"Another form of table aliasing gives temporary names to the columns of the "
+"table, as well as the table itself:"
+msgstr ""
+"Une autre forme d'alias de tables donne des noms temporaires aux colonnes de "
+"la table ainsi qu'à la table&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:612
+msgid ""
+"If fewer column aliases are specified than the actual table has columns, the "
+"remaining columns are not renamed. This syntax is especially useful for self-"
+"joins or subqueries."
+msgstr ""
+"Si le nombre d'alias de colonnes spécifié est plus petit que le nombre de "
+"colonnes dont dispose la table réelle, les colonnes suivantes ne sont pas "
+"renommées. Cette syntaxe est particulièrement utile dans le cas de jointures "
+"avec la même table ou dans le cas de sous-requêtes."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:618
+msgid ""
+"When an alias is applied to the output of a <literal>JOIN</literal> clause, "
+"the alias hides the original name(s) within the <literal>JOIN</literal>. For "
+"example:"
+msgstr ""
+"Quand un alias est appliqué à la sortie d'une clause <literal>JOIN</literal>,"
+" l'alias cache le nom original référencé à l'intérieur du "
+"<literal>JOIN</literal>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:624
+msgid "is valid SQL, but:"
+msgstr "est du SQL valide, mais&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:628
+msgid ""
+"is not valid; the table alias <literal>a</literal> is not visible outside the"
+" alias <literal>c</literal>."
+msgstr ""
+"n'est pas valide&nbsp;; l'alias de table <literal>a</literal> n'est pas "
+"visible en dehors de l'alias <literal>c</literal>."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:634
+msgid "Subqueries"
+msgstr "Sous-requêtes"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:637
+msgid "subquery"
+msgstr "subquery"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:641
+msgid ""
+"Subqueries specifying a derived table must be enclosed in parentheses. They "
+"may be assigned a table alias name, and optionally column alias names (as in "
+"<xref linkend=\"queries-table-aliases\"/>). For example:"
+msgstr ""
+"Une sous-requête spécifiant une table dérivée doit être enfermée dans des "
+"parenthèses. Elles peuvent se voir affecter un nom d'alias de table ainsi que"
+" des noms d'alias de colonnes (comme dans <xref linkend=\"queries-table-"
+"aliases\"/>). Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:651
+msgid ""
+"This example is equivalent to <literal>FROM table1 AS alias_name</literal>. "
+"More interesting cases, which cannot be reduced to a plain join, arise when "
+"the subquery involves grouping or aggregation."
+msgstr ""
+"Cet exemple est équivalent à <literal>FROM table1 AS nom_alias</literal>. Des"
+" cas plus intéressants, qui ne peuvent pas être réduits à une jointure "
+"pleine, surviennent quand la sous-requête implique un groupement ou un "
+"agrégat."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:658
+msgid "A subquery can also be a <command>VALUES</command> list:"
+msgstr ""
+"Une sous-requête peut aussi être une liste <command>VALUES</command>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:663
+msgid ""
+"Again, a table alias is optional. Assigning alias names to the columns of the"
+" <command>VALUES</command> list is optional, but is good practice. For more "
+"information see <xref linkend=\"queries-values\"/>."
+msgstr ""
+"De nouveau, un alias de table est optionnel. Affecter des noms d'alias aux "
+"colonnes de la liste <command>VALUES</command> est optionnel, mais c'est une "
+"bonne pratique. Pour plus d'informations, voir <xref linkend=\"queries-"
+"values\"/>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:669
+msgid ""
+"According to the SQL standard, a table alias name must be supplied for a "
+"subquery. <productname>PostgreSQL</productname> allows <literal>AS</literal> "
+"and the alias to be omitted, but writing one is good practice in SQL code "
+"that might be ported to another system."
+msgstr ""
+"D'après le standard SQL, un nom d'alias de table doit être fournie pour une "
+"sous-requête. <productname>PostgreSQL</productname> permet d'omettre "
+"<literal>AS</literal> et l'alias, mais en écrire un est une bonne pratique "
+"pour le code SQL qui pourrait être porté sur d'autres systèmes."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:678
+msgid "Table Functions"
+msgstr "Fonctions de table"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:680
+msgid "table function"
+msgstr "fonction de table"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:683
+msgid "function"
+msgstr "fonction"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:688
+msgid ""
+"Table functions are functions that produce a set of rows, made up of either "
+"base data types (scalar types) or composite data types (table rows). They are"
+" used like a table, view, or subquery in the <literal>FROM</literal> clause "
+"of a query. Columns returned by table functions can be included in "
+"<literal>SELECT</literal>, <literal>JOIN</literal>, or "
+"<literal>WHERE</literal> clauses in the same manner as columns of a table, "
+"view, or subquery."
+msgstr ""
+"Les fonctions de table sont des fonctions produisant un ensemble de lignes "
+"composées de types de données de base (types scalaires) ou de types de "
+"données composites (lignes de table). Elles sont utilisées comme une table, "
+"une vue ou une sous-requête de la clause <literal>FROM</literal> d'une "
+"requête. Les colonnes renvoyées par les fonctions de table peuvent être "
+"incluses dans une clause <literal>SELECT</literal>, <literal>JOIN</literal> "
+"ou <literal>WHERE</literal> de la même manière que les colonnes d'une table, "
+"vue ou sous-requête."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:698
+msgid ""
+"Table functions may also be combined using the <literal>ROWS FROM</literal> "
+"syntax, with the results returned in parallel columns; the number of result "
+"rows in this case is that of the largest function result, with smaller "
+"results padded with null values to match."
+msgstr ""
+"Les fonctions de table peuvent aussi être combinées en utilisant la syntaxe "
+"<literal>ROWS FROM</literal>, avec les résultats renvoyés dans des colonnes "
+"parallèles&nbsp;; le nombre de lignes résultantes dans ce cas est celui du "
+"résultat de fonction le plus large. Les résultats ayant moins de colonnes "
+"sont alignés avec des valeurs NULL."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:710
+msgid ""
+"If the <literal>WITH ORDINALITY</literal> clause is specified, an additional "
+"column of type <type>bigint</type> will be added to the function result "
+"columns. This column numbers the rows of the function result set, starting "
+"from 1. (This is a generalization of the SQL-standard syntax for "
+"<literal>UNNEST ... WITH ORDINALITY</literal>.) By default, the ordinal "
+"column is called <literal>ordinality</literal>, but a different column name "
+"can be assigned to it using an <literal>AS</literal> clause."
+msgstr ""
+"Si la clause <literal>WITH ORDINALITY</literal> est ajoutée, une colonne "
+"supplémentaire de type <type>bigint</type> sera ajoutée aux colonnes de "
+"résultat de la fonction. Cette colonne numérote les lignes de l'ensemble de "
+"résultats de la fonction, en commençant à 1. (Ceci est une généralisation de "
+"la syntaxe du standard SQL pour <literal>UNNEST ... WITH "
+"ORDINALITY</literal>.) Par défaut, la colonne ordinale est appelée "
+"<literal>ordinality</literal>, mais un nom de colonne différent peut être "
+"affecté en utilisant une clause <literal>AS</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:721
+msgid ""
+"The special table function <literal>UNNEST</literal> may be called with any "
+"number of array parameters, and it returns a corresponding number of columns,"
+" as if <literal>UNNEST</literal> (<xref linkend=\"functions-array\"/>) had "
+"been called on each parameter separately and combined using the <literal>ROWS"
+" FROM</literal> construct."
+msgstr ""
+"La fonction de table <literal>UNNEST</literal> peut être appelée avec tout "
+"nombre de paramètres tableaux, et envoie un nombre correspondant de colonnes "
+"comme si la fonction <literal>UNNEST</literal> avait été appelée sur chaque "
+"paramètre séparément (<xref linkend=\"functions-array\"/>) et combinée en "
+"utilisant la construction <literal>ROWS FROM</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:733
+msgid ""
+"If no <replaceable>table_alias</replaceable> is specified, the function name "
+"is used as the table name; in the case of a <literal>ROWS FROM()</literal> "
+"construct, the first function's name is used."
+msgstr ""
+"Si aucun <replaceable>alias_table</replaceable> n'est précisé, le nom de la "
+"fonction est utilisé comme nom de table&nbsp;; dans le cas d'une construction"
+" <literal>ROWS FROM()</literal>, le nom de la première fonction est utilisé."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:739
+msgid ""
+"If column aliases are not supplied, then for a function returning a base data"
+" type, the column name is also the same as the function name. For a function "
+"returning a composite type, the result columns get the names of the "
+"individual attributes of the type."
+msgstr ""
+"Si des alias de colonnes ne sont pas fournis pour une fonction renvoyant un "
+"type de données de base, alors le nom de la colonne est aussi le même que le "
+"nom de la fonction. Pour une fonction renvoyant un type composite, les "
+"colonnes résultats obtiennent les noms des attributs individuels du type."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:746
+msgid "Some examples:"
+msgstr "Quelques exemples&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:770
+msgid ""
+"In some cases it is useful to define table functions that can return "
+"different column sets depending on how they are invoked. To support this, the"
+" table function can be declared as returning the pseudo-type "
+"<type>record</type> with no <literal>OUT</literal> parameters. When such a "
+"function is used in a query, the expected row structure must be specified in "
+"the query itself, so that the system can know how to parse and plan the "
+"query. This syntax looks like:"
+msgstr ""
+"Dans certains cas, il est utile de définir des fonctions de table pouvant "
+"renvoyer des ensembles de colonnes différentes suivant la façon dont elles "
+"sont appelées. Pour supporter ceci, la fonction de table est déclarée comme "
+"renvoyant le pseudotype <type>record</type> sans paramètres "
+"<literal>OUT</literal>. Quand une telle fonction est utilisée dans une "
+"requête, la structure de ligne attendue doit être spécifiée dans la requête "
+"elle-même, de façon à ce que le système sache comment analyser et planifier "
+"la requête. Cette syntaxe ressemble à ceci&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:787
+msgid ""
+"When not using the <literal>ROWS FROM()</literal> syntax, the "
+"<replaceable>column_definition</replaceable> list replaces the column alias "
+"list that could otherwise be attached to the <literal>FROM</literal> item; "
+"the names in the column definitions serve as column aliases. When using the "
+"<literal>ROWS FROM()</literal> syntax, a "
+"<replaceable>column_definition</replaceable> list can be attached to each "
+"member function separately; or if there is only one member function and no "
+"<literal>WITH ORDINALITY</literal> clause, a "
+"<replaceable>column_definition</replaceable> list can be written in place of "
+"a column alias list following <literal>ROWS FROM()</literal>."
+msgstr ""
+"Lorsque la syntaxe <literal>ROWS FROM()</literal> n'est pas utilisée, la "
+"liste <replaceable>définition_colonne</replaceable> remplace la liste d'alias"
+" de colonnes qui aurait été autrement attachée à la clause "
+"<literal>FROM</literal>&nbsp;; les noms dans les définitions de colonnes "
+"servent comme alias de colonnes. Lors de l'utilisation de la syntaxe "
+"<literal>ROWS FROM()</literal>, une liste "
+"<replaceable>définition_colonne</replaceable> peut être attachée à chaque "
+"fonction membre séparément&nbsp;; ou s'il existe seulement une fonction "
+"membre et pas de clause <literal>WITH ORDINALITY</literal>, une liste "
+"<replaceable>column_definition</replaceable> peut être écrite au lieu de la "
+"liste d'alias de colonnes suivant <literal>ROWS FROM()</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:800
+msgid "Consider this example:"
+msgstr "Considérez cet exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:807
+msgid ""
+"The <xref linkend=\"contrib-dblink-function\"/> function (part of the <xref "
+"linkend=\"dblink\"/> module) executes a remote query. It is declared to "
+"return <type>record</type> since it might be used for any kind of query. The "
+"actual column set must be specified in the calling query so that the parser "
+"knows, for example, what <literal>*</literal> should expand to."
+msgstr ""
+"La fonction <xref linkend=\"contrib-dblink-function\"/> (qui fait partie du "
+"module <xref linkend=\"dblink\"/>) exécute une requête distante. Elle déclare"
+" renvoyer le type <type>record</type>, car elle pourrait être utilisée pour "
+"tout type de requête. L'ensemble de colonnes réelles doit être spécifié dans "
+"la requête appelante de façon à ce que l'analyseur sache, par exemple, "
+"comment étendre <literal>*</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:817
+msgid "This example uses <literal>ROWS FROM</literal>:"
+msgstr "Cet exemple utilise <literal>ROWS FROM</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:834
+msgid ""
+"It joins two functions into a single <literal>FROM</literal> target. "
+"<function>json_to_recordset()</function> is instructed to return two columns,"
+" the first <type>integer</type> and the second <type>text</type>. The result "
+"of <function>generate_series()</function> is used directly. The "
+"<literal>ORDER BY</literal> clause sorts the column values as integers."
+msgstr ""
+"Il joint deux fonctions en une seule cible <literal>FROM</literal>. "
+"<function>json_to_recordset()</function> doit renvoyer deux colonnes, la "
+"première de type <type>integer</type> et la seconde de type "
+"<type>text</type>. Le résultat de <function>generate_series()</function> est "
+"utilisé directement. La clause <literal>ORDER BY</literal> trie les valeurs "
+"de la colonne en tant qu'entiers."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:845
+msgid "<literal>LATERAL</literal> Subqueries"
+msgstr "Sous-requêtes <literal>LATERAL</literal>"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: queries.sgml:848
+msgid "LATERAL"
+msgstr "LATERAL"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:853
+msgid ""
+"Subqueries appearing in <literal>FROM</literal> can be preceded by the key "
+"word <literal>LATERAL</literal>. This allows them to reference columns "
+"provided by preceding <literal>FROM</literal> items. (Without "
+"<literal>LATERAL</literal>, each subquery is evaluated independently and so "
+"cannot cross-reference any other <literal>FROM</literal> item.)"
+msgstr ""
+"Les sous-requêtes apparaissant dans la clause <literal>FROM</literal> peuvent"
+" être précédées du mot-clé <literal>LATERAL</literal>. Ceci leur permet de "
+"référencer les colonnes fournies par les éléments précédents dans le "
+"<literal>FROM</literal>. (Sans <literal>LATERAL</literal>, chaque sous-"
+"requête est évaluée indépendamment et ne peut donc pas référencer les autres "
+"éléments de la clause <literal>FROM</literal>.)"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:862
+msgid ""
+"Table functions appearing in <literal>FROM</literal> can also be preceded by "
+"the key word <literal>LATERAL</literal>, but for functions the key word is "
+"optional; the function's arguments can contain references to columns provided"
+" by preceding <literal>FROM</literal> items in any case."
+msgstr ""
+"Les fonctions renvoyant des ensembles et apparaissant dans le "
+"<literal>FROM</literal> peuvent aussi être précédées du mot-clé "
+"<literal>LATERAL</literal>, mais, pour les fonctions, le mot-clé est "
+"optionnel. Les arguments de la fonction peuvent contenir des références aux "
+"colonnes fournies par les éléments précédents dans le "
+"<literal>FROM</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:869
+msgid ""
+"A <literal>LATERAL</literal> item can appear at the top level in the "
+"<literal>FROM</literal> list, or within a <literal>JOIN</literal> tree. In "
+"the latter case it can also refer to any items that are on the left-hand side"
+" of a <literal>JOIN</literal> that it is on the right-hand side of."
+msgstr ""
+"Un élément <literal>LATERAL</literal> peut apparaître au niveau haut dans la "
+"liste <literal>FROM</literal> ou dans un arbre de jointures "
+"(<literal>JOIN</literal>). Dans ce dernier cas, cela peut aussi faire "
+"référence à tout élément qui est sur le côté gauche d'un "
+"<literal>JOIN</literal>, alors qu'il est positionné sur sa droite."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:876
+msgid ""
+"When a <literal>FROM</literal> item contains <literal>LATERAL</literal> "
+"cross-references, evaluation proceeds as follows: for each row of the "
+"<literal>FROM</literal> item providing the cross-referenced column(s), or set"
+" of rows of multiple <literal>FROM</literal> items providing the columns, the"
+" <literal>LATERAL</literal> item is evaluated using that row or row set's "
+"values of the columns. The resulting row(s) are joined as usual with the rows"
+" they were computed from. This is repeated for each row or set of rows from "
+"the column source table(s)."
+msgstr ""
+"Quand un élément <literal>FROM</literal> contient des références croisées "
+"<literal>LATERAL</literal>, l'évaluation se fait ainsi&nbsp;: pour chaque "
+"ligne d'un élément <literal>FROM</literal> fournissant les colonnes "
+"référencées, ou pour chaque ensemble de lignes de plusieurs éléments "
+"<literal>FROM</literal> fournissant les colonnes, l'élément "
+"<literal>LATERAL</literal> est évalué en utilisant cette valeur de ligne ou "
+"cette valeur d'ensemble de lignes. Les lignes résultantes sont jointes comme "
+"d'habitude aux lignes résultant du calcul. C'est répété pour chaque ligne ou "
+"ensemble de lignes provenant de la table source."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:887
+msgid "A trivial example of <literal>LATERAL</literal> is"
+msgstr "Un exemple trivial de <literal>LATERAL</literal> est"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:891
+msgid ""
+"This is not especially useful since it has exactly the same result as the "
+"more conventional"
+msgstr ""
+"Ceci n'est pas vraiment utile, car cela revient exactement au même résultat "
+"que cette écriture plus conventionnelle&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:896
+msgid ""
+"<literal>LATERAL</literal> is primarily useful when the cross-referenced "
+"column is necessary for computing the row(s) to be joined. A common "
+"application is providing an argument value for a set-returning function. For "
+"example, supposing that <function>vertices(polygon)</function> returns the "
+"set of vertices of a polygon, we could identify close-together vertices of "
+"polygons stored in a table with:"
+msgstr ""
+"<literal>LATERAL</literal> est principalement utile lorsqu'une colonne "
+"référencée est nécessaire pour calculer la colonne à joindre. Une utilisation"
+" habituelle est de fournir une valeur d'un argument à une fonction renvoyant "
+"un ensemble de lignes. Par exemple, supposons que "
+"<function>vertices(polygon)</function> renvoie l'ensemble de sommets d'un "
+"polygone, nous pouvons identifier les sommets proches des polygones stockés "
+"dans une table avec la requête suivante&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:909
+msgid "This query could also be written"
+msgstr "Cette requête pourrait aussi être écrite ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:916
+msgid ""
+"or in several other equivalent formulations. (As already mentioned, the "
+"<literal>LATERAL</literal> key word is unnecessary in this example, but we "
+"use it for clarity.)"
+msgstr ""
+"ou dans diverses autres formulations équivalentes. (Nous l'avons déjà "
+"mentionné, le mot-clé <literal>LATERAL</literal> est inutile dans cet "
+"exemple, mais nous l'utilisons pour plus de clarté.)"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:922
+msgid ""
+"It is often particularly handy to <literal>LEFT JOIN</literal> to a "
+"<literal>LATERAL</literal> subquery, so that source rows will appear in the "
+"result even if the <literal>LATERAL</literal> subquery produces no rows for "
+"them. For example, if <function>get_product_names()</function> returns the "
+"names of products made by a manufacturer, but some manufacturers in our table"
+" currently produce no products, we could find out which ones those are like "
+"this:"
+msgstr ""
+"Il est souvent particulièrement utile d'utiliser <literal>LEFT JOIN</literal>"
+" sur une sous-requête <literal>LATERAL</literal>, pour que les lignes sources"
+" apparaissent dans le résultat même si la sous-requête "
+"<literal>LATERAL</literal> ne produit aucune ligne pour elles. Par exemple, "
+"si <function>get_product_names()</function> renvoie les noms des produits "
+"réalisés par un manufacturier, mais que quelques manufacturiers dans notre "
+"table ne réalisent aucun produit, nous pourrions les trouver avec cette "
+"requête&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:939
+msgid "The <literal>WHERE</literal> Clause"
+msgstr "Clause <literal>WHERE</literal>"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:942
+msgid "WHERE"
+msgstr "WHERE"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:946
+msgid ""
+"The syntax of the <link linkend=\"sql-where\"><literal>WHERE</literal></link>"
+" clause is"
+msgstr ""
+"La syntaxe de la clause <link linkend=\"sql-"
+"where\"><literal>WHERE</literal></link> est"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:951
+msgid ""
+"where <replaceable>search_condition</replaceable> is any value expression "
+"(see <xref linkend=\"sql-expressions\"/>) that returns a value of type "
+"<type>boolean</type>."
+msgstr ""
+"où <replaceable>condition_recherche</replaceable> est toute expression de "
+"valeur (voir la <xref linkend=\"sql-expressions\"/>) renvoyant une valeur de "
+"type <type>boolean</type>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:957
+msgid ""
+"After the processing of the <literal>FROM</literal> clause is done, each row "
+"of the derived virtual table is checked against the search condition. If the "
+"result of the condition is true, the row is kept in the output table, "
+"otherwise (i.e., if the result is false or null) it is discarded. The search "
+"condition typically references at least one column of the table generated in "
+"the <literal>FROM</literal> clause; this is not required, but otherwise the "
+"<literal>WHERE</literal> clause will be fairly useless."
+msgstr ""
+"Après le traitement de la clause <literal>FROM</literal>, chaque ligne de la "
+"table virtuelle dérivée est vérifiée avec la condition de recherche. Si le "
+"résultat de la vérification est positif (true), la ligne est conservée dans "
+"la table de sortie, sinon (c'est-à-dire si le résultat est faux ou nul), la "
+"ligne est abandonnée. La condition de recherche référence typiquement au "
+"moins une colonne de la table générée dans la clause "
+"<literal>FROM</literal>&nbsp;; ceci n'est pas requis, mais, dans le cas "
+"contraire, la clause <literal>WHERE</literal> n'aurait aucune utilité."
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:969
+msgid ""
+"The join condition of an inner join can be written either in the "
+"<literal>WHERE</literal> clause or in the <literal>JOIN</literal> clause. For"
+" example, these table expressions are equivalent:"
+msgstr ""
+"La condition de jointure d'une jointure interne peut être écrite soit dans la"
+" clause <literal>WHERE</literal> soit dans la clause <literal>JOIN</literal>."
+" Par exemple, ces expressions de tables sont équivalentes&nbsp;:"
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:975
+msgid "and:"
+msgstr "et&nbsp;:"
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:979
+msgid "or perhaps even:"
+msgstr "ou même peut-être&nbsp;:"
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:983
+msgid ""
+"Which one of these you use is mainly a matter of style. The "
+"<literal>JOIN</literal> syntax in the <literal>FROM</literal> clause is "
+"probably not as portable to other SQL database management systems, even "
+"though it is in the SQL standard. For outer joins there is no choice: they "
+"must be done in the <literal>FROM</literal> clause. The <literal>ON</literal>"
+" or <literal>USING</literal> clause of an outer join is "
+"<emphasis>not</emphasis> equivalent to a <literal>WHERE</literal> condition, "
+"because it results in the addition of rows (for unmatched input rows) as well"
+" as the removal of rows in the final result."
+msgstr ""
+"Laquelle utiliser est plutôt une affaire de style. La syntaxe "
+"<literal>JOIN</literal> dans la clause <literal>FROM</literal> n'est "
+"probablement pas aussi portable vers les autres systèmes de gestion de bases "
+"de données SQL, même si cela fait partie du standard SQL. Pour les jointures "
+"externes, il n'y a pas d'autres choix&nbsp;: elles doivent être faites dans "
+"la clause <literal>FROM</literal>. La clause <literal>ON</literal> ou "
+"<literal>USING</literal> d'une jointure externe n'est "
+"<emphasis>pas</emphasis> équivalente à une condition <literal>WHERE</literal>"
+" parce qu'elle détermine l'ajout de lignes (pour les lignes qui ne "
+"correspondent pas en entrée) ainsi que pour la suppression de lignes dans le "
+"résultat final."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:997
+msgid "Here are some examples of <literal>WHERE</literal> clauses:"
+msgstr "Voici quelques exemples de clauses <literal>WHERE</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1011
+msgid ""
+"<literal>fdt</literal> is the table derived in the <literal>FROM</literal> "
+"clause. Rows that do not meet the search condition of the "
+"<literal>WHERE</literal> clause are eliminated from <literal>fdt</literal>. "
+"Notice the use of scalar subqueries as value expressions. Just like any other"
+" query, the subqueries can employ complex table expressions. Notice also how "
+"<literal>fdt</literal> is referenced in the subqueries. Qualifying "
+"<literal>c1</literal> as <literal>fdt.c1</literal> is only necessary if "
+"<literal>c1</literal> is also the name of a column in the derived input table"
+" of the subquery. But qualifying the column name adds clarity even when it is"
+" not needed. This example shows how the column naming scope of an outer query"
+" extends into its inner queries."
+msgstr ""
+"<literal>fdt</literal> est la table dérivée dans la clause "
+"<literal>FROM</literal>. Les lignes qui ne correspondent pas à la condition "
+"de recherche de la clause <literal>WHERE</literal> sont éliminées de la table"
+" <literal>fdt</literal>. Notez l'utilisation de sous-requêtes scalaires en "
+"tant qu'expressions de valeurs. Comme n'importe quelle autre requête, les "
+"sous-requêtes peuvent employer des expressions de tables complexes. Notez "
+"aussi comment <literal>fdt</literal> est référencée dans les sous-requêtes. "
+"Qualifier <literal>c1</literal> comme <literal>fdt.c1</literal> est seulement"
+" nécessaire si <literal>c1</literal> est aussi le nom d'une colonne dans la "
+"table d'entrée dérivée de la sous-requête. Mais qualifier le nom de colonne "
+"ajoute de la clarté même lorsque cela n'est pas nécessaire. Cet exemple "
+"montre comment le nom de colonne d'une requête externe est étendu dans les "
+"requêtes internes."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1028
+msgid "The <literal>GROUP BY</literal> and <literal>HAVING</literal> Clauses"
+msgstr "Clauses <literal>GROUP BY</literal> et <literal>HAVING</literal>"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1031
+msgid "GROUP BY"
+msgstr "GROUP BY"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1035
+msgid "grouping"
+msgstr "groupement"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1039
+msgid ""
+"After passing the <literal>WHERE</literal> filter, the derived input table "
+"might be subject to grouping, using the <literal>GROUP BY</literal> clause, "
+"and elimination of group rows using the <literal>HAVING</literal> clause."
+msgstr ""
+"Après avoir passé le filtre <literal>WHERE</literal>, la table d'entrée "
+"dérivée peut être sujette à un regroupement en utilisant la clause "
+"<literal>GROUP BY</literal> et à une élimination de groupe de lignes avec la "
+"clause <literal>HAVING</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1053
+msgid ""
+"The <link linkend=\"sql-groupby\"><literal>GROUP BY</literal></link> clause "
+"is used to group together those rows in a table that have the same values in "
+"all the columns listed. The order in which the columns are listed does not "
+"matter. The effect is to combine each set of rows having common values into "
+"one group row that represents all rows in the group. This is done to "
+"eliminate redundancy in the output and/or compute aggregates that apply to "
+"these groups. For instance:"
+msgstr ""
+"La clause <link linkend=\"sql-groupby\"><literal>GROUP BY</literal></link> "
+"est utilisée pour regrouper les lignes d'une table qui ont les mêmes valeurs "
+"dans toutes les colonnes précisées. L'ordre dans lequel ces colonnes sont "
+"indiquées importe peu. L'effet est de combiner chaque ensemble de lignes "
+"partageant des valeurs communes en un seul groupe de lignes représentant "
+"toutes les lignes du groupe. Ceci est fait pour éliminer les redondances dans"
+" la sortie et/ou pour calculer les agrégats s'appliquant à ces groupes. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1090
+msgid ""
+"In general, if a table is grouped, columns that are not listed in "
+"<literal>GROUP BY</literal> cannot be referenced except in aggregate "
+"expressions. An example with aggregate expressions is:"
+msgstr ""
+"En général, si une table est groupée, les colonnes qui ne sont pas listées "
+"dans le <literal>GROUP BY</literal> ne peuvent pas être référencées sauf dans"
+" les expressions d'agrégats. Voici un exemple d'expression d'agrégat&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1102
+msgid ""
+"Here <literal>sum</literal> is an aggregate function that computes a single "
+"value over the entire group. More information about the available aggregate "
+"functions can be found in <xref linkend=\"functions-aggregate\"/>."
+msgstr ""
+"Ici, <literal>sum</literal> est la fonction d'agrégat qui calcule une seule "
+"valeur pour le groupe entier. La <xref linkend=\"functions-aggregate\"/> "
+"propose plus d'informations sur les fonctions d'agrégats disponibles."
+
+#. chapter/sect1/sect2/tip/para
+#: queries.sgml:1110
+msgid ""
+"Grouping without aggregate expressions effectively calculates the set of "
+"distinct values in a column. This can also be achieved using the "
+"<literal>DISTINCT</literal> clause (see <xref linkend=\"queries-"
+"distinct\"/>)."
+msgstr ""
+"Le regroupement sans expressions d'agrégats calcule effectivement l'ensemble "
+"des valeurs distinctes d'une colonne. Ceci peut aussi se faire en utilisant "
+"la clause <literal>DISTINCT</literal> (voir la <xref linkend=\"queries-"
+"distinct\"/>)."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1118
+msgid ""
+"Here is another example: it calculates the total sales for each product "
+"(rather than the total sales of all products):"
+msgstr ""
+"Voici un autre exemple&nbsp;: il calcule les ventes totales pour chaque "
+"produit (plutôt que le total des ventes sur tous les produits)&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1125
+msgid ""
+"In this example, the columns <literal>product_id</literal>, "
+"<literal>p.name</literal>, and <literal>p.price</literal> must be in the "
+"<literal>GROUP BY</literal> clause since they are referenced in the query "
+"select list (but see below). The column <literal>s.units</literal> does not "
+"have to be in the <literal>GROUP BY</literal> list since it is only used in "
+"an aggregate expression (<literal>sum(...)</literal>), which represents the "
+"sales of a product. For each product, the query returns a summary row about "
+"all sales of the product."
+msgstr ""
+"Dans cet exemple, les colonnes <literal>id_produit</literal>, "
+"<literal>p.nom</literal> et <literal>p.prix</literal> doivent être dans la "
+"clause <literal>GROUP BY</literal>, car elles sont référencées dans la liste "
+"de sélection de la requête (mais voir plus loin). La colonne "
+"<literal>v.unite</literal> n'a pas besoin d'être dans la liste <literal>GROUP"
+" BY</literal>, car elle est seulement utilisée dans l'expression de l'agrégat"
+" (<literal>sum(...)</literal>) représentant les ventes d'un produit. Pour "
+"chaque produit, la requête renvoie une ligne de résumé sur les ventes de ce "
+"produit."
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1136
+msgid "functional dependency"
+msgstr "dépendance fonctionnel"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1139
+msgid ""
+"If the products table is set up so that, say, <literal>product_id</literal> "
+"is the primary key, then it would be enough to group by "
+"<literal>product_id</literal> in the above example, since name and price "
+"would be <firstterm>functionally dependent</firstterm> on the product ID, and"
+" so there would be no ambiguity about which name and price value to return "
+"for each product ID group."
+msgstr ""
+"Si la table produits est configurée de façon à ce que "
+"<literal>id_produit</literal> soit la clé primaire, alors il serait suffisant"
+" de grouper par la colonne <literal>id_produit</literal> dans l'exemple ci-"
+"dessus, car le nom et le prix seraient <firstterm>dépendants "
+"fonctionnellement</firstterm> de l'identifiant du produit, et donc il n'y "
+"aurait pas d'ambiguïté sur le nom et le prix à renvoyer pour chaque groupe "
+"d'identifiants de produits."
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1158
+msgid "HAVING"
+msgstr "HAVING"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1162
+msgid ""
+"If a table has been grouped using <literal>GROUP BY</literal>, but only "
+"certain groups are of interest, the <literal>HAVING</literal> clause can be "
+"used, much like a <literal>WHERE</literal> clause, to eliminate groups from "
+"the result. The syntax is:"
+msgstr ""
+"Si une table a été groupée en utilisant la clause <literal>GROUP "
+"BY</literal>, mais que seuls certains groupes sont intéressants, la clause "
+"<literal>HAVING</literal> peut être utilisée, comme une clause "
+"<literal>WHERE</literal>, pour éliminer les groupes du résultat. Voici la "
+"syntaxe&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1170
+msgid ""
+"Expressions in the <literal>HAVING</literal> clause can refer both to grouped"
+" expressions and to ungrouped expressions (which necessarily involve an "
+"aggregate function)."
+msgstr ""
+"Les expressions de la clause <literal>HAVING</literal> peuvent référer à la "
+"fois aux expressions groupées et aux expressions non groupées (ce qui "
+"implique nécessairement une fonction d'agrégat)."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1176
+msgid "Example:"
+msgstr "Exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1195
+msgid "Again, a more realistic example:"
+msgstr "De nouveau, un exemple plus réaliste&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1203
+msgid ""
+"In the example above, the <literal>WHERE</literal> clause is selecting rows "
+"by a column that is not grouped (the expression is only true for sales during"
+" the last four weeks), while the <literal>HAVING</literal> clause restricts "
+"the output to groups with total gross sales over 5000. Note that the "
+"aggregate expressions do not necessarily need to be the same in all parts of "
+"the query."
+msgstr ""
+"Dans l'exemple ci-dessus, la clause <literal>WHERE</literal> sélectionne les "
+"lignes par une colonne qui n'est pas groupée (l'expression est vraie "
+"seulement pour les ventes des quatre dernières semaines) alors que la clause "
+"<literal>HAVING</literal> restreint la sortie aux groupes dont le total des "
+"ventes dépasse 5000. Notez que les expressions d'agrégats n'ont pas besoin "
+"d'être identiques dans toutes les parties d'une requête."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1212
+msgid ""
+"If a query contains aggregate function calls, but no <literal>GROUP "
+"BY</literal> clause, grouping still occurs: the result is a single group row "
+"(or perhaps no rows at all, if the single row is then eliminated by "
+"<literal>HAVING</literal>). The same is true if it contains a "
+"<literal>HAVING</literal> clause, even without any aggregate function calls "
+"or <literal>GROUP BY</literal> clause."
+msgstr ""
+"Si une requête contient des appels à des fonctions d'agrégat, mais pas de "
+"clause <literal>GROUP BY</literal>, le regroupement a toujours lieu&nbsp;: le"
+" résultat est une seule ligne de regroupement (ou peut-être pas de ligne du "
+"tout si la ligne unique est ensuite éliminée par la clause "
+"<literal>HAVING</literal>). Ceci est vrai aussi si elle comporte une clause "
+"<literal>HAVING</literal>, même sans fonction d'agrégat ou <literal>GROUP "
+"BY</literal>."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1222
+msgid ""
+"<literal>GROUPING SETS</literal>, <literal>CUBE</literal>, and "
+"<literal>ROLLUP</literal>"
+msgstr ""
+"<literal>GROUPING SETS</literal>, <literal>CUBE</literal> et "
+"<literal>ROLLUP</literal>"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1225
+msgid "GROUPING SETS"
+msgstr "GROUPING SETS"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1228
+msgid "CUBE"
+msgstr "CUBE"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1231
+msgid "ROLLUP"
+msgstr "ROLLUP"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1235
+msgid ""
+"More complex grouping operations than those described above are possible "
+"using the concept of <firstterm>grouping sets</firstterm>. The data selected "
+"by the <literal>FROM</literal> and <literal>WHERE</literal> clauses is "
+"grouped separately by each specified grouping set, aggregates computed for "
+"each group just as for simple <literal>GROUP BY</literal> clauses, and then "
+"the results returned. For example:"
+msgstr ""
+"Des opérations de regroupements plus complexes que celles décrites ci-dessus "
+"sont possibles en utilisant la notion d'<firstterm>ensembles de "
+"regroupement</firstterm>. Les données sélectionnées par les clauses "
+"<literal>FROM</literal> et <literal>WHERE</literal> sont regroupées "
+"séparément pour chaque ensemble de regroupement indiqué, les agrégats "
+"calculés pour chaque ensemble de la même manière que pour la clause simple "
+"<literal>GROUP BY</literal>, puis le résultat est retourné. Par exemple:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1264
+msgid ""
+"Each sublist of <literal>GROUPING SETS</literal> may specify zero or more "
+"columns or expressions and is interpreted the same way as though it were "
+"directly in the <literal>GROUP BY</literal> clause. An empty grouping set "
+"means that all rows are aggregated down to a single group (which is output "
+"even if no input rows were present), as described above for the case of "
+"aggregate functions with no <literal>GROUP BY</literal> clause."
+msgstr ""
+"Chaque sous-liste de <literal>GROUPING SETS</literal> peut indiquer 0 ou "
+"plusieurs colonnes ou expressions et est interprétée de la même manière que "
+"si elle était directement dans la clause <literal>GROUP BY</literal>. Un "
+"ensemble de regroupement vide signifie que toutes les lignes sont agrégées "
+"pour former un simple groupe (qui est renvoyé quand bien même aucune ligne ne"
+" serait sélectionnée), comme décrit ci-dessus dans le cas de fonctions "
+"d'agrégat sans clause <literal>GROUP BY</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1273
+msgid ""
+"References to the grouping columns or expressions are replaced by null values"
+" in result rows for grouping sets in which those columns do not appear. To "
+"distinguish which grouping a particular output row resulted from, see <xref "
+"linkend=\"functions-grouping-table\"/>."
+msgstr ""
+"Les références aux colonnes de regroupement ou expressions sont remplacées "
+"par des valeurs NULL dans les lignes renvoyées pour les ensembles de "
+"regroupement où ces colonnes n'apparaissent pas. Pour identifier à quel "
+"ensemble de regroupement une ligne en particulier appartient, référez-vous à "
+"<xref linkend=\"functions-grouping-table\"/>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1280
+msgid ""
+"A shorthand notation is provided for specifying two common types of grouping "
+"set. A clause of the form"
+msgstr ""
+"Une notation raccourcie est fournie pour indiquer deux types classiques "
+"d'ensembles de regroupement. Une clause sous la forme"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1285
+msgid ""
+"represents the given list of expressions and all prefixes of the list "
+"including the empty list; thus it is equivalent to"
+msgstr ""
+"représente la liste indiquée d'expressions ainsi que l'ensemble des préfixes "
+"de la liste, y compris la liste vide. C'est donc équivalent à"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1296
+msgid ""
+"This is commonly used for analysis over hierarchical data; e.g., total salary"
+" by department, division, and company-wide total."
+msgstr ""
+"Cette notation est communément utilisée avec des données hiérarchiques&nbsp;;"
+" par exemple, le total des salaires par département, division et sur "
+"l'ensemble de l'entreprise."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1301
+msgid "A clause of the form"
+msgstr "Une clause sous la forme"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1305
+msgid ""
+"represents the given list and all of its possible subsets (i.e., the power "
+"set). Thus"
+msgstr ""
+"représente la liste indiquée ainsi que l'ensemble des sous-ensembles "
+"possibles. De ce fait,"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1310 queries.sgml:1334 queries.sgml:1347 queries.sgml:1373
+#: queries.sgml:1398 queries.sgml:1418
+msgid "is equivalent to"
+msgstr "est équivalent à&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1326
+msgid ""
+"The individual elements of a <literal>CUBE</literal> or "
+"<literal>ROLLUP</literal> clause may be either individual expressions, or "
+"sublists of elements in parentheses. In the latter case, the sublists are "
+"treated as single units for the purposes of generating the individual "
+"grouping sets. For example:"
+msgstr ""
+"Les éléments individuels des clauses <literal>CUBE</literal> ou "
+"<literal>ROLLUP</literal> peuvent être des expressions individuelles, ou des "
+"sous-listes d'éléments entre parenthèses. Dans ce dernier cas, les sous-"
+"listes sont traitées comme simple élément pour la génération des ensembles de"
+" regroupements individuels. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1343
+msgid "and"
+msgstr "et"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1359
+msgid ""
+"The <literal>CUBE</literal> and <literal>ROLLUP</literal> constructs can be "
+"used either directly in the <literal>GROUP BY</literal> clause, or nested "
+"inside a <literal>GROUPING SETS</literal> clause. If one <literal>GROUPING "
+"SETS</literal> clause is nested inside another, the effect is the same as if "
+"all the elements of the inner clause had been written directly in the outer "
+"clause."
+msgstr ""
+"Les éléments <literal>CUBE</literal> et <literal>ROLLUP</literal> peuvent "
+"être utilisés directement dans la clause <literal>GROUP BY</literal>, ou "
+"imbriqués à l'intérieur d'une clause <literal>GROUPING SETS</literal>. Si une"
+" clause <literal>GROUPING SETS</literal> est imbriquée dans une autre, "
+"l'effet est le même que si tous les éléments de la clause la plus imbriquée "
+"avaient été écrits directement dans la clause de niveau supérieur."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1367
+msgid ""
+"If multiple grouping items are specified in a single <literal>GROUP "
+"BY</literal> clause, then the final list of grouping sets is the Cartesian "
+"product of the individual items. For example:"
+msgstr ""
+"Si de multiples clauses de regroupement sont indiquées dans une simple clause"
+" <literal>GROUP BY</literal>, alors la liste finale des ensembles de "
+"regroupements est le produit cartésien des éléments individuels. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: queries.sgml:1386 queries.sgml:1622
+msgid "ALL"
+msgstr "ALL"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: queries.sgml:1387
+msgid "GROUP BY ALL"
+msgstr "GROUP BY ALL"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: queries.sgml:1390 queries.sgml:1626
+msgid "DISTINCT"
+msgstr "DISTINCT"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: queries.sgml:1391
+msgid "GROUP BY DISTINCT"
+msgstr "GROUP BY DISTINCT"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1393
+msgid ""
+"When specifying multiple grouping items together, the final set of grouping "
+"sets might contain duplicates. For example:"
+msgstr ""
+"Lors de la spécificiation de plusieurs éléments de regroupement, l'ensemble "
+"final des ensembles de regroupement pourrait contenir des duplicats. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1412
+msgid ""
+"If these duplicates are undesirable, they can be removed using the "
+"<literal>DISTINCT</literal> clause directly on the <literal>GROUP "
+"BY</literal>. Therefore:"
+msgstr ""
+"Si ces duplicats ne sont pas désirables, ils peuvent être supprimés en "
+"utilisant la clause <literal>DISTINCT</literal> directement sur le "
+"<literal>GROUP BY</literal>. De ce fait&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1428
+msgid ""
+"This is not the same as using <literal>SELECT DISTINCT</literal> because the "
+"output rows may still contain duplicates. If any of the ungrouped columns "
+"contains NULL, it will be indistinguishable from the NULL used when that same"
+" column is grouped."
+msgstr ""
+"Ceci n'est pas identique à utiliser <literal>SELECT DISTINCT</literal> car "
+"les lignes en sortie pourraient toujours contenir des duplicats. Si une des "
+"colonnes non groupées contient NULL, cela ne sera plus distinguable du NULL "
+"utilisé quand la même colonne est regroupée."
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:1435
+msgid ""
+"The construct <literal>(a, b)</literal> is normally recognized in expressions"
+" as a <link linkend=\"sql-syntax-row-constructors\">row constructor</link>. "
+"Within the <literal>GROUP BY</literal> clause, this does not apply at the top"
+" levels of expressions, and <literal>(a, b)</literal> is parsed as a list of "
+"expressions as described above. If for some reason you "
+"<emphasis>need</emphasis> a row constructor in a grouping expression, use "
+"<literal>ROW(a, b)</literal>."
+msgstr ""
+"La syntaxe <literal>(a, b)</literal> est normalement reconnue dans les "
+"expressions comme un <link linkend=\"sql-syntax-row-"
+"constructors\">constructeur de ligne</link>. À l'intérieur d'une clause "
+"<literal>GROUP BY</literal>, cette règle ne s'applique pas au premier niveau "
+"d'expressions, et <literal>(a, b)</literal> est reconnu comme une liste "
+"d'expressions, comme décrit ci-dessus. Si pour une quelconque raison vous "
+"avez <emphasis>besoin</emphasis> d'un constructeur de ligne dans une "
+"expression de regroupement, utilisez <literal>ROW(a, b)</literal>."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1446
+msgid "Window Function Processing"
+msgstr "Traitement de fonctions Window"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1449
+msgid "window function"
+msgstr "fonction de fenêtrage"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: queries.sgml:1450
+msgid "order of execution"
+msgstr "ordre d'exécution"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1454
+msgid ""
+"If the query contains any window functions (see <xref linkend=\"tutorial-"
+"window\"/>, <xref linkend=\"functions-window\"/> and <xref linkend=\"syntax-"
+"window-functions\"/>), these functions are evaluated after any grouping, "
+"aggregation, and <literal>HAVING</literal> filtering is performed. That is, "
+"if the query uses any aggregates, <literal>GROUP BY</literal>, or "
+"<literal>HAVING</literal>, then the rows seen by the window functions are the"
+" group rows instead of the original table rows from "
+"<literal>FROM</literal>/<literal>WHERE</literal>."
+msgstr ""
+"Si la requête contient une des fonctions Window (voir <xref "
+"linkend=\"tutorial-window\"/>, <xref linkend=\"functions-window\"/> et <xref "
+"linkend=\"syntax-window-functions\"/>), ces fonctions sont évaluées après que"
+" sont effectués les regroupements, les agrégations, les filtrages par "
+"<literal>HAVING</literal>. C'est-à-dire que si la requête comporte des "
+"agrégats, <literal>GROUP BY</literal> ou <literal>HAVING</literal>, alors les"
+" enregistrements vus par les fonctions Window sont les lignes regroupées à la"
+" place des enregistrements originaux provenant de "
+"<literal>FROM</literal>/<literal>WHERE</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1466
+msgid ""
+"When multiple window functions are used, all the window functions having "
+"equivalent <literal>PARTITION BY</literal> and <literal>ORDER BY</literal> "
+"clauses in their window definitions are guaranteed to see the same ordering "
+"of the input rows, even if the <literal>ORDER BY</literal> does not uniquely "
+"determine the ordering. However, no guarantees are made about the evaluation "
+"of functions having different <literal>PARTITION BY</literal> or "
+"<literal>ORDER BY</literal> specifications. (In such cases a sort step is "
+"typically required between the passes of window function evaluations, and the"
+" sort is not guaranteed to preserve ordering of rows that its <literal>ORDER "
+"BY</literal> sees as equivalent.)"
+msgstr ""
+"Quand des fonctions Window multiples sont utilisées, toutes les fonctions "
+"Window ayant des clauses <literal>PARTITION BY</literal> et <literal>ORDER "
+"BY</literal> équivalentes dans leurs définitions verront à coup sûr le même "
+"ordre des données en entrées, même si <literal>ORDER BY</literal> ne "
+"détermine pas de façon unique un tri. Toutefois, aucune garantie n'est faite "
+"à propos de l'évaluation de fonctions ayant des spécifications de "
+"<literal>PARTITION BY</literal> ou <literal>ORDER BY</literal> différentes. "
+"(Dans ces cas, une étape de tri est généralement nécessaire entre les passes "
+"d'évaluations de fonctions Window, et le tri ne garantit pas la préservation "
+"de l'ordre des enregistrements que son <literal>ORDER BY</literal> estime "
+"comme identiques.)"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1479
+msgid ""
+"Currently, window functions always require presorted data, and so the query "
+"output will be ordered according to one or another of the window functions' "
+"<literal>PARTITION BY</literal>/<literal>ORDER BY</literal> clauses. It is "
+"not recommended to rely on this, however. Use an explicit top-level "
+"<literal>ORDER BY</literal> clause if you want to be sure the results are "
+"sorted in a particular way."
+msgstr ""
+"À l'heure actuelle, les fonctions Window nécessitent toujours des données "
+"prétriées, ce qui fait que la sortie de la requête sera triée suivant l'une "
+"ou l'autre des clauses <literal>PARTITION BY</literal>/<literal>ORDER "
+"BY</literal> des fonctions Window. Il n'est toutefois pas recommandé de s'en "
+"servir. Utilisez une clause <literal>ORDER BY</literal> au plus haut niveau "
+"de la requête si vous voulez être sûr que vos résultats soient triés d'une "
+"certaine façon."
+
+#. chapter/sect1/title
+#: queries.sgml:1491
+msgid "Select Lists"
+msgstr "Listes de sélection"
+
+#. chapter/sect1/indexterm/secondary
+#: queries.sgml:1495
+msgid "select list"
+msgstr "liste de sélection"
+
+#. chapter/sect1/para
+#: queries.sgml:1499
+msgid ""
+"As shown in the previous section, the table expression in the "
+"<command>SELECT</command> command constructs an intermediate virtual table by"
+" possibly combining tables, views, eliminating rows, grouping, etc. This "
+"table is finally passed on to processing by the <firstterm>select "
+"list</firstterm>. The select list determines which "
+"<emphasis>columns</emphasis> of the intermediate table are actually output."
+msgstr ""
+"Comme montré dans la section précédente, l'expression de table pour la "
+"commande <command>SELECT</command> construit une table virtuelle "
+"intermédiaire en combinant les tables, vues, en éliminant les lignes, en "
+"groupant, etc. Cette table est finalement passée à la réalisation de la "
+"<firstterm>liste de sélection</firstterm>. Cette liste détermine les "
+"<emphasis>colonnes</emphasis> de la table intermédiaire à afficher."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1509
+msgid "Select-List Items"
+msgstr "Éléments de la liste de sélection"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1516
+msgid ""
+"The simplest kind of select list is <literal>*</literal> which emits all "
+"columns that the table expression produces. Otherwise, a select list is a "
+"comma-separated list of value expressions (as defined in <xref linkend=\"sql-"
+"expressions\"/>). For instance, it could be a list of column names:"
+msgstr ""
+"La forme la plus simple de liste de sélection est <literal>*</literal>. C'est"
+" un raccourci pour indiquer toutes les colonnes que l'expression de table "
+"produit. Sinon, une liste de sélection est une liste d'expressions de valeurs"
+" séparées par des virgules (comme défini dans la <xref linkend=\"sql-"
+"expressions\"/>). Par exemple, cela pourrait être une liste des noms de "
+"colonnes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1524
+msgid ""
+"The columns names <literal>a</literal>, <literal>b</literal>, and "
+"<literal>c</literal> are either the actual names of the columns of tables "
+"referenced in the <literal>FROM</literal> clause, or the aliases given to "
+"them as explained in <xref linkend=\"queries-table-aliases\"/>. The name "
+"space available in the select list is the same as in the "
+"<literal>WHERE</literal> clause, unless grouping is used, in which case it is"
+" the same as in the <literal>HAVING</literal> clause."
+msgstr ""
+"Les noms de colonnes <literal>a</literal>, <literal>b</literal> et "
+"<literal>c</literal> sont soit les noms actuels des colonnes des tables "
+"référencées dans la clause <literal>FROM</literal>, soit les alias qui leur "
+"ont été donnés (voir l'explication dans <xref linkend=\"queries-table-"
+"aliases\"/>). L'espace de nom disponible dans la liste de sélection est le "
+"même que dans la clause <literal>WHERE</literal> sauf si le regroupement est "
+"utilisé, auquel cas c'est le même que dans la clause "
+"<literal>HAVING</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1534
+msgid ""
+"If more than one table has a column of the same name, the table name must "
+"also be given, as in:"
+msgstr ""
+"Si plus d'une table a une colonne du même nom, le nom de la table doit aussi "
+"être donné, comme dans&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1539
+msgid ""
+"When working with multiple tables, it can also be useful to ask for all the "
+"columns of a particular table:"
+msgstr ""
+"En travaillant avec plusieurs tables, il est aussi utile de demander toutes "
+"les colonnes d'une table particulière&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1544
+msgid ""
+"See <xref linkend=\"rowtypes-usage\"/> for more about the "
+"<replaceable>table_name</replaceable><literal>.*</literal> notation."
+msgstr ""
+"Voir <xref linkend=\"rowtypes-usage\"/> pour plus d'informations sur la "
+"syntaxe <replaceable>nom_table</replaceable><literal>.*</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1549
+msgid ""
+"If an arbitrary value expression is used in the select list, it conceptually "
+"adds a new virtual column to the returned table. The value expression is "
+"evaluated once for each result row, with the row's values substituted for any"
+" column references. But the expressions in the select list do not have to "
+"reference any columns in the table expression of the <literal>FROM</literal> "
+"clause; they can be constant arithmetic expressions, for instance."
+msgstr ""
+"Si une expression de valeur arbitraire est utilisée dans la liste de "
+"sélection, il ajoute conceptuellement une nouvelle colonne virtuelle dans la "
+"table renvoyée. L'expression de valeur est évaluée une fois pour chaque ligne"
+" avec une substitution des valeurs de lignes avec les références de colonnes."
+" Mais les expressions de la liste de sélection n'ont pas à référencer les "
+"colonnes dans l'expression de la table de la clause "
+"<literal>FROM</literal>&nbsp;; elles pourraient être des expressions "
+"arithmétiques constantes, par exemple."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1560
+msgid "Column Labels"
+msgstr "Labels de colonnes"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: queries.sgml:1564
+msgid "in the select list"
+msgstr "dans la liste de sélection"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1568
+msgid ""
+"The entries in the select list can be assigned names for subsequent "
+"processing, such as for use in an <literal>ORDER BY</literal> clause or for "
+"display by the client application. For example:"
+msgstr ""
+"Les entrées de la liste de sélection peuvent se voir affecter des noms pour "
+"la suite de l'exécution, peut-être pour référence dans une clause "
+"<literal>ORDER BY</literal> ou pour affichage par l'application cliente. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1577
+msgid ""
+"If no output column name is specified using <literal>AS</literal>, the system"
+" assigns a default column name. For simple column references, this is the "
+"name of the referenced column. For function calls, this is the name of the "
+"function. For complex expressions, the system will generate a generic name."
+msgstr ""
+"Si aucun nom de colonne en sortie n'est spécifié en utilisant "
+"<literal>AS</literal>, le système affecte un nom de colonne par défaut. Pour "
+"les références de colonne simple, c'est le nom de la colonne référencée. Pour"
+" les appels de fonction, il s'agit du nom de la fonction. Pour les "
+"expressions complexes, le système générera un nom générique."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1585
+msgid ""
+"The <literal>AS</literal> key word is usually optional, but in some cases "
+"where the desired column name matches a <productname>PostgreSQL</productname>"
+" key word, you must write <literal>AS</literal> or double-quote the column "
+"name in order to avoid ambiguity. (<xref linkend=\"sql-keywords-appendix\"/> "
+"shows which key words require <literal>AS</literal> to be used as a column "
+"label.) For example, <literal>FROM</literal> is one such key word, so this "
+"does not work:"
+msgstr ""
+"Le mot clé <literal>AS</literal> est habituellement optionnel mais dans "
+"certains cas où le nom de la colonne désirée correspond à un mot clé "
+"<productname>PostgreSQL</productname>, vous devez écrire "
+"<literal>AS</literal> ou placer le nom de la colonne entre guillemets doubles"
+" pour éviter toute ambiguïté. (<xref linkend=\"sql-keywords-appendix\"/> "
+"affiche les mots clés qui nécessitent que <literal>AS</literal> soit utilisé "
+"comme label de colonne.) Par exemple, <literal>FROM</literal> est un de ces "
+"mots clés, donc ceci ne fonctionnera pas&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1597
+msgid "but either of these do:"
+msgstr "mais ces deux-là fonctionnent&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1602
+msgid ""
+"For greatest safety against possible future key word additions, it is "
+"recommended that you always either write <literal>AS</literal> or double-"
+"quote the output column name."
+msgstr ""
+"Pour mieux vous protéger de possibles ajouts futurs de mots-clés, il est "
+"recommandé de toujours écrire <literal>AS</literal> ou de mettre le nom de "
+"colonne de sortie entre guillemets."
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:1609
+msgid ""
+"The naming of output columns here is different from that done in the "
+"<literal>FROM</literal> clause (see <xref linkend=\"queries-table-"
+"aliases\"/>). It is possible to rename the same column twice, but the name "
+"assigned in the select list is the one that will be passed on."
+msgstr ""
+"Le nom des colonnes en sortie est différent ici de ce qui est fait dans la "
+"clause <literal>FROM</literal> (voir la <xref linkend=\"queries-table-"
+"aliases\"/>). Il est possible de renommer deux fois la même colonne, mais le "
+"nom affecté dans la liste de sélection est celui qui sera passé."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:1619
+msgid "<literal>DISTINCT</literal>"
+msgstr "<literal>DISTINCT</literal>"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: queries.sgml:1623
+msgid "SELECT ALL"
+msgstr "SELECT ALL"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: queries.sgml:1627
+msgid "SELECT DISTINCT"
+msgstr "SELECT DISTINCT"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1631
+msgid "duplicates"
+msgstr "duplication"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1635
+msgid ""
+"After the select list has been processed, the result table can optionally be "
+"subject to the elimination of duplicate rows. The <literal>DISTINCT</literal>"
+" key word is written directly after <literal>SELECT</literal> to specify "
+"this:"
+msgstr ""
+"Après le traitement de la liste de sélection, la table résultante pourrait "
+"être optionnellement sujette à l'élimination des lignes dupliquées. Le mot-"
+"clé <literal>DISTINCT</literal> est écrit directement après "
+"<literal>SELECT</literal> pour spécifier ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1642
+msgid ""
+"(Instead of <literal>DISTINCT</literal> the key word <literal>ALL</literal> "
+"can be used to specify the default behavior of retaining all rows.)"
+msgstr ""
+"(au lieu de <literal>DISTINCT</literal>, le mot-clé <literal>ALL</literal> "
+"peut être utilisé pour spécifier le comportement par défaut, la récupération "
+"de toutes les lignes)."
+
+#. chapter/sect1/sect2/indexterm/primary
+#: queries.sgml:1647
+msgid "null value"
+msgstr "valeur NULL"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: queries.sgml:1648
+msgid "in DISTINCT"
+msgstr "dans DISTINCT"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1652
+msgid ""
+"Obviously, two rows are considered distinct if they differ in at least one "
+"column value. Null values are considered equal in this comparison."
+msgstr ""
+"Évidemment, les deux lignes sont considérées distinctes si elles diffèrent "
+"dans au moins une valeur de colonne. Les valeurs NULL sont considérées égales"
+" dans cette comparaison."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1658
+msgid ""
+"Alternatively, an arbitrary expression can determine what rows are to be "
+"considered distinct:"
+msgstr ""
+"Autrement, une expression arbitraire peut déterminer quelles lignes doivent "
+"être considérées distinctes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1663
+msgid ""
+"Here <replaceable>expression</replaceable> is an arbitrary value expression "
+"that is evaluated for all rows. A set of rows for which all the expressions "
+"are equal are considered duplicates, and only the first row of the set is "
+"kept in the output. Note that the <quote>first row</quote> of a set is "
+"unpredictable unless the query is sorted on enough columns to guarantee a "
+"unique ordering of the rows arriving at the <literal>DISTINCT</literal> "
+"filter. (<literal>DISTINCT ON</literal> processing occurs after "
+"<literal>ORDER BY</literal> sorting.)"
+msgstr ""
+"Ici, <replaceable>expression</replaceable> est une expression de valeur "
+"arbitraire, évaluée pour toutes les lignes. Les lignes dont toutes les "
+"expressions sont égales sont considérées comme dupliquées et seule la "
+"première ligne de cet ensemble est conservée dans la sortie. Notez que la "
+"<quote>première ligne</quote> d'un ensemble est non prévisible sauf si la "
+"requête est triée sur assez de colonnes pour garantir un ordre unique des "
+"colonnes arrivant dans le filtre <literal>DISTINCT</literal> (le traitement "
+"de <literal>DISTINCT ON</literal> parvient après le tri de <literal>ORDER "
+"BY</literal>)."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:1675
+msgid ""
+"The <literal>DISTINCT ON</literal> clause is not part of the SQL standard and"
+" is sometimes considered bad style because of the potentially indeterminate "
+"nature of its results. With judicious use of <literal>GROUP BY</literal> and "
+"subqueries in <literal>FROM</literal>, this construct can be avoided, but it "
+"is often the most convenient alternative."
+msgstr ""
+"La clause <literal>DISTINCT ON</literal> ne fait pas partie du standard SQL "
+"et est quelques fois considérée comme étant un mauvais style à cause de la "
+"nature potentiellement indéterminée de ses résultats. Avec l'utilisation "
+"judicieuse de <literal>GROUP BY</literal> et de sous-requêtes dans "
+"<literal>FROM</literal>, la construction peut être évitée, mais elle "
+"représente souvent l'alternative la plus agréable."
+
+#. chapter/sect1/title
+#: queries.sgml:1687
+msgid ""
+"Combining Queries (<literal>UNION</literal>, <literal>INTERSECT</literal>, "
+"<literal>EXCEPT</literal>)"
+msgstr ""
+"Combiner des requêtes (<literal>UNION</literal>, "
+"<literal>INTERSECT</literal>, <literal>EXCEPT</literal>)"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1690
+msgid "UNION"
+msgstr "UNION"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1693
+msgid "INTERSECT"
+msgstr "INTERSECT"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1696
+msgid "EXCEPT"
+msgstr "EXCEPT"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1699
+msgid "set union"
+msgstr "set union"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1702
+msgid "set intersection"
+msgstr "set intersection"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1705
+msgid "set difference"
+msgstr "set difference"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1708
+msgid "set operation"
+msgstr "set operation"
+
+#. chapter/sect1/para
+#: queries.sgml:1712
+msgid ""
+"The results of two queries can be combined using the set operations union, "
+"intersection, and difference. The syntax is"
+msgstr ""
+"Les résultats de deux requêtes peuvent être combinés en utilisant les "
+"opérations d'ensemble&nbsp;: union, intersection et différence. La syntaxe "
+"est"
+
+#. chapter/sect1/para
+#: queries.sgml:1719
+msgid ""
+"where <replaceable>query1</replaceable> and <replaceable>query2</replaceable>"
+" are queries that can use any of the features discussed up to this point."
+msgstr ""
+"où <replaceable>requete1</replaceable> et <replaceable>requete2</replaceable>"
+" sont les requêtes pouvant utiliser toutes les fonctionnalités discutées ici."
+
+#. chapter/sect1/para
+#: queries.sgml:1725
+msgid ""
+"<literal>UNION</literal> effectively appends the result of "
+"<replaceable>query2</replaceable> to the result of "
+"<replaceable>query1</replaceable> (although there is no guarantee that this "
+"is the order in which the rows are actually returned). Furthermore, it "
+"eliminates duplicate rows from its result, in the same way as "
+"<literal>DISTINCT</literal>, unless <literal>UNION ALL</literal> is used."
+msgstr ""
+"<literal>UNION</literal> ajoute effectivement le résultat de "
+"<replaceable>requete2</replaceable> au résultat de "
+"<replaceable>requete1</replaceable> (bien qu'il n'y ait pas de garantie qu'il"
+" s'agisse de l'ordre dans lequel les lignes sont réellement renvoyées). De "
+"plus, il élimine les lignes dupliquées du résultat, de la même façon que "
+"<literal>DISTINCT</literal>, sauf si <literal>UNION ALL</literal> est "
+"utilisée."
+
+#. chapter/sect1/para
+#: queries.sgml:1734
+msgid ""
+"<literal>INTERSECT</literal> returns all rows that are both in the result of "
+"<replaceable>query1</replaceable> and in the result of "
+"<replaceable>query2</replaceable>. Duplicate rows are eliminated unless "
+"<literal>INTERSECT ALL</literal> is used."
+msgstr ""
+"<literal>INTERSECT</literal> renvoie toutes les lignes qui sont à la fois "
+"dans le résultat de <replaceable>requete1</replaceable> et dans le résultat "
+"de <replaceable>requete2</replaceable>. Les lignes dupliquées sont éliminées "
+"sauf si <literal>INTERSECT ALL</literal> est utilisé."
+
+#. chapter/sect1/para
+#: queries.sgml:1741
+msgid ""
+"<literal>EXCEPT</literal> returns all rows that are in the result of "
+"<replaceable>query1</replaceable> but not in the result of "
+"<replaceable>query2</replaceable>. (This is sometimes called the "
+"<firstterm>difference</firstterm> between two queries.) Again, duplicates are"
+" eliminated unless <literal>EXCEPT ALL</literal> is used."
+msgstr ""
+"<literal>EXCEPT</literal> renvoie toutes les lignes qui sont dans le résultat"
+" de <replaceable>requete1</replaceable> mais pas dans le résultat de "
+"<replaceable>requete2</replaceable> (ceci est quelquefois appelé la "
+"<firstterm>différence</firstterm> entre deux requêtes). De nouveau, les "
+"lignes dupliquées sont éliminées sauf si <literal>EXCEPT ALL</literal> est "
+"utilisé."
+
+#. chapter/sect1/para
+#: queries.sgml:1749
+msgid ""
+"In order to calculate the union, intersection, or difference of two queries, "
+"the two queries must be <quote>union compatible</quote>, which means that "
+"they return the same number of columns and the corresponding columns have "
+"compatible data types, as described in <xref linkend=\"typeconv-union-"
+"case\"/>."
+msgstr ""
+"Pour calculer l'union, l'intersection ou la différence de deux requêtes, les "
+"deux requêtes doivent être <quote>compatibles pour une union</quote>, ce qui "
+"signifie qu'elles doivent renvoyer le même nombre de colonnes et que les "
+"colonnes correspondantes doivent avoir des types de données compatibles, "
+"comme décrit dans la <xref linkend=\"typeconv-union-case\"/>."
+
+#. chapter/sect1/para
+#: queries.sgml:1757
+msgid "Set operations can be combined, for example"
+msgstr ""
+"Les opérations sur les ensembles peuvent être combinées, par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1761
+msgid "which is equivalent to"
+msgstr "qui est équivalent à&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1765
+msgid ""
+"As shown here, you can use parentheses to control the order of evaluation. "
+"Without parentheses, <literal>UNION</literal> and <literal>EXCEPT</literal> "
+"associate left-to-right, but <literal>INTERSECT</literal> binds more tightly "
+"than those two operators. Thus"
+msgstr ""
+"Comme indiqué ici, vous pouvez utiliser les parenthèses pour contrôler "
+"l'ordre d'évaluation. Sans les parenthèses, <literal>UNION</literal> et "
+"<literal>EXCEPT</literal> font une association de gauche à droite, mais "
+"<literal>INTERSECT</literal> a une priorité plus forte que ces deux "
+"opérateurs. De ce fait&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1773
+msgid "means"
+msgstr "signifie"
+
+#. chapter/sect1/para
+#: queries.sgml:1777
+msgid ""
+"You can also surround an individual <replaceable>query</replaceable> with "
+"parentheses. This is important if the <replaceable>query</replaceable> needs "
+"to use any of the clauses discussed in following sections, such as "
+"<literal>LIMIT</literal>. Without parentheses, you'll get a syntax error, or "
+"else the clause will be understood as applying to the output of the set "
+"operation rather than one of its inputs. For example,"
+msgstr ""
+"Vous pouvez aussi entourer une <replaceable>requête</replaceable> "
+"individuelle avec des parenthèses. C'est important si la "
+"<replaceable>requête</replaceable> a besoin d'utiliser une des clauses "
+"discutées dans les sections suivantes, telles que <literal>LIMIT</literal>. "
+"Sans les parenthèses, vous obtiendrez soit une erreur de syntaxe soit une "
+"interprétation de cette clausse comme s'appliquant à la sortie de l'opération"
+" ensembliste plutôt que sur une de ses entrées. Par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1787
+msgid "is accepted, but it means"
+msgstr "est acceptée, mais signifie&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1791
+msgid "not"
+msgstr "et non pas&nbsp;:"
+
+#. chapter/sect1/title
+#: queries.sgml:1800
+msgid "Sorting Rows (<literal>ORDER BY</literal>)"
+msgstr "Tri des lignes (<literal>ORDER BY</literal>)"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1803
+msgid "sorting"
+msgstr "tri"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1807
+msgid "ORDER BY"
+msgstr "ORDER BY"
+
+#. chapter/sect1/para
+#: queries.sgml:1811
+msgid ""
+"After a query has produced an output table (after the select list has been "
+"processed) it can optionally be sorted. If sorting is not chosen, the rows "
+"will be returned in an unspecified order. The actual order in that case will "
+"depend on the scan and join plan types and the order on disk, but it must not"
+" be relied on. A particular output ordering can only be guaranteed if the "
+"sort step is explicitly chosen."
+msgstr ""
+"Après qu'une requête a produit une table en sortie (après que la liste de "
+"sélection a été traitée), elle peut être optionnellement triée. Si le tri n'a"
+" pas été choisi, les lignes sont renvoyées dans un ordre non spécifié. Dans "
+"ce cas, l'ordre réel dépendra des types de plan de parcours et de jointure et"
+" de l'ordre sur le disque, mais vous ne devez pas vous y fier. Un tri "
+"particulier en sortie peut seulement être garanti si l'étape de tri est "
+"choisie explicitement."
+
+#. chapter/sect1/para
+#: queries.sgml:1821
+msgid "The <literal>ORDER BY</literal> clause specifies the sort order:"
+msgstr "La clause <literal>ORDER BY</literal> spécifie l'ordre de tri&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1828
+msgid ""
+"The sort expression(s) can be any expression that would be valid in the "
+"query's select list. An example is:"
+msgstr ""
+"Les expressions de tri peuvent être toute expression qui serait valide dans "
+"la liste de sélection des requêtes. Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1833
+msgid ""
+"When more than one expression is specified, the later values are used to sort"
+" rows that are equal according to the earlier values. Each expression can be "
+"followed by an optional <literal>ASC</literal> or <literal>DESC</literal> "
+"keyword to set the sort direction to ascending or descending. "
+"<literal>ASC</literal> order is the default. Ascending order puts smaller "
+"values first, where <quote>smaller</quote> is defined in terms of the "
+"<literal>&lt;</literal> operator. Similarly, descending order is determined "
+"with the <literal>&gt;</literal> operator."
+msgstr ""
+"Quand plus d'une expression est indiquée, les valeurs suivantes sont "
+"utilisées pour trier les lignes qui sont identiques aux valeurs précédentes. "
+"Chaque expression pourrait être suivie d'un <literal>ASC</literal> ou "
+"<literal>DESC</literal> optionnel pour configurer la direction du tri "
+"(ascendant ou descendant). L'ordre <literal>ASC</literal> est la valeur par "
+"défaut. L'ordre ascendant place les plus petites valeurs en premier, où "
+"<quote>plus petit</quote> est défini avec l'opérateur "
+"<literal>&lt;</literal>. De façon similaire, l'ordre descendant est déterminé"
+" avec l'opérateur <literal>&gt;</literal>."
+
+#. chapter/sect1/para/footnote/para
+#: queries.sgml:1844
+msgid ""
+"Actually, <productname>PostgreSQL</productname> uses the <firstterm>default "
+"B-tree operator class</firstterm> for the expression's data type to determine"
+" the sort ordering for <literal>ASC</literal> and <literal>DESC</literal>. "
+"Conventionally, data types will be set up so that the <literal>&lt;</literal>"
+" and <literal>&gt;</literal> operators correspond to this sort ordering, but "
+"a user-defined data type's designer could choose to do something different."
+msgstr ""
+"En fait, <productname>PostgreSQL</productname> utilise la <firstterm>classe "
+"d'opérateur B-tree par défaut</firstterm> pour le type de données de "
+"l'expression pour déterminer l'ordre de tri avec <literal>ASC</literal> et "
+"<literal>DESC</literal>. De façon conventionnelle, les types de données "
+"seront initialisés de façon à ce que les opérateurs <literal>&lt;</literal> "
+"et <literal>&gt;</literal> correspondent à cet ordre de tri, mais un "
+"concepteur des types de données définis par l'utilisateur pourrait choisir de"
+" faire quelque chose de différent."
+
+#. chapter/sect1/para
+#: queries.sgml:1856
+msgid ""
+"The <literal>NULLS FIRST</literal> and <literal>NULLS LAST</literal> options "
+"can be used to determine whether nulls appear before or after non-null values"
+" in the sort ordering. By default, null values sort as if larger than any "
+"non-null value; that is, <literal>NULLS FIRST</literal> is the default for "
+"<literal>DESC</literal> order, and <literal>NULLS LAST</literal> otherwise."
+msgstr ""
+"Les options <literal>NULLS FIRST</literal> et <literal>NULLS LAST</literal> "
+"sont utilisées pour déterminer si les valeurs NULL apparaissent avant ou "
+"après les valeurs non NULL après un tri. Par défaut, les valeurs NULL sont "
+"triées comme si elles étaient plus grandes que toute valeur non NULL. "
+"Autrement dit, <literal>NULLS FIRST</literal> est la valeur par défaut pour "
+"l'ordre descendant (<literal>DESC</literal>) et <literal>NULLS LAST</literal>"
+" est la valeur utilisée sinon."
+
+#. chapter/sect1/para
+#: queries.sgml:1864
+msgid ""
+"Note that the ordering options are considered independently for each sort "
+"column. For example <literal>ORDER BY x, y DESC</literal> means "
+"<literal>ORDER BY x ASC, y DESC</literal>, which is not the same as "
+"<literal>ORDER BY x DESC, y DESC</literal>."
+msgstr ""
+"Notez que les options de tri sont considérées indépendamment pour chaque "
+"colonne triée. Par exemple, <literal>ORDER BY x, y DESC</literal> signifie en"
+" fait <literal>ORDER BY x ASC, y DESC</literal>, ce qui est différent de "
+"<literal>ORDER BY x DESC, y DESC</literal>."
+
+#. chapter/sect1/para
+#: queries.sgml:1871
+msgid ""
+"A <replaceable>sort_expression</replaceable> can also be the column label or "
+"number of an output column, as in:"
+msgstr ""
+"Une <replaceable>expression_tri</replaceable> peut aussi être, à la place, le"
+" nom ou le numéro d'une colonne en sortie, par exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1877
+msgid ""
+"both of which sort by the first output column. Note that an output column "
+"name has to stand alone, that is, it cannot be used in an expression &mdash; "
+"for example, this is <emphasis>not</emphasis> correct:"
+msgstr ""
+"les deux triant par la première colonne en sortie. Notez qu'un nom de colonne"
+" en sortie doit être unique, il ne doit pas être utilisé dans une expression "
+"&mdash; par exemple, ceci n'est <emphasis>pas</emphasis> correct&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1883
+msgid ""
+"This restriction is made to reduce ambiguity. There is still ambiguity if an "
+"<literal>ORDER BY</literal> item is a simple name that could match either an "
+"output column name or a column from the table expression. The output column "
+"is used in such cases. This would only cause confusion if you use "
+"<literal>AS</literal> to rename an output column to match some other table "
+"column's name."
+msgstr ""
+"Cette restriction est là pour réduire l'ambiguïté. Il y en a toujours si un "
+"élément <literal>ORDER BY</literal> est un simple nom qui pourrait "
+"correspondre soit à un nom de colonne en sortie soit à une colonne d'une "
+"expression de table. La colonne en sortie est utilisée dans de tels cas. Cela"
+" causera seulement de la confusion si vous utilisez <literal>AS</literal> "
+"pour renommer une colonne en sortie qui correspondra à un autre nom de "
+"colonne d'une table."
+
+#. chapter/sect1/para
+#: queries.sgml:1892
+msgid ""
+"<literal>ORDER BY</literal> can be applied to the result of a "
+"<literal>UNION</literal>, <literal>INTERSECT</literal>, or "
+"<literal>EXCEPT</literal> combination, but in this case it is only permitted "
+"to sort by output column names or numbers, not by expressions."
+msgstr ""
+"<literal>ORDER BY</literal> peut être appliqué au résultat d'une combinaison "
+"<literal>UNION</literal>, d'une combinaison<literal>INTERSECT</literal> ou "
+"d'une combinaison <literal>EXCEPT</literal>, mais, dans ce cas, il est "
+"seulement permis de trier par les noms ou numéros de colonnes, pas par les "
+"expressions."
+
+#. chapter/sect1/title
+#: queries.sgml:1901
+msgid "<literal>LIMIT</literal> and <literal>OFFSET</literal>"
+msgstr "<literal>LIMIT</literal> et <literal>OFFSET</literal>"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1904
+msgid "LIMIT"
+msgstr "LIMIT"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1908
+msgid "OFFSET"
+msgstr "OFFSET"
+
+#. chapter/sect1/para
+#: queries.sgml:1912
+msgid ""
+"<literal>LIMIT</literal> and <literal>OFFSET</literal> allow you to retrieve "
+"just a portion of the rows that are generated by the rest of the query:"
+msgstr ""
+"<literal>LIMIT</literal> et <literal>OFFSET</literal> vous permettent de "
+"retrouver seulement une portion des lignes générées par le reste de la "
+"requête&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:1924
+msgid ""
+"If a limit count is given, no more than that many rows will be returned (but "
+"possibly fewer, if the query itself yields fewer rows). <literal>LIMIT "
+"ALL</literal> is the same as omitting the <literal>LIMIT</literal> clause, as"
+" is <literal>LIMIT</literal> with a NULL argument."
+msgstr ""
+"Si un nombre limite est donné, pas plus que ce nombre de lignes ne sera "
+"renvoyé (mais peut-être moins si la requête récupère moins de lignes). "
+"<literal>LIMIT ALL</literal> revient à ne pas spécifier la clause "
+"<literal>LIMIT</literal>."
+
+#. chapter/sect1/para
+#: queries.sgml:1931
+msgid ""
+"<literal>OFFSET</literal> says to skip that many rows before beginning to "
+"return rows. <literal>OFFSET 0</literal> is the same as omitting the "
+"<literal>OFFSET</literal> clause, as is <literal>OFFSET</literal> with a NULL"
+" argument."
+msgstr ""
+"<literal>OFFSET</literal> indique de passer ce nombre de lignes avant de "
+"renvoyer les lignes restantes. <literal>OFFSET 0</literal> revient à oublier "
+"la clause <literal>OFFSET</literal>, tout comme <literal>OFFSET</literal> "
+"avec un argument NULL."
+
+#. chapter/sect1/para
+#: queries.sgml:1937
+msgid ""
+"If both <literal>OFFSET</literal> and <literal>LIMIT</literal> appear, then "
+"<literal>OFFSET</literal> rows are skipped before starting to count the "
+"<literal>LIMIT</literal> rows that are returned."
+msgstr ""
+"Si à la fois <literal>OFFSET</literal> et <literal>LIMIT</literal> "
+"apparaissent, alors les <literal>OFFSET</literal> lignes sont laissées avant "
+"de commencer le renvoi des <literal>LIMIT</literal> lignes."
+
+#. chapter/sect1/para
+#: queries.sgml:1944
+msgid ""
+"When using <literal>LIMIT</literal>, it is important to use an <literal>ORDER"
+" BY</literal> clause that constrains the result rows into a unique order. "
+"Otherwise you will get an unpredictable subset of the query's rows. You might"
+" be asking for the tenth through twentieth rows, but tenth through twentieth "
+"in what ordering? The ordering is unknown, unless you specified "
+"<literal>ORDER BY</literal>."
+msgstr ""
+"Lors de l'utilisation de <literal>LIMIT</literal>, il est important "
+"d'utiliser une clause <literal>ORDER BY</literal> contraignant les lignes "
+"résultantes dans un ordre unique. Sinon, vous obtiendrez un sous-ensemble non"
+" prévisible de lignes de la requête. Vous pourriez demander les lignes de 10 "
+"à 20, mais dans quel ordre&nbsp;? L'ordre est inconnu si vous ne spécifiez "
+"pas <literal>ORDER BY</literal>."
+
+#. chapter/sect1/para
+#: queries.sgml:1953
+msgid ""
+"The query optimizer takes <literal>LIMIT</literal> into account when "
+"generating query plans, so you are very likely to get different plans "
+"(yielding different row orders) depending on what you give for "
+"<literal>LIMIT</literal> and <literal>OFFSET</literal>. Thus, using different"
+" <literal>LIMIT</literal>/<literal>OFFSET</literal> values to select "
+"different subsets of a query result <emphasis>will give inconsistent "
+"results</emphasis> unless you enforce a predictable result ordering with "
+"<literal>ORDER BY</literal>. This is not a bug; it is an inherent consequence"
+" of the fact that SQL does not promise to deliver the results of a query in "
+"any particular order unless <literal>ORDER BY</literal> is used to constrain "
+"the order."
+msgstr ""
+"L'optimiseur de requêtes prend <literal>LIMIT</literal> en compte lors de la "
+"génération des plans de requêtes, de façon à ce que vous obteniez différents "
+"plans (avec différents ordres de lignes) suivant ce que vous donnez à "
+"<literal>LIMIT</literal> et <literal>OFFSET</literal>. Du coup, utiliser des "
+"valeurs <literal>LIMIT</literal>/<literal>OFFSET</literal> différentes pour "
+"sélectionner des sous-ensembles différents d'un résultat de requête "
+"<emphasis>donnera des résultats inconsistants</emphasis> sauf si vous forcez "
+"un ordre de résultat prévisible avec <literal>ORDER BY</literal>. Ceci n'est "
+"pas un bogue&nbsp;; c'est une conséquence inhérente au fait que le SQL ne "
+"promette pas de délivrer les résultats d'une requête dans un ordre "
+"particulier sauf si <literal>ORDER BY</literal> est utilisé pour contraindre "
+"l'ordre."
+
+#. chapter/sect1/para
+#: queries.sgml:1967
+msgid ""
+"The rows skipped by an <literal>OFFSET</literal> clause still have to be "
+"computed inside the server; therefore a large <literal>OFFSET</literal> might"
+" be inefficient."
+msgstr ""
+"Les lignes passées par une clause <literal>OFFSET</literal> devront toujours "
+"être traitées à l'intérieur du serveur&nbsp;; du coup, un "
+"<literal>OFFSET</literal> important peut être inefficace."
+
+#. chapter/sect1/title
+#: queries.sgml:1975
+msgid "<literal>VALUES</literal> Lists"
+msgstr "Listes <literal>VALUES</literal>"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:1978
+msgid "VALUES"
+msgstr "VALUES"
+
+#. chapter/sect1/para
+#: queries.sgml:1982
+msgid ""
+"<literal>VALUES</literal> provides a way to generate a <quote>constant "
+"table</quote> that can be used in a query without having to actually create "
+"and populate a table on-disk. The syntax is"
+msgstr ""
+"<literal>VALUES</literal> fournit une façon de générer une table de "
+"<quote>constantes</quote> qui peut être utilisée dans une requête sans avoir "
+"à réellement créer et peupler une table sur disque. La syntaxe est"
+
+#. chapter/sect1/para
+#: queries.sgml:1988
+msgid ""
+"Each parenthesized list of expressions generates a row in the table. The "
+"lists must all have the same number of elements (i.e., the number of columns "
+"in the table), and corresponding entries in each list must have compatible "
+"data types. The actual data type assigned to each column of the result is "
+"determined using the same rules as for <literal>UNION</literal> (see <xref "
+"linkend=\"typeconv-union-case\"/>)."
+msgstr ""
+"Chaque liste d'expressions entre parenthèses génère une ligne dans la table. "
+"Les listes doivent toutes avoir le même nombre d'éléments (c'est-à-dire une "
+"liste de colonnes dans la table), et les entrées correspondantes dans chaque "
+"liste doivent avoir des types compatibles. Le type réel affecté à chaque "
+"colonne du résultat est déterminé en utilisant les mêmes règles que pour "
+"<literal>UNION</literal> (voir <xref linkend=\"typeconv-union-case\"/>)."
+
+#. chapter/sect1/para
+#: queries.sgml:1997
+msgid "As an example:"
+msgstr "Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:2002
+msgid ""
+"will return a table of two columns and three rows. It's effectively "
+"equivalent to:"
+msgstr ""
+"renverra une table de deux colonnes et trois lignes. C'est équivalent "
+"à&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:2012
+msgid ""
+"By default, <productname>PostgreSQL</productname> assigns the names "
+"<literal>column1</literal>, <literal>column2</literal>, etc. to the columns "
+"of a <literal>VALUES</literal> table. The column names are not specified by "
+"the SQL standard and different database systems do it differently, so it's "
+"usually better to override the default names with a table alias list, like "
+"this:"
+msgstr ""
+"Par défaut, <productname>PostgreSQL</productname> affecte les noms "
+"<literal>column1</literal>, <literal>column2</literal>, etc. aux colonnes "
+"d'une table <literal>VALUES</literal>. Les noms des colonnes ne sont pas "
+"spécifiés par le standard SQL et les différents SGBD le font de façon "
+"différente. Donc, il est généralement mieux de surcharger les noms par défaut"
+" avec une liste d'alias, comme ceci&nbsp;:"
+
+#. chapter/sect1/para
+#: queries.sgml:2030
+msgid ""
+"Syntactically, <literal>VALUES</literal> followed by expression lists is "
+"treated as equivalent to:"
+msgstr ""
+"Syntaxiquement, <literal>VALUES</literal> suivi par une liste d'expressions "
+"est traité de la même façon que"
+
+#. chapter/sect1/para
+#: queries.sgml:2035
+msgid ""
+"and can appear anywhere a <literal>SELECT</literal> can. For example, you can"
+" use it as part of a <literal>UNION</literal>, or attach a "
+"<replaceable>sort_specification</replaceable> (<literal>ORDER BY</literal>, "
+"<literal>LIMIT</literal>, and/or <literal>OFFSET</literal>) to it. "
+"<literal>VALUES</literal> is most commonly used as the data source in an "
+"<command>INSERT</command> command, and next most commonly as a subquery."
+msgstr ""
+"et peut apparaître partout où un <literal>SELECT</literal> le peut. Par "
+"exemple, vous pouvez l'utiliser comme élément d'un <literal>UNION</literal> "
+"ou y attacher une <replaceable>spécification de tri</replaceable> "
+"(<literal>ORDER BY</literal>, <literal>LIMIT</literal> et/ou "
+"<literal>OFFSET</literal>). <literal>VALUES</literal> est habituellement "
+"utilisée comme source de données dans une commande <command>INSERT</command> "
+"command, mais aussi dans une sous-requête."
+
+#. chapter/sect1/para
+#: queries.sgml:2044
+msgid "For more information see <xref linkend=\"sql-values\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-values\"/>."
+
+#. chapter/sect1/title
+#: queries.sgml:2051
+msgid "<literal>WITH</literal> Queries (Common Table Expressions)"
+msgstr ""
+"Requêtes <literal>WITH</literal> (<foreignphrase>Common Table "
+"Expressions</foreignphrase>)"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:2054 queries.sgml:2060
+msgid "WITH"
+msgstr "WITH"
+
+#. chapter/sect1/indexterm/secondary
+#: queries.sgml:2055
+msgid "in SELECT"
+msgstr "dans SELECT"
+
+#. chapter/sect1/indexterm/primary
+#: queries.sgml:2059
+msgid "common table expression"
+msgstr "common table expression"
+
+#. chapter/sect1/para
+#: queries.sgml:2064
+msgid ""
+"<literal>WITH</literal> provides a way to write auxiliary statements for use "
+"in a larger query. These statements, which are often referred to as Common "
+"Table Expressions or <acronym>CTE</acronym>s, can be thought of as defining "
+"temporary tables that exist just for one query. Each auxiliary statement in a"
+" <literal>WITH</literal> clause can be a <command>SELECT</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command>; and the "
+"<literal>WITH</literal> clause itself is attached to a primary statement that"
+" can also be a <command>SELECT</command>, <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command>."
+msgstr ""
+"<literal>WITH</literal> fournit un moyen d'écrire des ordres auxiliaires pour"
+" les utiliser dans des requêtes plus importantes. Ces requêtes, qui sont "
+"souvent appelées Common Table Expressions ou <acronym>CTE</acronym>, peuvent "
+"être vues comme des tables temporaires qui n'existent que pour une requête. "
+"Chaque ordre auxiliaire dans une clause <literal>WITH</literal> peut être un "
+"<command>SELECT</command>, <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command>&nbsp;; et la clause <literal>WITH</literal> elle-"
+"même est attachée à un ordre primaire qui peut lui aussi être un "
+"<command>SELECT</command>, <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command>."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:2077
+msgid "<command>SELECT</command> in <literal>WITH</literal>"
+msgstr "<command>SELECT</command> dans <literal>WITH</literal>"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2080
+msgid ""
+"The basic value of <command>SELECT</command> in <literal>WITH</literal> is to"
+" break down complicated queries into simpler parts. An example is:"
+msgstr ""
+"L'intérêt de <command>SELECT</command> dans <literal>WITH</literal> est de "
+"diviser des requêtes complexes en parties plus simples. Un exemple est:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2102
+msgid ""
+"which displays per-product sales totals in only the top sales regions. The "
+"<literal>WITH</literal> clause defines two auxiliary statements named "
+"<structname>regional_sales</structname> and "
+"<structname>top_regions</structname>, where the output of "
+"<structname>regional_sales</structname> is used in "
+"<structname>top_regions</structname> and the output of "
+"<structname>top_regions</structname> is used in the primary "
+"<command>SELECT</command> query. This example could have been written without"
+" <literal>WITH</literal>, but we'd have needed two levels of nested "
+"sub-<command>SELECT</command>s. It's a bit easier to follow this way."
+msgstr ""
+"qui affiche les totaux de ventes par produit seulement dans les régions ayant"
+" les meilleures ventes. La clause <literal>WITH</literal> définit deux ordres"
+" auxiliaires appelés <structname>ventes_regionales</structname> et "
+"<structname>meilleures_regions</structname>, où la sortie de "
+"<structname>ventes_regionales</structname> est utilisée dans "
+"<structname>meilleures_regions</structname> et la sortie de "
+"<structname>meilleures_regions</structname> est utilisée dans la requête "
+"<command>SELECT</command> primaire. Cet exemple aurait pu être écrit sans "
+"<literal>WITH</literal>, mais aurait alors nécessité deux niveaux de "
+"sous-<command>SELECT</command> imbriqués. Les choses sont un peu plus faciles"
+" à suivre de cette façon."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:2115
+msgid "Recursive Queries"
+msgstr "Requêtes récursives"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: queries.sgml:2119
+msgid "RECURSIVE"
+msgstr "RECURSIVE"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: queries.sgml:2120
+msgid "in common table expressions"
+msgstr "dans les CTE"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2122
+msgid ""
+"The optional <literal>RECURSIVE</literal> modifier changes "
+"<literal>WITH</literal> from a mere syntactic convenience into a feature that"
+" accomplishes things not otherwise possible in standard SQL. Using "
+"<literal>RECURSIVE</literal>, a <literal>WITH</literal> query can refer to "
+"its own output. A very simple example is this query to sum the integers from "
+"1 through 100:"
+msgstr ""
+"Le modificateur optionnel <literal>RECURSIVE</literal> fait passer "
+"<literal>WITH</literal> du statut de simple aide syntaxique à celui de "
+"quelque chose qu'il serait impossible d'accomplir avec du SQL standard. Grâce"
+" à <literal>RECURSIVE</literal>, une requête <literal>WITH</literal> peut "
+"utiliser sa propre sortie. Un exemple très simple se trouve dans cette "
+"requête, qui ajoute les nombres de 1 à 100&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2138
+msgid ""
+"The general form of a recursive <literal>WITH</literal> query is always a "
+"<firstterm>non-recursive term</firstterm>, then <literal>UNION</literal> (or "
+"<literal>UNION ALL</literal>), then a <firstterm>recursive term</firstterm>, "
+"where only the recursive term can contain a reference to the query's own "
+"output. Such a query is executed as follows:"
+msgstr ""
+"La forme générale d'une requête <literal>WITH</literal> est toujours un "
+"<firstterm>terme non récursif</firstterm>, puis <literal>UNION</literal> (ou "
+"<literal>UNION ALL</literal>), puis un <firstterm>terme récursif</firstterm>."
+" Seul le terme récursif peut contenir une référence à la sortie propre de la "
+"requête. Une requête de ce genre est exécutée comme suit&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/title
+#: queries.sgml:2147
+msgid "Recursive Query Evaluation"
+msgstr "Évaluation de requête récursive"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: queries.sgml:2151
+msgid ""
+"Evaluate the non-recursive term. For <literal>UNION</literal> (but not "
+"<literal>UNION ALL</literal>), discard duplicate rows. Include all remaining "
+"rows in the result of the recursive query, and also place them in a temporary"
+" <firstterm>working table</firstterm>."
+msgstr ""
+"Évaluer le terme non récursif. Pour <literal>UNION</literal> (mais pas "
+"<literal>UNION ALL</literal>), supprimer les enregistrements en double. "
+"Inclure le reste dans le résultat de la requête récursive et le mettre aussi "
+"dans une table temporaire de travail (<firstterm>working table</firstterm>.)"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: queries.sgml:2160
+msgid "So long as the working table is not empty, repeat these steps:"
+msgstr "Tant que la table de travail n'est pas vide, répéter ces étapes&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/substeps/step/para
+#: queries.sgml:2165
+msgid ""
+"Evaluate the recursive term, substituting the current contents of the working"
+" table for the recursive self-reference. For <literal>UNION</literal> (but "
+"not <literal>UNION ALL</literal>), discard duplicate rows and rows that "
+"duplicate any previous result row. Include all remaining rows in the result "
+"of the recursive query, and also place them in a temporary "
+"<firstterm>intermediate table</firstterm>."
+msgstr ""
+"Évaluer le terme récursif, en substituant à la référence récursive le contenu"
+" courant de la table de travail. Pour <literal>UNION</literal> (mais pas "
+"<literal>UNION ALL</literal>), supprimer les doublons, ainsi que les "
+"enregistrements en doublon des enregistrements déjà obtenus. Inclure les "
+"enregistrements restants dans le résultat de la requête récursive, et les "
+"mettre aussi dans une table temporaire intermédiaire (<firstterm>intermediate"
+" table</firstterm>)."
+
+#. chapter/sect1/sect2/procedure/step/substeps/step/para
+#: queries.sgml:2176
+msgid ""
+"Replace the contents of the working table with the contents of the "
+"intermediate table, then empty the intermediate table."
+msgstr ""
+"Remplacer le contenu de la table de travail par celui de la table "
+"intermédiaire, puis supprimer la table intermédiaire."
+
+#. chapter/sect1/sect2/note/para
+#: queries.sgml:2186
+msgid ""
+"While <literal>RECURSIVE</literal> allows queries to be specified "
+"recursively, internally such queries are evaluated iteratively."
+msgstr ""
+"Alors que <literal>RECURSIVE</literal> autorise que les requêtes soient "
+"spécifiées récursivement, en interne, ce type de requêtes est évalué "
+"itérativement."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2192
+msgid ""
+"In the example above, the working table has just a single row in each step, "
+"and it takes on the values from 1 through 100 in successive steps. In the "
+"100th step, there is no output because of the <literal>WHERE</literal> "
+"clause, and so the query terminates."
+msgstr ""
+"Dans l'exemple précédent, la table de travail a un seul enregistrement à "
+"chaque étape, et il prend les valeurs de 1 à 100 en étapes successives. À la "
+"centième étape, il n'y a plus de sortie en raison de la clause "
+"<literal>WHERE</literal>, ce qui met fin à la requête."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2199
+msgid ""
+"Recursive queries are typically used to deal with hierarchical or tree-"
+"structured data. A useful example is this query to find all the direct and "
+"indirect sub-parts of a product, given only a table that shows immediate "
+"inclusions:"
+msgstr ""
+"Les requêtes récursives sont utilisées généralement pour traiter des données "
+"hiérarchiques ou sous forme d'arbres. Cette requête est un exemple utile pour"
+" trouver toutes les sous-parties directes et indirectes d'un produit, si "
+"seule une table donne toutes les inclusions immédiates&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:2219
+msgid "Search Order"
+msgstr "Ordre de recherche"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2222
+msgid ""
+"When computing a tree traversal using a recursive query, you might want to "
+"order the results in either depth-first or breadth-first order. This can be "
+"done by computing an ordering column alongside the other data columns and "
+"using that to sort the results at the end. Note that this does not actually "
+"control in which order the query evaluation visits the rows; that is as "
+"always in SQL implementation-dependent. This approach merely provides a "
+"convenient way to order the results afterwards."
+msgstr ""
+"Lors du calcul d'un parcours d'arbre en utilisant une requête récursive, vous"
+" pourriez vouloir trier les résultats soit en <foreignphrase>depth-"
+"first</foreignphrase> soit en <foreignphrase>breadth-first</foreignphrase>. "
+"Ceci peut se faire en calculant une colonne de tri parmi les autres colonnes "
+"de données et en l'utilisant pour trier les résultats à la fin. Notez que "
+"cela ne contrôle pas réellement dans qel ordre l'évaluation de la requête "
+"visite les lignes&nbsp;; ceci est toujours dépendant de l'implémentation SQL."
+" Cette approche fournit simplement une façon agréable de trier les résultats "
+"après coup."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2232
+msgid ""
+"To create a depth-first order, we compute for each result row an array of "
+"rows that we have visited so far. For example, consider the following query "
+"that searches a table <structname>tree</structname> using a "
+"<structfield>link</structfield> field:"
+msgstr ""
+"Pour créer un ordre <foreignphrase>depth-first</foreignphrase>, nous "
+"calculons pour chaque résultat un tableau de lignes que nous avons déjà "
+"visité. Par exemple, considérez la requête suivante qui recherche dansune "
+"table <structname>tree</structname> en utilisant un champ "
+"<structfield>link</structfield>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2249
+msgid "To add depth-first ordering information, you can write this:"
+msgstr ""
+"Pour ajouter l'information de tri <foreignphrase>depth-first</foreignphrase>,"
+" vous pouvez écrire ceci&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2265
+msgid ""
+"In the general case where more than one field needs to be used to identify a "
+"row, use an array of rows. For example, if we needed to track fields "
+"<structfield>f1</structfield> and <structfield>f2</structfield>:"
+msgstr ""
+"Dans le cas général où plus d'un champ a besoin d'être utilisé pour "
+"identifier une ligne, utilisez un tableau de lignes. Par exemple, si vous "
+"avez besoin de tracer les champs <structfield>f1</structfield> et "
+"<structfield>f2</structfield>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/tip/para
+#: queries.sgml:2284
+msgid ""
+"Omit the <literal>ROW()</literal> syntax in the common case where only one "
+"field needs to be tracked. This allows a simple array rather than a "
+"composite-type array to be used, gaining efficiency."
+msgstr ""
+"Omettez la syntaxe <literal>ROW()</literal> dans le cas commun où seulement "
+"un champ a besoin d'être tracé. Ceci permet l'utilisation d'un tableau simple"
+" plutôt que d'un tableau de type composite, ce qui permet de gagner en "
+"efficacité."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2291
+msgid ""
+"To create a breadth-first order, you can add a column that tracks the depth "
+"of the search, for example:"
+msgstr ""
+"Pour créer un ordre <foreignphrase>breadth-first</foreignphrase>, vous pouvez"
+" utiliser un colonne qui trace la profondeur de la recherche, par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2306
+msgid "To get a stable sort, add data columns as secondary sorting columns."
+msgstr ""
+"Pour obtenir un tri stable, ajoutez des colonnes de données comme colonnes "
+"secondaires de tri."
+
+#. chapter/sect1/sect2/sect3/tip/para
+#: queries.sgml:2311
+msgid ""
+"The recursive query evaluation algorithm produces its output in breadth-first"
+" search order. However, this is an implementation detail and it is perhaps "
+"unsound to rely on it. The order of the rows within each level is certainly "
+"undefined, so some explicit ordering might be desired in any case."
+msgstr ""
+"L'algorithme d'évaluation de la requête récursive produit sa sortie dans "
+"l'ordre de recherche <foreignphrase>breadth-first</foreignphrase>. Néanmoins,"
+" ceci est un détail d'implémentation et il n'est pas conseillé de se baser "
+"deuss. L'ordre des lignes à l'intérieur de chaque niveau n'est pas défini, "
+"donc un tri explicite pourrait être désiré dans tous les cas."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2320
+msgid ""
+"There is built-in syntax to compute a depth- or breadth-first sort column. "
+"For example:"
+msgstr ""
+"Une syntaxe native permet de calculer une colonne de tri "
+"<foreignphrase>depth-first</foreignphrase> ou <foreignphrase>breadth-"
+"first</foreignphrase>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2344
+msgid ""
+"This syntax is internally expanded to something similar to the above hand-"
+"written forms. The <literal>SEARCH</literal> clause specifies whether depth- "
+"or breadth first search is wanted, the list of columns to track for sorting, "
+"and a column name that will contain the result data that can be used for "
+"sorting. That column will implicitly be added to the output rows of the CTE."
+msgstr ""
+"Cette syntaxe est étendue en interne pour obtenir quelque chose de similaire "
+"aux formes écrites manuellement. La clause <literal>SEARCH</literal> indique "
+"le type de recherche désiré, la liste des colonnes à tracer pour le tri et un"
+" nom de colonnes qui contiendra les données résults pouvant être utilisée "
+"pour le tri. Cette colonne sera ajoutée implicitement aux lignes en sortie de"
+" la CTE."
+
+#. chapter/sect1/sect2/sect3/title
+#: queries.sgml:2354
+msgid "Cycle Detection"
+msgstr "Détection de cycles"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2357
+msgid ""
+"When working with recursive queries it is important to be sure that the "
+"recursive part of the query will eventually return no tuples, or else the "
+"query will loop indefinitely. Sometimes, using <literal>UNION</literal> "
+"instead of <literal>UNION ALL</literal> can accomplish this by discarding "
+"rows that duplicate previous output rows. However, often a cycle does not "
+"involve output rows that are completely duplicate: it may be necessary to "
+"check just one or a few fields to see if the same point has been reached "
+"before. The standard method for handling such situations is to compute an "
+"array of the already-visited values. For example, consider again the "
+"following query that searches a table <structname>graph</structname> using a "
+"<structfield>link</structfield> field:"
+msgstr ""
+"Quand on travaille avec des requêtes récursives, il est important d'être sûr "
+"que la partie récursive de la requête finira par ne retourner aucun "
+"enregistrement, au risque sinon de voir la requête boucler indéfiniment. "
+"Quelquefois, utiliser <literal>UNION</literal> à la place de <literal>UNION "
+"ALL</literal> peut résoudre le problème en supprimant les enregistrements qui"
+" doublonnent ceux déjà retournés. Toutefois, souvent, un cycle ne met pas en "
+"jeu des enregistrements de sortie qui sont totalement des doublons&nbsp;: il "
+"peut s'avérer nécessaire de vérifier juste un ou quelques champs, afin de "
+"s'assurer que le même point a déjà été atteint précédemment. La méthode "
+"standard pour gérer ces situations est de calculer un tableau de valeurs déjà"
+" visitées. Par exemple, observez de nouveau la requête suivante, qui parcourt"
+" une table <structname>graphe</structname> en utilisant un champ "
+"<structfield>lien</structfield>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2381
+msgid ""
+"This query will loop if the <structfield>link</structfield> relationships "
+"contain cycles. Because we require a <quote>depth</quote> output, just "
+"changing <literal>UNION ALL</literal> to <literal>UNION</literal> would not "
+"eliminate the looping. Instead we need to recognize whether we have reached "
+"the same row again while following a particular path of links. We add two "
+"columns <structfield>is_cycle</structfield> and "
+"<structfield>path</structfield> to the loop-prone query:"
+msgstr ""
+"Cette requête va boucler si la liaison <structfield>lien</structfield> "
+"contient des boucles. Parce que nous avons besoin de la sortie "
+"<quote>profondeur</quote>, simplement remplacer <literal>UNION ALL</literal> "
+"par <literal>UNION</literal> ne résoudra pas le problème. À la place, nous "
+"avons besoin d'identifier si nous avons atteint un enregistrement que nous "
+"avons déjà traité pendant notre parcours des liens. Nous ajoutons deux "
+"colonnes <structfield>is_cycle</structfield> et "
+"<structfield>path</structfield> à la requête&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2404
+msgid ""
+"Aside from preventing cycles, the array value is often useful in its own "
+"right as representing the <quote>path</quote> taken to reach any particular "
+"row."
+msgstr ""
+"En plus de prévenir les boucles, cette valeur de tableau est souvent pratique"
+" en elle-même pour représenter le <quote>chemin</quote> pris pour atteindre "
+"chaque enregistrement."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2409
+msgid ""
+"In the general case where more than one field needs to be checked to "
+"recognize a cycle, use an array of rows. For example, if we needed to compare"
+" fields <structfield>f1</structfield> and <structfield>f2</structfield>:"
+msgstr ""
+"De façon plus générale, quand plus d'un champ a besoin d'être vérifié pour "
+"identifier une boucle, utilisez un tableau d'enregistrements. Par exemple, si"
+" nous avions besoin de comparer les champs <structfield>f1</structfield> et "
+"<structfield>f2</structfield>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/tip/para
+#: queries.sgml:2432
+msgid ""
+"Omit the <literal>ROW()</literal> syntax in the common case where only one "
+"field needs to be checked to recognize a cycle. This allows a simple array "
+"rather than a composite-type array to be used, gaining efficiency."
+msgstr ""
+"Omettez la syntaxe <literal>ROW()</literal> dans le cas courant où un seul "
+"champ a besoin d'être testé pour déterminer une boucle. Ceci permet, par "
+"l'utilisation d'un tableau simple plutôt que d'un tableau de type composite, "
+"de gagner en efficacité."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2439
+msgid ""
+"There is built-in syntax to simplify cycle detection. The above query can "
+"also be written like this:"
+msgstr ""
+"Il existe une syntaxe interne pour simplifier la détection de cycles. La "
+"requête ci-dessus peut aussi être écrite ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2452
+msgid ""
+"and it will be internally rewritten to the above form. The "
+"<literal>CYCLE</literal> clause specifies first the list of columns to track "
+"for cycle detection, then a column name that will show whether a cycle has "
+"been detected, and finally the name of another column that will track the "
+"path. The cycle and path columns will implicitly be added to the output rows "
+"of the CTE."
+msgstr ""
+"et elle sera réécrite en interne sous le forme ci-dessus. La clause "
+"<literal>CYCLE</literal> indique tout d'abord la liste des colonnes à tracer "
+"pour une détection de cycle, puis le nom de la colonne qui indiquera si un "
+"cycle a été détecté, et enfin le nom d'une autre colonne qui tracera le "
+"chemin. Les colonnes cycle et chemin seront automatiquement ajoutées aux "
+"lignes en sortie de la CTE."
+
+#. chapter/sect1/sect2/sect3/tip/para
+#: queries.sgml:2462
+msgid ""
+"The cycle path column is computed in the same way as the depth-first ordering"
+" column show in the previous section. A query can have both a "
+"<literal>SEARCH</literal> and a <literal>CYCLE</literal> clause, but a depth-"
+"first search specification and a cycle detection specification would create "
+"redundant computations, so it's more efficient to just use the "
+"<literal>CYCLE</literal> clause and order by the path column. If breadth-"
+"first ordering is wanted, then specifying both <literal>SEARCH</literal> and "
+"<literal>CYCLE</literal> can be useful."
+msgstr ""
+"La colonne du chemindu cycle est calculée de la même façon que l'affiche la "
+"colonne de tri <foreignphrase>depth-first</foreignphrase> dans la section "
+"précédente. Une requête peut avoir à la fois une clause "
+"<literal>SEARCH</literal> et une clause <literal>CYCLE</literal>, mais une "
+"spécification de recherche <foreignphrase>depth-first</foreignphrase> et une "
+"spécification de recherche de cyle vont créer des calculs redondants, donc il"
+" est plus efficace d'utiliser juste la clause <literal>CYCLE</literal> et "
+"trier par la colonne du chemin. Si un tri <foreignphrase>breadth-"
+"first</foreignphrase> est voulu, alors indiquer les deux, "
+"<literal>SEARCH</literal> and <literal>CYCLE</literal>, peut être utile."
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2474
+msgid ""
+"A helpful trick for testing queries when you are not certain if they might "
+"loop is to place a <literal>LIMIT</literal> in the parent query. For example,"
+" this query would loop forever without the <literal>LIMIT</literal>:"
+msgstr ""
+"Si vous n'êtes pas certain qu'une requête puisse boucler, une astuce pratique"
+" pour la tester est d'utiliser <literal>LIMIT</literal> dans la requête "
+"parente. Par exemple, cette requête bouclerait indéfiniment sans un "
+"<literal>LIMIT</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: queries.sgml:2488
+msgid ""
+"This works because <productname>PostgreSQL</productname>'s implementation "
+"evaluates only as many rows of a <literal>WITH</literal> query as are "
+"actually fetched by the parent query. Using this trick in production is not "
+"recommended, because other systems might work differently. Also, it usually "
+"won't work if you make the outer query sort the recursive query's results or "
+"join them to some other table, because in such cases the outer query will "
+"usually try to fetch all of the <literal>WITH</literal> query's output "
+"anyway."
+msgstr ""
+"Ceci fonctionne parce que l'implémentation de "
+"<productname>PostgreSQL</productname> n'évalue que le nombre "
+"d'enregistrements de la requête <literal>WITH</literal> récupérés par la "
+"requête parente. L'utilisation de cette astuce en production est déconseillée"
+" parce que d'autres systèmes pourraient fonctionner différemment. Par "
+"ailleurs, cela ne fonctionnera pas si vous demandez à la requête externe de "
+"trier les résultats de la requête récursive, ou si vous les joignez à une "
+"autre table, parce dans ces cas, la requête extérieure essaiera "
+"habituellement de récupérer toute la sortie de la requête "
+"<literal>WITH</literal> de toute façon."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:2501
+msgid "Common Table Expression Materialization"
+msgstr "Matérialisation des CTE"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2504
+msgid ""
+"A useful property of <literal>WITH</literal> queries is that they are "
+"normally evaluated only once per execution of the parent query, even if they "
+"are referred to more than once by the parent query or sibling "
+"<literal>WITH</literal> queries. Thus, expensive calculations that are needed"
+" in multiple places can be placed within a <literal>WITH</literal> query to "
+"avoid redundant work. Another possible application is to prevent unwanted "
+"multiple evaluations of functions with side-effects. However, the other side "
+"of this coin is that the optimizer is not able to push restrictions from the "
+"parent query down into a multiply-referenced <literal>WITH</literal> query, "
+"since that might affect all uses of the <literal>WITH</literal> query's "
+"output when it should affect only one. The multiply-referenced "
+"<literal>WITH</literal> query will be evaluated as written, without "
+"suppression of rows that the parent query might discard afterwards. (But, as "
+"mentioned above, evaluation might stop early if the reference(s) to the query"
+" demand only a limited number of rows.)"
+msgstr ""
+"Une propriété intéressante des requêtes <literal>WITH</literal> est qu'elles "
+"ne sont évaluées qu'une seule fois par exécution de la requête parente ou des"
+" requêtes <literal>WITH</literal> sœurs. Par conséquent, les calculs coûteux "
+"qui sont nécessaires à plusieurs endroits peuvent être placés dans une "
+"requête <literal>WITH</literal> pour éviter le travail redondant. Un autre "
+"intérêt peut être d'éviter l'exécution multiple d'une fonction ayant des "
+"effets de bord. Néanmoins, le revers de la médaille est que l'optimiseur "
+"n'est pas en mesure de faire descendre les restrictions de la requête parent "
+"dans une requête <literal>WITH</literal> à références multiples, car cela "
+"pourrait affecter toutes les utilisations de la sortie de la requête "
+"<literal>WITH</literal> alors que cela ne devrait en affecter qu'une seule. "
+"La requête <literal>WITH</literal> sera généralement exécutée telle quelle, "
+"sans suppression d'enregistrements, que la requête parente devra supprimer "
+"ensuite. (Mais, comme mentionné précédemment, l'évaluation pourrait s'arrêter"
+" rapidement si la (les) référence(s) à la requête ne demande(nt) qu'un nombre"
+" limité d'enregistrements)."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2524
+msgid ""
+"However, if a <literal>WITH</literal> query is non-recursive and side-effect-"
+"free (that is, it is a <literal>SELECT</literal> containing no volatile "
+"functions) then it can be folded into the parent query, allowing joint "
+"optimization of the two query levels. By default, this happens if the parent "
+"query references the <literal>WITH</literal> query just once, but not if it "
+"references the <literal>WITH</literal> query more than once. You can override"
+" that decision by specifying <literal>MATERIALIZED</literal> to force "
+"separate calculation of the <literal>WITH</literal> query, or by specifying "
+"<literal>NOT MATERIALIZED</literal> to force it to be merged into the parent "
+"query. The latter choice risks duplicate computation of the "
+"<literal>WITH</literal> query, but it can still give a net savings if each "
+"usage of the <literal>WITH</literal> query needs only a small part of the "
+"<literal>WITH</literal> query's full output."
+msgstr ""
+"Néanmoins, si une requête <literal>WITH</literal> est non récursive et "
+"qu'elle est libre de tout effet de bord (autrement dit un "
+"<literal>SELECT</literal> ne contenant aucune fonction volatile), alors elle "
+"peut être intégrée dans la requête parent, permettant ainsi une optimisation "
+"de la jointure sur les deux niveaux de la requête. Par défaut, ceci survient "
+"si la requête parente fait référence une seule fois à la requête "
+"<literal>WITH</literal> mais si elle y fait référence plusieurs fois. Vous "
+"pouvez surcharger cette décision en indiquant <literal>MATERIALIZED</literal>"
+" pour forcer un calcul séparé de la requête <literal>WITH</literal> ou en "
+"spécifiant <literal>NOT MATERIALIZED</literal> pour la forcer pour être "
+"intégrée dans la requête parente. Ce dernier choix risque de dupliquer des "
+"calculs sur la requête <literal>WITH</literal>, mais cela peut apporter un "
+"gain net si chaque utilisation de la requête <literal>WITH</literal> ne "
+"nécessite qu'une petite partie de la sortie complète de la requête "
+"<literal>WITH</literal>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2541
+msgid "A simple example of these rules is"
+msgstr "Un exemple simple de ces règles est le suivant&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2548
+msgid ""
+"This <literal>WITH</literal> query will be folded, producing the same "
+"execution plan as"
+msgstr ""
+"Cette requête <literal>WITH</literal> va être intégrée, produisant le même "
+"plan d'exécution que&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2553
+msgid ""
+"In particular, if there's an index on <structfield>key</structfield>, it will"
+" probably be used to fetch just the rows having <literal>key = 123</literal>."
+" On the other hand, in"
+msgstr ""
+"EN particulier, s'il existe un index sur <structfield>key</structfield>, il "
+"sera probablement utilisé pour récupérer les lignes pour lesquelles "
+"<literal>key = 123</literal>. D'un autre côté, dans"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2563
+msgid ""
+"the <literal>WITH</literal> query will be materialized, producing a temporary"
+" copy of <structname>big_table</structname> that is then joined with itself "
+"&mdash; without benefit of any index. This query will be executed much more "
+"efficiently if written as"
+msgstr ""
+"la requête <literal>WITH</literal> sera matérialisée, produisant une copie "
+"temporaire de <structname>big_table</structname> qui est ensuite jointe avec "
+"elle-même &mdash; sans intérêt pour un index. Cette requête sera exécutée "
+"bien plus efficacement s'il est écrite ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2574
+msgid ""
+"so that the parent query's restrictions can be applied directly to scans of "
+"<structname>big_table</structname>."
+msgstr ""
+"pour que les restrictions de la requête parent puissent être appliquées "
+"directement aux parcours de <structname>big_table</structname>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2579
+msgid ""
+"An example where <literal>NOT MATERIALIZED</literal> could be undesirable is"
+msgstr ""
+"Voici un exemple où <literal>NOT MATERIALIZED</literal> pourrait être "
+"indésirable&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2587
+msgid ""
+"Here, materialization of the <literal>WITH</literal> query ensures that "
+"<function>very_expensive_function</function> is evaluated only once per table"
+" row, not twice."
+msgstr ""
+"Ici, la matérialisation de la requête <literal>WITH</literal> assure que la "
+"<function>very_expensive_function</function> est évaluée uniquement une fois "
+"par ligne de table, et non pas deux fois."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2593
+msgid ""
+"The examples above only show <literal>WITH</literal> being used with "
+"<command>SELECT</command>, but it can be attached in the same way to "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command>. In each case it "
+"effectively provides temporary table(s) that can be referred to in the main "
+"command."
+msgstr ""
+"Les exemples précédents ne montrent que des cas d'utilisation de "
+"<literal>WITH</literal> avec <command>SELECT</command>, mais on peut les "
+"attacher de la même façon à un <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command>. Dans chaque cas, le mécanisme fournit en fait des "
+"tables temporaires auxquelles on peut faire référence dans la commande "
+"principale."
+
+#. chapter/sect1/sect2/title
+#: queries.sgml:2603
+msgid "Data-Modifying Statements in <literal>WITH</literal>"
+msgstr "Ordres de modification de données avec <literal>WITH</literal>"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2606
+msgid ""
+"You can use data-modifying statements (<command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command>) in <literal>WITH</literal>. This allows you to "
+"perform several different operations in the same query. An example is:"
+msgstr ""
+"Vous pouvez utiliser des ordres de modification de données "
+"(<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>MERGE</command>) dans "
+"<literal>WITH</literal>. Cela vous permet d'effectuer plusieurs opérations "
+"différentes dans la même requête. Par exemple:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2624
+msgid ""
+"This query effectively moves rows from <structname>products</structname> to "
+"<structname>products_log</structname>. The <command>DELETE</command> in "
+"<literal>WITH</literal> deletes the specified rows from "
+"<structname>products</structname>, returning their contents by means of its "
+"<literal>RETURNING</literal> clause; and then the primary query reads that "
+"output and inserts it into <structname>products_log</structname>."
+msgstr ""
+"Cette requête déplace les enregistrements de "
+"<structname>produits</structname> vers <structname>log_produits</structname>."
+" Le <structname>DELETE</structname> du <literal>WITH</literal> supprime les "
+"enregistrements spécifiés de <structname>produits</structname>, en retournant"
+" leurs contenus par la clause <literal>RETURNING</literal>; puis la requête "
+"primaire lit cette sortie et l'insère dans "
+"<structname>log_produits</structname>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2633
+msgid ""
+"A fine point of the above example is that the <literal>WITH</literal> clause "
+"is attached to the <command>INSERT</command>, not the "
+"sub-<command>SELECT</command> within the <command>INSERT</command>. This is "
+"necessary because data-modifying statements are only allowed in "
+"<literal>WITH</literal> clauses that are attached to the top-level statement."
+" However, normal <literal>WITH</literal> visibility rules apply, so it is "
+"possible to refer to the <literal>WITH</literal> statement's output from the "
+"sub-<command>SELECT</command>."
+msgstr ""
+"Un point important à noter de l'exemple précédent est que la clause "
+"<literal>WITH</literal> est attachée à l'<command>INSERT</command>, pas au "
+"sous-<command>SELECT</command> de l' <command>INSERT</command>. C'est "
+"nécessaire parce que les ordres de modification de données ne sont autorisés "
+"que dans les clauses <literal>WITH</literal> qui sont attachées à l'ordre de "
+"plus haut niveau. Toutefois, les règles de visibilité normales de "
+"<literal>WITH</literal> s'appliquent, il est donc possible de faire référence"
+" à la sortie du <literal>WITH</literal> dans le "
+"sous-<command>SELECT</command>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2643
+msgid ""
+"Data-modifying statements in <literal>WITH</literal> usually have "
+"<literal>RETURNING</literal> clauses (see <xref linkend=\"dml-returning\"/>),"
+" as shown in the example above. It is the output of the "
+"<literal>RETURNING</literal> clause, <emphasis>not</emphasis> the target "
+"table of the data-modifying statement, that forms the temporary table that "
+"can be referred to by the rest of the query. If a data-modifying statement in"
+" <literal>WITH</literal> lacks a <literal>RETURNING</literal> clause, then it"
+" forms no temporary table and cannot be referred to in the rest of the query."
+" Such a statement will be executed nonetheless. A not-particularly-useful "
+"example is:"
+msgstr ""
+"Les ordres de modification de données dans <literal>WITH</literal> ont "
+"habituellement des clauses <literal>RETURNING</literal> (voir <xref "
+"linkend=\"dml-returning\"/>), comme dans l'exemple précédent. C'est la sortie"
+" de la clause <literal>RETURNING</literal>, <emphasis>pas</emphasis> la table"
+" cible de l'ordre de modification de données, qui forme la table temporaire à"
+" laquelle on pourra faire référence dans le reste de la requête. Si un ordre "
+"de modification de données dans <literal>WITH</literal> n'a pas de clause "
+"<literal>RETURNING</literal>, alors il ne produit pas de table temporaire et "
+"ne peut pas être utilisé dans le reste de la requête. Un ordre de ce type "
+"sera toutefois exécuté. En voici un exemple (dénué d'intérêt)&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2661
+msgid ""
+"This example would remove all rows from tables <structname>foo</structname> "
+"and <structname>bar</structname>. The number of affected rows reported to the"
+" client would only include rows removed from <structname>bar</structname>."
+msgstr ""
+"Cet exemple supprimerait tous les éléments des tables "
+"<structname>foo</structname> et <structname>bar</structname>. Le nombre "
+"d'enregistrements retourné au client n'inclurait que les enregistrements "
+"supprimés de <structname>bar</structname>."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2667
+msgid ""
+"Recursive self-references in data-modifying statements are not allowed. In "
+"some cases it is possible to work around this limitation by referring to the "
+"output of a recursive <literal>WITH</literal>, for example:"
+msgstr ""
+"Les autoréférences récursives dans les ordres de modification de données ne "
+"sont pas autorisées. Dans certains cas, il est possible de contourner cette "
+"limitation en faisant référence à la sortie d'un <literal>WITH</literal>, par"
+" exemple:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2683
+msgid "This query would remove all direct and indirect subparts of a product."
+msgstr ""
+"Cette requête supprimerait toutes les pièces directes et indirectes d'un "
+"produit."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2687
+msgid ""
+"Data-modifying statements in <literal>WITH</literal> are executed exactly "
+"once, and always to completion, independently of whether the primary query "
+"reads all (or indeed any) of their output. Notice that this is different from"
+" the rule for <command>SELECT</command> in <literal>WITH</literal>: as stated"
+" in the previous section, execution of a <command>SELECT</command> is carried"
+" only as far as the primary query demands its output."
+msgstr ""
+"Les ordres de modification de données dans <literal>WITH</literal> sont "
+"exécutés exactement une fois, et toujours jusqu'à la fin, indépendamment du "
+"fait que la requête primaire lise tout (ou même une partie) de leur sortie. "
+"Notez que c'est différent de la règle pour <command>SELECT</command> dans "
+"<literal>WITH</literal>: comme précisé dans la section précédente, "
+"l'exécution d'un <command>SELECT</command> n'est poursuivie que tant que la "
+"requête primaire consomme sa sortie."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2696
+msgid ""
+"The sub-statements in <literal>WITH</literal> are executed concurrently with "
+"each other and with the main query. Therefore, when using data-modifying "
+"statements in <literal>WITH</literal>, the order in which the specified "
+"updates actually happen is unpredictable. All the statements are executed "
+"with the same <firstterm>snapshot</firstterm> (see <xref linkend=\"mvcc\"/>),"
+" so they cannot <quote>see</quote> one another's effects on the target "
+"tables. This alleviates the effects of the unpredictability of the actual "
+"order of row updates, and means that <literal>RETURNING</literal> data is the"
+" only way to communicate changes between different <literal>WITH</literal> "
+"sub-statements and the main query. An example of this is that in"
+msgstr ""
+"Les sous-requêtes du <literal>WITH</literal> sont toutes exécutées "
+"simultanément et simultanément avec la requête principale. Par conséquent, "
+"quand vous utilisez un ordre de modification de données avec "
+"<literal>WITH</literal>, l'ordre dans lequel les mises à jour sont effectuées"
+" n'est pas prévisible. Toutes les requêtes sont exécutées dans le même "
+"<firstterm>instantané</firstterm> (voyez <xref linkend=\"mvcc\" />), elles ne"
+" peuvent donc pas voir les effets des autres sur les tables cibles. Ceci rend"
+" sans importance le problème de l'imprévisibilité de l'ordre des mises à "
+"jour, et signifie que <literal>RETURNING</literal> est la seule façon de "
+"communiquer les modifications entre les différentes sous-requêtes "
+"<literal>WITH</literal> et la requête principale. En voici un exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2715
+msgid ""
+"the outer <command>SELECT</command> would return the original prices before "
+"the action of the <command>UPDATE</command>, while in"
+msgstr ""
+"Le <command>SELECT</command> externe retournerait les prix originaux avant "
+"l'action de <command>UPDATE</command>, alors qu'avec&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2726
+msgid "the outer <command>SELECT</command> would return the updated data."
+msgstr ""
+"le <command>SELECT</command> externe retournerait les données mises à jour."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2730
+msgid ""
+"Trying to update the same row twice in a single statement is not supported. "
+"Only one of the modifications takes place, but it is not easy (and sometimes "
+"not possible) to reliably predict which one. This also applies to deleting a "
+"row that was already updated in the same statement: only the update is "
+"performed. Therefore you should generally avoid trying to modify a single row"
+" twice in a single statement. In particular avoid writing "
+"<literal>WITH</literal> sub-statements that could affect the same rows "
+"changed by the main statement or a sibling sub-statement. The effects of such"
+" a statement will not be predictable."
+msgstr ""
+"Essayer de mettre à jour le même enregistrement deux fois dans le même ordre "
+"n'est pas supporté. Seule une des deux modifications a lieu, mais il n'est "
+"pas aisé (et quelquefois impossible) de déterminer laquelle. Ceci s'applique "
+"aussi pour la suppression d'un enregistrement qui a déjà été mis à jour dans "
+"le même ordre&nbsp;: seule la mise à jour est effectuée. Par conséquent, vous"
+" devriez éviter en règle générale de mettre à jour le même enregistrement "
+"deux fois en un seul ordre. En particulier, évitez d'écrire des sous-requêtes"
+" qui modifieraient les mêmes enregistrements que la requête principale ou une"
+" autre sous-requête. Les effets d'un ordre de ce type seraient imprévisibles."
+
+#. chapter/sect1/sect2/para
+#: queries.sgml:2742
+msgid ""
+"At present, any table used as the target of a data-modifying statement in "
+"<literal>WITH</literal> must not have a conditional rule, nor an "
+"<literal>ALSO</literal> rule, nor an <literal>INSTEAD</literal> rule that "
+"expands to multiple statements."
+msgstr ""
+"À l'heure actuelle, les tables utilisées comme cibles d'un ordre modifiant "
+"les données dans un <literal>WITH</literal> ne doivent avoir ni règle "
+"conditionnelle, ni règle <literal>ALSO</literal>, ni une règle "
+"<literal>INSTEAD</literal> qui génère plusieurs ordres."

@@ -2,7 +2,7 @@
 title: "38.10. Fonctions en langage C"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage C</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-c.html">18</a> / <a href="../17/xfunc-c.html">17</a> / <strong>16</strong> / <a href="../15/xfunc-c.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="xfunc-internal.html" title="38.9. Fonctions internes">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="extend.html" title="Chapitre 38. Étendre SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="xfunc-optimization.html" title="38.11. Informations d'optimisation de fonction">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">38.9. Fonctions internes </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 38.11. Informations d'optimisation de fonction</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="extend.html">Étendre <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Fonctions en langage C</span><div class="supported-versions">Supported Versions: <a href="../18/xfunc-c.html">18</a> / <a href="../17/xfunc-c.html">17</a> / <strong>16</strong> / <a href="../15/xfunc-c.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="xfunc-internal.html" title="38.9. Fonctions internes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 38.9. Fonctions internes</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 38. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/xfunc-c.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xfunc-optimization.html" title="38.11. Informations d&#x27;optimisation de fonction">38.11. Informations d&#x27;optimisation de fonction <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 38\.10\. Fonctions en langage C { id="XFUNC-C" }
 
@@ -149,9 +149,15 @@ title: "38.10. Fonctions en langage C"
       octets sur la plupart des machines Unix. Une implémentation raisonnable du
       type <code class="type">int4</code> sur une machine Unix pourrait être
 
-      </p><pre class="programlisting">/* entier sur quatre octets, passé par valeur */
+      </p></div>
+
+```sql
+/* entier sur quatre octets, passé par valeur */
 typedef int int4;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       (le code C de PostgreSQL appelle ce type <code class="type">int32</code> car il
       existe une convention en C disant que <code class="type">int<em class="replaceable"><code>XX</code></em></code>
@@ -164,12 +170,18 @@ typedef int int4;
       être passés par référence. Par exemple, voici l'implémentation d'un type
       <span class="productname">PostgreSQL</span> :
 
-      </p><pre class="programlisting">/* structure de 16 octets, passée par référence */
+      </p></div>
+
+```sql
+/* structure de 16 octets, passée par référence */
 typedef struct
 {
     double  x, y;
 } Point;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Seuls des pointeurs vers de tels types peuvent être utilisés en les passant
       dans et hors des fonctions <span class="productname">PostgreSQL</span>. Pour
@@ -395,28 +407,33 @@ concat_text(PG_FUNCTION_ARGS)
      <code class="filename">funcs.c</code> et compilé en un objet partagé, nous pouvons
      définir les fonctions dans <span class="productname">PostgreSQL</span> avec les
      commandes suivantes :
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION add_one(integer) RETURNS integer
-     AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'add_one'
+     AS 'DIRECTORY/funcs', 'add_one'
      LANGUAGE C STRICT;
 
 -- note overloading of SQL function name "add_one"
 CREATE FUNCTION add_one(double precision) RETURNS double precision
-     AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'add_one_float8'
+     AS 'DIRECTORY/funcs', 'add_one_float8'
      LANGUAGE C STRICT;
 
 CREATE FUNCTION makepoint(point, point) RETURNS point
-     AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'makepoint'
+     AS 'DIRECTORY/funcs', 'makepoint'
      LANGUAGE C STRICT;
 
 CREATE FUNCTION copytext(text) RETURNS text
-     AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'copytext'
+     AS 'DIRECTORY/funcs', 'copytext'
      LANGUAGE C STRICT;
 
 CREATE FUNCTION concat_text(text, text) RETURNS text
-     AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'concat_text'
+     AS 'DIRECTORY/funcs', 'concat_text'
      LANGUAGE C STRICT;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
       Ici, <em class="replaceable"><code>DIRECTORY</code></em> indique le répertoire de la
       bibliothèque partagée (par exemple le répertoire du tutoriel
       <span class="productname">PostgreSQL</span> qui contient le code des exemples
@@ -704,10 +721,16 @@ gcc -G -o foo.so foo.o
       composites.
      </p><p>
       Supposons que nous voulions écrire une fonction pour répondre à la requête :
-      </p><pre class="programlisting">SELECT nom, c_surpaye(emp, 1500) AS surpaye
+      </p></div>
+
+```sql
+SELECT nom, c_surpaye(emp, 1500) AS surpaye
     FROM emp
     WHERE nom = 'Bill' OR nom = 'Sam';
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       En utilisant les conventions d'appel de la version 1, nous pouvons définir
       <code class="function">c_surpaye</code> comme :
@@ -757,10 +780,16 @@ c_surpaye(PG_FUNCTION_ARGS)
      La commande suivante déclare la fonction <code class="function">c_surpaye</code>
      en SQL :
 
-</p><pre class="programlisting">CREATE FUNCTION c_surpaye(emp, integer) RETURNS boolean
-    AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'c_surpaye'
+</p></div>
+
+```sql
+CREATE FUNCTION c_surpaye(emp, integer) RETURNS boolean
+    AS 'DIRECTORY/funcs', 'c_surpaye'
     LANGUAGE C STRICT;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Notez que nous avons utilisé <code class="literal">STRICT</code> pour que nous n'ayons pas à
       vérifier si les arguments en entrée sont NULL.
@@ -1191,20 +1220,32 @@ retcomposite(PG_FUNCTION_ARGS)
 
      Voici une façon de déclarer cette fonction en SQL :
 
-</p><pre class="programlisting">CREATE TYPE __retcomposite AS (f1 integer, f2 integer, f3 integer);
+</p></div>
+
+```sql
+CREATE TYPE __retcomposite AS (f1 integer, f2 integer, f3 integer);
 
 CREATE OR REPLACE FUNCTION retcomposite(integer, integer)
     RETURNS SETOF __retcomposite
-    AS '<em class="replaceable"><code>filename</code></em>', 'retcomposite'
+    AS 'filename', 'retcomposite'
     LANGUAGE C IMMUTABLE STRICT;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Une façon différente de le faire est d'utiliser des paramètres OUT :
-      </p><pre class="programlisting">CREATE OR REPLACE FUNCTION retcomposite(IN integer, IN integer,
+      </p></div>
+
+```sql
+CREATE OR REPLACE FUNCTION retcomposite(IN integer, IN integer,
     OUT f1 integer, OUT f2 integer, OUT f3 integer)
     RETURNS SETOF record
-    AS '<em class="replaceable"><code>filename</code></em>', 'retcomposite'
+    AS 'filename', 'retcomposite'
     LANGUAGE C IMMUTABLE STRICT;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
       Notez que dans cette méthode le type en sortie de la fonction est du type
       <code class="structname">record</code> anonyme.
      </p></div>
@@ -1286,11 +1327,17 @@ make_array(PG_FUNCTION_ARGS)
       La commande suivante déclare la fonction <code class="function">make_array</code> en
       SQL :
 
-      </p><pre class="programlisting">CREATE FUNCTION make_array(anyelement)
+      </p></div>
+
+```sql
+CREATE FUNCTION make_array(anyelement)
     RETURNS anyarray
-    AS '<em class="replaceable"><code>DIRECTORY</code></em>/funcs', 'make_array'
+    AS 'DIRECTORY/funcs', 'make_array'
     LANGUAGE 'C' IMMUTABLE;
-      </pre><p>
+      
+```
+
+<div class="pgContent"><p>
 
       Notez l'utilisation de STRICT ; ceci est primordial car le code ne se
       préoccupe pas de tester une entrée NULL.
@@ -1417,4 +1464,4 @@ void RequestNamedLWLockTranche(const char *tranche_name, int num_lwlocks)
       <code class="literal">extern C</code> qui fourniront l'interface avec le serveur, et devront éviter
       toute fuite de mécanismes propres au C++ (exceptions, allocation/libération de mémoire
       et objets non-POD dans la pile).
-     </p></div>
+     </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="xfunc-internal.html" title="38.9. Fonctions internes"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 38.9. Fonctions internes</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="extend.html" title="Chapitre 38. Étendre SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/xfunc-c.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="xfunc-optimization.html" title="38.11. Informations d&#x27;optimisation de fonction">38.11. Informations d&#x27;optimisation de fonction <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/xfunc-c.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/xfunc.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -2,7 +2,7 @@
 title: "43.6. Structures de contrôle"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Structures de contrôle</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-control-structures.html">18</a> / <a href="../17/plpgsql-control-structures.html">17</a> / <a href="../16/plpgsql-control-structures.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-statements.html" title="43.5. Instructions de base">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-cursors.html" title="43.7. Curseurs">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">43.5. Instructions de base </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 43.7. Curseurs</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Structures de contrôle</span><div class="supported-versions">Supported Versions: <a href="../18/plpgsql-control-structures.html">18</a> / <a href="../17/plpgsql-control-structures.html">17</a> / <a href="../16/plpgsql-control-structures.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="plpgsql-statements.html" title="43.5. Instructions de base"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 43.5. Instructions de base</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/plpgsql-control-structures.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-cursors.html" title="43.7. Curseurs">43.7. Curseurs <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 43\.6\. Structures de contrôle { id="PLPGSQL-CONTROL-STRUCTURES" }
 
@@ -56,7 +56,9 @@ title: "43.6. Structures de contrôle"
     </p><p>
      Quelques exemples :
 
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 -- fonctions renvoyant un type scalaire
 RETURN 1 + 2;
 RETURN scalar_var;
@@ -64,7 +66,10 @@ RETURN scalar_var;
 -- fonctions renvoyant un type composite
 RETURN composite_type_var;
 RETURN (1, 2, 'three'::text);  -- must cast columns to correct types
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 43\.6\.1\.2\. <code class="command">RETURN NEXT</code> et <code class="command">RETURN QUERY</code> { id="id-1.8.8.8.3.4" }
@@ -121,7 +126,9 @@ RETURN QUERY EXECUTE <em class="replaceable"><code>command-string</code></em> [<
      Voici un exemple d'une fonction utilisant <code class="command">RETURN
       NEXT</code> :
 
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 CREATE TABLE truc (id_truc INT, sousid_truc INT, nom_truc TEXT);
 INSERT INTO truc VALUES (1, 2, 'trois');
 INSERT INTO truc VALUES (4, 5, 'six');
@@ -132,7 +139,7 @@ DECLARE
     r truc%rowtype;
 BEGIN
     FOR r IN
-        SELECT * FROM truc WHERE id_truc &gt; 0
+        SELECT * FROM truc WHERE id_truc > 0
     LOOP
         -- quelques traitements
         RETURN NEXT r; -- renvoie la ligne courante du SELECT
@@ -143,19 +150,24 @@ $BODY$
 LANGUAGE plpgsql;
 
 SELECT * FROM obtenir_tous_les_trucs();
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p><p>
      Voici un exemple de fonction utilisant <code class="command">RETURN
       QUERY</code> :
 
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 CREATE FUNCTION obtient_idvol_disponibles(date) RETURNS SETOF integer AS
 $BODY$
 BEGIN
     RETURN QUERY SELECT idvol
                    FROM vol
-                  WHERE datevol &gt;= $1
-                    AND datevol &lt; ($1 + 1);
+                  WHERE datevol >= $1
+                    AND datevol < ($1 + 1);
 
     -- Comme l'exécution n'est pas terminée, nous vérifions si les lignes
     -- ont été renvoyées et levons une exception dans le cas contraire.
@@ -171,7 +183,10 @@ LANGUAGE plpgsql;
 -- Renvoie les vols disponibles ou lève une exception si aucun vol
 -- n'est disponible.
 SELECT * FROM obtient_idvol_disponibles(CURRENT_DATE);
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p><div class="note"><h3 class="title">Note</h3><p>
       L'implémentation actuelle de <code class="command">RETURN NEXT</code> et de
       <code class="command">RETURN QUERY</code> pour
@@ -216,7 +231,9 @@ SELECT * FROM obtient_idvol_disponibles(CURRENT_DATE);
     le retour de la procédure est affecté à cette variable au retour. Par
     exemple :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE PROCEDURE triple(INOUT x int)
 LANGUAGE plpgsql
 AS $$
@@ -232,7 +249,10 @@ BEGIN
   RAISE NOTICE 'myvar = %', myvar;  -- prints 15
 END
 $$;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
      La variable correspondant à un paramètre en sortie peut être une variable
      ou un champ simple d'une variable de type composite. Actuellement, cela
      ne peut pas être un élément d'un tableau.
@@ -636,7 +656,10 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
     <em class="replaceable"><code>cible</code></em> est affectée successivement à chaque ligne
     résultant de la <em class="replaceable"><code>requête</code></em> et le corps de la boucle
     est exécuté pour chaque ligne. Voici un exemple :
-    </p><pre class="programlisting">CREATE FUNCTION rafraichir_vuemat() RETURNS integer AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION rafraichir_vuemat() RETURNS integer AS $$
 DECLARE
     vues_mat RECORD;
 BEGIN
@@ -665,7 +688,10 @@ BEGIN
     RETURN 1;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Si la boucle est terminée par une instruction <code class="literal">EXIT</code>, la dernière valeur
     ligne affectée est toujours accessible après la boucle.
@@ -733,7 +759,9 @@ END LOOP [<span class="optional"> <em class="replaceable"><code>label</code></em
     chaque élément. Voici un exemple de boucle sur les éléments d'un
     tableau d'entiers :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION somme(int[]) RETURNS int8 AS $$
 DECLARE
   s int8 := 0;
@@ -746,7 +774,10 @@ BEGIN
   RETURN s;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Les éléments sont parcourus dans l'ordre de leur stockage, quelque
     soit le nombre de dimensions du tableau. Bien que la
@@ -766,7 +797,9 @@ $$ LANGUAGE plpgsql;
     indiquées par <code class="literal">SLICE</code>. Voici un exemple d'itération
     sur des morceaux à une dimension :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION parcourt_lignes(int[]) RETURNS void AS $$
 DECLARE
   x int[];
@@ -784,7 +817,10 @@ NOTICE:  ligne = {1,2,3}
 NOTICE:  ligne = {4,5,6}
 NOTICE:  ligne = {7,8,9}
 NOTICE:  ligne = {10,11,12}
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p></div>
 
 ### 43\.6\.8\. Récupérer les erreurs { id="PLPGSQL-ERROR-TRAPPING" }
@@ -855,7 +891,10 @@ NOTICE:  ligne = {10,11,12}
     modifications à l'état persistant de la base de données à l'intérieur
     du bloc sont annulées. Comme exemple, considérez ce fragment :
 
-    </p><pre class="programlisting">INSERT INTO mon_tableau(prenom, nom) VALUES('Tom', 'Jones');
+    </p></div>
+
+```sql
+INSERT INTO mon_tableau(prenom, nom) VALUES('Tom', 'Jones');
 BEGIN
   UPDATE mon_tableau SET prenom = 'Joe' WHERE nom = 'Jones';
   x := x + 1;
@@ -865,7 +904,10 @@ BEGIN
       RAISE NOTICE 'récupération de l''erreur division_by_zero';
 RETURN x;
 END;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Quand le contrôle parvient à l'affectation de <code class="literal">y</code>, il échouera
     avec une erreur <code class="literal">division_by_zero</code>. Elle sera récupérée par la
@@ -961,7 +1003,9 @@ GET STACKED DIAGNOSTICS <em class="replaceable"><code>variable</code></em> { = |
      vide sera renvoyée.
     </p><p>
      Voici un exemple :
-     </p><pre class="programlisting">
+     </p></div>
+
+```sql
 DECLARE
   text_var1 text;
   text_var2 text;
@@ -974,7 +1018,10 @@ EXCEPTION WHEN OTHERS THEN
                           text_var2 = PG_EXCEPTION_DETAIL,
                           text_var3 = PG_EXCEPTION_HINT;
 END;
-     </pre><p>
+     
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 ### 43\.6\.9\. Obtenir des informations sur l'emplacement d'exécution { id="PLPGSQL-CALL-STACK" }
@@ -992,7 +1039,9 @@ END;
      DIAGNOSTICS</code>. La seconde ligne et toutes les lignes suivantes font
     référence aux fonctions appelantes dans la pile d'appel. Par exemple :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE OR REPLACE FUNCTION fonction_externe() RETURNS integer AS $$BEGIN
   RETURN fonction_interne();
 END;
@@ -1018,7 +1067,10 @@ CONTEXT:  PL/pgSQL function fonction_externe() line 3 at RETURN
  -----------------
                 1
 (1 row)
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
    </p><p>
     <code class="literal">GET STACKED DIAGNOSTICS ... PG_EXCEPTION_CONTEXT</code>
@@ -1032,4 +1084,4 @@ CONTEXT:  PL/pgSQL function fonction_externe() line 3 at RETURN
     <code class="literal">SCROLL</code> suppose que relire la sortie de la requête
     donnera des résultats cohérents, ce qu'une fonction volatile pourrait ne
     pas faire.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="plpgsql-statements.html" title="43.5. Instructions de base"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 43.5. Instructions de base</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 43. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/plpgsql-control-structures.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-cursors.html" title="43.7. Curseurs">43.7. Curseurs <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/plpgsql-control-structures.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/plpgsql.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

@@ -1,0 +1,189 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pgtestfsync.sgml:8
+msgid "pg_test_fsync"
+msgstr "pg_test_fsync"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pgtestfsync.sgml:12
+msgid "<application>pg_test_fsync</application>"
+msgstr "<application>pg_test_fsync</application>"
+
+#. refentry/refmeta
+#: ref/pgtestfsync.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pgtestfsync.sgml:18
+msgid "<refname>pg_test_fsync</refname>"
+msgstr "<refname>pg_test_fsync</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pgtestfsync.sgml:19
+msgid ""
+"determine fastest <varname>wal_sync_method</varname> for "
+"<productname>PostgreSQL</productname>"
+msgstr ""
+"déterminer la configuration de <varname>wal_sync_method</varname> la plus "
+"rapide pour <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pgtestfsync.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pgtestfsync.sgml:33
+msgid ""
+"<application>pg_test_fsync</application> is intended to give you a reasonable"
+" idea of what the fastest <xref linkend=\"guc-wal-sync-method\"/> is on your "
+"specific system, as well as supplying diagnostic information in the event of "
+"an identified I/O problem. However, differences shown by "
+"<application>pg_test_fsync</application> might not make any significant "
+"difference in real database throughput, especially since many database "
+"servers are not speed-limited by their write-ahead logs. "
+"<application>pg_test_fsync</application> reports average file sync operation "
+"time in microseconds for each <literal>wal_sync_method</literal>, which can "
+"also be used to inform efforts to optimize the value of <xref linkend=\"guc-"
+"commit-delay\"/>."
+msgstr ""
+"<application>pg_test_fsync</application> a pour but de donner une idée "
+"raisonnable de la configuration la plus rapide de <xref linkend=\"guc-wal-"
+"sync-method\"/> sur votre système spécifique, ainsi que de fournir des "
+"informations de diagnostics dans le cas où un problème d'entrées/sorties est "
+"identifié. Néanmoins, les différences montrées par "
+"<application>pg_test_fsync</application> pourraient ne pas faire de grosses "
+"différences sur une utilisation réelle de la base de données, tout "
+"spécialement quand de nombreux serveurs de bases de données ne sont pas "
+"limitées en performance par les journaux de transactions. "
+"<application>pg_test_fsync</application> rapporte la durée moyenne "
+"d'opération d'une synchronisation de fichiers en microsecondes pour chaque "
+"configuration possible de <literal>wal_sync_method</literal>, qui peut aussi "
+"être utilisé pour informer des efforts à optimiser la valeur de <xref "
+"linkend=\"guc-commit-delay\"/>."
+
+#. refentry/refsect1/title
+#: ref/pgtestfsync.sgml:48
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pgtestfsync.sgml:51
+msgid ""
+"<application>pg_test_fsync</application> accepts the following command-line "
+"options:"
+msgstr ""
+"<application>pg_test_fsync</application> accepte les options suivantes en "
+"ligne de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:57
+msgid "<option>-f</option>"
+msgstr "<option>-f</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:58
+msgid "<option>--filename</option>"
+msgstr "<option>--filename</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtestfsync.sgml:61
+msgid ""
+"Specifies the file name to write test data in. This file should be in the "
+"same file system that the <filename>pg_wal</filename> directory is or will be"
+" placed in. (<filename>pg_wal</filename> contains the <acronym>WAL</acronym> "
+"files.) The default is <filename>pg_test_fsync.out</filename> in the current "
+"directory."
+msgstr ""
+"Spécifie le nom du fichier où écrire les données de tests. Ce fichier doit "
+"être dans le même système de fichiers que le répertoire "
+"<filename>pg_wal</filename>. (<filename>pg_wal</filename> contient les "
+"fichiers <acronym>WAL</acronym>.) La valeur par défaut est de placer "
+"<filename>pg_test_fsync.out</filename> dans le répertoire courant."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:72
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:73
+msgid "<option>--secs-per-test</option>"
+msgstr "<option>--secs-per-test</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtestfsync.sgml:76
+msgid ""
+"Specifies the number of seconds for each test. The more time per test, the "
+"greater the test's accuracy, but the longer it takes to run. The default is 5"
+" seconds, which allows the program to complete in under 2 minutes."
+msgstr ""
+"Indique le nombre de secondes de chaque test. Plus la durée est importante, "
+"et plus la précision du test est importante, mais plus cela prendra du temps."
+" La valeur par défaut est de cinq secondes, ce qui permet au programme de "
+"terminer en moins de deux minutes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:85
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:86
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtestfsync.sgml:89
+msgid "Print the <application>pg_test_fsync</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_test_fsync</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtestfsync.sgml:96
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtestfsync.sgml:99
+msgid ""
+"Show help about <application>pg_test_fsync</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_test_fsync</application>, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pgtestfsync.sgml:110
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pgtestfsync.sgml:113
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pgtestfsync.sgml:121
+msgid "See Also"
+msgstr "Voir aussi"

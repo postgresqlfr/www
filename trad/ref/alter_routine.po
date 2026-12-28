@@ -1,0 +1,110 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 13 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_routine.sgml:8 ref/alter_routine.sgml:12
+msgid "ALTER ROUTINE"
+msgstr "ALTER ROUTINE"
+
+#. refentry/refmeta
+#: ref/alter_routine.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_routine.sgml:18
+msgid "<refname>ALTER ROUTINE</refname>"
+msgstr "<refname>ALTER ROUTINE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_routine.sgml:19
+msgid "change the definition of a routine"
+msgstr "Modifier la définition d'une routine"
+
+#. refentry/refsect1/title
+#: ref/alter_routine.sgml:51
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_routine.sgml:54
+msgid ""
+"<command>ALTER ROUTINE</command> changes the definition of a routine, which "
+"can be an aggregate function, a normal function, or a procedure. See under "
+"<xref linkend=\"sql-alteraggregate\"/>, <xref linkend=\"sql-"
+"alterfunction\"/>, and <xref linkend=\"sql-alterprocedure\"/> for the "
+"description of the parameters, more examples, and further details."
+msgstr ""
+"<command>ALTER ROUTINE</command> modifie la définition d'une routine, qui "
+"peut être une fonction d'agrégat, une fonction normale ou une procédure. Voir"
+" <xref linkend=\"sql-alteraggregate\"/>, <xref linkend=\"sql-"
+"alterfunction\"/>, et <xref linkend=\"sql-alterprocedure\"/> pour la "
+"description des paramètres, plus d'exemples et plus de détails."
+
+#. refentry/refsect1/title
+#: ref/alter_routine.sgml:63
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_routine.sgml:66
+msgid ""
+"To rename the routine <literal>foo</literal> for type <type>integer</type> to"
+" <literal>foobar</literal>:"
+msgstr ""
+"Pour renommer la routine <literal>foo</literal> ayant un argument de type "
+"<type>integer</type> en <literal>foobar</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_routine.sgml:71
+msgid ""
+"This command will work independent of whether <literal>foo</literal> is an "
+"aggregate, function, or procedure."
+msgstr ""
+"Cette commande fonctionnera indépendamment du fait que <literal>foo</literal>"
+" soit une fonction d'agrégat, une fonction ou une procédure."
+
+#. refentry/refsect1/title
+#: ref/alter_routine.sgml:77
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_routine.sgml:80
+msgid ""
+"This statement is partially compatible with the <command>ALTER "
+"ROUTINE</command> statement in the SQL standard. See under <xref "
+"linkend=\"sql-alterfunction\"/> and <xref linkend=\"sql-alterprocedure\"/> "
+"for more details. Allowing routine names to refer to aggregate functions is a"
+" <productname>PostgreSQL</productname> extension."
+msgstr ""
+"Cette commande est partiellement compatible avec la commande <command>ALTER "
+"ROUTINE</command> du standard SQL. Voir <xref linkend=\"sql-alterfunction\"/>"
+" et <xref linkend=\"sql-alterprocedure\"/> pour plus de détails. Autoriser "
+"les noms de routine à se référer à des noms de fonctions d'agrégat est une "
+"extension de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_routine.sgml:90
+msgid "See Also"
+msgstr "Voir aussi"
+
+#. refentry/refsect1/para
+#: ref/alter_routine.sgml:100
+msgid "Note that there is no <literal>CREATE ROUTINE</literal> command."
+msgstr ""
+"Veuillez noter qu'il n'existe pas de commande <literal>CREATE "
+"ROUTINE</literal>."

@@ -1,0 +1,172 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_statistics.sgml:8 ref/alter_statistics.sgml:12
+msgid "ALTER STATISTICS"
+msgstr "ALTER STATISTICS"
+
+#. refentry/refmeta
+#: ref/alter_statistics.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_statistics.sgml:18
+msgid "<refname>ALTER STATISTICS</refname>"
+msgstr "<refname>ALTER STATISTICS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_statistics.sgml:20
+msgid "change the definition of an extended statistics object"
+msgstr "Modifier la définition d'un objet statistique étendu"
+
+#. refentry/refsect1/title
+#: ref/alter_statistics.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_statistics.sgml:37
+msgid ""
+"<command>ALTER STATISTICS</command> changes the parameters of an existing "
+"extended statistics object. Any parameters not specifically set in the "
+"<command>ALTER STATISTICS</command> command retain their prior settings."
+msgstr ""
+"<command>ALTER STATISTICS</command> change les paramètres d'un objet "
+"statistiques étendu existant. Tous les paramètres qui n'ont pas été "
+"spécifiquement positionnés dans la commande <command>ALTER "
+"STATISTICS</command> conservent leurs précédentes valeurs."
+
+#. refentry/refsect1/para
+#: ref/alter_statistics.sgml:43
+msgid ""
+"You must own the statistics object to use <command>ALTER "
+"STATISTICS</command>. To change a statistics object's schema, you must also "
+"have <literal>CREATE</literal> privilege on the new schema. To alter the "
+"owner, you must be able to <literal>SET ROLE</literal> to the new owning "
+"role, and that role must have <literal>CREATE</literal> privilege on the "
+"statistics object's schema. (These restrictions enforce that altering the "
+"owner doesn't do anything you couldn't do by dropping and recreating the "
+"statistics object. However, a superuser can alter ownership of any statistics"
+" object anyway.)"
+msgstr ""
+"Vous devez être propriétaire de l'objet statistique pour pouvoir utiliser "
+"<command>ALTER STATISTICS</command>. Pour changer le schéma d'un objet "
+"statistiques, vous devez également avoir le droit <literal>CREATE</literal> "
+"sur le nouveau schéma. Pour modifier le propriétaire, vous devez être capable"
+" d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle propriétaire, et"
+" ce rôle doit avoir le droit <literal>CREATE</literal> sur le schéma d'un "
+"objet statistique. (Ces restrictions assurent que la modification du "
+"propriétaire ne fasse rien que vous ne pourriez faire en supprimant et "
+"recréant l'objet statistiques. Néanmoins, un superutilisateur peut de toute "
+"façon modifier le propriétaire de n'importe quel objet statistique.)"
+
+#. refentry/refsect1/title
+#: ref/alter_statistics.sgml:57
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_statistics.sgml:62
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_statistics.sgml:65
+msgid ""
+"The name (optionally schema-qualified) of the statistics object to be "
+"altered."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de l'objet statistique "
+"devant être modifié."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_statistics.sgml:72
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_statistics.sgml:75
+msgid "The user name of the new owner of the statistics object."
+msgstr "Le nom d'utilisateur du nouveau propriétaire de l'objet statistique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_statistics.sgml:81
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_statistics.sgml:84
+msgid "The new name for the statistics object."
+msgstr "Le nouveau nom de l'objet statistique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_statistics.sgml:90
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_statistics.sgml:93
+msgid "The new schema for the statistics object."
+msgstr "Le nouveau schéma de l'objet statistique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_statistics.sgml:99
+msgid "<replaceable class=\"parameter\">new_target</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouvelle_cible</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_statistics.sgml:102
+msgid ""
+"The statistic-gathering target for this statistics object for subsequent "
+"<link linkend=\"sql-analyze\"><command>ANALYZE</command></link> operations. "
+"The target can be set in the range 0 to 10000. Set it to "
+"<literal>DEFAULT</literal> to revert to using the system default statistics "
+"target (<xref linkend=\"guc-default-statistics-target\"/>). (Setting to a "
+"value of -1 is an obsolete way spelling to get the same outcome.) For more "
+"information on the use of statistics by the "
+"<productname>PostgreSQL</productname> query planner, refer to <xref "
+"linkend=\"planner-stats\"/>."
+msgstr ""
+"La cible de la récupération de statistiques pour cet objet lors des "
+"prochaines opérations <link linkend=\"sql-"
+"analyze\"><command>ANALYZE</command></link>. La cible est contenue dans "
+"l'intervalle 0 à 10000. Sinon, configurez la à <literal>DEFAULT</literal> "
+"pour revenir à l'utilisation de la cible statistique par défaut du système "
+"(<xref linkend=\"guc-default-statistics-target\"/>). (La configurer à -1 est "
+"l'ancienne façon d'obtenir le même résultat.) Pour plus d'informations sur "
+"l'utilisation des statistiques par l'optimiseur de "
+"<productname>PostgreSQL</productname>, référez-vous à <xref "
+"linkend=\"planner-stats\"/>."
+
+#. refentry/refsect1/title
+#: ref/alter_statistics.sgml:121
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_statistics.sgml:124
+msgid ""
+"There is no <command>ALTER STATISTICS</command> command in the SQL standard."
+msgstr ""
+"Il n'y a pas de commande <command>ALTER STATISTICS</command> dans le standard"
+" SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_statistics.sgml:129
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,232 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/begin.sgml:8 ref/begin.sgml:12
+msgid "BEGIN"
+msgstr "BEGIN"
+
+#. refentry/refmeta
+#: ref/begin.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/begin.sgml:18
+msgid "<refname>BEGIN</refname>"
+msgstr "<refname>BEGIN</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/begin.sgml:19
+msgid "start a transaction block"
+msgstr "Débuter un bloc de transaction"
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:35
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:38
+msgid ""
+"<command>BEGIN</command> initiates a transaction block, that is, all "
+"statements after a <command>BEGIN</command> command will be executed in a "
+"single transaction until an explicit <link linkend=\"sql-"
+"commit\"><command>COMMIT</command></link> or <link linkend=\"sql-"
+"rollback\"><command>ROLLBACK</command></link> is given. By default (without "
+"<command>BEGIN</command>), <productname>PostgreSQL</productname> executes "
+"transactions in <quote>autocommit</quote> mode, that is, each statement is "
+"executed in its own transaction and a commit is implicitly performed at the "
+"end of the statement (if execution was successful, otherwise a rollback is "
+"done)."
+msgstr ""
+"<command>BEGIN</command> initie un bloc de transaction, c'est-à-dire que "
+"toutes les instructions apparaissant après la commande "
+"<command>BEGIN</command> sont exécutées dans une seule transaction jusqu'à ce"
+" qu'un <link linkend=\"sql-commit\"><command>COMMIT</command></link> ou <link"
+" linkend=\"sql-rollback\"><command>ROLLBACK</command></link> explicite soit "
+"exécuté. Par défaut (sans <command>BEGIN</command>), "
+"<productname>PostgreSQL</productname> exécute les transactions en mode "
+"<quote>autocommit</quote>, c'est-à-dire que chaque instruction est exécutée "
+"dans sa propre transaction et une validation (commit) est traitée "
+"implicitement à la fin de l'instruction (si l'exécution a réussi, sinon une "
+"annulation est exécutée)."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:52
+msgid ""
+"Statements are executed more quickly in a transaction block, because "
+"transaction start/commit requires significant CPU and disk activity. "
+"Execution of multiple statements inside a transaction is also useful to "
+"ensure consistency when making several related changes: other sessions will "
+"be unable to see the intermediate states wherein not all the related updates "
+"have been done."
+msgstr ""
+"Les instructions sont exécutées plus rapidement dans un bloc de transaction "
+"parce que la séquence début/validation de transaction demande une activité "
+"significative du CPU et du disque. L'exécution de plusieurs instructions dans"
+" une transaction est aussi utile pour s'assurer d'une cohérence lors de la "
+"réalisation de certains modifications liées&nbsp;: les autres sessions ne "
+"voient pas les états intermédiaires tant que toutes les mises à jour ne sont "
+"pas réalisées."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:61
+msgid ""
+"If the isolation level, read/write mode, or deferrable mode is specified, the"
+" new transaction has those characteristics, as if <link linkend=\"sql-set-"
+"transaction\"><command>SET TRANSACTION</command></link> was executed."
+msgstr ""
+"Si le niveau d'isolation, le mode lecture/écriture ou le mode différable sont"
+" spécifiés, la nouvelle transaction possède ces caractéristiques, comme si "
+"<link linkend=\"sql-set-transaction\"><command>SET "
+"TRANSACTION</command></link> était exécutée."
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:69
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/begin.sgml:73
+msgid "<literal>WORK</literal>"
+msgstr "<literal>WORK</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/begin.sgml:74
+msgid "<literal>TRANSACTION</literal>"
+msgstr "<literal>TRANSACTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/begin.sgml:77
+msgid "Optional key words. They have no effect."
+msgstr "Mots-clé optionnels. Ils n'ont aucun effet."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:84
+msgid ""
+"Refer to <xref linkend=\"sql-set-transaction\"/> for information on the "
+"meaning of the other parameters to this statement."
+msgstr ""
+"<xref linkend=\"sql-set-transaction\"/> présente la signification des autres "
+"paramètres de cette instruction."
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:90
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:93
+msgid ""
+"<link linkend=\"sql-start-transaction\"><command>START "
+"TRANSACTION</command></link> has the same functionality as "
+"<command>BEGIN</command>."
+msgstr ""
+"<link linkend=\"sql-start-transaction\"><command>START "
+"TRANSACTION</command></link> est un synonyme de <command>BEGIN</command>."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:98
+msgid ""
+"Use <link linkend=\"sql-commit\"><command>COMMIT</command></link> or <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link> to terminate a "
+"transaction block."
+msgstr ""
+"<link linkend=\"sql-commit\"><command>COMMIT</command></link> et <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link> sont utilisés "
+"pour terminer un bloc de transaction."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:104
+msgid ""
+"Issuing <command>BEGIN</command> when already inside a transaction block will"
+" provoke a warning message. The state of the transaction is not affected. To "
+"nest transactions within a transaction block, use savepoints (see <xref "
+"linkend=\"sql-savepoint\"/>)."
+msgstr ""
+"Lancer <command>BEGIN</command> en étant déjà dans un bloc de transaction "
+"provoque l'apparition d'un message d'avertissement, mais l'état de la "
+"transaction n'en est pas affecté. Pour intégrer des transactions à "
+"l'intérieur d'un bloc de transaction, les points de sauvegarde sont utilisés "
+"(voir <xref linkend=\"sql-savepoint\"/>)."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:111
+msgid ""
+"For reasons of backwards compatibility, the commas between successive "
+"<replaceable class=\"parameter\">transaction_modes</replaceable> can be "
+"omitted."
+msgstr ""
+"Pour des raisons de compatibilité descendante, les virgules entre chaque "
+"<replaceable class=\"parameter\">mode_transaction</replaceable> peuvent être "
+"omises."
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:118
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:121
+msgid "To begin a transaction block:"
+msgstr "Commencer un bloc de transaction&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:129
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:132
+msgid ""
+"<command>BEGIN</command> is a <productname>PostgreSQL</productname> language "
+"extension. It is equivalent to the SQL-standard command <link linkend=\"sql-"
+"start-transaction\"><command>START TRANSACTION</command></link>, whose "
+"reference page contains additional compatibility information."
+msgstr ""
+"<command>BEGIN</command>, qui est une extension "
+"<productname>PostgreSQL</productname>, est équivalent à la commande <link "
+"linkend=\"sql-start-transaction\"><command>START TRANSACTION</command></link>"
+" du standard SQL. La page de référence de cette commande contient des "
+"informations supplémentaires de compatibilité."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:139
+msgid ""
+"The <literal>DEFERRABLE</literal> <replaceable "
+"class=\"parameter\">transaction_mode</replaceable> is a "
+"<productname>PostgreSQL</productname> language extension."
+msgstr ""
+"L'option <literal>DEFERRABLE</literal> de <replaceable "
+"class=\"parameter\">mode_transaction</replaceable> est une extension de "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/begin.sgml:145
+msgid ""
+"Incidentally, the <literal>BEGIN</literal> key word is used for a different "
+"purpose in embedded SQL. You are advised to be careful about the transaction "
+"semantics when porting database applications."
+msgstr ""
+"Le mot clé <literal>BEGIN</literal> est utilisé dans un but différent en SQL "
+"embarqué. La sémantique de la transaction doit être étudiée avec précaution "
+"lors du portage d'applications."
+
+#. refentry/refsect1/title
+#: ref/begin.sgml:152
+msgid "See Also"
+msgstr "Voir aussi"

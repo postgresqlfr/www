@@ -2,7 +2,7 @@
 title: "8.17. Types intervalle de valeurs"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types intervalle de valeurs</span><div class="supported-versions">Supported Versions: <a href="../18/rangetypes.html">18</a> / <a href="../17/rangetypes.html">17</a> / <strong>16</strong> / <a href="../15/rangetypes.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="rowtypes.html" title="8.16. Types composites">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="datatype.html" title="Chapitre 8. Types de données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="domains.html" title="8.18. Types domaine">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">8.16. Types composites </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 16.15">Sommaire</a></td><td width="40%" align="right" valign="top"> 8.18. Types domaine</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 16.15</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="datatype.html">Types de données</a></span> » <span class="breadcrumb-node">Types intervalle de valeurs</span><div class="supported-versions">Supported Versions: <a href="../18/rangetypes.html">18</a> / <a href="../17/rangetypes.html">17</a> / <strong>16</strong> / <a href="../15/rangetypes.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="rowtypes.html" title="8.16. Types composites"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.16. Types composites</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/rangetypes.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="domains.html" title="8.18. Types domaine">8.18. Types domaine <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 8\.17\. Types intervalle de valeurs { id="RANGETYPES" }
 
@@ -62,16 +62,18 @@ title: "8.17. Types intervalle de valeurs"
 ### 8\.17\.2\. Exemples { id="RANGETYPES-EXAMPLES" }
 
 <div class="pgContent"><p>
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE reservation (room int, during tsrange);
 INSERT INTO reservation VALUES
   ( 1108, '[2010-01-01 14:30, 2010-01-01 15:30)' );
 
 -- Inclusion
-SELECT int4range(10, 20) @&gt; 3;
+SELECT int4range(10, 20) @> 3;
 
 -- Chevauchement
-SELECT numrange(11.1, 22.2) &amp;&amp; numrange(20.0, 30.0);
+SELECT numrange(11.1, 22.2) && numrange(20.0, 30.0);
 
 -- Extraire la borne inférieure
 SELECT upper(int8range(15, 25));
@@ -81,7 +83,10 @@ SELECT int4range(10, 20) * int4range(15, 25);
 
 -- Est-ce que l'intervalle est vide ?
 SELECT isempty(numrange(1, 5));
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Voir <a class="xref" href="functions-range.html#RANGE-OPERATORS-TABLE" title="Tableau 9.55. Opérateurs sur les intervalles simples">Tableau 9.55</a>
    et <a class="xref" href="functions-range.html#RANGE-FUNCTIONS-TABLE" title="Tableau 9.57. Fonctions sur intervalles simples">Tableau 9.57</a> pour la liste complète des
@@ -188,7 +193,9 @@ empty
     pour des commentaires supplémentaires.
    </p></div><p>
    Exemples :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- inclut 3, n'inclut pas 7, et inclut tous les points entre
 SELECT '[3,7)'::int4range;
 
@@ -200,7 +207,10 @@ SELECT '[4,4]'::int4range;
 
 -- n'inclut aucun point (et sera normalisé à 'empty')
 SELECT '[4,4)'::int4range;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    La saisie d'un multirange se fait avec des accolades (<code class="literal">{</code> et
    <code class="literal">}</code>) contenant zéro ou plusieurs ranges valides, séparés
@@ -211,11 +221,15 @@ SELECT '[4,4)'::int4range;
    pourraient être mises entre guillemets néanmoins.)
   </p><p>
   Exemples :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT '{}'::int4multirange;
 SELECT '{[3,7)}'::int4multirange;
 SELECT '{[3,7), [8,9)}'::int4multirange;
-</pre><p>
+```
+
+<div class="pgContent"><p>
   </p></div>
 
 ### 8\.17\.6\. Construire des intervalles de valeurs ranges et multiranges { id="RANGETYPES-CONSTRUCT" }
@@ -236,7 +250,9 @@ SELECT '{[3,7), [8,9)}'::int4multirange;
    <span class="quote">« <span class="quote"><code class="literal">[]</code></span> »</span>.
    Par exemple :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 -- La forme complète est : borne inférieure, borne supérieure et argument texte indiquant
 -- inclusivité/exclusivité des bornes.
 SELECT numrange(1.0, 14.0, '(]');
@@ -250,18 +266,25 @@ SELECT int8range(1, 14, '(]');
 
 -- Utiliser NULL pour n'importe laquelle des bornes a pour effet de ne pas avoir de borne de ce côté.
 SELECT numrange(NULL, 2.2);
-</pre><p>
+```
+
+<div class="pgContent"><p>
   </p><p>
    Chaque type range a aussi un constructeur multirange du même nom que le type
    multirange. La fonction constructeur prend zéro ou plus d'argumentsqui
    sont tous des intervalles du type approprié.
    Par exemple :
 
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT nummultirange();
 SELECT nummultirange(numrange(1.0, 14.0));
 SELECT nummultirange(numrange(1.0, 14.0), numrange(20.0, 25.0));
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p></div>
 
 ### 8\.17\.7\. Types intervalle de valeurs discrètes { id="RANGETYPES-DISCRETE" }
@@ -317,14 +340,19 @@ SELECT nummultirange(numrange(1.0, 14.0), numrange(20.0, 25.0));
    Par exemple, pour définir un nouveau type d'intervalle de valeurs du
    sous-type <code class="type">float8</code> :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TYPE floatrange AS RANGE (
   subtype = float8,
   subtype_diff = float8mi
 );
 
 SELECT '[1.234, 5.678]'::floatrange;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Puisque <code class="type">float8</code> n'a pas de <span class="quote">« <span class="quote">pas</span> »</span> significatif,
    nous ne définissons pas de fonction de mise en forme canonique dans
@@ -380,7 +408,9 @@ SELECT '[1.234, 5.678]'::floatrange;
   </p><p>
    Voici un exemple moins simplifié d'une fonction
    <code class="literal">subtype_diff</code> :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE FUNCTION time_subtype_diff(x time, y time) RETURNS float8 AS
 'SELECT EXTRACT(EPOCH FROM (x - y))' LANGUAGE sql STRICT IMMUTABLE;
 
@@ -390,7 +420,10 @@ CREATE TYPE timerange AS RANGE (
 );
 
 SELECT '[11:10, 23:00]'::timerange;
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Voir <a class="xref" href="sql-createtype.html" title="CREATE TYPE"><span class="refentrytitle">CREATE TYPE</span></a> pour plus d'informations sur la façon
    de créer des types intervalle de valeurs.
   </p></div>
@@ -402,9 +435,14 @@ SELECT '[11:10, 23:00]'::timerange;
    intervalle de valeurs ranges.
    Des index GiST peuvent aussi être créés pour les colonnes de types multirange.
    Par exemple, pour créer un index GiST :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE INDEX reservation_idx ON reservation USING GIST (during);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Un index GiST ou SP-GiST sur un type range peut accélérer les requêtes
    impliquant ces opérateurs
    d'intervalle de valeurs :
@@ -455,17 +493,24 @@ CREATE INDEX reservation_idx ON reservation USING GIST (during);
    <span class="quote">« <span class="quote">non chevauchement</span> »</span> sur un type intervalle de valeurs.
    Par exemple :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE reservation (
     during tsrange,
-    EXCLUDE USING GIST (during WITH &amp;&amp;)
+    EXCLUDE USING GIST (during WITH &&)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    Cette contrainte empêchera toute valeur chevauchant une autre présente
    dans la table à la même heure :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 INSERT INTO reservation VALUES
    ('[2010-01-01 11:30, 2010-01-01 15:00)');
 INSERT 0 1
@@ -475,7 +520,10 @@ INSERT INTO reservation VALUES
 ERROR:  conflicting key value violates exclusion constraint "reservation_during_excl"
 DETAIL:  Key (during)=(["2010-01-01 14:45:00","2010-01-01 15:45:00")) conflicts
 with existing key (during)=(["2010-01-01 11:30:00","2010-01-01 15:00:00")).
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Vous pouvez utiliser l'extension <a class="link" href="btree-gist.html" title="F.9. btree_gist -- classes d'opérateurs GiST pour un comportement de type B-tree"><code class="literal">btree_gist</code></a> pour définir une
    contrainte d'exclusion sur des types de données scalaires, qui peuvent alors
@@ -484,13 +532,15 @@ with existing key (during)=(["2010-01-01 11:30:00","2010-01-01 15:00:00")).
    installé, la contrainte suivante ne rejettera les intervalles de valeurs se
    chevauchant que si le numéro de la salle de conférence est identique :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE EXTENSION btree_gist;
 CREATE TABLE room_reservation
 (
   room TEXT,
   during TSRANGE,
-  EXCLUDE USING GIST (room WITH =, during WITH &amp;&amp;)
+  EXCLUDE USING GIST (room WITH =, during WITH &&)
 );
 
 INSERT INTO room_reservation VALUES
@@ -506,5 +556,8 @@ with existing key (room, during)=(123A, ["2010-01-01 14:00:00","2010-01-01 15:00
 INSERT INTO room_reservation VALUES
   ( '123B', '[2010-01-01 14:30, 2010-01-01 15:30)' );
 INSERT 0 1
-   </pre><p>
-  </p></div>
+   
+```
+
+<div class="pgContent"><p>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="rowtypes.html" title="8.16. Types composites"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 8.16. Types composites</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 16.15"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="datatype.html" title="Chapitre 8. Types de données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/16/rangetypes.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="domains.html" title="8.18. Types domaine">8.18. Types domaine <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/16/rangetypes.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/rangetypes.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

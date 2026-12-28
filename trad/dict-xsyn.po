@@ -1,0 +1,176 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: dict-xsyn.sgml:4
+msgid "dict_xsyn &mdash; example synonym full-text search dictionary"
+msgstr ""
+"dict_xsyn &mdash; dictionnaire d'exemple pour la recherche de synonymes avec "
+"la recherche plein texte"
+
+#. sect1/indexterm/primary
+#: dict-xsyn.sgml:7
+msgid "dict_xsyn"
+msgstr "dict_xsyn"
+
+#. sect1/para
+#: dict-xsyn.sgml:11
+msgid ""
+"<filename>dict_xsyn</filename> (Extended Synonym Dictionary) is an example of"
+" an add-on dictionary template for full-text search. This dictionary type "
+"replaces words with groups of their synonyms, and so makes it possible to "
+"search for a word using any of its synonyms."
+msgstr ""
+"Le module <filename>dict_xsyn</filename> (<foreignphrase>Extended Synonym "
+"Dictionary</foreignphrase>, dictionnaire étendu de synonymes) est un exemple "
+"de modèle de dictionnaire pour la recherche plein texte. Ce type de "
+"dictionnaire remplace des mots avec un ensemble de synonymes, ce qui rend "
+"possible la recherche d'un mot en utilisant un de ses synonymes."
+
+#. sect1/sect2/title
+#: dict-xsyn.sgml:18
+msgid "Configuration"
+msgstr "Configuration"
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:21
+msgid ""
+"A <literal>dict_xsyn</literal> dictionary accepts the following options:"
+msgstr ""
+"Un dictionnaire <literal>dict_xsyn</literal> accepte les options "
+"suivantes&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:26
+msgid ""
+"<literal>matchorig</literal> controls whether the original word is accepted "
+"by the dictionary. Default is <literal>true</literal>."
+msgstr ""
+"<literal>matchorig</literal> contrôle si le mot original est accepté par le "
+"dictionnaire. Par défaut à <literal>true</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:32
+msgid ""
+"<literal>matchsynonyms</literal> controls whether the synonyms are accepted "
+"by the dictionary. Default is <literal>false</literal>."
+msgstr ""
+"<literal>matchsynonyms</literal> contrôle si les synonymes sont acceptés par "
+"le dictionnaire. Par défaut à <literal>false</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:38
+msgid ""
+"<literal>keeporig</literal> controls whether the original word is included in"
+" the dictionary's output. Default is <literal>true</literal>."
+msgstr ""
+"<literal>keeporig</literal> contrôle si le mot original est inclus dans la "
+"sortie du dictionnaire. Par défaut à <literal>true</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:44
+msgid ""
+"<literal>keepsynonyms</literal> controls whether the synonyms are included in"
+" the dictionary's output. Default is <literal>true</literal>."
+msgstr ""
+"<literal>keepsynonyms</literal> contrôle si les synonymes sont inclus dans la"
+" sortie du dictionnaire. Par défaut à <literal>true</literal>."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:50
+msgid ""
+"<literal>rules</literal> is the base name of the file containing the list of "
+"synonyms. This file must be stored in "
+"<filename>$SHAREDIR/tsearch_data/</filename> (where "
+"<literal>$SHAREDIR</literal> means the <productname>PostgreSQL</productname> "
+"installation's shared-data directory). Its name must end in "
+"<literal>.rules</literal> (which is not to be included in the "
+"<literal>rules</literal> parameter)."
+msgstr ""
+"<literal>rules</literal> est le nom du fichier contenant la liste des "
+"synonymes. Ce fichier doit être stocké dans "
+"<filename>$SHAREDIR/tsearch_data/</filename> (où <literal>$SHAREDIR</literal>"
+" est le répertoire des données partagées de la distribution "
+"<productname>PostgreSQL</productname>). Son nom doit se terminer par "
+"<literal>.rules</literal> (cette extension n'est pas à inclure dans le "
+"paramètre <literal>rules</literal>)."
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:60
+msgid "The rules file has the following format:"
+msgstr "Le fichier rules a le format suivant&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:65
+msgid ""
+"Each line represents a group of synonyms for a single word, which is given "
+"first on the line. Synonyms are separated by whitespace, thus:"
+msgstr ""
+"chaque ligne représente un groupe de synonymes pour un mot simple, donné en "
+"premier sur la ligne. Les synonymes sont séparés par un espace&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-xsyn.sgml:74
+msgid ""
+"The sharp (<literal>#</literal>) sign is a comment delimiter. It may appear "
+"at any position in a line. The rest of the line will be skipped."
+msgstr ""
+"le signe dièse (<literal>#</literal>) est un délimiteur de commentaires. Il "
+"peut apparaître n'importe où dans la ligne. Le reste de la ligne sera ignoré."
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:81
+msgid ""
+"Look at <filename>xsyn_sample.rules</filename>, which is installed in "
+"<filename>$SHAREDIR/tsearch_data/</filename>, for an example."
+msgstr ""
+"Un exemple est donné dans <filename>xsyn_sample.rules</filename> qui est "
+"installé dans <filename>$SHAREDIR/tsearch_data/</filename>."
+
+#. sect1/sect2/title
+#: dict-xsyn.sgml:87
+msgid "Usage"
+msgstr "Usage"
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:90
+msgid ""
+"Installing the <literal>dict_xsyn</literal> extension creates a text search "
+"template <literal>xsyn_template</literal> and a dictionary "
+"<literal>xsyn</literal> based on it, with default parameters. You can alter "
+"the parameters, for example"
+msgstr ""
+"Installer l'extension <literal>dict_xsyn</literal> crée un modèle "
+"<literal>xsyn_template</literal> de recherche plein texte et un dictionnaire "
+"<literal>xsyn</literal> basé sur le modèle, avec des paramètres par défaut. "
+"Il est possible de modifier les paramètres, par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:100
+msgid "or create new dictionaries based on the template."
+msgstr "ou créez de nouveaux dictionnaires à partir du modèle."
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:104
+msgid "To test the dictionary, you can try"
+msgstr "Pour tester le dictionnaire&nbsp;:"
+
+#. sect1/sect2/para
+#: dict-xsyn.sgml:137
+msgid ""
+"Real-world usage will involve including it in a text search configuration as "
+"described in <xref linkend=\"textsearch\"/>. That might look like this:"
+msgstr ""
+"Une utilisation réelle implique son ajout dans une configuration de recherche"
+" plein texte comme décrit dans <xref linkend=\"textsearch\"/>. Cela pourrait "
+"ressembler à ceci&nbsp;:"

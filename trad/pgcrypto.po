@@ -1,0 +1,1981 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 7 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1152
+msgid "<literal>bf</literal> &mdash; Blowfish"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1153
+msgid "<literal>aes</literal> &mdash; AES (Rijndael-128, -192 or -256)"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1159
+msgid "<literal>cbc</literal> &mdash; next block depends on previous (default)"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1164
+msgid ""
+"<literal>cfb</literal> &mdash; next block depends on previous encrypted block"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1169
+msgid ""
+"<literal>ecb</literal> &mdash; each block is encrypted separately (for "
+"testing only)"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1178
+msgid "<literal>pkcs</literal> &mdash; data may be any length (default)"
+msgstr ""
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: pgcrypto.sgml:1183
+msgid ""
+"<literal>none</literal> &mdash; data must be multiple of cipher block size"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 261 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgcrypto.sgml:4
+msgid "pgcrypto &mdash; cryptographic functions"
+msgstr "pgcrypto &mdash; fonctions de chiffrement"
+
+#. sect1/indexterm/primary
+#: pgcrypto.sgml:7
+msgid "pgcrypto"
+msgstr "pgcrypto"
+
+#. sect1/indexterm/primary
+#: pgcrypto.sgml:11
+msgid "encryption"
+msgstr "chiffrement"
+
+#. sect1/indexterm/secondary
+#: pgcrypto.sgml:12
+msgid "for specific columns"
+msgstr "pour des colonnes spécifiques"
+
+#. sect1/para
+#: pgcrypto.sgml:16
+msgid ""
+"The <filename>pgcrypto</filename> module provides cryptographic functions for"
+" <productname>PostgreSQL</productname>."
+msgstr ""
+"Le module <filename>pgcrypto</filename> propose des fonctions de "
+"cryptographie pour <productname>PostgreSQL</productname>."
+
+#. sect1/para
+#: pgcrypto.sgml:21
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/para
+#: pgcrypto.sgml:27
+msgid ""
+"<filename>pgcrypto</filename> requires OpenSSL and won't be installed if "
+"OpenSSL support was not selected when PostgreSQL was built."
+msgstr ""
+"<filename>pgcrypto</filename> requiert OpenSSL et ne sera pas installé si le "
+"support d'OpenSSL n'a pas été sélectionné lors de la construction de "
+"PostgreSQL."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:32
+msgid "General Hashing Functions"
+msgstr "Fonctions de hachage généralistes"
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:35
+msgid "<function>digest()</function>"
+msgstr "<function>digest()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:38
+msgid "digest"
+msgstr "digest"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:47
+msgid ""
+"Computes a binary hash of the given <parameter>data</parameter>. "
+"<parameter>type</parameter> is the algorithm to use. Standard algorithms are "
+"<literal>md5</literal>, <literal>sha1</literal>, <literal>sha224</literal>, "
+"<literal>sha256</literal>, <literal>sha384</literal> and "
+"<literal>sha512</literal>. Moreover, any digest algorithm "
+"<productname>OpenSSL</productname> supports is automatically picked up."
+msgstr ""
+"Calcule un hachage binaire de <parameter>data</parameter>. "
+"<parameter>type</parameter> est l'algorithme utilisé. Les algorithmes "
+"standards sont <literal>md5</literal>, <literal>sha1</literal>, "
+"<literal>sha224</literal>, <literal>sha256</literal>, "
+"<literal>sha384</literal> et <literal>sha512</literal>. De plus, tout "
+"algorithme digest que <productname>OpenSSL</productname> accepte est "
+"automatiquement pris en compte."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:57
+msgid ""
+"If you want the digest as a hexadecimal string, use "
+"<function>encode()</function> on the result. For example:"
+msgstr ""
+"Si vous voulez en résultat une chaîne hexadécimale, utilisez "
+"<function>encode()</function> sur le résultat. Par exemple&nbsp;:"
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:68
+msgid "<function>hmac()</function>"
+msgstr "<function>hmac()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:71
+msgid "hmac"
+msgstr "hmac"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:80
+msgid ""
+"Calculates hashed MAC for <parameter>data</parameter> with key "
+"<parameter>key</parameter>. <parameter>type</parameter> is the same as in "
+"<function>digest()</function>."
+msgstr ""
+"Calcule un MAC haché sur <parameter>data</parameter> avec la clé "
+"<parameter>key</parameter>. <parameter>type</parameter> est identique à "
+"<function>digest()</function>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:85
+msgid ""
+"This is similar to <function>digest()</function> but the hash can only be "
+"recalculated knowing the key. This prevents the scenario of someone altering "
+"data and also changing the hash to match."
+msgstr ""
+"C'est similaire à <function>digest()</function> mais le hachage peut être "
+"recalculé en connaissant seulement la clé. Ceci évite le scénario où "
+"quelqu'un modifie les données et le hachage en même temps."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:91
+msgid ""
+"If the key is larger than the hash block size it will first be hashed and the"
+" result will be used as key."
+msgstr ""
+"Si la clé est plus grosse que le bloc haché, il sera tout d'abord haché puis "
+"le résultat sera utilisé comme clé."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:98
+msgid "Password Hashing Functions"
+msgstr "Fonctions de hachage de mot de passe"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:101
+msgid ""
+"The functions <function>crypt()</function> and "
+"<function>gen_salt()</function> are specifically designed for hashing "
+"passwords. <function>crypt()</function> does the hashing and "
+"<function>gen_salt()</function> prepares algorithm parameters for it."
+msgstr ""
+"Les fonctions <function>crypt()</function> et <function>gen_salt()</function>"
+" sont spécialement conçues pour hacher les mots de passe. "
+"<function>crypt()</function> s'occupe du hachage et "
+"<function>gen_salt()</function> prépare les paramètres de l'algorithme pour "
+"ça."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:108
+msgid ""
+"The algorithms in <function>crypt()</function> differ from the usual MD5 or "
+"SHA-1 hashing algorithms in the following respects:"
+msgstr ""
+"Les algorithmes de <function>crypt()</function> diffèrent des algorithmes de "
+"hachage habituels comme MD5 ou SHA-1&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:115
+msgid ""
+"They are slow. As the amount of data is so small, this is the only way to "
+"make brute-forcing passwords hard."
+msgstr ""
+"Ils sont lents. Comme la quantité de données est petite, c'est le seul moyen "
+"de rendre difficile la découverte par la force des mots de passe."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:121
+msgid ""
+"They use a random value, called the <firstterm>salt</firstterm>, so that "
+"users having the same password will have different encrypted passwords. This "
+"is also an additional defense against reversing the algorithm."
+msgstr ""
+"Ils incluent une valeur aléatoire appelée sel (<firstterm>salt</firstterm> en"
+" anglais) avec le résultat, pour que les utilisateurs qui ont le même mot de "
+"passe puissent avoir des mots de passe chiffrés différents. C'est aussi une "
+"défense supplémentaire comme l'inversion de l'algorithme."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:128
+msgid ""
+"They include the algorithm type in the result, so passwords hashed with "
+"different algorithms can co-exist."
+msgstr ""
+"Ils incluent le type de l'algorithme dans le résultat pour que les mots de "
+"passe hachés avec différents algorithmes puissent co-exister."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:134
+msgid ""
+"Some of them are adaptive &mdash; that means when computers get faster, you "
+"can tune the algorithm to be slower, without introducing incompatibility with"
+" existing passwords."
+msgstr ""
+"Certains s'adaptent. Cela signifie que, une fois que les ordinateurs iront "
+"plus vite, vous pourrez configurer l'algorithme pour qu'il soit plus lent, "
+"ceci sans introduire d'incompatibilité avec les mots de passe existant."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:142
+msgid ""
+"<xref linkend=\"pgcrypto-crypt-algorithms\"/> lists the algorithms supported "
+"by the <function>crypt()</function> function."
+msgstr ""
+"<xref linkend=\"pgcrypto-crypt-algorithms\"/> liste les algorithmes supportés"
+" par la fonction <function>crypt()</function>."
+
+#. sect1/sect2/table/title
+#: pgcrypto.sgml:147
+msgid "Supported Algorithms for <function>crypt()</function>"
+msgstr "Algorithmes supportés par <function>crypt()</function>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:157 pgcrypto.sgml:299 pgcrypto.sgml:366 pgcrypto.sgml:1382
+msgid "Algorithm"
+msgstr "Algorithme"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:158
+msgid "Max Password Length"
+msgstr "Longueur maximum du mot de passe"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:159
+msgid "Adaptive?"
+msgstr "Adaptif&nbsp;?"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:160
+msgid "Salt Bits"
+msgstr "Bits sel"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:161
+msgid "Output Length"
+msgstr "Longueur de la sortie"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:162
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:167 pgcrypto.sgml:313
+msgid "<literal>bf</literal>"
+msgstr "<literal>bf</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:169 pgcrypto.sgml:185 pgcrypto.sgml:201 pgcrypto.sgml:212
+msgid "yes"
+msgstr "Nom de l'application"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:172
+msgid "Blowfish-based, variant 2a"
+msgstr "Basé sur Blowfish, variante 2a"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:175
+msgid "<literal>md5</literal>"
+msgstr "<literal>md5</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:176 pgcrypto.sgml:200 pgcrypto.sgml:211
+msgid "unlimited"
+msgstr "illimitée"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:177 pgcrypto.sgml:193
+msgid "no"
+msgstr "Type de processus serveur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:180
+msgid "MD5-based crypt"
+msgstr "crypt() basé sur MD5"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:183 pgcrypto.sgml:307
+msgid "<literal>xdes</literal>"
+msgstr "<literal>xdes</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:188
+msgid "Extended DES"
+msgstr "DES étendu"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:191
+msgid "<literal>des</literal>"
+msgstr "<literal>des</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:196
+msgid "Original UNIX crypt"
+msgstr "crypt original UNIX"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:199
+msgid "<literal>sha256crypt</literal>"
+msgstr "<literal>sha256crypt</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:202 pgcrypto.sgml:213
+msgid "up to 32"
+msgstr "jusqu'à 32"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:204 pgcrypto.sgml:215
+msgid ""
+"Adapted from publicly available reference implementation <ulink "
+"url=\"https://www.akkadia.org/drepper/SHA-crypt.txt\">Unix crypt using "
+"SHA-256 and SHA-512 </ulink>"
+msgstr ""
+"Adapté de l'implémentation référence disponible publiquement <ulink "
+"url=\"https://www.akkadia.org/drepper/SHA-crypt.txt\">Unix crypt using "
+"SHA-256 and SHA-512 </ulink>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:210
+msgid "<literal>sha512crypt</literal>"
+msgstr "<literal>sha512crypt</literal>"
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:226
+msgid "<function>crypt()</function>"
+msgstr "<function>crypt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:229
+msgid "crypt"
+msgstr "crypt"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:237
+msgid ""
+"Calculates a crypt(3)-style hash of <parameter>password</parameter>. When "
+"storing a new password, you need to use <function>gen_salt()</function> to "
+"generate a new <parameter>salt</parameter> value. To check a password, pass "
+"the stored hash value as <parameter>salt</parameter>, and test whether the "
+"result matches the stored value."
+msgstr ""
+"Calcule un hachage de mot de passe (<parameter>password</parameter>) d'après "
+"crypt(3) UN*X. Lors du stockage d'un nouveau mot de passe, vous devez "
+"utiliser la fonction <function>gen_salt()</function> pour générer un nouveau "
+"sel (<parameter>salt</parameter>). Lors de la vérification de mot de passe, "
+"passez la valeur hachée stockée <parameter>salt</parameter>, et testez si le "
+"résultat correspond à la valeur stockée."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:244
+msgid "Example of setting a new password:"
+msgstr "Exemple d'ajout d'un nouveau mot de passe&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:250
+msgid "Example of authentication:"
+msgstr "Exemple d'authentification&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:254
+msgid ""
+"This returns <literal>true</literal> if the entered password is correct."
+msgstr ""
+"Ceci renvoie <literal>true</literal> si le mot de passe saisi est correct."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:259
+msgid "<function>gen_salt()</function>"
+msgstr "<function>gen_salt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:262
+msgid "gen_salt"
+msgstr "gen_salt"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:270
+msgid ""
+"Generates a new random salt string for use in <function>crypt()</function>. "
+"The salt string also tells <function>crypt()</function> which algorithm to "
+"use."
+msgstr ""
+"Génère une nouvelle valeur aléatoire sel pour son utilisation avec "
+"<function>crypt()</function>. La chaîne sel indique aussi à "
+"<function>crypt()</function> l'algorithme à utiliser."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:275
+msgid ""
+"The <parameter>type</parameter> parameter specifies the hashing algorithm. "
+"The accepted types are: <literal>des</literal>, <literal>xdes</literal>, "
+"<literal>md5</literal>, <literal>bf</literal>, <literal>sha256crypt</literal>"
+" and <literal>sha512crypt</literal>. The last two, "
+"<literal>sha256crypt</literal> and <literal>sha512crypt</literal> are modern "
+"<literal>SHA-2</literal> based password hashes."
+msgstr ""
+"Le paramètre <parameter>type</parameter> précise l'algorithme de hachage. Les"
+" types acceptés sont&nbsp;: <literal>des</literal>, <literal>xdes</literal>, "
+"<literal>md5</literal>, <literal>bf</literal>, <literal>sha256crypt</literal>"
+" et <literal>sha512crypt</literal>. Les deux derniers, "
+"<literal>sha256crypt</literal> et <literal>sha512crypt</literal> sont des "
+"hachages modernes de mots de passe basés sur <literal>SHA-2</literal>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:283
+msgid ""
+"The <parameter>iter_count</parameter> parameter lets the user specify the "
+"iteration count, for algorithms that have one. The higher the count, the more"
+" time it takes to hash the password and therefore the more time to break it. "
+"Although with too high a count the time to calculate a hash may be several "
+"years &mdash; which is somewhat impractical. If the "
+"<parameter>iter_count</parameter> parameter is omitted, the default iteration"
+" count is used. Allowed values for <parameter>iter_count</parameter> depend "
+"on the algorithm and are shown in <xref linkend=\"pgcrypto-icfc-table\"/>."
+msgstr ""
+"Le paramètre <parameter>iter_count</parameter> laisse l'utilisateur indiquer "
+"le nombre d'itération, pour les algorithmes qui en ont. Plus le nombre est "
+"important, plus le hachage du mot de passe prendra du temps, et du coup plus "
+"le craquage du mot de passe prendre du temps. Cela étant dit, un nombre trop "
+"important rend pratiquement impossible le calcul du hachage. Si le paramètre "
+"<parameter>iter_count</parameter> est omis, le nombre d'itération par défaut "
+"est utilisé. Les valeurs autorisées pour <parameter>iter_count</parameter> "
+"dépendent de l'algorithme et sont affichées dans <xref linkend=\"pgcrypto-"
+"icfc-table\"/>."
+
+#. sect1/sect2/sect3/table/title
+#: pgcrypto.sgml:295
+msgid "Iteration Counts for <function>crypt()</function>"
+msgstr "Nombre d'itération pour <function>crypt()</function>"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:300
+msgid "Default"
+msgstr "Par défaut"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:301
+msgid "Min"
+msgstr "Min"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:302
+msgid "Max"
+msgstr "Max"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:319
+msgid "<literal>sha256crypt, sha512crypt</literal>"
+msgstr "<literal>sha256crypt, sha512crypt</literal>"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:329
+msgid ""
+"For <literal>xdes</literal> there is an additional limitation that the "
+"iteration count must be an odd number."
+msgstr ""
+"Pour <literal>xdes</literal>, il existe une limite supplémentaire qui fait "
+"que ce nombre doit être un nombre impair."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:334
+msgid ""
+"To pick an appropriate iteration count, consider that the original DES crypt "
+"was designed to have the speed of 4 hashes per second on the hardware of that"
+" time. Slower than 4 hashes per second would probably dampen usability. "
+"Faster than 100 hashes per second is probably too fast."
+msgstr ""
+"Pour utiliser un nombre d'itération approprié, pensez que la fonction crypt "
+"DES original a été conçu pour avoir la vitesse de quatre hachages par seconde"
+" sur le matériel de l'époque. Plus lent que quatre hachages par secondes "
+"casserait probablement la facilité d'utilisation. Plus rapide que cent "
+"hachages à la seconde est probablement trop rapide."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:342
+msgid ""
+"<xref linkend=\"pgcrypto-hash-speed-table\"/> gives an overview of the "
+"relative slowness of different hashing algorithms. The table shows how much "
+"time it would take to try all combinations of characters in an 8-character "
+"password, assuming that the password contains either only lower case letters,"
+" or upper- and lower-case letters and numbers. In the <literal>crypt-"
+"bf</literal> entries, the number after a slash is the "
+"<parameter>iter_count</parameter> parameter of <function>gen_salt</function>."
+msgstr ""
+"<xref linkend=\"pgcrypto-hash-speed-table\"/> donne un aperçu de la lenteur "
+"relative de différents algorithmes de hachage. La table montre le temps que "
+"prendrait le calcul de toutes les combinaisons réalisables pour un mot de "
+"passe sur huit caractères, en supposant que le mot de passe contient soit que"
+" des lettres minuscules, soit des lettres minuscules et majuscules et des "
+"chiffres. Dans les entrées <literal>crypt-bf</literal>, le nombre après un "
+"slash est le paramètre <parameter>iter_count</parameter> de "
+"<function>gen_salt</function>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:354
+msgid ""
+"The default <parameter>iter_count</parameter> for "
+"<literal>sha256crypt</literal> and <literal>sha512crypt</literal> of "
+"<literal>5000</literal> is considered too low for modern hardware, but can be"
+" adjusted to generate stronger password hashes. Otherwise both hashes, "
+"<literal>sha256crypt</literal> and <literal>sha512crypt</literal> are "
+"considered safe."
+msgstr ""
+"La valeur par défaut de <parameter>iter_count</parameter> pour "
+"<literal>sha256crypt</literal> et <literal>sha512crypt</literal> "
+"(<literal>5000</literal>) est considérée trop basse pour le matériel moderne,"
+" mais peut être ajusté pour générer des hachages plus forts de mots de passe."
+" Sinon les deux hachages <literal>sha256crypt</literal> et "
+"<literal>sha512crypt</literal> sont considérés sûrs."
+
+#. sect1/sect2/sect3/table/title
+#: pgcrypto.sgml:362
+msgid "Hash Algorithm Speeds"
+msgstr "Vitesse de l'algorithme de hachage"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:367
+msgid "Hashes/sec"
+msgstr "Hachages/sec"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:368
+msgid "For <literal>[a-z]</literal>"
+msgstr "Pour <literal>[a-z]</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:369
+msgid "For <literal>[A-Za-z0-9]</literal>"
+msgstr "Pour <literal>[A-Za-z0-9]</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: pgcrypto.sgml:370
+msgid "Duration relative to <literal>md5 hash</literal>"
+msgstr "Durée par rapport à <literal>md5 hash</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:375
+msgid "<literal>crypt-bf/8</literal>"
+msgstr "<literal>crypt-bf/8</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:377
+msgid "4 years"
+msgstr "4 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:378
+msgid "3927 years"
+msgstr "3927 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:379
+msgid "100k"
+msgstr "100k"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:382
+msgid "<literal>crypt-bf/7</literal>"
+msgstr "<literal>crypt-bf/7</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:384
+msgid "2 years"
+msgstr "2 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:385
+msgid "1929 years"
+msgstr "1929 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:386
+msgid "50k"
+msgstr "50k"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:389
+msgid "<literal>crypt-bf/6</literal>"
+msgstr "<literal>crypt-bf/6</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:391
+msgid "1 year"
+msgstr "1 année"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:392
+msgid "982 years"
+msgstr "982 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:393
+msgid "25k"
+msgstr "25k"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:396
+msgid "<literal>crypt-bf/5</literal>"
+msgstr "<literal>crypt-bf/5</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:398
+msgid "188 days"
+msgstr "188 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:399
+msgid "521 years"
+msgstr "521 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:400
+msgid "12.5k"
+msgstr "12.5k"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:403
+msgid "<literal>crypt-md5</literal>"
+msgstr "<literal>crypt-md5</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:405
+msgid "15 days"
+msgstr "15 jours"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:406
+msgid "41 years"
+msgstr "41 années"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:407
+msgid "1k"
+msgstr "1k"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:410
+msgid "<literal>crypt-des</literal>"
+msgstr "<literal>crypt-des</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:412
+msgid "157.5 minutes"
+msgstr "157.5 minutes"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:413
+msgid "108 days"
+msgstr "108 jours"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:417
+msgid "<literal>sha1</literal>"
+msgstr "<literal>sha1</literal>"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:419
+msgid "90 minutes"
+msgstr "90 minutes"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:420
+msgid "68 days"
+msgstr "68 jours"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:424
+msgid "<literal>md5</literal> (hash)"
+msgstr "<literal>md5</literal> (hash)"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:426
+msgid "22.5 minutes"
+msgstr "22.5 minutes"
+
+#. sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: pgcrypto.sgml:427
+msgid "17 days"
+msgstr "17 jours"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:435
+msgid "Notes:"
+msgstr "Notes&nbsp;:"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:441
+msgid "The machine used is an Intel Mobile Core i3."
+msgstr "La machine utilisée est un Intel Mobile Core i3."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:446
+msgid ""
+"<literal>crypt-des</literal> and <literal>crypt-md5</literal> algorithm "
+"numbers are taken from John the Ripper v1.6.38 <literal>-test</literal> "
+"output."
+msgstr ""
+"Les numéros des algorithmes <literal>crypt-des</literal> et <literal>crypt-"
+"md5</literal> sont pris de la sortie du -test de John the Ripper v1.6.38."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:452
+msgid "<literal>md5 hash</literal> numbers are from mdcrack 1.2."
+msgstr "Les nombres hachés <literal>md5</literal> font partie de mdcrack 1.2."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:457
+msgid "<literal>sha1</literal> numbers are from lcrack-20031130-beta."
+msgstr ""
+"Les nombres <literal>sha1</literal> font partie de lcrack-20031130-beta."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:462
+msgid ""
+"<literal>crypt-bf</literal> numbers are taken using a simple program that "
+"loops over 1000 8-character passwords. That way the speed with different "
+"numbers of iterations can be shown. For reference: <literal>john "
+"-test</literal> shows 13506 loops/sec for <literal>crypt-bf/5</literal>. (The"
+" very small difference in results is in accordance with the fact that the "
+"<literal>crypt-bf</literal> implementation in <filename>pgcrypto</filename> "
+"is the same one used in John the Ripper.)"
+msgstr ""
+"Les nombres <literal>crypt-bf</literal> sont pris en utilisant le programme "
+"simple qui boucle sur 1000 mots de passe de huit caractères. De cette façon, "
+"la vitesse avec les différents nombres de tours peut se voir. Pour "
+"référence&nbsp;: <literal>john -test</literal> affiche 13506 tours/sec pour "
+"<literal>crypt-bf/5</literal>. (La petite différence dans les résultats est "
+"dû au fait que l'implémentation de <literal>crypt-bf</literal> dans "
+"<filename>pgcrypto</filename> est la même que celle utilisée dans John the "
+"Ripper.)"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:475
+msgid ""
+"Note that <quote>try all combinations</quote> is not a realistic exercise. "
+"Usually password cracking is done with the help of dictionaries, which "
+"contain both regular words and various mutations of them. So, even somewhat "
+"word-like passwords could be cracked much faster than the above numbers "
+"suggest, while a 6-character non-word-like password may escape cracking. Or "
+"not."
+msgstr ""
+"Notez que <quote>tenter toutes les combinaisons</quote> n'est pas un exercice"
+" réaliste. Habituellement, craquer les mots de passe se fait avec l'aide de "
+"dictionnaires contenant les mots standards et différentes variantes. Donc, "
+"même des mots de passe qui ressemblent vaguement à des mots peuvent être "
+"craqués plus rapidement que les nombres ci-dessus le suggèrent alors qu'un "
+"mot de passe sur six caractères qui ne ressemble pas à un mot pourrait ne pas"
+" être craqué."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:486
+msgid "PGP Encryption Functions"
+msgstr "Fonctions de chiffrement PGP"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:489
+msgid ""
+"The functions here implement the encryption part of the OpenPGP (<ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc4880\">RFC 4880</ulink>) "
+"standard. Supported are both symmetric-key and public-key encryption."
+msgstr ""
+"Les fonctions implémentent la partie chiffrement du standard OpenPGP (<ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc4880\">RFC 4880</ulink>). Les "
+"chiffrements à clés symétriques et publiques sont supportés."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:495
+msgid ""
+"An encrypted PGP message consists of 2 parts, or "
+"<firstterm>packets</firstterm>:"
+msgstr ""
+"Un message PGP chiffré consiste en deux parties ou "
+"<firstterm>paquets</firstterm>&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: pgcrypto.sgml:500
+msgid ""
+"Packet containing a session key &mdash; either symmetric-key or public-key "
+"encrypted."
+msgstr ""
+"Un paquet contenant la clé de session &mdash; soit une clé symétrique soit "
+"une clé publique chiffrée."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: pgcrypto.sgml:506
+msgid "Packet containing data encrypted with the session key."
+msgstr "Paquet contenant les données chiffrées avec la clé de session."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:512
+msgid "When encrypting with a symmetric key (i.e., a password):"
+msgstr ""
+"Lors du chiffrement avec une clé symétrique (par exemple, un mot de "
+"passe)&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:517
+msgid ""
+"The given password is hashed using a String2Key (S2K) algorithm. This is "
+"rather similar to <function>crypt()</function> algorithms &mdash; "
+"purposefully slow and with random salt &mdash; but it produces a full-length "
+"binary key."
+msgstr ""
+"Le mot de passe est haché en utilisant l'algorithme String2Key (S2K). C'est "
+"assez similaire à l'algorithme <function>crypt()</function> &mdash; lenteur "
+"voulue et nombre aléatoire pour le sel &mdash; mais il produit une clé "
+"binaire de taille complète."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:525
+msgid ""
+"If a separate session key is requested, a new random key will be generated. "
+"Otherwise the S2K key will be used directly as the session key."
+msgstr ""
+"Si une clé de session séparée est demandée, une nouvelle clé sera générée au "
+"hasard. Sinon une clé S2K sera utilisée directement en tant que clé de "
+"session."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:532
+msgid ""
+"If the S2K key is to be used directly, then only S2K settings will be put "
+"into the session key packet. Otherwise the session key will be encrypted with"
+" the S2K key and put into the session key packet."
+msgstr ""
+"Si une clé S2K est à utiliser directement, alors seuls les paramètres S2K "
+"sont placés dans le paquet de session. Sinon la clé de session sera chiffrée "
+"avec la clé S2K et placée dans le paquet de session."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:540
+msgid "When encrypting with a public key:"
+msgstr "Lors du chiffrement avec une clé publique&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:545
+msgid "A new random session key is generated."
+msgstr "Une nouvelle clé de session est générée au hasard."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:550
+msgid ""
+"It is encrypted using the public key and put into the session key packet."
+msgstr ""
+"Elle est chiffrée en utilisant la clé public et placée dans le paquet de "
+"session."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:556
+msgid "In either case the data to be encrypted is processed as follows:"
+msgstr "Dans les deux cas, les données à chiffrer sont traitées ainsi&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:561
+msgid ""
+"Optional data-manipulation: compression, conversion to UTF-8, and/or "
+"conversion of line-endings."
+msgstr ""
+"Manipulation optionnelle des données&nbsp;: compression, conversion vers "
+"UTF-8, conversion de retours à la ligne."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:567
+msgid ""
+"The data is prefixed with a block of random bytes. This is equivalent to "
+"using a random IV."
+msgstr ""
+"Les données sont préfixées avec un bloc d'octets pris au hasard. C'est "
+"identique à l'utilisation de <foreignphrase>random IV</foreignphrase>."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:573
+msgid "A SHA-1 hash of the random prefix and data is appended."
+msgstr "Un hachage SHA-1 d'un préfixe et de données au hasard est ajouté."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:578
+msgid ""
+"All this is encrypted with the session key and placed in the data packet."
+msgstr ""
+"Tout ceci est chiffré avec la clé de la session et placé dans la paquet de "
+"données."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:584
+msgid "<function>pgp_sym_encrypt()</function>"
+msgstr "<function>pgp_sym_encrypt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:587
+msgid "pgp_sym_encrypt"
+msgstr "pgp_sym_encrypt"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:591
+msgid "pgp_sym_encrypt_bytea"
+msgstr "pgp_sym_encrypt_bytea"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:599
+msgid ""
+"Encrypt <parameter>data</parameter> with a symmetric PGP key "
+"<parameter>psw</parameter>. The <parameter>options</parameter> parameter can "
+"contain option settings, as described below."
+msgstr ""
+"Chiffre <parameter>data</parameter> avec une clé PGP symétrique "
+"<parameter>psw</parameter>. Le paramètre <parameter>options</parameter> peut "
+"contenir des options décrites ci-dessous."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:606
+msgid "<function>pgp_sym_decrypt()</function>"
+msgstr "<function>pgp_sym_decrypt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:609
+msgid "pgp_sym_decrypt"
+msgstr "pgp_sym_decrypt"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:613
+msgid "pgp_sym_decrypt_bytea"
+msgstr "pgp_sym_decrypt_bytea"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:621
+msgid "Decrypt a symmetric-key-encrypted PGP message."
+msgstr "Déchiffre un message PGP chiffré avec une clé symétrique."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:624
+msgid ""
+"Decrypting <type>bytea</type> data with <function>pgp_sym_decrypt</function> "
+"is disallowed. This is to avoid outputting invalid character data. Decrypting"
+" originally textual data with <function>pgp_sym_decrypt_bytea</function> is "
+"fine."
+msgstr ""
+"Déchiffrer des données <type>bytea</type> avec "
+"<function>pgp_sym_decrypt</function> est interdit. Ceci a pour but d'éviter "
+"la sortie de données de type caractère invalides. Déchiffrer des données "
+"textuelles avec <function>pgp_sym_decrypt_bytea</function> ne pose pas de "
+"problème."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:629 pgcrypto.sgml:654 pgcrypto.sgml:687
+msgid ""
+"The <parameter>options</parameter> parameter can contain option settings, as "
+"described below."
+msgstr ""
+"Le paramètre <parameter>options</parameter> peut contenir les paramètres "
+"décrits ci-dessous."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:635
+msgid "<function>pgp_pub_encrypt()</function>"
+msgstr "<function>pgp_pub_encrypt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:638
+msgid "pgp_pub_encrypt"
+msgstr "pgp_pub_encrypt"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:642
+msgid "pgp_pub_encrypt_bytea"
+msgstr "pgp_pub_encrypt_bytea"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:650
+msgid ""
+"Encrypt <parameter>data</parameter> with a public PGP key "
+"<parameter>key</parameter>. Giving this function a secret key will produce an"
+" error."
+msgstr ""
+"Chiffre <parameter>data</parameter> avec la clé PGP publique "
+"<parameter>key</parameter>. Avec cette fonction, une clé privée renverra une "
+"erreur."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:660
+msgid "<function>pgp_pub_decrypt()</function>"
+msgstr "<function>pgp_pub_decrypt()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:663
+msgid "pgp_pub_decrypt"
+msgstr "pgp_pub_decrypt"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:667
+msgid "pgp_pub_decrypt_bytea"
+msgstr "pgp_pub_decrypt_bytea"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:675
+msgid ""
+"Decrypt a public-key-encrypted message. <parameter>key</parameter> must be "
+"the secret key corresponding to the public key that was used to encrypt. If "
+"the secret key is password-protected, you must give the password in "
+"<parameter>psw</parameter>. If there is no password, but you want to specify "
+"options, you need to give an empty password."
+msgstr ""
+"Déchiffre un message chiffré avec une clé publique. "
+"<parameter>key</parameter> doit être la clé secrète correspondant à la clé "
+"publique utilisée pour chiffrer. Si la clé secrète est protégée par un mot de"
+" passe, vous devez saisir le mot de passe dans <parameter>psw</parameter>. "
+"S'il n'y a pas de mot de passe mais que vous devez indiquer des options, vous"
+" devez saisir un mot de passe vide."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:682
+msgid ""
+"Decrypting <type>bytea</type> data with <function>pgp_pub_decrypt</function> "
+"is disallowed. This is to avoid outputting invalid character data. Decrypting"
+" originally textual data with <function>pgp_pub_decrypt_bytea</function> is "
+"fine."
+msgstr ""
+"Déchiffrer des données <type>bytea</type> avec "
+"<function>pgp_pub_decrypt</function> est interdit. Ceci a pour but d'éviter "
+"la sortie de données de type caractère invalides. Déchiffrer des données "
+"textuelles avec <function>pgp_pub_decrypt_bytea</function> ne pose pas de "
+"problème."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:693
+msgid "<function>pgp_key_id()</function>"
+msgstr "<function>pgp_key_id()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:696
+msgid "pgp_key_id"
+msgstr "pgp_key_id"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:703
+msgid ""
+"<function>pgp_key_id</function> extracts the key ID of a PGP public or secret"
+" key. Or it gives the key ID that was used for encrypting the data, if given "
+"an encrypted message."
+msgstr ""
+"<function>pgp_key_id</function> extrait l'identifiant de la clé pour une clé "
+"PGP publique ou secrète. Ou il donne l'identifiant de la clé utilisé pour "
+"chiffrer les données si un message chiffré est fourni."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:708
+msgid "It can return 2 special key IDs:"
+msgstr "Elle peut renvoyer deux identifiants de clés spéciaux&nbsp;:"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:713
+msgid "<literal>SYMKEY</literal>"
+msgstr "<literal>SYMKEY</literal>"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:716
+msgid "The message is encrypted with a symmetric key."
+msgstr "Le message est chiffré avec une clé symétrique."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:721
+msgid "<literal>ANYKEY</literal>"
+msgstr "<literal>ANYKEY</literal>"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:724
+msgid ""
+"The message is public-key encrypted, but the key ID has been removed. That "
+"means you will need to try all your secret keys on it to see which one "
+"decrypts it. <filename>pgcrypto</filename> itself does not produce such "
+"messages."
+msgstr ""
+"La donnée est chiffrée avec une clé publique mais l'identifiant de la clé est"
+" effacé. Cela signifie que vous avez besoin d'essayer toutes les clés "
+"secrètes pour voir laquelle la déchiffre. <filename>pgcrypto</filename> ne "
+"réalise pas lui-même de tels messages."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:732
+msgid ""
+"Note that different keys may have the same ID. This is rare but a normal "
+"event. The client application should then try to decrypt with each one, to "
+"see which fits &mdash; like handling <literal>ANYKEY</literal>."
+msgstr ""
+"Notez que des clés différentes peuvent avoir le même identifiant. C'est rare "
+"mais normal. L'application client doit alors essayer de déchiffer avec "
+"chacune d'elle pour voir laquelle correspond &mdash; ce qui revient à la "
+"gestion de <literal>ANYKEY</literal>."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:739
+msgid "<function>armor()</function>, <function>dearmor()</function>"
+msgstr "<function>armor()</function>, <function>dearmor()</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:742
+msgid "armor"
+msgstr "armor"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:746
+msgid "dearmor"
+msgstr "dearmor"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:754
+msgid ""
+"These functions wrap/unwrap binary data into PGP ASCII-armor format, which is"
+" basically Base64 with CRC and additional formatting."
+msgstr ""
+"Ces fonctions enveloppent les données dans une armure ASCII PGP qui est "
+"basiquement en Base64 avec CRC et un formatage supplémentaire."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:759
+msgid ""
+"If the <parameter>keys</parameter> and <parameter>values</parameter> arrays "
+"are specified, an <firstterm>armor header</firstterm> is added to the armored"
+" format for each key/value pair. Both arrays must be single-dimensional, and "
+"they must be of the same length. The keys and values cannot contain any non-"
+"ASCII characters."
+msgstr ""
+"Si les tableaux <parameter>keys</parameter> et <parameter>values</parameter> "
+"sont précisées, un <firstterm>entête d'armure</firstterm> est ajouté au "
+"format standard pour chaque paire clé/valeur. Les deux tableaux doivent avoir"
+" une seule dimension, et ils doivent avoir la même longueur. Les clés et "
+"valeurs ne peuvent pas contenir de caractères non ASCII."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:768
+msgid "<function>pgp_armor_headers</function>"
+msgstr "<function>pgp_armor_headers</function>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: pgcrypto.sgml:771
+msgid "pgp_armor_headers"
+msgstr "pgp_armor_headers"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:778
+msgid ""
+"<function>pgp_armor_headers()</function> extracts the armor headers from "
+"<parameter>data</parameter>. The return value is a set of rows with two "
+"columns, key and value. If the keys or values contain any non-ASCII "
+"characters, they are treated as UTF-8."
+msgstr ""
+"<function>pgp_armor_headers()</function> extrait les en-têtes d'armure à "
+"partir de <parameter>data</parameter>. La valeur de retour est un ensemble de"
+" lignes avec deux colonnes, une clé et une valeur. Si les clés ou valeurs "
+"contiennent des caractères non ASCII, ils sont traités avec l'encodage UTF-8."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:786
+msgid "Options for PGP Functions"
+msgstr "Options pour les fonctions PGP"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:789
+msgid ""
+"Options are named to be similar to GnuPG. An option's value should be given "
+"after an equal sign; separate options from each other with commas. For "
+"example:"
+msgstr ""
+"Les options sont nommées de façon similaires à GnuPG. Les valeurs sont "
+"fournies après un signe d'égalité&nbsp;; les options sont séparées par des "
+"virgules. Par exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:798
+msgid ""
+"All of the options except <literal>convert-crlf</literal> apply only to "
+"encrypt functions. Decrypt functions get the parameters from the PGP data."
+msgstr ""
+"Toutes les options en dehors de <literal>convert-crlf</literal> s'appliquent "
+"seulement aux fonctions de chiffrement. Les fonctions de déchiffrement "
+"obtiennent des paramètres des données PGP."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:804
+msgid ""
+"The most interesting options are probably <literal>compress-algo</literal> "
+"and <literal>unicode-mode</literal>. The rest should have reasonable "
+"defaults."
+msgstr ""
+"Les options les plus intéressantes sont probablement <literal>compression-"
+"algo</literal> et <literal>unicode-mode</literal>. Le reste doit avoir des "
+"valeurs par défaut raisonnables."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:810
+msgid "cipher-algo"
+msgstr "cipher-algo"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:813
+msgid "Which cipher algorithm to use."
+msgstr "Quel algorithme de chiffrement à utiliser."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:823
+msgid "compress-algo"
+msgstr "compress-algo"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:826
+msgid ""
+"Which compression algorithm to use. Only available if "
+"<productname>PostgreSQL</productname> was built with zlib."
+msgstr ""
+"Algorithme de compression à utiliser. Seulement disponible si "
+"<productname>PostgreSQL</productname> a été construit avec zlib."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:840
+msgid "compress-level"
+msgstr "compress-level"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:843
+msgid ""
+"How much to compress. Higher levels compress smaller but are slower. 0 "
+"disables compression."
+msgstr ""
+"Niveau de compression. Les grands niveaux compressent mieux mais sont plus "
+"lents. 0 désactive la compression."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:854
+msgid "convert-crlf"
+msgstr "convert-crlf"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:857
+msgid ""
+"Whether to convert <literal>\\n</literal> into <literal>\\r\\n</literal> when"
+" encrypting and <literal>\\r\\n</literal> to <literal>\\n</literal> when "
+"decrypting. <acronym>RFC</acronym> 4880 specifies that text data should be "
+"stored using <literal>\\r\\n</literal> line-feeds. Use this to get fully RFC-"
+"compliant behavior."
+msgstr ""
+"Précise si <literal>\\n</literal> doit être converti en "
+"<literal>\\r\\n</literal> lors du chiffrement et <literal>\\r\\n</literal> en"
+" <literal>\\n</literal> lors du déchiffrement. La <acronym>RFC</acronym> 4880"
+" spécifie que les données texte doivent être stockées en utilisant les "
+"retours chariot <literal>\\r\\n</literal>. Utilisez cette option pour obtenir"
+" un comportement respectant la RFC."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:871
+msgid "disable-mdc"
+msgstr "disable-mdc"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:874
+msgid ""
+"Do not protect data with SHA-1. The only good reason to use this option is to"
+" achieve compatibility with ancient PGP products, predating the addition of "
+"SHA-1 protected packets to <acronym>RFC</acronym> 4880. Recent gnupg.org and "
+"pgp.com software supports it fine."
+msgstr ""
+"Ne protège pas les données avec SHA-1. La seule bonne raison pour utiliser "
+"cette option est d'avoir une compatibilité avec les anciens produits PGP "
+"précédant l'ajout de paquets protégés SHA-1 dans la <acronym>RFC</acronym> "
+"4880. Les versions récentes des logiciels de gnupg.org et pgp.com le "
+"supportent."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:887
+msgid "sess-key"
+msgstr "sess-key"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:890
+msgid ""
+"Use separate session key. Public-key encryption always uses a separate "
+"session key; this option is for symmetric-key encryption, which by default "
+"uses the S2K key directly."
+msgstr ""
+"Utilise la clé de session séparée. Le chiffrement par clé publique utilise "
+"toujours une clé de session séparée, c'est pour le chiffrement de clé "
+"symétrique, qui utilise directement par défaut S2K."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:902
+msgid "s2k-mode"
+msgstr "s2k-mode"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:905
+msgid "Which S2K algorithm to use."
+msgstr "Algorithme S2K à utiliser."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:918
+msgid "s2k-count"
+msgstr "s2k-count"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:921
+msgid ""
+"The number of iterations of the S2K algorithm to use. It must be a value "
+"between 1024 and 65011712, inclusive."
+msgstr ""
+"Le nombre d'itérations de l'algorithme S2K à utiliser. La valeur doit être "
+"comprise entre 1024 et 65011712, valeurs incluses."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:931
+msgid "s2k-digest-algo"
+msgstr "s2k-digest-algo"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:934
+msgid "Which digest algorithm to use in S2K calculation."
+msgstr "Algorithme digest à utiliser dans le calcul S2K."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:944
+msgid "s2k-cipher-algo"
+msgstr "s2k-cipher-algo"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:947
+msgid "Which cipher to use for encrypting separate session key."
+msgstr "Chiffrement à utiliser pour le chiffrage de la clé de session séparée."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:957
+msgid "unicode-mode"
+msgstr "unicode-mode"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:960
+msgid ""
+"Whether to convert textual data from database internal encoding to UTF-8 and "
+"back. If your database already is UTF-8, no conversion will be done, but the "
+"message will be tagged as UTF-8. Without this option it will not be."
+msgstr ""
+"Sélection de la conversion des données texte à partir de l'encodage interne "
+"de la base vers l'UTF-8 et inversement. Si votre base de données est déjà en "
+"UTF-8, aucune conversion ne sera réalisée, seules les données seront marquées"
+" comme étant en UTF-8. Sans cette option, cela ne se fera pas."
+
+#. sect1/sect2/sect3/sect4/title
+#: pgcrypto.sgml:973
+msgid "ignore-cipher-failure"
+msgstr "ignore-cipher-failure"
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:976
+msgid ""
+"Dangerous! Instructs pgcrypto to use an incorrect decryption algorithm "
+"matching the historical behavior prior to the fix for CVE-2026-14663, by "
+"completely ignoring failures from the OpenSSL cipher in use. This is intended"
+" only for users who need to recover incorrectly-encrypted messages created "
+"when the <literal>cipher-algo</literal> was unavailable under the OpenSSL "
+"configuration in use. Such faulty messages do not require the correct "
+"decryption key when <literal>ignore-cipher-failure</literal> is enabled, so "
+"there is no guarantee that the decrypted plaintext actually originated from a"
+" holder of the key."
+msgstr ""
+"Dangereux&nbsp;! Demande à pgcrypto d'utiliser un algorithme de déchiffrage "
+"incorrect correspondant au comportement historique avant le correctif pour "
+"CVE-2026-14663, en ignorant complètement les échecs du "
+"<foreignphrase>cipher</foreignphrase> d'OpenSSL. C'est uniquement à "
+"l'intention des utilisateurs qui ont besoin de récupérer des messages mal "
+"chiffrés créés lorsque <literal>cipher-algo</literal> n'était pas disponible "
+"avec la configuration en cours d'OpenSSL. Des messages erronés ne requièrent "
+"pas la bonne clé de déchiffrement quand <literal>ignore-cipher-"
+"failure</literal> est activé, donc il n'y a pas de garantie que le texte "
+"déchiffré venait bien d'un déteneur de la clé."
+
+#. sect1/sect2/sect3/sect4/para
+#: pgcrypto.sgml:987
+msgid ""
+"Contrast the case of a message which was correctly encrypted, but the cipher "
+"that produced it is unavailable under the current "
+"<productname>OpenSSL</productname> configuration. Recovering such plaintext "
+"via <filename>pgcrypto</filename> requires making the actual cipher available"
+" to OpenSSL by, for example, enabling the appropriate provider. "
+"<literal>ignore-cipher-failure</literal> is not necessary or helpful for that"
+" scenario. If <quote>decryption</quote> of a correctly encrypted message with"
+" this option happens to pass PGP integrity checks, that result is "
+"coincidental and does not make the recovered plaintext trustworthy."
+msgstr ""
+"Comparez ce cas à celui d'un message correctement chiffré, mais dont "
+"l'algorithme de chiffrement n'est pas disponible avec la configuration "
+"<productname>OpenSSL</productname> actuelle. La récupération de ce texte en "
+"clair via <filename>pgcrypto</filename> nécessite de rendre le chiffrement "
+"effectif accessible à OpenSSL, par exemple en activant le fournisseur "
+"approprié. L'option <literal>ignore-cipher-failure</literal> n'est ni "
+"nécessaire ni utile dans ce scénario. Si le <quote>déchiffrement</quote> d'un"
+" message correctement chiffré effectué avec cette option venait à passer les "
+"contrôles d'intégrité PGP, ce résultat serait fortuit et ne rendrait pas "
+"fiable le texte récupéré en clair."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:1006
+msgid "Generating PGP Keys with GnuPG"
+msgstr "Générer des clés PGP avec GnuPG"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1009
+msgid "To generate a new key:"
+msgstr "Pour générer une nouvelle clé&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1015
+msgid "The preferred key type is <quote>DSA and Elgamal</quote>."
+msgstr "Le type de clé préféré est <quote>DSA and Elgamal</quote>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1018
+msgid ""
+"For RSA encryption you must create either DSA or RSA sign-only key as master "
+"and then add an RSA encryption subkey with <literal>gpg --edit-key</literal>."
+msgstr ""
+"Pour le chiffrement RSA, vous devez créer soit une clé de signature seulement"
+" DSA ou RSA en tant que maître, puis ajouter la sous-clé de chiffrement RSA "
+"avec <literal>gpg --edit-key</literal>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1023
+msgid "To list keys:"
+msgstr "Pour lister les clés&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1029
+msgid "To export a public key in ASCII-armor format:"
+msgstr "Pour exporter une clé publique dans un format armure ASCII&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1035
+msgid "To export a secret key in ASCII-armor format:"
+msgstr "Pour exporter une clé secrète dans un format armure ASCII&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1041
+msgid ""
+"You need to use <function>dearmor()</function> on these keys before giving "
+"them to the PGP functions. Or if you can handle binary data, you can drop "
+"<literal>-a</literal> from the command."
+msgstr ""
+"Vous avez besoin d'utiliser la fonction <function>dearmor()</function> sur "
+"ces clés avant de les passer aux fonctions PGP. Ou si vous gérez des données "
+"binaires, vous pouvez supprimer l'option <literal>-a</literal> pour la "
+"commande."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1046
+msgid ""
+"For more details see <literal>man gpg</literal>, <ulink "
+"url=\"https://www.gnupg.org/gph/en/manual.html\">The GNU Privacy "
+"Handbook</ulink> and other documentation on <ulink "
+"url=\"https://www.gnupg.org/\"></ulink>."
+msgstr ""
+"Pour plus de détails, voir la <literal>page de référence de gpg</literal>, le"
+" <ulink url=\"https://www.gnupg.org/gph/en/manual.html\">livre « GNU Privacy "
+"Handbook »</ulink> et d'autres documents sur le <ulink "
+"url=\"https://www.gnupg.org/\">site gnupg.org</ulink>."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:1054
+msgid "Limitations of PGP Code"
+msgstr "Limites du code PGP"
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:1059
+msgid ""
+"No support for signing. That also means that it is not checked whether the "
+"encryption subkey belongs to the master key."
+msgstr ""
+"Pas de support des signatures. Cela signifie aussi qu'on ne peut pas vérifier"
+" si la sous-clé de chiffrage appartient bien à la clé maître."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:1065
+msgid ""
+"No support for encryption key as master key. As such practice is generally "
+"discouraged, this should not be a problem."
+msgstr ""
+"Pas de support de la clé de chiffrement en tant que clé maître. Cela ne "
+"devrait pas être un problème étant donné que cette pratique n'est pas "
+"encouragée."
+
+#. sect1/sect2/sect3/itemizedlist/listitem/para
+#: pgcrypto.sgml:1071
+msgid ""
+"No support for several subkeys. This may seem like a problem, as this is "
+"common practice. On the other hand, you should not use your regular GPG/PGP "
+"keys with <filename>pgcrypto</filename>, but create new ones, as the usage "
+"scenario is rather different."
+msgstr ""
+"Pas de support pour plusieurs sous-clés. Ceci peut être un problème car c'est"
+" une pratique courante. D'un autre côté, vous ne devez pas utiliser vos clés "
+"GPG/PGP habituelles avec <filename>pgcrypto</filename>, mais en créer de "
+"nouvelles car l'utilisation est assez différente."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1082
+msgid "Raw Encryption Functions"
+msgstr "Fonctions de chiffrement brut (Raw)"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1085
+msgid ""
+"These functions only run a cipher over data; they don't have any advanced "
+"features of PGP encryption. Therefore they have some major problems:"
+msgstr ""
+"Ces fonctions exécutent directement un calcul des données&nbsp;; ils n'ont "
+"pas de fonctionnalités avancées de chiffrement PGP. Du coup, ils ont les "
+"problèmes majeurs suivant&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:1091
+msgid "They use user key directly as cipher key."
+msgstr ""
+"Elles utilisent directement la clé de l'utilisateur comme clé de calcul."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:1096
+msgid ""
+"They don't provide any integrity checking, to see if the encrypted data was "
+"modified."
+msgstr ""
+"Elles ne fournissent pas une vérification de l'intégrité pour savoir si les "
+"données chiffrées ont été modifiées."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:1102
+msgid ""
+"They expect that users manage all encryption parameters themselves, even IV."
+msgstr ""
+"Elles s'attendent à ce que les utilisateurs gèrent eux-même tous les "
+"paramètres du chiffrement, même IV."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgcrypto.sgml:1108
+msgid "They don't handle text."
+msgstr "Elles ne gèrent pas le texte."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1113
+msgid ""
+"So, with the introduction of PGP encryption, usage of raw encryption "
+"functions is discouraged."
+msgstr ""
+"Donc, avec l'introduction du chiffrement PGP, l'utilisation des fonctions de "
+"chiffrement brut n'est pas encouragée."
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1118
+msgid "encrypt"
+msgstr "encrypt"
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1122
+msgid "decrypt"
+msgstr "decrypt"
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1126
+msgid "encrypt_iv"
+msgstr "encrypt_iv"
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1130
+msgid "decrypt_iv"
+msgstr "decrypt_iv"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1142
+msgid ""
+"Encrypt/decrypt data using the cipher method specified by "
+"<parameter>type</parameter>. The syntax of the <parameter>type</parameter> "
+"string is:"
+msgstr ""
+"Chiffrer/déchiffrer les données en utilisant la méthode de calcul spécifiée "
+"par <parameter>type</parameter>. La syntaxe de la chaîne "
+"<parameter>type</parameter> est&nbsp;:"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1149
+msgid "where <replaceable>algorithm</replaceable> is one of:"
+msgstr "où <replaceable>algorithm</replaceable> fait partie de&nbsp;:"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1155
+msgid "and <replaceable>mode</replaceable> is one of:"
+msgstr "et <replaceable>mode</replaceable> fait partie de&nbsp;:"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1174
+msgid "and <replaceable>padding</replaceable> is one of:"
+msgstr "et <replaceable>padding</replaceable> fait partie de&nbsp;:"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1189
+msgid "So, for example, these are equivalent:"
+msgstr "Donc, pour exemple, ces derniers sont équivalents&nbsp;:"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1196
+msgid ""
+"In <function>encrypt_iv</function> and <function>decrypt_iv</function>, the "
+"<parameter>iv</parameter> parameter is the initial value for the CBC and CFB "
+"mode; it is ignored for ECB. It is clipped or padded with zeroes if not "
+"exactly block size. It defaults to all zeroes in the functions without this "
+"parameter."
+msgstr ""
+"Dans <function>encrypt_iv</function> et <function>decrypt_iv</function>, le "
+"paramètre <parameter>iv</parameter> est la valeur initiale pour les modes CBC"
+" et CFB&nbsp;; elle est ignorée pour ECB. Elle est remplie de zéro pour "
+"l'alignement si la taille de données ne correspond à un multiple de la taille"
+" du bloc. Elle a pour valeur par défaut que des zéros dans les fonctions sans"
+" ce paramètre."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1206
+msgid "Random-Data Functions"
+msgstr "Fonctions d'octets au hasard"
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1209
+msgid "gen_random_bytes"
+msgstr "gen_random_bytes"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1216
+msgid ""
+"Returns <parameter>count</parameter> cryptographically strong random bytes. "
+"At most 1024 bytes can be extracted at a time. This is to avoid draining the "
+"randomness generator pool."
+msgstr ""
+"Renvoie <parameter>count</parameter>) octets pour un chiffrement fort. Il "
+"peut y avoir au maximum 1024 octets extrait à un instant t, ceci pour éviter "
+"de vider le contenu du générateur de nombres aléatoires."
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1222
+msgid "gen_random_uuid"
+msgstr "gen_random_uuid"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1229
+msgid ""
+"Returns a version 4 (random) UUID. (Obsolete, this function internally calls "
+"the <link linkend=\"functions-uuid\">core function</link> of the same name.)"
+msgstr ""
+"Retourne un UUID de version 4 (aléatoire). (Obsolète, cette fonction appelle "
+"en interne la <link linkend=\"functions-uuid\">fonction native </link> du "
+"même nom.)"
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1236
+msgid "OpenSSL Support Functions"
+msgstr "Fonctions de support OpenSSL"
+
+#. sect1/sect2/indexterm/primary
+#: pgcrypto.sgml:1239
+msgid "fips_mode"
+msgstr "fips_mode"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1246
+msgid ""
+"Returns <literal>true</literal> if <productname>OpenSSL</productname> is "
+"running with FIPS mode enabled, otherwise <literal>false</literal>."
+msgstr ""
+"Renvoie <literal>true</literal> si <productname>OpenSSL</productname> a le "
+"mode FIPS activé, sinon <literal>false</literal>."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1252
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1255
+msgid ""
+"There is one configuration parameter that controls the behavior of "
+"<filename>pgcrypto</filename>."
+msgstr ""
+"Il existe un paramètre de configuration qui contrôle le comportement de "
+"<filename>pgcrypto</filename>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgcrypto.sgml:1262
+msgid "<varname>pgcrypto.builtin_crypto_enabled</varname> (<type>enum</type>)"
+msgstr "<varname>pgcrypto.builtin_crypto_enabled</varname> (<type>enum</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgcrypto.sgml:1264
+msgid ""
+"<varname>pgcrypto.builtin_crypto_enabled</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>pgcrypto.builtin_crypto_enabled</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgcrypto.sgml:1270
+msgid ""
+"<varname>pgcrypto.builtin_crypto_enabled</varname> determines if the built in"
+" crypto functions <function>gen_salt()</function>, and "
+"<function>crypt()</function> are available for use. Setting this to "
+"<literal>off</literal> disables these functions. <literal>on</literal> (the "
+"default) enables these functions to work normally. <literal>fips</literal> "
+"disables these functions if <productname>OpenSSL</productname> is detected to"
+" operate in FIPS mode."
+msgstr ""
+"<varname>pgcrypto.builtin_crypto_enabled</varname> détermine si les fonctions"
+" natives <function>gen_salt()</function> et <function>crypt()</function> sont"
+" disponibles. Configurer ce paramètre à <literal>off</literal> désactive ces "
+"fonctions. <literal>on</literal> (la valeur par défaut) active ces fonctions "
+"pour qu'elles fonctionnement normalement. <literal>fips</literal> désactive "
+"ces fonctions si <productname>OpenSSL</productname> est détecté comme opérant"
+" en mode FIPS."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgcrypto.sgml:1279
+msgid ""
+"<function>pgp_sym_encrypt()</function> and "
+"<function>pgp_pub_encrypt()</function> do not use built in crypto so they are"
+" not affected."
+msgstr ""
+"Les fonctions <function>pgp_sym_encrypt()</function> et "
+"<function>pgp_pub_encrypt()</function> n'utilisent pas le chiffrement intégré"
+" donc elles ne sont pas affectées."
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1288
+msgid ""
+"In ordinary usage, this parameter is set in "
+"<filename>postgresql.conf</filename>, although superusers can alter it on-"
+"the-fly within their own sessions."
+msgstr ""
+"D'ordinaire, ce paramètre est configuré dans le fichier "
+"<filename>postgresql.conf</filename>, bien que les superutilisateurs peuvent "
+"le modifier directement dans leur propre session."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1295
+msgid "Notes"
+msgstr "Notes"
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:1298
+msgid "Configuration"
+msgstr "Configuration"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1301
+msgid ""
+"<filename>pgcrypto</filename> configures itself according to the findings of "
+"the main PostgreSQL <literal>configure</literal> script. The options that "
+"affect it are <literal>--with-zlib</literal> and <literal>--with-"
+"ssl=openssl</literal>."
+msgstr ""
+"<filename>pgcrypto</filename> se configure lui-même suivant les découvertes "
+"du script <literal>configure</literal> principal de PostgreSQL. Les options "
+"qui l'affectent sont <literal>--with-zlib</literal> et <literal>--with-"
+"ssl=openssl</literal>."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1308
+msgid ""
+"When compiled with zlib, PGP encryption functions are able to compress data "
+"before encrypting."
+msgstr ""
+"Quand il est compilé avec zlib, les fonctions de chiffrement PGP peuvent "
+"compresser les données avant chiffrement."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1313
+msgid ""
+"<filename>pgcrypto</filename> requires <productname>OpenSSL</productname>. "
+"Otherwise, it will not be built or installed."
+msgstr ""
+"<filename>pgcrypto</filename> requiert <productname>OpenSSL</productname>. "
+"Sinon, il ne sera ni construit ni installé."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1318
+msgid ""
+"When compiled against <productname>OpenSSL</productname> 3.0.0 and later "
+"versions, the legacy provider must be activated in the "
+"<filename>openssl.cnf</filename> configuration file in order to use older "
+"ciphers like DES or Blowfish."
+msgstr ""
+"Lorsqu'il est compilé avec la version 3.0.0 ou ultérieure "
+"d'<productname>OpenSSL</productname>, l'ancien fournisseur doit être activé "
+"dans le fichier de configuration <filename>openssl.cnf</filename> pour "
+"utiliser les chiffrements les plus anciens comme DES ou Blowfish."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:1326
+msgid "NULL Handling"
+msgstr "Gestion des NULL"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1329
+msgid ""
+"As is standard in SQL, all functions return NULL, if any of the arguments are"
+" NULL. This may create security risks on careless usage."
+msgstr ""
+"Comme le standard SQL le demande, toutes les fonctions renvoient NULL si un "
+"des arguments est NULL. Cela peut permettre une faille de sécurité si c'est "
+"utilisé sans précaution."
+
+#. sect1/sect2/sect3/title
+#: pgcrypto.sgml:1335
+msgid "Security Limitations"
+msgstr "Limites de la sécurité"
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1338
+msgid ""
+"All <filename>pgcrypto</filename> functions run inside the database server. "
+"That means that all the data and passwords move between "
+"<filename>pgcrypto</filename> and client applications in clear text. Thus you"
+" must:"
+msgstr ""
+"Toutes les fonctions de <filename>pgcrypto</filename> sont exécutées au sein "
+"du serveur de bases de données. Cela signifie que toutes les données et les "
+"mots de passe sont passés entre <filename>pgcrypto</filename> et "
+"l'application client en texte clair. Donc, vous devez&nbsp;:"
+
+#. sect1/sect2/sect3/orderedlist/listitem/para
+#: pgcrypto.sgml:1346
+msgid "Connect locally or use SSL connections."
+msgstr "Vous connecter localement ou utiliser des connexions SSL&nbsp;;"
+
+#. sect1/sect2/sect3/orderedlist/listitem/para
+#: pgcrypto.sgml:1349
+msgid "Trust both system and database administrator."
+msgstr "Faire confiance à votre administrateur système et de base de données."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1354
+msgid "If you cannot, then better do crypto inside client application."
+msgstr ""
+"Si vous ne le pouvez pas, alors il est préférable de chiffrer directement au "
+"sein de l'application client."
+
+#. sect1/sect2/sect3/para
+#: pgcrypto.sgml:1358
+msgid ""
+"The implementation does not resist <ulink "
+"url=\"https://en.wikipedia.org/wiki/Side-channel_attack\">side-channel "
+"attacks</ulink>. For example, the time required for a "
+"<filename>pgcrypto</filename> decryption function to complete varies among "
+"ciphertexts of a given size."
+msgstr ""
+"L'implémentation ne résiste pas à des <ulink "
+"url=\"https://en.wikipedia.org/wiki/Side-channel_attack\">attaques par canal "
+"auxiliaire</ulink>. Par exemple, le temps requis pour terminer l'exécution "
+"d'une fonction de déchiffrement de <filename>pgcrypto</filename> varie "
+"suivant les texts de déchiffrement d'une certaine taille."
+
+#. sect1/sect2/title
+#: pgcrypto.sgml:1368 pgcrypto.sgml:1383
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1371
+msgid "Marko Kreen <email>markokr@gmail.com</email>"
+msgstr "Marko Kreen <email>markokr@gmail.com</email>"
+
+#. sect1/sect2/para
+#: pgcrypto.sgml:1375
+msgid "<filename>pgcrypto</filename> uses code from the following sources:"
+msgstr ""
+"<filename>pgcrypto</filename> utilise du code provenant des sources "
+"suivantes&nbsp;:"
+
+#. sect1/sect2/informaltable/tgroup/thead/row/entry
+#: pgcrypto.sgml:1384
+msgid "Source origin"
+msgstr "Origine du source"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1389
+msgid "DES crypt"
+msgstr "DES crypt"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1390
+msgid "David Burren and others"
+msgstr "David Burren and others"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1391 pgcrypto.sgml:1396
+msgid "FreeBSD libcrypt"
+msgstr "FreeBSD libcrypt"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1394
+msgid "MD5 crypt"
+msgstr "MD5 crypt"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1395
+msgid "Poul-Henning Kamp"
+msgstr "Poul-Henning Kamp"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1399
+msgid "Blowfish crypt"
+msgstr "Blowfish crypt"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1400
+msgid "Solar Designer"
+msgstr "Solar Designer"
+
+#. sect1/sect2/informaltable/tgroup/tbody/row/entry
+#: pgcrypto.sgml:1401
+msgid "www.openwall.com"
+msgstr "www.openwall.com"

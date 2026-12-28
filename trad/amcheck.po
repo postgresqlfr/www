@@ -1,0 +1,969 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:281
+#, fuzzy
+#| msgid ""
+#| "This option is known to be slow. Also, if the toast table or its index is "
+#| "corrupt, checking it against toast values could conceivably crash the server,"
+#| " although in many cases this would just produce an error."
+msgid ""
+"This option is known to be slow. Also, if the TOAST table or its index is "
+"corrupt, checking it against TOAST values could conceivably crash the server,"
+" although in many cases this would just produce an error."
+msgstr ""
+"Cette option est connue pour être lente. Aussi, si une table TOAST ou un de "
+"ses index est corrompu, vérifier les valeurs TOAST peut, en théorie, faire "
+"tomber le serveur. Cependant dans la majorité des cas, cela produira juste "
+"une erreur."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 75 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: amcheck.sgml:4
+msgid "amcheck &mdash; tools to verify table and index consistency"
+msgstr "amcheck &mdash; outils pour vérifier la cohérence des tables et index"
+
+#. sect1/indexterm/primary
+#: amcheck.sgml:7
+msgid "amcheck"
+msgstr "amcheck"
+
+#. sect1/para
+#: amcheck.sgml:11
+msgid ""
+"The <filename>amcheck</filename> module provides functions that allow you to "
+"verify the logical consistency of the structure of relations."
+msgstr ""
+"Le module <filename>amcheck</filename> fournit des fonctions vous permettant "
+"de vérifier la cohérence logique de la structure des relations."
+
+#. sect1/para
+#: amcheck.sgml:16
+msgid ""
+"The B-Tree checking functions verify various <emphasis>invariants</emphasis> "
+"in the structure of the representation of particular relations. The "
+"correctness of the access method functions behind index scans and other "
+"important operations relies on these invariants always holding. For example, "
+"certain functions verify, among other things, that all B-Tree pages have "
+"items in <quote>logical</quote> order (e.g., for B-Tree indexes on "
+"<type>text</type>, index tuples should be in collated lexical order). If that"
+" particular invariant somehow fails to hold, we can expect binary searches on"
+" the affected page to incorrectly guide index scans, resulting in wrong "
+"answers to SQL queries. If the structure appears to be valid, no error is "
+"raised. While these checking functions are run, the <xref linkend=\"guc-"
+"search-path\"/> is temporarily changed to <literal>pg_catalog, "
+"pg_temp</literal>."
+msgstr ""
+"Les fonctions spécifiques aux B-Tree vérifient diverses <emphasis>propriétés "
+"invariantes</emphasis> dans la structure de la représentation de certaines "
+"relations. La justesse des fonctions d'accès aux données durant les parcours "
+"d'index et d'autres opérations importantes reposent sur le fait que ces "
+"propriétés invariantes sont toujours vraies. Par exemple, certaines fonctions"
+" vérifient, entre autres choses, que tous les blocs d'index B-Tree ont leurs "
+"éléments dans un ordre <quote>logique</quote> (par exemple, pour des index "
+"B-Tree sur un type <type>text</type>, les lignes de l'index devraient être "
+"triées dans l'ordre alphabétique défini par la collation). Si, pour une "
+"raison ou une autre, cette propriété invariante spécifique n'est plus "
+"vérifiée, il faut s'attendre à ce que des recherches binaires sur la page "
+"affectée renseignent de manière erronée les parcours d'index, avec pour "
+"conséquence des résultats de requêtes SQL erronés. Si la structure semble "
+"valide, aucune erreur n'est levée. Lors de l'exécution de ces fonctions de "
+"vérification, le paramètre <xref linkend=\"guc-search-path\"/> est modifié "
+"temporairement en <literal>pg_catalog, pg_temp</literal>."
+
+#. sect1/para
+#: amcheck.sgml:32
+msgid ""
+"Verification is performed using the same procedures as those used by index "
+"scans themselves, which may be user-defined operator class code. For example,"
+" B-Tree index verification relies on comparisons made with one or more B-Tree"
+" support function 1 routines. See <xref linkend=\"xindex-support\"/> for "
+"details of operator class support functions."
+msgstr ""
+"La vérification est réalisée en utilisant les mêmes procédures que celles "
+"utilisées par les parcours d'index eux-mêmes, qui peuvent très bien être du "
+"code pour une classe d'opérateurs utilisateur. Par exemple, la vérification "
+"d'index B-Tree s'appuie sur les comparaisons faites avec une ou plusieurs "
+"routines pour la fonction de support 1. Voir <xref linkend=\"xindex-"
+"support\"/> pour plus de détails sur les fonctions de support des classes "
+"d'opérateurs."
+
+#. sect1/para
+#: amcheck.sgml:40
+msgid ""
+"Unlike the B-Tree checking functions which report corruption by raising "
+"errors, the heap checking function <function>verify_heapam</function> checks "
+"a table and attempts to return a set of rows, one row per corruption "
+"detected. Despite this, if facilities that <function>verify_heapam</function>"
+" relies upon are themselves corrupted, the function may be unable to continue"
+" and may instead raise an error."
+msgstr ""
+"À la différence des fonctions de vérification B-Tree qui rapportent la "
+"corruption en remontant des erreurs, la fonction de vérification de table "
+"<function>verify_heapam</function> vérifie une table et tente de renvoyer un "
+"ensemble de lignes, une par corruption détectée. Malgré tout, si des "
+"installations, se reposant sur la fonction "
+"<function>verify_heapam</function>, sont elles-mêmes corrompues, la fonction "
+"pourrait ne pas être capable de continuer et leverait une erreur."
+
+#. sect1/para
+#: amcheck.sgml:48
+msgid ""
+"Permission to execute <filename>amcheck</filename> functions may be granted "
+"to non-superusers, but before granting such permissions careful consideration"
+" should be given to data security and privacy concerns. Although the "
+"corruption reports generated by these functions do not focus on the contents "
+"of the corrupted data so much as on the structure of that data and the nature"
+" of the corruptions found, an attacker who gains permission to execute these "
+"functions, particularly if the attacker can also induce corruption, might be "
+"able to infer something of the data itself from such messages."
+msgstr ""
+"Le droit d'exécuter les fonctions <filename>amcheck</filename> peut être "
+"accordé aux utilisateurs normaux, sans attribut <literal>SUPERUSER</literal>,"
+" mais avant de donner cette permission, de prudentes considérations doivent "
+"être prises concernant la sécurité des données et les problèmes de "
+"confidentialité. Bien que les rapports de corruption générés par ces "
+"fonctions ne se focalisent pas tant sur le contenu des données corrompues que"
+" sur la structure de ces données et la nature de la corruption détectée, un "
+"attaquant qui gagnerait le droit d'exécuter ces fonctions, tout "
+"particulièrement si l'attaquant peut aussi causer de la corruption, pourrait "
+"être capable de déduire quelque chose des données elles-mêmes dans les "
+"messages."
+
+#. sect1/sect2/title
+#: amcheck.sgml:59
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: amcheck.sgml:64
+msgid ""
+"<function>bt_index_check(index regclass, heapallindexed boolean, checkunique "
+"boolean) returns void</function>"
+msgstr ""
+"<function>bt_index_check(index regclass, heapallindexed boolean, checkunique "
+"boolean) returns void</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: amcheck.sgml:66
+msgid "bt_index_check"
+msgstr "bt_index_check"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:72
+msgid ""
+"<function>bt_index_check</function> tests that its target, a B-Tree index, "
+"respects a variety of invariants. Example usage:"
+msgstr ""
+"<function>bt_index_check</function> vérifie que sa cible, un index B-Tree, "
+"respecte un éventail de propriétés invariables. Exemple d'utilisation&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:103
+msgid ""
+"This example shows a session that performs verification of the 10 largest "
+"catalog indexes in the database <quote>test</quote>. Verification of the "
+"presence of heap tuples as index tuples is requested for the subset that are "
+"unique indexes. Since no error is raised, all indexes tested appear to be "
+"logically consistent. Naturally, this query could easily be changed to call "
+"<function>bt_index_check</function> for every index in the database where "
+"verification is supported."
+msgstr ""
+"Cet exemple montre une session qui vérifie les 10 plus gros index du "
+"catalogue de la base de données <quote>test</quote>. La vérification de la "
+"présence des lignes de la table dans l'index est demandée pour le sous-"
+"ensemble des index uniques. Puisqu'aucune erreur n'est retournée, tous les "
+"index testés semblent être cohérents au niveau logique. Bien évidemment, "
+"cette requête pourrait être facilement modifiée pour appeler "
+"<function>bt_index_check</function> sur chacun des index présents dans la "
+"base de données pour lesquels la vérification est supportée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:113
+msgid ""
+"<function>bt_index_check</function> acquires an "
+"<literal>AccessShareLock</literal> on the target index and the heap relation "
+"it belongs to. This lock mode is the same lock mode acquired on relations by "
+"simple <literal>SELECT</literal> statements. "
+"<function>bt_index_check</function> does not verify invariants that span "
+"child/parent relationships, but will verify the presence of all heap tuples "
+"as index tuples within the index when <parameter>heapallindexed</parameter> "
+"is <literal>true</literal>. When <parameter>checkunique</parameter> is "
+"<literal>true</literal> <function>bt_index_check</function> will check that "
+"no more than one among duplicate entries in unique index is visible. When a "
+"routine, lightweight test for corruption is required in a live production "
+"environment, using <function>bt_index_check</function> often provides the "
+"best trade-off between thoroughness of verification and limiting the impact "
+"on application performance and availability."
+msgstr ""
+"<function>bt_index_check</function> acquiert un "
+"<literal>AccessShareLock</literal> sur l'index cible ainsi que sur la "
+"relation à laquelle il appartient. Ce niveau de verrouillage est le même que "
+"celui acquis sur les relations lors d'une simple requête "
+"<literal>SELECT</literal>. <function>bt_index_check</function> ne vérifie pas"
+" les propriétés invariantes qui englobent les relations enfant/parent, mais "
+"vérifiera la présence de toutes les lignes de la table et des lignes d'index "
+"à l'intérieur de l'index quand <parameter>heapallindexed</parameter> vaut "
+"<literal>true</literal>. Quand <parameter>checkunique</parameter> vaut "
+"<literal>true</literal>, la fonction <function>bt_index_check</function> "
+"vérifiera que pas plus d'une entrée dupliquée n'est visible dans un index "
+"d'unicité. Quand il faut lancer un test de recherche de corruption, de "
+"routine et pas trop lourd, sur un environnement de production, l'utilisation "
+"de <function>bt_index_check</function> offre généralement le meilleur "
+"compromis entre vérification minutieuse et impact limité sur les performances"
+" et la disponibilité de l'application."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: amcheck.sgml:135
+msgid ""
+"<function>bt_index_parent_check(index regclass, heapallindexed boolean, "
+"rootdescend boolean, checkunique boolean) returns void</function>"
+msgstr ""
+"<function>bt_index_parent_check(index regclass, heapallindexed boolean, "
+"rootdescend boolean, checkunique boolean) returns void</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: amcheck.sgml:137
+msgid "bt_index_parent_check"
+msgstr "bt_index_parent_check"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:143
+msgid ""
+"<function>bt_index_parent_check</function> tests that its target, a B-Tree "
+"index, respects a variety of invariants. Optionally, when the "
+"<parameter>heapallindexed</parameter> argument is <literal>true</literal>, "
+"the function verifies the presence of all heap tuples that should be found "
+"within the index. When <parameter>checkunique</parameter> is "
+"<literal>true</literal> <function>bt_index_parent_check</function> will check"
+" that no more than one among duplicate entries in unique index is visible. "
+"When the optional <parameter>rootdescend</parameter> argument is "
+"<literal>true</literal>, verification re-finds tuples on the leaf level by "
+"performing a new search from the root page for each tuple. The checks that "
+"can be performed by <function>bt_index_parent_check</function> are a superset"
+" of the checks that can be performed by <function>bt_index_check</function>. "
+"<function>bt_index_parent_check</function> can be thought of as a more "
+"thorough variant of <function>bt_index_check</function>: unlike "
+"<function>bt_index_check</function>, "
+"<function>bt_index_parent_check</function> also checks invariants that span "
+"parent/child relationships, including checking that there are no missing "
+"downlinks in the index structure. <function>bt_index_parent_check</function> "
+"follows the general convention of raising an error if it finds a logical "
+"inconsistency or other problem."
+msgstr ""
+"<function>bt_index_parent_check</function> teste que sa cible, un index "
+"B-Tree, respecte un certain nombre de propriétés invariantes. En option, "
+"quand l'argument <parameter>heapallindexed</parameter> vaut "
+"<literal>true</literal>, la fonction vérifie la présence de toutes les lignes"
+" dans la table. Quand <parameter>checkunique</parameter> vaut "
+"<literal>true</literal>, la fonction "
+"<function>bt_index_parent_check</function> vérifiera que pas plus d'une "
+"entrée dupliquée n'est visible dans un index d'unicité. Quand l'argument "
+"optionnel <parameter>rootdescend</parameter> vaut <literal>true</literal>, la"
+" vérification recherche de nouveau les lignes au niveau des feuilles en "
+"réalisant une nouvelle recherche à partir de la racine pour chaque ligne. Les"
+" vérifications réalisables par <function>bt_index_parent_check</function> "
+"sont un surensemble des vérifications réalisées par "
+"<function>bt_index_check</function>. On peut voir "
+"<function>bt_index_parent_check</function> comme une version plus minutieuse "
+"de <function>bt_index_check</function>&nbsp;: contrairement à "
+"<function>bt_index_check</function>, "
+"<function>bt_index_parent_check</function> vérifie également les propriétés "
+"invariantes qui englobent les relations parent/enfant, et la présence de tous"
+" les liens dans la structure de l'index. "
+"<function>bt_index_parent_check</function> respecte la convention habituelle "
+"qui consiste à renvoyer une erreur si une incohérence ou tout autre problème "
+"est détecté."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:168
+msgid ""
+"A <literal>ShareLock</literal> is required on the target index by "
+"<function>bt_index_parent_check</function> (a <literal>ShareLock</literal> is"
+" also acquired on the heap relation). These locks prevent concurrent data "
+"modification from <command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>DELETE</command> commands. The locks also prevent the underlying "
+"relation from being concurrently processed by <command>VACUUM</command>, as "
+"well as all other utility commands. Note that the function holds locks only "
+"while running, not for the entire transaction."
+msgstr ""
+"Un verrou de type <literal>ShareLock</literal> est requis sur l'index ciblé "
+"par <function>bt_index_parent_check</function> (un "
+"<literal>ShareLock</literal> est également acquis sur la relation associée). "
+"Ces verrous empêchent des modifications concurrentes par des commandes "
+"<command>INSERT</command>, <command>UPDATE</command> et "
+"<command>DELETE</command>. Les verrous empêchent également la relation "
+"associée d'être traitée de manière concurrente par <command>VACUUM</command>,"
+" ainsi que toute autre commande d'administration. Il est à noter que cette "
+"fonction ne conserve les verrous que durant son exécution et non pas durant "
+"l'intégralité de la transaction."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:179
+msgid ""
+"<function>bt_index_parent_check</function>'s additional verification is more "
+"likely to detect various pathological cases. These cases may involve an "
+"incorrectly implemented B-Tree operator class used by the index that is "
+"checked, or, hypothetically, undiscovered bugs in the underlying B-Tree index"
+" access method code. Note that <function>bt_index_parent_check</function> "
+"cannot be used when hot standby mode is enabled (i.e., on read-only physical "
+"replicas), unlike <function>bt_index_check</function>."
+msgstr ""
+"La vérification supplémentaire qu'opère "
+"<function>bt_index_parent_check</function> est plus apte à détecter "
+"différents cas pathologiques. Ces cas peuvent impliquer une classe "
+"d'opérateur B-Tree implémentée de manière incorrecte utilisée pour l'index "
+"vérifié, ou, hypothétiquement, des bugs non encore découverts dans le code de"
+" la méthode d'accès associée à cet index B-Tree. Il est à noter que "
+"<function>bt_index_parent_check</function> ne peut pas être utilisé lorsque "
+"le mode Hot Standby est activé (c'est-à-dire, sur un serveur secondaire "
+"disponible en lecture seule), contrairement à "
+"<function>bt_index_check</function>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: amcheck.sgml:194
+msgid "<function>gin_index_check(index regclass) returns void</function>"
+msgstr "<function>gin_index_check(index regclass) returns void</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: amcheck.sgml:196
+msgid "gin_index_check"
+msgstr "gin_index_check"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:202
+msgid ""
+"<function>gin_index_check</function> tests that its target GIN index has "
+"consistent parent-child tuples relations (no parent tuples require tuple "
+"adjustment) and page graph respects balanced-tree invariants (internal pages "
+"reference only leaf page or only internal pages)."
+msgstr ""
+"<function>gin_index_check</function> teste si son index GIN cible a des "
+"relations cohérente pour les lignes parent/enfant (aucune ligne du parent ne "
+"nécessitent d'ajustement) et si le graphe de blocs respecte les invariants "
+"des arbres balancés (les blocs internes référencent seulement les blocs "
+"feuilles ou seulement les blocs internes)."
+
+#. sect1/sect2/tip/para
+#: amcheck.sgml:214
+msgid ""
+"<function>bt_index_check</function> and "
+"<function>bt_index_parent_check</function> both output log messages about the"
+" verification process at <literal>DEBUG1</literal> and "
+"<literal>DEBUG2</literal> severity levels. These messages provide detailed "
+"information about the verification process that may be of interest to "
+"<productname>PostgreSQL</productname> developers. Advanced users may also "
+"find this information helpful, since it provides additional context should "
+"verification actually detect an inconsistency. Running:"
+msgstr ""
+"Les fonctions <function>bt_index_check</function> et "
+"<function>bt_index_parent_check</function> journalisent toutes les deux des "
+"messages sur la vérification, avec le niveau de sévérité "
+"<literal>DEBUG1</literal> et <literal>DEBUG2</literal>. Ces messages "
+"fournissent des informations détaillées sur la vérification, exploitables par"
+" les développeurs <productname>PostgreSQL</productname>. Les utilisateurs "
+"avancés peuvent aussi trouver ces informations utiles, car elles fournissent "
+"du contexte additionnel si jamais la vérification détecte une incohérence. "
+"Exécuter"
+
+#. sect1/sect2/tip/para
+#: amcheck.sgml:227
+msgid ""
+"in an interactive <application>psql</application> session before running a "
+"verification query will display messages about the progress of verification "
+"with a manageable level of detail."
+msgstr ""
+"dans une session interactive, <application>psql</application>, avant "
+"d'exécuter une requête de vérification, va afficher les messages sur sa "
+"progression avec un niveau de détail raisonnable."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: amcheck.sgml:236
+msgid ""
+"<function> verify_heapam(relation regclass, on_error_stop boolean, "
+"check_toast boolean, skip text, startblock bigint, endblock bigint, blkno OUT"
+" bigint, offnum OUT integer, attnum OUT integer, msg OUT text) returns setof "
+"record </function>"
+msgstr ""
+"<function> verify_heapam(relation regclass, on_error_stop boolean, "
+"check_toast boolean, skip text, startblock bigint, endblock bigint, blkno OUT"
+" bigint, offnum OUT integer, attnum OUT integer, msg OUT text) returns setof "
+"record </function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:252
+msgid ""
+"Checks a table, sequence, or materialized view for structural corruption, "
+"where pages in the relation contain data that is invalidly formatted, and for"
+" logical corruption, where pages are structurally valid but inconsistent with"
+" the rest of the database cluster."
+msgstr ""
+"Vérifie une table, une séquence ou une vue matérialisée sur des corruptions "
+"structurelles, où les pages de relation contiennent des données au format "
+"invalide, et sur des corruptions logiques, où les pages sont valides "
+"structurellement mais incohérentes avec le reste de l'instance de base de "
+"données."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:258
+msgid "The following optional arguments are recognized:"
+msgstr "Les arguments optionnels suivants sont reconnus&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:262
+msgid "<literal>on_error_stop</literal>"
+msgstr "<literal>on_error_stop</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:265
+msgid ""
+"If true, corruption checking stops at the end of the first block in which any"
+" corruptions are found."
+msgstr ""
+"Si true, la vérification de corruption s'arrête à la fin du premier bloc dans"
+" lequel de la corruption est trouvée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:269 amcheck.sgml:287
+msgid "Defaults to false."
+msgstr "La valeur par défaut est false."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:274
+msgid "<literal>check_toast</literal>"
+msgstr "<literal>check_toast</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:277
+msgid ""
+"If true, toasted values are checked against the target relation's TOAST "
+"table."
+msgstr ""
+"Si true, les valeurs TOAST sont vérifiées sur la table TOAST de la relation "
+"cible."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:292
+msgid "<literal>skip</literal>"
+msgstr "<literal>skip</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:295
+msgid ""
+"If not <literal>none</literal>, corruption checking skips blocks that are "
+"marked as all-visible or all-frozen, as specified. Valid options are "
+"<literal>all-visible</literal>, <literal>all-frozen</literal> and "
+"<literal>none</literal>."
+msgstr ""
+"Si ce paramètre n'est pas mis à <literal>none</literal>, la vérification de "
+"corruption saute les blocs qui sont marqués tous visibles ou tous gelés, "
+"comme définie par la valeur de l'option. Les options valides sont "
+"<literal>all-visible</literal>, <literal>all-frozen</literal> et "
+"<literal>none</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:301
+msgid "Defaults to <literal>none</literal>."
+msgstr "La valeur par défaut est <literal>none</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:306
+msgid "<literal>startblock</literal>"
+msgstr "<literal>startblock</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:309
+msgid ""
+"If specified, corruption checking begins at the specified block, skipping all"
+" previous blocks. It is an error to specify a "
+"<parameter>startblock</parameter> outside the range of blocks in the target "
+"table."
+msgstr ""
+"Si indiquée, la vérification de corruption commence au bloc spécifié, sautant"
+" tous les blocs précédents. Si <parameter>startblock</parameter> est "
+"spécifiée à une valeur en dehors de la plage des blocs de la table cible, une"
+" erreur est renvoyée."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:315
+msgid "By default, checking begins at the first block."
+msgstr "Par défaut, la vérification débute au premier bloc."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:320
+msgid "<literal>endblock</literal>"
+msgstr "<literal>endblock</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:323
+msgid ""
+"If specified, corruption checking ends at the specified block, skipping all "
+"remaining blocks. It is an error to specify an "
+"<parameter>endblock</parameter> outside the range of blocks in the target "
+"table."
+msgstr ""
+"Si indiquée, la vérification de corruption termine à ce bloc, ignorant tous "
+"les blocs restants. Spécifier un <parameter>endblock</parameter> en dehors de"
+" la plage des blocs d'une table cible renvoie une erreur."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:329
+msgid "By default, all blocks are checked."
+msgstr "Par défaut, tous les blocs sont vérifiés."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:335
+msgid ""
+"For each corruption detected, <function>verify_heapam</function> returns a "
+"row with the following columns:"
+msgstr ""
+"Pour chaque corruption détectée, <function>verify_heapam</function> renvoie "
+"une ligne avec les colonnes suivantes&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:340
+msgid "<literal>blkno</literal>"
+msgstr "<literal>blkno</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:343
+msgid "The number of the block containing the corrupt page."
+msgstr "Le numéro de bloc contenant le bloc corrompu."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:348
+msgid "<literal>offnum</literal>"
+msgstr "<literal>offnum</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:351
+msgid "The OffsetNumber of the corrupt tuple."
+msgstr "Le décalage pour la ligne corrompue."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:356
+msgid "<literal>attnum</literal>"
+msgstr "<literal>attnum</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:359
+msgid ""
+"The attribute number of the corrupt column in the tuple, if the corruption is"
+" specific to a column and not the tuple as a whole."
+msgstr ""
+"Le numéro d'attribut de la colonne corrompue dans la ligne, si la corruption "
+"est spécifique à la colonne et non pas à la ligne en entier."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/term
+#: amcheck.sgml:365
+msgid "<literal>msg</literal>"
+msgstr "<literal>msg</literal>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/variablelist/varlistentry/listitem/para
+#: amcheck.sgml:368
+msgid "A message describing the problem detected."
+msgstr "Un message décrivant le problème détecté."
+
+#. sect1/sect2/title
+#: amcheck.sgml:379
+msgid "Optional <parameter>heapallindexed</parameter> Verification"
+msgstr "Vérification optionnelle <parameter>heapallindexed</parameter>"
+
+#. sect1/sect2/para
+#: amcheck.sgml:381
+msgid ""
+"When the <parameter>heapallindexed</parameter> argument to B-Tree "
+"verification functions is <literal>true</literal>, an additional phase of "
+"verification is performed against the table associated with the target index "
+"relation. This consists of a <quote>dummy</quote> <command>CREATE INDEX "
+"CONCURRENTLY</command> operation, which checks for the presence of all "
+"hypothetical new index tuples against a temporary, in-memory summarizing "
+"structure (this is built when needed during the basic first phase of "
+"verification). The summarizing structure <quote>fingerprints</quote> every "
+"tuple found within the target index. The high level principle behind "
+"<parameter>heapallindexed</parameter> verification is that a new index that "
+"is equivalent to the existing, target index must only have entries that can "
+"be found in the existing structure."
+msgstr ""
+"Quand l'argument <parameter>heapallindexed</parameter> des fonctions de "
+"vérification des B-Tree est à <literal>true</literal>, une phase de "
+"vérification supplémentaire est opérée sur la table associée à l'index cible."
+" Elle consiste en une opération <command>CREATE INDEX CONCURRENTLY</command> "
+"<quote>bidon</quote> qui vérifie la présence de tous les nouveaux "
+"enregistrements hypothétiques d'index dans une structure de récapitulation "
+"temporaire et en mémoire (elle est construite au besoin durant la première "
+"phase de la vérification). Cette structure de récapitulation prend "
+"l'<quote>empreinte digitale</quote> de chaque enregistrement rencontré dans "
+"l'index cible. Le principe directeur derrière la vérification "
+"<parameter>heapallindexed</parameter> est qu'un nouvel index équivalent à "
+"l'index cible existant ne doit avoir que des entrées que l'on peut trouver "
+"dans la structure existante."
+
+#. sect1/sect2/para
+#: amcheck.sgml:396
+msgid ""
+"The additional <parameter>heapallindexed</parameter> phase adds significant "
+"overhead: verification will typically take several times longer. However, "
+"there is no change to the relation-level locks acquired when "
+"<parameter>heapallindexed</parameter> verification is performed."
+msgstr ""
+"La phase <parameter>heapallindexed</parameter> supplémentaire a un coût "
+"significatif&nbsp;: typiquement, la vérification peut être plusieurs fois "
+"plus longue. Cependant, il n'y a pas de changement quant aux verrous acquis "
+"au niveau de la table quand on opère une vérification "
+"<parameter>heapallindexed</parameter>."
+
+#. sect1/sect2/para
+#: amcheck.sgml:403
+msgid ""
+"The summarizing structure is bound in size by "
+"<varname>maintenance_work_mem</varname>. In order to ensure that there is no "
+"more than a 2% probability of failure to detect an inconsistency for each "
+"heap tuple that should be represented in the index, approximately 2 bytes of "
+"memory are needed per tuple. As less memory is made available per tuple, the "
+"probability of missing an inconsistency slowly increases. This approach "
+"limits the overhead of verification significantly, while only slightly "
+"reducing the probability of detecting a problem, especially for installations"
+" where verification is treated as a routine maintenance task. Any single "
+"absent or malformed tuple has a new opportunity to be detected with each new "
+"verification attempt."
+msgstr ""
+"La structure de récapitulation est limitée en taille par "
+"<varname>maintenance_work_mem</varname>. Pour s'assurer que la probabilité de"
+" rater une incohérence ne dépasse 2&nbsp;% pour chaque enregistrement qui "
+"devrait être dans l'index, il faut environ 2 octets de mémoire par "
+"enregistrement. Quand moins de mémoire est disponible par enregistrement, la "
+"probabilité de manquer une incohérence augmente lentement. Cette approche "
+"limite significativement le coût de la vérification, tout en réduisant "
+"légèrement la probabilité de détecter un problème, particulièrement sur les "
+"installations où la vérification est traitée comme une opération de "
+"maintenance de routine. Tout enregistrement absent ou déformé a une nouvelle "
+"chance d'être détecté avec chaque lancement de la vérification."
+
+#. sect1/sect2/title
+#: amcheck.sgml:420
+msgid "Using <filename>amcheck</filename> Effectively"
+msgstr "Utiliser <filename>amcheck</filename> efficacement"
+
+#. sect1/sect2/para
+#: amcheck.sgml:423
+msgid ""
+"<filename>amcheck</filename> can be effective at detecting various types of "
+"failure modes that <link linkend=\"checksums\">data checksums</link> will "
+"fail to catch. These include:"
+msgstr ""
+"<filename>amcheck</filename> peut être efficace pour détecter différents "
+"types de modes d'échec que les <link linkend=\"checksums\">sommes de "
+"contrôle</link> n'arriveront jamais à détecter. Cela inclut&nbsp;:"
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:430
+msgid ""
+"Structural inconsistencies caused by incorrect operator class "
+"implementations."
+msgstr ""
+"Les incohérences dans la structure causées par des implémentations "
+"incorrectes de classe d'opérateurs."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:434
+msgid ""
+"This includes issues caused by the comparison rules of operating system "
+"collations changing. Comparisons of datums of a collatable type like "
+"<type>text</type> must be immutable (just as all comparisons used for B-Tree "
+"index scans must be immutable), which implies that operating system collation"
+" rules must never change. Though rare, updates to operating system collation "
+"rules can cause these issues. More commonly, an inconsistency in the "
+"collation order between a primary server and a standby server is implicated, "
+"possibly because the <emphasis>major</emphasis> operating system version in "
+"use is inconsistent. Such inconsistencies will generally only arise on "
+"standby servers, and so can generally only be detected on standby servers."
+msgstr ""
+"Cela inclut également des problèmes causés par le changement des règles de "
+"comparaison des collations du système d'exploitation. Les comparaisons des "
+"données d'un type ayant une collation comme <type>text</type> doivent être "
+"immuables (tout comme toutes les autres comparaisons utilisées pour les "
+"parcours d'index B-Tree doivent être immuables), ce qui implique que les "
+"règles de collation du système d'exploitation ne doivent jamais changer. Bien"
+" que cela soit rare, des mises à jour des règles des collations du système "
+"d'exploitation peuvent causer ces problèmes. Le plus souvent, c'est une "
+"incohérence dans l'ordre de collation entre le serveur principal et son "
+"serveur de secours qui est en cause, généralement due au fait que les "
+"versions majeures du système d'exploitation utilisées ne sont pas les mêmes. "
+"Plus généralement, une incohérence dans l'ordre de collation entre un serveur"
+" primaire et son réplica est impliquée, peut-être parce que la version "
+"<emphasis>majeure</emphasis> du système d'exploitation utilisée est "
+"différente. De telles incohérences ne surviendront généralement que sur des "
+"serveurs secondaires, et ne pourront par conséquent être détectées que là."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:448
+msgid ""
+"If a problem like this arises, it may not affect each individual index that "
+"is ordered using an affected collation, simply because "
+"<emphasis>indexed</emphasis> values might happen to have the same absolute "
+"ordering regardless of the behavioral inconsistency. See <xref "
+"linkend=\"locale\"/> and <xref linkend=\"collation\"/> for further details "
+"about how <productname>PostgreSQL</productname> uses operating system locales"
+" and collations."
+msgstr ""
+"Si un tel problème survient, il se peut que cela n'affecte pas chaque index "
+"qui utilise le tri d'une collation affectée, tout simplement parce que les "
+"valeurs <emphasis>indexées</emphasis> pourraient avoir le même ordre de tri "
+"absolu indépendamment des incohérences comportementales. Voir <xref "
+"linkend=\"locale\"/> et <xref linkend=\"collation\"/> pour plus de détails "
+"sur comment <productname>PostgreSQL</productname> utilise les locales et "
+"collations du système d'exploitation."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:459
+msgid ""
+"Structural inconsistencies between indexes and the heap relations that are "
+"indexed (when <parameter>heapallindexed</parameter> verification is "
+"performed)."
+msgstr ""
+"Les incohérences dans la structure entre les index et les tables indexées "
+"(lorsque la vérification <parameter>heapallindexed</parameter> est réalisée)."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:464
+msgid ""
+"There is no cross-checking of indexes against their heap relation during "
+"normal operation. Symptoms of heap corruption can be subtle."
+msgstr ""
+"Il n'y a pas de vérification avec la table initiale en temps normal. Les "
+"symptômes d'une corruption de la table peuvent être subtils."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:470
+msgid ""
+"Corruption caused by hypothetical undiscovered bugs in the underlying "
+"<productname>PostgreSQL</productname> access method code, sort code, or "
+"transaction management code."
+msgstr ""
+"La corruption causée par un hypothétique bug non encore découvert dans le "
+"code de la méthode d'accès dans PostgreSQL, dans le code effectuant le tri ou"
+" le code de gestion transactionnelle."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:475
+msgid ""
+"Automatic verification of the structural integrity of indexes plays a role in"
+" the general testing of new or proposed <productname>PostgreSQL</productname>"
+" features that could plausibly allow a logical inconsistency to be "
+"introduced. Verification of table structure and associated visibility and "
+"transaction status information plays a similar role. One obvious testing "
+"strategy is to call <filename>amcheck</filename> functions continuously when "
+"running the standard regression tests. See <xref linkend=\"regress-run\"/> "
+"for details on running the tests."
+msgstr ""
+"La vérification automatique de l'intégrité structurelle des index joue un "
+"rôle dans les tests généraux des fonctionnalités de "
+"<productname>PostgreSQL</productname>, nouvelles ou proposées, qui pourraient"
+" possiblement permettre l'introduction d'incohérences logiques. La "
+"vérification de la structure de la table et des informations de visibilité et"
+" de statut des transactions associées joue un rôle similaire. Une stratégie "
+"de test évidente est d'appeler les fonctions d'<filename>amcheck</filename> "
+"de manière continue en même temps que les tests de régression standards sont "
+"lancés. Voir <xref linkend=\"regress-run\"/> pour plus de détails sur comment"
+" lancer les tests."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:488
+msgid ""
+"File system or storage subsystem faults when data checksums are disabled."
+msgstr ""
+"Les failles dans le système de fichiers ou dans le sous-système de stockage "
+"quand les sommes de contrôles ne sont pas activées sur les fichiers de "
+"données."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:492
+msgid ""
+"Note that <filename>amcheck</filename> examines a page as represented in some"
+" shared memory buffer at the time of verification if there is only a shared "
+"buffer hit when accessing the block. Consequently, "
+"<filename>amcheck</filename> does not necessarily examine data read from the "
+"file system at the time of verification. Note that when checksums are "
+"enabled, <filename>amcheck</filename> may raise an error due to a checksum "
+"failure when a corrupt block is read into a buffer."
+msgstr ""
+"Il est à noter que <filename>amcheck</filename> n'examine une page que telle "
+"qu'elle se présente dans un tampon en mémoire partagée lors de la "
+"vérification, et qu'en accédant au bloc dans la mémoire partagée. Par "
+"conséquent, <filename>amcheck</filename> n'examine pas forcément les données "
+"lues depuis le système de fichiers au moment de la vérification. Notez que si"
+" les sommes de contrôles sont activées, <filename>amcheck</filename> peut "
+"lever une erreur de somme de contrôle incorrecte quand un bloc corrompu est "
+"lu vers un tampon."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:503
+msgid "Corruption caused by faulty RAM, or the broader memory subsystem."
+msgstr ""
+"Les corruptions causées par une RAM défaillante, et plus largement le sous-"
+"système mémoire et le système d'exploitation."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:506
+msgid ""
+"<productname>PostgreSQL</productname> does not protect against correctable "
+"memory errors and it is assumed you will operate using RAM that uses industry"
+" standard Error Correcting Codes (ECC) or better protection. However, ECC "
+"memory is typically only immune to single-bit errors, and should not be "
+"assumed to provide <emphasis>absolute</emphasis> protection against failures "
+"that result in memory corruption."
+msgstr ""
+"<productname>PostgreSQL</productname> ne protège pas contre les erreurs "
+"mémoire corrigibles, et il est supposé que vous utilisez de la mémoire RAM de"
+" standard industriel ECC (<foreignphrase>Error Correcting "
+"Codes</foreignphrase>) ou avec une meilleure protection. Cependant, la "
+"mémoire ECC n'est typiquement immunisée que contre les erreurs d'un seul bit,"
+" et il ne faut pas partir du principe que ce type de mémoire fournit une "
+"protection <emphasis>absolue</emphasis> contre les défaillances provoquant "
+"une corruption de la mémoire."
+
+#. sect1/sect2/para/itemizedlist/listitem/para
+#: amcheck.sgml:515
+msgid ""
+"When <parameter>heapallindexed</parameter> verification is performed, there "
+"is generally a greatly increased chance of detecting single-bit errors, since"
+" strict binary equality is tested, and the indexed attributes within the heap"
+" are tested."
+msgstr ""
+"Quand la vérification <parameter>heapallindexed</parameter> est réalisée, il "
+"y a une chance fortement accrue de détecter des erreurs d'un bit car "
+"l'égalité binaire stricte est testée et les attributs indexés de la table "
+"sont testés."
+
+#. sect1/sect2/para
+#: amcheck.sgml:525
+msgid ""
+"Structural corruption can happen due to faulty storage hardware, or relation "
+"files being overwritten or modified by unrelated software. This kind of "
+"corruption can also be detected with <link "
+"linkend=\"checksums\"><application>data page checksums</application></link>."
+msgstr ""
+"La corruption structurelle peut survenir par un stockage matériel défectueux,"
+" ou par des fichiers de relation réécrits ou modifiés par un logiciel sans "
+"rapport. Ce type de corruption peut aussi être détecté avec les <link "
+"linkend=\"checksums\"><application>sommes de contrôle des fichiers de "
+"données</application></link>."
+
+#. sect1/sect2/para
+#: amcheck.sgml:533
+msgid ""
+"Relation pages which are correctly formatted, internally consistent, and "
+"correct relative to their own internal checksums may still contain logical "
+"corruption. As such, this kind of corruption cannot be detected with "
+"<application>checksums</application>. Examples include toasted values in the "
+"main table which lack a corresponding entry in the toast table, and tuples in"
+" the main table with a Transaction ID that is older than the oldest valid "
+"Transaction ID in the database or cluster."
+msgstr ""
+"Des pages de relation qui sont correctement formatées, internalement "
+"cohérentes, et correctes par rapport à leurs propres sommes de contrôle "
+"internes, peuvent encore contenir de la corruption logique. Par conséquent, "
+"ce type de corruption ne peut pas être détecté avec "
+"<application>checksums</application>. Des exemples incluent les valeurs TOAST"
+" dans la table principale pour lesquelles il manque l'entrée correspondante "
+"dans la table TOAST, et les lignes dans la table principale avec un "
+"identifiant de transaction plus ancien que le plus ancien identifiant de "
+"transaction valide dans la base de données ou l'instance."
+
+#. sect1/sect2/para
+#: amcheck.sgml:543
+msgid ""
+"Multiple causes of logical corruption have been observed in production "
+"systems, including bugs in the <productname>PostgreSQL</productname> server "
+"software, faulty and ill-conceived backup and restore tools, and user error."
+msgstr ""
+"De multiples causes de corruption logique ont été observées sur des systèmes "
+"en production, incluant des bugs dans le logiciel serveur "
+"<productname>PostgreSQL</productname>, des erreurs ou de mauvaises "
+"conceptions dans des outils de sauvegarde et restauration, et des erreurs "
+"utilisateur."
+
+#. sect1/sect2/para
+#: amcheck.sgml:550
+msgid ""
+"Corrupt relations are most concerning in live production environments, "
+"precisely the same environments where high risk activities are least welcome."
+" For this reason, <function>verify_heapam</function> has been designed to "
+"diagnose corruption without undue risk. It cannot guard against all causes of"
+" backend crashes, as even executing the calling query could be unsafe on a "
+"badly corrupted system. Access to <link linkend=\"catalogs-overview\">catalog"
+" tables</link> is performed and could be problematic if the catalogs "
+"themselves are corrupted."
+msgstr ""
+"Les relations corrompues sont plus préoccupantes sur des environnements de "
+"production en cours, plus particulièrement ceux où les risques d'activités "
+"fortes sont les moins tolérés. Pour cette raison, "
+"<function>verify_heapam</function> a été conçue pour diagnostiquer la "
+"corruption sans risque. Elle ne peut pas protéger contre toutes les causes de"
+" crash de processus serveur, car même exécuter la requête appelante pourrait "
+"ne pas être sûr sur un système notablement corrompu. L'accès au <link "
+"linkend=\"catalogs-overview\">tables du catalogue</link> est effectué et peut"
+" poser problème si le catalogue lui-même est corrompu."
+
+#. sect1/sect2/para
+#: amcheck.sgml:561
+msgid ""
+"In general, <filename>amcheck</filename> can only prove the presence of "
+"corruption; it cannot prove its absence."
+msgstr ""
+"De manière générale, <filename>amcheck</filename> ne peut que prouver la "
+"présence d'une corruption&nbsp;; il ne peut pas en prouver l'absence."
+
+#. sect1/sect2/title
+#: amcheck.sgml:567
+msgid "Repairing Corruption"
+msgstr "Réparer une corruption"
+
+#. sect1/sect2/para
+#: amcheck.sgml:569
+msgid ""
+"No error concerning corruption raised by <filename>amcheck</filename> should "
+"ever be a false positive. <filename>amcheck</filename> raises errors in the "
+"event of conditions that, by definition, should never happen, and so careful "
+"analysis of <filename>amcheck</filename> errors is often required."
+msgstr ""
+"Aucune erreur concernant une corruption remontée par "
+"<filename>amcheck</filename> ne devrait être un faux positif. "
+"<filename>amcheck</filename> remonte des erreurs dans le cas où des "
+"conditions, par définition, ne devraient jamais arriver, et par conséquent "
+"une analyse minutieuse des erreurs remontées par <filename>amcheck</filename>"
+" est souvent nécessaire."
+
+#. sect1/sect2/para
+#: amcheck.sgml:576
+msgid ""
+"There is no general method of repairing problems that "
+"<filename>amcheck</filename> detects. An explanation for the root cause of an"
+" invariant violation should be sought. <xref linkend=\"pageinspect\"/> may "
+"play a useful role in diagnosing corruption that <filename>amcheck</filename>"
+" detects. A <command>REINDEX</command> may not be effective in repairing "
+"corruption."
+msgstr ""
+"Il n'y a pas de méthode générale pour réparer les problèmes que "
+"<filename>amcheck</filename> détecte. Une explication de la cause principale "
+"menant à ce que la propriété invariante soit violée devrait être étudiée. "
+"<xref linkend=\"pageinspect\"/> peut jouer un rôle utile dans le diagnostic "
+"de la corruption qu'<filename>amcheck</filename> détecte. Un "
+"<command>REINDEX</command> peut échouer à réparer la corruption."

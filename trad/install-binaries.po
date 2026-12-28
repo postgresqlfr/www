@@ -1,0 +1,57 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 5 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: install-binaries.sgml:3
+msgid "Installation from Binaries"
+msgstr "Installation depuis les binaires"
+
+#. chapter/indexterm/primary
+#: install-binaries.sgml:6
+msgid "installation"
+msgstr "installation"
+
+#. chapter/indexterm/secondary
+#: install-binaries.sgml:7
+msgid "binaries"
+msgstr "binaires"
+
+#. chapter/para
+#: install-binaries.sgml:11
+msgid ""
+"<productname>PostgreSQL</productname> is available in the form of binary "
+"packages for most common operating systems today. When available, this is the"
+" recommended way to install PostgreSQL for users of the system. Building from"
+" source (see <xref linkend=\"installation\" />) is only recommended for "
+"people developing <productname>PostgreSQL</productname> or extensions."
+msgstr ""
+"<productname>PostgreSQL</productname> est aujourd'hui disponible sous forme "
+"de paquets binaires pour la plupart des systèmes d'exploitation courants. "
+"Quand ils sont disponibles, ces paquets sont la manière recommandée "
+"d'installer PostgreSQL pour les utilisateurs du système. Compiler depuis les "
+"sources (voir <xref linkend=\"installation\" />) n'est recommandé que pour "
+"les développeurs de <productname>PostgreSQL</productname> ou d'extensions."
+
+#. chapter/para
+#: install-binaries.sgml:19
+msgid ""
+"For an updated list of platforms providing binary packages, please visit the "
+"download section on the <productname>PostgreSQL</productname> website at "
+"<ulink url=\"https://www.postgresql.org/download/\"></ulink> and follow the "
+"instructions for the specific platform."
+msgstr ""
+"Pour une liste à jour des plateformes fournissant des paquets binaires, "
+"visitez la section téléchargements du site de "
+"<productname>PostgreSQL</productname> à <ulink "
+"url=\"https://www.postgresql.org/download/\"></ulink>, et suivez les "
+"instructions pour la plateforme en question."

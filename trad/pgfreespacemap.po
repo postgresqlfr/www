@@ -1,0 +1,146 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 15 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgfreespacemap.sgml:4
+msgid "pg_freespacemap &mdash; examine the free space map"
+msgstr "pg_freespacemap &mdash; examiner la carte des espaces libres"
+
+#. sect1/indexterm/primary
+#: pgfreespacemap.sgml:7
+msgid "pg_freespacemap"
+msgstr "pg_freespacemap"
+
+#. sect1/para
+#: pgfreespacemap.sgml:11
+msgid ""
+"The <filename>pg_freespacemap</filename> module provides a means for "
+"examining the <link linkend=\"storage-fsm\">free space map</link> "
+"(<acronym>FSM</acronym>). It provides a function called "
+"<function>pg_freespace</function>, or two overloaded functions, to be "
+"precise. The functions show the value recorded in the free space map for a "
+"given page, or for all pages in the relation."
+msgstr ""
+"Le module <filename>pg_freespacemap</filename> fournit un moyen d'examiner la"
+" <link linkend=\"storage-fsm\">carte des espaces libres</link> "
+"(<acronym>FSM</acronym>). Il fournit une fonction appelée "
+"<function>pg_freespace</function>, ou plus précisément deux fonctions qui se "
+"surchargent. Les fonctions indiquent la valeur enregistrée dans la carte des "
+"espaces libres pour une page donnée ou pour toutes les pages de la relation."
+
+#. sect1/para
+#: pgfreespacemap.sgml:19
+msgid ""
+"By default use is restricted to superusers and roles with privileges of the "
+"<literal>pg_stat_scan_tables</literal> role. Access may be granted to others "
+"using <command>GRANT</command>."
+msgstr ""
+"Par défaut l'utilisation est restreinte aux superutilisateurs et aux rôles "
+"disposant des attributs du rôle <literal>pg_stat_scan_tables</literal>. "
+"L'accès peut être accordé à d'autres en utilisant <command>GRANT</command>."
+
+#. sect1/sect2/title
+#: pgfreespacemap.sgml:25
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgfreespacemap.sgml:30
+msgid ""
+"<function>pg_freespace(rel regclass IN, blkno bigint IN) returns "
+"int2</function>"
+msgstr ""
+"<function>pg_freespace(rel regclass IN, blkno bigint IN) returns "
+"int2</function>"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgfreespacemap.sgml:32
+msgid "pg_freespace"
+msgstr "pg_freespace"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgfreespacemap.sgml:38
+msgid ""
+"Returns the amount of free space on the page of the relation, specified by "
+"<literal>blkno</literal>, according to the <acronym>FSM</acronym>."
+msgstr ""
+"Renvoie la quantité d'espace libre dans la page de la relation, spécifiée par"
+" <literal>blkno</literal>, d'après la <acronym>FSM</acronym>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgfreespacemap.sgml:47
+msgid ""
+"<function>pg_freespace(rel regclass IN, blkno OUT bigint, avail OUT "
+"int2)</function>"
+msgstr ""
+"<function>pg_freespace(rel regclass IN, blkno OUT bigint, avail OUT "
+"int2)</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgfreespacemap.sgml:52
+msgid ""
+"Displays the amount of free space on each page of the relation, according to "
+"the <acronym>FSM</acronym>. A set of <literal>(blkno bigint, avail "
+"int2)</literal> tuples is returned, one tuple for each page in the relation."
+msgstr ""
+"Affiche la quantité d'espace libre sur chaque page de la relation suivant la "
+"<acronym>FSM</acronym>. Un ensemble de lignes du type <literal>(blkno bigint,"
+" avail int2)</literal> est renvoyé, une ligne pour chaque page de la "
+"relation."
+
+#. sect1/sect2/para
+#: pgfreespacemap.sgml:62
+msgid ""
+"The values stored in the free space map are not exact. They're rounded to "
+"precision of 1/256th of <symbol>BLCKSZ</symbol> (32 bytes with default "
+"<symbol>BLCKSZ</symbol>), and they're not kept fully up-to-date as tuples are"
+" inserted and updated."
+msgstr ""
+"Les valeurs stockées dans la carte des espaces libres ne sont pas exactes. "
+"Elles sont arrondies à une précision de 1/256ᵉ du <symbol>BLCKSZ</symbol> (32"
+" octets pour un <symbol>BLCKSZ</symbol> par défaut), et elles ne sont pas "
+"parfaitement mises à jour quand des lignes sont insérées et mises à jour."
+
+#. sect1/sect2/para
+#: pgfreespacemap.sgml:68
+msgid ""
+"For indexes, what is tracked is entirely-unused pages, rather than free space"
+" within pages. Therefore, the values are not meaningful, just whether a page "
+"is in-use or empty."
+msgstr ""
+"Pour les index, sont tracées les pages entièrement inutilisées, plutôt que "
+"l'espace vide au sein des pages. En conséquence, les valeurs ne sont pas "
+"significatives. Elles indiquent simplement si la page est en cours "
+"d'utilisation ou vide."
+
+#. sect1/sect2/title
+#: pgfreespacemap.sgml:75
+msgid "Sample Output"
+msgstr "Affichage en sortie"
+
+#. sect1/sect2/title
+#: pgfreespacemap.sgml:112
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgfreespacemap.sgml:115
+msgid ""
+"Original version by Mark Kirkwood <email>markir@paradise.net.nz</email>. "
+"Rewritten in version 8.4 to suit new <acronym>FSM</acronym> implementation by"
+" Heikki Linnakangas <email>heikki@enterprisedb.com</email>"
+msgstr ""
+"Version originale par Mark Kirkwood <email>markir@paradise.net.nz</email>. "
+"Réécrit en version 8.4 pour s'adapter à la nouvelle implémentation de la "
+"<acronym>FSM</acronym> par Heikki Linnakangas "
+"<email>heikki@enterprisedb.com</email>"

@@ -1,0 +1,379 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 34 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_extension.sgml:8 ref/create_extension.sgml:12
+msgid "CREATE EXTENSION"
+msgstr "CREATE EXTENSION"
+
+#. refentry/refmeta
+#: ref/create_extension.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_extension.sgml:18
+msgid "<refname>CREATE EXTENSION</refname>"
+msgstr "<refname>CREATE EXTENSION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_extension.sgml:19
+msgid "install an extension"
+msgstr "installe une nouvelle extension"
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:35
+msgid ""
+"<command>CREATE EXTENSION</command> loads a new extension into the current "
+"database. There must not be an extension of the same name already loaded."
+msgstr ""
+"<command>CREATE EXTENSION</command> charge une nouvelle extension dans la "
+"base de donnée courante. Il ne doit pas y avoir d'extension déjà chargée "
+"portant le même nom."
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:40
+msgid ""
+"Loading an extension essentially amounts to running the extension's script "
+"file. The script will typically create new <acronym>SQL</acronym> objects "
+"such as functions, data types, operators and index support methods. "
+"<command>CREATE EXTENSION</command> additionally records the identities of "
+"all the created objects, so that they can be dropped again if <command>DROP "
+"EXTENSION</command> is issued."
+msgstr ""
+"L'utilisateur qui exécute <command>CREATE EXTENSION</command> devient le "
+"propriétaire de l'extension, ce qui est important pour les vérifications de "
+"droit ultérieurement, et devient aussi normalement le propriétaire de tout "
+"objet créé par le script de l'extension."
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:49
+msgid ""
+"The user who runs <command>CREATE EXTENSION</command> becomes the owner of "
+"the extension for purposes of later privilege checks, and normally also "
+"becomes the owner of any objects created by the extension's script."
+msgstr ""
+"Charger une extension nécessite normalement les même droits que pour créer "
+"les objets qui le composent. Pour beaucoup d'extensions, cela signifie que "
+"l'attribut <literal>SUPERUSER</literal> est nécessaire. Néanmoins, si "
+"l'extension est marquée <firstterm>de confiance</firstterm> dans son fichier "
+"confiance, alors elle peut être installée par tout utilisateur disposant du "
+"droit <literal>CREATE</literal> sur la base de données actuelle. Dans ce cas,"
+" l'objet extension sera la propriété de l'utilisateur appelant, mais les "
+"objets contenus auront pour propriétaire le superutilisateur (sauf si le "
+"script de l'extension ne les affecte lui même à l'utilisateur appelant). "
+"Cette configuration donne à l'utilisateur appelant le droit de supprimer "
+"l'extension, mais pas de modifier les objets individuels qu'elle contient."
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:56
+msgid ""
+"Loading an extension ordinarily requires the same privileges that would be "
+"required to create its component objects. For many extensions this means "
+"superuser privileges are needed. However, if the extension is marked "
+"<firstterm>trusted</firstterm> in its control file, then it can be installed "
+"by any user who has <literal>CREATE</literal> privilege on the current "
+"database. In this case the extension object itself will be owned by the "
+"calling user, but the contained objects will be owned by the bootstrap "
+"superuser (unless the extension's script explicitly assigns them to the "
+"calling user). This configuration gives the calling user the right to drop "
+"the extension, but not to modify individual objects within it."
+msgstr ""
+"Le chargement d'une extension nécessite les mêmes droits que ceux qui "
+"permettent la création de ses objets. La plupart des extensions nécessitent "
+"ainsi des droits superutilisateur ou d'être le propriétaire de la base de "
+"donnée. L'utilisateur qui lance la commande <command>CREATE "
+"EXTENSION</command> devient alors le propriétaire de l'extension (une "
+"vérification ultérieure des droits permettra de le confirmer) et le "
+"propriétaire de chacun des objets créé par le script de l'extension."
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:72
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_extension.sgml:76
+msgid "<literal>IF NOT EXISTS</literal>"
+msgstr "<literal>IF NOT EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:79
+msgid ""
+"Do not throw an error if an extension with the same name already exists. A "
+"notice is issued in this case. Note that there is no guarantee that the "
+"existing extension is anything like the one that would have been created from"
+" the currently-available script file."
+msgstr ""
+"Permet de ne pas retourner d'erreur si une extension de même nom existe déjà."
+" Un simple message d'avertissement est alors rapporté. À noter que "
+"l'extension existante n'a potentiellement aucun lien avec l'extension qui "
+"aurait pu être créée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_extension.sgml:88
+msgid "<replaceable class=\"parameter\">extension_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_extension</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:91
+msgid ""
+"The name of the extension to be installed. "
+"<productname>PostgreSQL</productname> will create the extension using details"
+" from the file <filename><replaceable "
+"class=\"parameter\">extension_name</replaceable>.control</filename>, found "
+"via the server's extension control path (set by <xref linkend=\"guc-"
+"extension-control-path\"/>.)"
+msgstr ""
+"Le nom de l'extension à installer. <productname>PostgreSQL</productname> "
+"créera alors l'extension en utilisant les instructions du fichier de contrôle"
+" <filename><replaceable "
+"class=\"parameter\">extension_name</replaceable>.control</filename>, trouvé "
+"via le chemin de contrôle de l'extension du serveur (configuré par <xref "
+"linkend=\"guc-extension-control-path\"/>.)"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_extension.sgml:102
+msgid "<replaceable class=\"parameter\">schema_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_schéma</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:105
+msgid ""
+"The name of the schema in which to install the extension's objects, given "
+"that the extension allows its contents to be relocated. The named schema must"
+" already exist. If not specified, and the extension's control file does not "
+"specify a schema either, the current default object creation schema is used."
+msgstr ""
+"Le nom du schéma dans lequel installer les objets de l'extension, en "
+"supposant que l'extension permette de déplacer ses objets dans un autre "
+"schéma. Le schéma en question doit exister au préalable. Si ce nom n'est pas "
+"spécifié et que le fichier de contrôle de l'extension ne spécifie pas de "
+"schéma, le schéma par défaut en cours sera utilisé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:113
+msgid ""
+"If the extension specifies a <literal>schema</literal> parameter in its "
+"control file, then that schema cannot be overridden with a "
+"<literal>SCHEMA</literal> clause. Normally, an error will be raised if a "
+"<literal>SCHEMA</literal> clause is given and it conflicts with the "
+"extension's <literal>schema</literal> parameter. However, if the "
+"<literal>CASCADE</literal> clause is also given, then <replaceable "
+"class=\"parameter\">schema_name</replaceable> is ignored when it conflicts. "
+"The given <replaceable class=\"parameter\">schema_name</replaceable> will be "
+"used for installation of any needed extensions that do not specify "
+"<literal>schema</literal> in their control files."
+msgstr ""
+"Si l'extension indique un paramètre <literal>schema</literal> dans son "
+"fichier contrôle, alors ce schéma ne peut pas être surchargé avec une clause "
+"<literal>SCHEMA</literal>. Habituellement, une erreur est levée si une clause"
+" <literal>SCHEMA</literal> est indiquée et qu'elle entre en conflit avec le "
+"paramètre <literal>schema</literal> de l'extension. Néanmoins, si la clause "
+"<literal>CASCADE</literal> est aussi indiquée, alors <replaceable "
+"class=\"parameter\">nom_schema</replaceable> est ignoré s'il y a conflit. Le "
+"<replaceable class=\"parameter\">nom_schema</replaceable> indiqué sera "
+"utilisé pour l'installation de toute extension qui ne précise pas "
+"<literal>schema</literal> dans son fichier contrôle."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:127
+msgid ""
+"Remember that the extension itself is not considered to be within any schema:"
+" extensions have unqualified names that must be unique database-wide. But "
+"objects belonging to the extension can be within schemas."
+msgstr ""
+"Rappelez-vous que l'extension en soit n'est pas considérée comme étant dans "
+"un schéma. Les extensions ont des noms non qualifiés qui doivent être uniques"
+" au niveau de la base de données. Par contre, les objets appartenant à "
+"l'extension peuvent être dans des schémas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_extension.sgml:136
+msgid "<replaceable class=\"parameter\">version</replaceable>"
+msgstr "<replaceable class=\"parameter\">version</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:139
+msgid ""
+"The version of the extension to install. This can be written as either an "
+"identifier or a string literal. The default version is whatever is specified "
+"in the extension's control file."
+msgstr ""
+"La version de l'extension à installer. Il peut s'agir d'un identifiant autant"
+" que d'une chaîne de caractère. La version par défaut est celle spécifiée "
+"dans le fichier de contrôle de l'extension."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_extension.sgml:147
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_extension.sgml:150
+msgid ""
+"Automatically install any extensions that this extension depends on that are "
+"not already installed. Their dependencies are likewise automatically "
+"installed, recursively. The <literal>SCHEMA</literal> clause, if given, "
+"applies to all extensions that get installed this way. Other options of the "
+"statement are not applied to automatically-installed extensions; in "
+"particular, their default versions are always selected."
+msgstr ""
+"Installe automatiquement toute extension non déjà présente dont cette "
+"extension dépend. Leurs dépendances sont aussi automatiquement installées, "
+"récursivement. La clause <literal>SCHEMA</literal>, si elle est indiquée, "
+"s'applique à toutes les extensions installées de cette façon. Les autres "
+"options de l'instruction ne sont pas appliquées aux extensions créées "
+"automatiquement. En particulier, leurs versions par défaut sont toujours "
+"sélectionnées."
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:164
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:167
+msgid ""
+"Before you can use <command>CREATE EXTENSION</command> to load an extension "
+"into a database, the extension's supporting files must be installed. "
+"Information about installing the extensions supplied with "
+"<productname>PostgreSQL</productname> can be found in <link "
+"linkend=\"contrib\">Additional Supplied Modules</link>."
+msgstr ""
+"Avant d'utiliser la commande <command>CREATE EXTENSION</command> pour charger"
+" une extension dans une base de données, il est nécessaire d'installer les "
+"fichiers qui l'accompagnent. Les informations de <link "
+"linkend=\"contrib\">Modules supplémentaires fournis</link> permettent "
+"d'installer les extensions fournies avec "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:175
+msgid ""
+"The extensions currently available for loading can be identified from the "
+"<link linkend=\"view-pg-available-"
+"extensions\"><structname>pg_available_extensions</structname></link> or <link"
+" linkend=\"view-pg-available-extension-"
+"versions\"><structname>pg_available_extension_versions</structname></link> "
+"system views."
+msgstr ""
+"Les extensions disponibles à l'installation sur le serveur peuvent être "
+"identifiées au moyen des vues systèmes <link linkend=\"view-pg-available-"
+"extensions\"><structname>pg_available_extensions</structname></link> et <link"
+" linkend=\"view-pg-available-extension-"
+"versions\"><structname>pg_available_extension_versions</structname></link>."
+
+#. refentry/refsect1/caution/para
+#: ref/create_extension.sgml:184
+msgid ""
+"Installing an extension as superuser requires trusting that the extension's "
+"author wrote the extension installation script in a secure fashion. It is not"
+" terribly difficult for a malicious user to create trojan-horse objects that "
+"will compromise later execution of a carelessly-written extension script, "
+"allowing that user to acquire superuser privileges. However, trojan-horse "
+"objects are only hazardous if they are in the <varname>search_path</varname> "
+"during script execution, meaning that they are in the extension's "
+"installation target schema or in the schema of some extension it depends on. "
+"Therefore, a good rule of thumb when dealing with extensions whose scripts "
+"have not been carefully vetted is to install them only into schemas for which"
+" CREATE privilege has not been and will not be granted to any untrusted "
+"users. Likewise for any extensions they depend on."
+msgstr ""
+"Installer une extension en tant que superutilisateur nécessite d'avoir "
+"confiance dans le fait que l'auteur de l'extension a écrit le script "
+"d'installation avec la sécurité en tpete. Il n'est pas particulièrement "
+"compliqué pour un utilisateur ayant de mauvaises intentions de créer des "
+"objets de type cheval de Troie qui comprométeront une exécution ultérieure "
+"d'un script d'extension mal écrit, permettant à l'utilisateur d'acquérir des "
+"droits superutilisateur. Néanmoins, les objets chevaux de Troie sont "
+"seulement dangereux s'ils se trouvent dans le <varname>search_path</varname> "
+"lors de l'exécution du script, signifiant qu'ils sont dans le schéma "
+"d'installation de l'extension ou dans le schéma d'une extension dont "
+"l'extension installée dépend. De ce fait, une bonne règle lors de la gestion "
+"d'extensions dont les scripts n'ont pas été validés est de les installer "
+"seulement dans des schémas pour lesquels le droit CREATE n'a pas été et ne "
+"sera jamais donné à des utilisateurs qui ne bénéficient pas d'une confiance "
+"complète. De même pour toute extension dont elle dépend."
+
+#. refentry/refsect1/caution/para
+#: ref/create_extension.sgml:200
+msgid ""
+"The extensions supplied with <productname>PostgreSQL</productname> are "
+"believed to be secure against installation-time attacks of this sort, except "
+"for a few that depend on other extensions. As stated in the documentation for"
+" those extensions, they should be installed into secure schemas, or installed"
+" into the same schemas as the extensions they depend on, or both."
+msgstr ""
+"Les extensions fournies avec <productname>PostgreSQL</productname> sont "
+"supposées être sécurisées contre les attaques à l'installation de ce type, "
+"sauf quelques unes dépendant d'autres extensions. Comme indiqué dans la "
+"documentation pour ces extensions, elles devraient être installées dans des "
+"schémas sécurisés ou installés dans les mêmes schémas que celles des "
+"extensions dont elles dépendant, ou les deux."
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:210
+msgid ""
+"For information about writing new extensions, see <xref linkend=\"extend-"
+"extensions\"/>."
+msgstr ""
+"Pour obtenir des informations sur l'écriture de nouvelles extensions, "
+"consultez <xref linkend=\"extend-extensions\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:216
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:219
+msgid ""
+"Install the <link linkend=\"hstore\">hstore</link> extension into the current"
+" database, placing its objects in schema <literal>addons</literal>:"
+msgstr ""
+"Installer l'extension <link linkend=\"hstore\">hstore</link> dans la base de "
+"données courante, en plaçant ses objets dans le schéma "
+"<literal>addons</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:224
+msgid "Another way to accomplish the same thing:"
+msgstr "Une autre façon d'accomplir la même chose&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:232
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_extension.sgml:235
+msgid ""
+"<command>CREATE EXTENSION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>CREATE EXTENSION</command> est spécifique à "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_extension.sgml:241
+msgid "See Also"
+msgstr "Voir aussi"

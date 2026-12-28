@@ -1,0 +1,4489 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2338
+msgid ""
+"<function>SPI_cursor_open_with_args</function> sets up a cursor (internally, "
+"a portal) that will execute the specified query. Most of the parameters have "
+"the same meanings as the corresponding parameters to "
+"<function>SPI_prepare_cursor</function> and "
+"<function>SPI_cursor_open</function>."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 520 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: spi.sgml:4
+msgid "Server Programming Interface"
+msgstr "Interface de programmation serveur"
+
+#. chapter/indexterm/primary
+#: spi.sgml:7
+msgid "SPI"
+msgstr "SPI"
+
+#. chapter/para
+#: spi.sgml:11
+msgid ""
+"The <firstterm>Server Programming Interface</firstterm> "
+"(<acronym>SPI</acronym>) gives writers of user-defined <acronym>C</acronym> "
+"functions the ability to run <acronym>SQL</acronym> commands inside their "
+"functions or procedures. <acronym>SPI</acronym> is a set of interface "
+"functions to simplify access to the parser, planner, and executor. "
+"<acronym>SPI</acronym> also does some memory management."
+msgstr ""
+"L'<firstterm>interface de programmation serveur</firstterm> "
+"(<acronym>SPI</acronym>) donne aux auteurs de fonctions <acronym>C</acronym> "
+"la capacité de lancer des commandes <acronym>SQL</acronym> au sein de leurs "
+"fonctions ou procédures. <acronym>SPI</acronym> est une série de fonctions "
+"d'interface simplifiant l'accès à l'analyseur, au planificateur et au "
+"lanceur. <acronym>SPI</acronym> fait aussi de la gestion de mémoire."
+
+#. chapter/note/para
+#: spi.sgml:23
+msgid ""
+"The available procedural languages provide various means to execute SQL "
+"commands from functions. Most of these facilities are based on SPI, so this "
+"documentation might be of use for users of those languages as well."
+msgstr ""
+"Les langages procéduraux disponibles donnent plusieurs moyens de lancer des "
+"commandes SQL à partir de fonctions. La plupart est basée à partir de SPI. "
+"Cette documentation présente donc également un intérêt pour les utilisateurs "
+"de ces langages."
+
+#. chapter/para
+#: spi.sgml:31
+msgid ""
+"Note that if a command invoked via SPI fails, then control will not be "
+"returned to your C function. Rather, the transaction or subtransaction in "
+"which your C function executes will be rolled back. (This might seem "
+"surprising given that the SPI functions mostly have documented error-return "
+"conventions. Those conventions only apply for errors detected within the SPI "
+"functions themselves, however.) It is possible to recover control after an "
+"error by establishing your own subtransaction surrounding SPI calls that "
+"might fail."
+msgstr ""
+"Notez que si une commande appelée via SPI échoue, alors le contrôle ne sera "
+"pas rendu à votre fonction C. Au contraire, la transaction ou sous-"
+"transaction dans laquelle est exécutée votre fonction C sera annulée. (Ceci "
+"pourrait être surprenant étant donné que les fonctions SPI ont pour la "
+"plupart des conventions documentées de renvoi d'erreur. Ces conventions "
+"s'appliquent seulement pour les erreurs détectées à l'intérieur des fonctions"
+" SPI.) Il est possible de récupérer le contrôle après une erreur en "
+"établissant votre propre sous-transaction englobant les appels SPI qui "
+"pourraient échouer."
+
+#. chapter/para
+#: spi.sgml:42
+msgid ""
+"<acronym>SPI</acronym> functions return a nonnegative result on success "
+"(either via a returned integer value or in the global variable "
+"<varname>SPI_result</varname>, as described below). On error, a negative "
+"result or <symbol>NULL</symbol> will be returned."
+msgstr ""
+"Les fonctions <acronym>SPI</acronym> renvoient un résultat positif en cas de "
+"succès (soit par une valeur de retour entière, soit dans la variable globale "
+"<varname>SPI_result</varname> comme décrit ci-dessous). En cas d'erreur, un "
+"résultat négatif ou <symbol>NULL</symbol> sera retourné."
+
+#. chapter/para
+#: spi.sgml:49
+msgid ""
+"Source code files that use SPI must include the header file "
+"<filename>executor/spi.h</filename>."
+msgstr ""
+"Les fichiers de code source qui utilisent SPI doivent inclure le fichier "
+"d'en-tête <filename>executor/spi.h</filename>."
+
+#. chapter/sect1/title
+#: spi.sgml:55
+msgid "Interface Functions"
+msgstr "Fonctions d'interface"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:58 spi.sgml:62
+msgid "SPI_connect"
+msgstr "SPI_connect_ext"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:59
+msgid "SPI_connect_ext"
+msgstr "SPI_connect_ext"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:67
+msgid "<refname>SPI_connect</refname> <refname>SPI_connect_ext</refname>"
+msgstr "<refname>SPI_connect_ext</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:69
+msgid "connect a C function to the SPI manager"
+msgstr "connecter une fonction C au gestionnaire SPI"
+
+#. chapter/sect1/refentry/refsect1/title
+#: spi.sgml:83 spi.sgml:164 spi.sgml:223 spi.sgml:607 spi.sgml:674 spi.sgml:855
+#: spi.sgml:1005 spi.sgml:1168 spi.sgml:1275 spi.sgml:1393 spi.sgml:1484
+#: spi.sgml:1541 spi.sgml:1612 spi.sgml:1680 spi.sgml:1816 spi.sgml:1997
+#: spi.sgml:2094 spi.sgml:2200 spi.sgml:2335 spi.sgml:2493 spi.sgml:2588
+#: spi.sgml:2721 spi.sgml:2790 spi.sgml:2875 spi.sgml:2951 spi.sgml:3050
+#: spi.sgml:3150 spi.sgml:3202 spi.sgml:3271 spi.sgml:3371 spi.sgml:3478
+#: spi.sgml:3588 spi.sgml:3711 spi.sgml:3778 spi.sgml:3852 spi.sgml:3937
+#: spi.sgml:4031 spi.sgml:4097 spi.sgml:4163 spi.sgml:4216 spi.sgml:4271
+#: spi.sgml:4385 spi.sgml:4444 spi.sgml:4514 spi.sgml:4567 spi.sgml:4630
+#: spi.sgml:4711 spi.sgml:4874 spi.sgml:4927 spi.sgml:4993 spi.sgml:5082
+#: spi.sgml:5137 spi.sgml:5182
+msgid "Description"
+msgstr "Description"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:86
+msgid ""
+"<function>SPI_connect</function> opens a connection from a C function "
+"invocation to the SPI manager. You must call this function if you want to "
+"execute commands through SPI. Some utility SPI functions can be called from "
+"unconnected C functions."
+msgstr ""
+"<function>SPI_connect</function> ouvre une connexion au gestionnaire SPI lors"
+" de l'appel d'une fonction C. Vous devez appeler cette fonction si vous "
+"voulez lancer des commandes au travers du SPI. Certaines fonctions SPI "
+"utilitaires peuvent être appelées à partir de fonctions C non connectées."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:93
+msgid ""
+"<function>SPI_connect_ext</function> does the same but has an argument that "
+"allows passing option flags. Currently, the following option values are "
+"available:"
+msgstr ""
+"<function>SPI_connect_ext</function> fait la même chose mais dispose d'un "
+"argument permettant de passer les options. Actuellement, les valeurs "
+"possibles des options sont&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:98
+msgid "<symbol>SPI_OPT_NONATOMIC</symbol>"
+msgstr "<symbol>SPI_OPT_NONATOMIC</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:101
+msgid ""
+"Sets the SPI connection to be <firstterm>nonatomic</firstterm>, which means "
+"that transaction control calls (<function>SPI_commit</function>, "
+"<function>SPI_rollback</function>) are allowed. Otherwise, calling those "
+"functions will result in an immediate error."
+msgstr ""
+"Configure la connexion SPI comme <firstterm>non atomique</firstterm>, ce qui "
+"signifie que les appels de contrôle de transaction, "
+"(<function>SPI_commit</function>, <function>SPI_rollback</function>) sont "
+"autorisés. Dans le cas contraire, un appel à ces fonctions renverra "
+"immédiatement une erreur."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:112
+msgid ""
+"<literal>SPI_connect()</literal> is equivalent to "
+"<literal>SPI_connect_ext(0)</literal>."
+msgstr ""
+"<literal>SPI_connect()</literal> est équivalent à "
+"<literal>SPI_connect_ext(0)</literal>."
+
+#. chapter/sect1/refentry/refsect1/title
+#: spi.sgml:118 spi.sgml:177 spi.sgml:388 spi.sgml:643 spi.sgml:810
+#: spi.sgml:969 spi.sgml:1079 spi.sgml:1229 spi.sgml:1359 spi.sgml:1452
+#: spi.sgml:1508 spi.sgml:1575 spi.sgml:1643 spi.sgml:1756 spi.sgml:1952
+#: spi.sgml:2058 spi.sgml:2162 spi.sgml:2300 spi.sgml:2459 spi.sgml:2555
+#: spi.sgml:2690 spi.sgml:2746 spi.sgml:2834 spi.sgml:3000 spi.sgml:3100
+#: spi.sgml:3229 spi.sgml:3299 spi.sgml:3396 spi.sgml:3502 spi.sgml:3617
+#: spi.sgml:3745 spi.sgml:3820 spi.sgml:3901 spi.sgml:3994 spi.sgml:4065
+#: spi.sgml:4130 spi.sgml:4188 spi.sgml:4243 spi.sgml:4296 spi.sgml:4414
+#: spi.sgml:4483 spi.sgml:4599 spi.sgml:4678 spi.sgml:4805 spi.sgml:5018
+msgid "Return Value"
+msgstr "Valeur de retour"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:122
+msgid "<symbol>SPI_OK_CONNECT</symbol>"
+msgstr "<symbol>SPI_OK_CONNECT</symbol>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:125
+msgid "on success"
+msgstr "en cas de succès"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:132
+msgid ""
+"The fact that these functions return <type>int</type> not <type>void</type> "
+"is historical. All failure cases are reported via "
+"<function>ereport</function> or <function>elog</function>. (In versions "
+"before <productname>PostgreSQL</productname> v10, some but not all failures "
+"would be reported with a result value of <symbol>SPI_ERROR_CONNECT</symbol>.)"
+msgstr ""
+"Le fait que ces fonctions renvoient <type>int</type> et non pas "
+"<type>void</type> est historique. Tous les échecs sont renvoyés via les "
+"fonctions <function>ereport</function> et <function>elog</function>. (Dans "
+"les versions précédant <productname>PostgreSQL</productname> v10, certains "
+"échecs, mais pas tous, sont renvoyés avec une valeur résultat de "
+"<symbol>SPI_ERROR_CONNECT</symbol>.)"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:145 spi.sgml:148
+msgid "SPI_finish"
+msgstr "SPI_finish"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:153
+msgid "<refname>SPI_finish</refname>"
+msgstr "<refname>SPI_finish</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:154
+msgid "disconnect a C function from the SPI manager"
+msgstr "déconnecter une fonction C du gestionnaire SPI"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:167
+msgid ""
+"<function>SPI_finish</function> closes an existing connection to the SPI "
+"manager. You must call this function after completing the SPI operations "
+"needed during your C function's current invocation. You do not need to worry "
+"about making this happen, however, if you abort the transaction via "
+"<literal>elog(ERROR)</literal>. In that case SPI will clean itself up "
+"automatically."
+msgstr ""
+"<function>SPI_finish</function> ferme une connexion existante au gestionnaire"
+" SPI. Vous devez appeler cette fonction après avoir terminé les opérations "
+"SPI souhaitées pendant l'invocation courante de votre fonction C. Vous n'avez"
+" pas à vous préoccuper de ceci, sauf si vous terminez la transaction via "
+"<literal>elog(ERROR)</literal>. Dans ce cas, SPI terminera automatiquement."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:181
+msgid "<symbol>SPI_OK_FINISH</symbol>"
+msgstr "<symbol>SPI_OK_FINISH</symbol>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:184
+msgid "if properly disconnected"
+msgstr "si déconnectée correctement"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:190 spi.sgml:559 spi.sgml:3316 spi.sgml:3429 spi.sgml:3534
+#: spi.sgml:3649 spi.sgml:4840
+msgid "<symbol>SPI_ERROR_UNCONNECTED</symbol>"
+msgstr "<symbol>SPI_ERROR_UNCONNECTED</symbol>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:193 spi.sgml:562 spi.sgml:3319 spi.sgml:3432 spi.sgml:3537
+#: spi.sgml:3652
+msgid "if called from an unconnected C function"
+msgstr "si appel à partir d'une fonction C non connectée"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:204 spi.sgml:207
+msgid "SPI_execute"
+msgstr "SPI_execute"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:212
+msgid "<refname>SPI_execute</refname>"
+msgstr "<refname>SPI_execute</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:213
+msgid "execute a command"
+msgstr "exécute une commande"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:226
+msgid ""
+"<function>SPI_execute</function> executes the specified SQL command for "
+"<parameter>count</parameter> rows. If <parameter>read_only</parameter> is "
+"<literal>true</literal>, the command must be read-only, and execution "
+"overhead is somewhat reduced."
+msgstr ""
+"<function>SPI_exec</function> lance la commande SQL spécifiée pour "
+"<parameter>count</parameter> lignes. Si <parameter>read_only</parameter> est "
+"<literal>true</literal>, la commande doit être en lecture seule et la "
+"surcharge de l'exécution est quelque peu réduite."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:233
+msgid "This function can only be called from a connected C function."
+msgstr ""
+"Cette fonction ne devrait être appelée qu'à partir d'une fonction C "
+"connectée."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:237
+msgid ""
+"If <parameter>count</parameter> is zero then the command is executed for all "
+"rows that it applies to. If <parameter>count</parameter> is greater than "
+"zero, then no more than <parameter>count</parameter> rows will be retrieved; "
+"execution stops when the count is reached, much like adding a "
+"<literal>LIMIT</literal> clause to the query. For example,"
+msgstr ""
+"Si <parameter>count</parameter> vaut zéro, alors la commande est exécutée "
+"pour toutes les lignes auxquelles elle s'applique. Si "
+"<parameter>count</parameter> est supérieur à 0, alors pas plus de "
+"<parameter>count</parameter> lignes seront récupérées. L'exécution s'arrêtera"
+" quand le compte est atteint, un peu comme l'ajout d'une clause "
+"<literal>LIMIT</literal> à une requête. Par exemple&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:245
+msgid ""
+"will retrieve at most 5 rows from the table. Note that such a limit is only "
+"effective when the command actually returns rows. For example,"
+msgstr ""
+"récupérera 5 lignes tout au plus à partir de la table. Notez qu'une telle "
+"limite n'est efficace qu'à partir du moment où la requête renvoie des lignes."
+" Par exemple :"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:250
+msgid ""
+"inserts all rows from <structname>bar</structname>, ignoring the "
+"<parameter>count</parameter> parameter. However, with"
+msgstr ""
+"insérera toutes les lignes de <structname>bar</structname>, en ignorant le "
+"paramètre <parameter>count</parameter>. Cependant, avec"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:255
+msgid ""
+"at most 5 rows would be inserted, since execution would stop after the fifth "
+"<literal>RETURNING</literal> result row is retrieved."
+msgstr ""
+"au plus cinq lignes seront insérées car l'exécution s'arrêtera après la "
+"cinquième ligne renvoyée par <literal>RETURNING</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:260
+msgid ""
+"You can pass multiple commands in one string; "
+"<function>SPI_execute</function> returns the result for the command executed "
+"last. The <parameter>count</parameter> limit applies to each command "
+"separately (even though only the last result will actually be returned). The "
+"limit is not applied to any hidden commands generated by rules."
+msgstr ""
+"Vous pourriez passer plusieurs commandes dans une chaîne. "
+"<function>SPI_execute</function> renvoie le résultat pour la dernière "
+"commande exécutée. La limite <parameter>count</parameter> s'applique à chaque"
+" commande séparément (même si seul le dernier résultat sera renvoyé). La "
+"limite n'est pas appliquée à toute commande cachée générée par les règles."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:269
+msgid ""
+"When <parameter>read_only</parameter> is <literal>false</literal>, "
+"<function>SPI_execute</function> increments the command counter and computes "
+"a new <firstterm>snapshot</firstterm> before executing each command in the "
+"string. The snapshot does not actually change if the current transaction "
+"isolation level is <literal>SERIALIZABLE</literal> or <literal>REPEATABLE "
+"READ</literal>, but in <literal>READ COMMITTED</literal> mode the snapshot "
+"update allows each command to see the results of newly committed transactions"
+" from other sessions. This is essential for consistent behavior when the "
+"commands are modifying the database."
+msgstr ""
+"Quand <parameter>read_only</parameter> vaut <literal>false</literal>, "
+"<function>SPI_execute</function> incrémente le compteur de la commande et "
+"calcule une nouvelle <firstterm>image</firstterm> avant d'exécuter chaque "
+"commande dans la chaîne. L'image n'est pas réellement modifiée si le niveau "
+"d'isolation de la transaction en cours est <literal>SERIALIZABLE</literal> ou"
+" <literal>REPEATABLE READ</literal> mais, en mode <literal>READ "
+"COMMITTED</literal>, la mise à jour de l'image permet à chaque commande de "
+"voir les résultats des transactions nouvellement validées à partir des autres"
+" sessions. Ceci est essentiel pour un comportement cohérent quand les "
+"commandes modifient la base de données."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:281
+msgid ""
+"When <parameter>read_only</parameter> is <literal>true</literal>, "
+"<function>SPI_execute</function> does not update either the snapshot or the "
+"command counter, and it allows only plain <command>SELECT</command> commands "
+"to appear in the command string. The commands are executed using the snapshot"
+" previously established for the surrounding query. This execution mode is "
+"somewhat faster than the read/write mode due to eliminating per-command "
+"overhead. It also allows genuinely <firstterm>stable</firstterm> functions to"
+" be built: since successive executions will all use the same snapshot, there "
+"will be no change in the results."
+msgstr ""
+"Quand <parameter>read_only</parameter> vaut <literal>true</literal>, "
+"<function>SPI_execute</function> ne met à jour ni l'image ni le compteur de "
+"commandes, et il autorise seulement les commandes <command>SELECT</command> "
+"dans la chaîne des commandes. Elles sont exécutées en utilisant l'image "
+"précédemment établie par la requête englobante. Ce mode d'exécution est un "
+"peu plus rapide que le mode lecture/écriture à cause de l'élimination de la "
+"surcharge par commande. Il autorise aussi directement la construction des "
+"fonctions <firstterm>stable</firstterm>&nbsp; comme les exécutions "
+"successives utiliseront toutes la même image, il n'y aura aucune modification"
+" dans les résultats."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:293
+msgid ""
+"It is generally unwise to mix read-only and read-write commands within a "
+"single function using SPI; that could result in very confusing behavior, "
+"since the read-only queries would not see the results of any database updates"
+" done by the read-write queries."
+msgstr ""
+"Il n'est généralement pas conseillé de mixer les commandes en lecture seule "
+"et les commandes en lecture/écriture à l'intérieur d'une seule fonction "
+"utilisant SPI&nbsp;; ceci pourrait causer un comportement portant confusion "
+"car les requêtes en mode lecture seule devraient ne pas voir les résultats de"
+" toute mise à jour de la base de données effectuées par les requêtes en "
+"lecture/écriture."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:300
+msgid ""
+"The actual number of rows for which the (last) command was executed is "
+"returned in the global variable <varname>SPI_processed</varname>. If the "
+"return value of the function is <symbol>SPI_OK_SELECT</symbol>, "
+"<symbol>SPI_OK_INSERT_RETURNING</symbol>, "
+"<symbol>SPI_OK_DELETE_RETURNING</symbol>, "
+"<symbol>SPI_OK_UPDATE_RETURNING</symbol>, or "
+"<symbol>SPI_OK_MERGE_RETURNING</symbol>, then you can use the global pointer "
+"<literal>SPITupleTable *SPI_tuptable</literal> to access the result rows. "
+"Some utility commands (such as <command>EXPLAIN</command>) also return row "
+"sets, and <literal>SPI_tuptable</literal> will contain the result in these "
+"cases too. Some utility commands (<command>COPY</command>, <command>CREATE "
+"TABLE AS</command>) don't return a row set, so "
+"<literal>SPI_tuptable</literal> is NULL, but they still return the number of "
+"rows processed in <varname>SPI_processed</varname>."
+msgstr ""
+"Le nombre réel de lignes pour lesquelles la (dernière) commande a été lancée "
+"est retourné dans la variable globale <varname>SPI_processed</varname>. Si la"
+" valeur de retour de la fonction est <symbol>SPI_OK_SELECT</symbol>, "
+"<symbol>SPI_OK_INSERT_RETURNING</symbol>, "
+"<symbol>SPI_OK_DELETE_RETURNING</symbol>, "
+"<symbol>SPI_OK_UPDATE_RETURNING</symbol> ou "
+"<symbol>SPI_OK_MERGE_RETURNING</symbol>, alors vous pouvez utiliser le "
+"pointeur global <literal>SPITupleTable *SPI_tuptable</literal> pour accéder "
+"aux lignes de résultat. Quelques commandes (comme <command>EXPLAIN</command>)"
+" renvoient aussi des ensembles de lignes et <literal>SPI_tuptable</literal> "
+"contiendra aussi le résultat dans ces cas. Certaines commandes utilitaires "
+"(<command>COPY</command>, <command>CREATE TABLE AS</command>) ne renvoient "
+"pas un ensemble de lignes, donc <literal>SPI_tuptable</literal> est NULL, "
+"mais elles renvoient malgré tout le nombre de lignes traitées dans "
+"<varname>SPI_processed</varname>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:318
+msgid "The structure <structname>SPITupleTable</structname> is defined thus:"
+msgstr ""
+"La structure <structname>SPITupleTable</structname> est définie comme "
+"suit&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:335
+msgid ""
+"The fields <structfield>tupdesc</structfield>, "
+"<structfield>vals</structfield>, and <structfield>numvals</structfield> can "
+"be used by SPI callers; the remaining fields are internal. "
+"<structfield>vals</structfield> is an array of pointers to rows. The number "
+"of rows is given by <structfield>numvals</structfield> (for somewhat "
+"historical reasons, this count is also returned in "
+"<varname>SPI_processed</varname>). <structfield>tupdesc</structfield> is a "
+"row descriptor which you can pass to SPI functions dealing with rows."
+msgstr ""
+"Les champs <structfield>tupdesc</structfield>, "
+"<structfield>vals</structfield>, et <structfield>numvals</structfield> "
+"peuvent être utilisés par les appelants SPI&nbsp;; les champs restants sont "
+"internes. <structfield>vals</structfield> est un tableau de pointeurs vers "
+"des lignes. Le nombre de lignes est donné par "
+"<structfield>numvals</structfield> (pour des raisons un peu historiques, ce "
+"nombre est aussi renvoyé dans <varname>SPI_processed</varname>). "
+"<structfield>tupdesc</structfield> est un descripteur de ligne que vous "
+"pouvez passer aux fonctions SPI qui traitent des lignes."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:348
+msgid ""
+"<function>SPI_finish</function> frees all "
+"<structname>SPITupleTable</structname>s allocated during the current C "
+"function. You can free a particular result table earlier, if you are done "
+"with it, by calling <function>SPI_freetuptable</function>."
+msgstr ""
+"<function>SPI_finish</function> libère tous les "
+"<structname>SPITupleTable</structname>s allouées pendant la fonction C "
+"courante. Vous pouvez libérer une table de résultats donnée plus tôt, si vous"
+" en avez terminé avec elle, en appelant "
+"<function>SPI_freetuptable</function>."
+
+#. chapter/sect1/refentry/refsect1/title
+#: spi.sgml:356 spi.sgml:618 spi.sgml:703 spi.sgml:886 spi.sgml:1045
+#: spi.sgml:1186 spi.sgml:1288 spi.sgml:1410 spi.sgml:1493 spi.sgml:1551
+#: spi.sgml:1628 spi.sgml:1692 spi.sgml:1846 spi.sgml:2017 spi.sgml:2105
+#: spi.sgml:2236 spi.sgml:2367 spi.sgml:2514 spi.sgml:2621 spi.sgml:2731
+#: spi.sgml:2801 spi.sgml:2886 spi.sgml:2960 spi.sgml:3060 spi.sgml:3165
+#: spi.sgml:3214 spi.sgml:3284 spi.sgml:3381 spi.sgml:3487 spi.sgml:3601
+#: spi.sgml:3721 spi.sgml:3796 spi.sgml:3868 spi.sgml:3952 spi.sgml:4041
+#: spi.sgml:4106 spi.sgml:4173 spi.sgml:4228 spi.sgml:4281 spi.sgml:4399
+#: spi.sgml:4459 spi.sgml:4530 spi.sgml:4584 spi.sgml:4653 spi.sgml:4728
+#: spi.sgml:4889 spi.sgml:4956 spi.sgml:5003
+msgid "Arguments"
+msgstr "Arguments"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:360 spi.sgml:622 spi.sgml:707 spi.sgml:890 spi.sgml:1049
+#: spi.sgml:1190 spi.sgml:1292 spi.sgml:1414 spi.sgml:2381 spi.sgml:2635
+msgid "<literal>const char * <parameter>command</parameter></literal>"
+msgstr "<literal>const char * <parameter>command</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:363 spi.sgml:625
+msgid "string containing command to execute"
+msgstr "chaîne contenant la commande à exécuter"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:369 spi.sgml:744 spi.sgml:950 spi.sgml:1737 spi.sgml:1887
+#: spi.sgml:2039 spi.sgml:2291 spi.sgml:2441 spi.sgml:2546 spi.sgml:2681
+msgid "<literal>bool <parameter>read_only</parameter></literal>"
+msgstr "<literal>bool <parameter>read_only</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:371 spi.sgml:746 spi.sgml:952 spi.sgml:1739 spi.sgml:1889
+#: spi.sgml:2041 spi.sgml:2293 spi.sgml:2443 spi.sgml:2548 spi.sgml:2683
+msgid "<literal>true</literal> for read-only execution"
+msgstr "<literal>true</literal> en cas d'exécution en lecture seule"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:376 spi.sgml:631 spi.sgml:957 spi.sgml:1744 spi.sgml:2046
+#: spi.sgml:2150 spi.sgml:2823 spi.sgml:2908 spi.sgml:2985 spi.sgml:3085
+msgid "<literal>long <parameter>count</parameter></literal>"
+msgstr "<literal>long <parameter>count</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:379 spi.sgml:634 spi.sgml:777 spi.sgml:960 spi.sgml:1747
+#: spi.sgml:1920 spi.sgml:2049 spi.sgml:2153
+msgid "maximum number of rows to return, or <literal>0</literal> for no limit"
+msgstr ""
+"nombre maximum de lignes à traiter ou <literal>0</literal> pour aucune limite"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:391
+msgid ""
+"If the execution of the command was successful then one of the following "
+"(nonnegative) values will be returned:"
+msgstr ""
+"Si l'exécution de la commande a réussi, alors l'une des valeurs (positives) "
+"suivantes sera renvoyée&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:396
+msgid "<symbol>SPI_OK_SELECT</symbol>"
+msgstr "<symbol>SPI_OK_SELECT</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:399
+msgid ""
+"if a <command>SELECT</command> (but not <command>SELECT INTO</command>) was "
+"executed"
+msgstr ""
+"si un <command>SELECT</command> (mais pas <command>SELECT INTO</command>) a "
+"été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:406
+msgid "<symbol>SPI_OK_SELINTO</symbol>"
+msgstr "<symbol>SPI_OK_SELINTO</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:409
+msgid "if a <command>SELECT INTO</command> was executed"
+msgstr "si un <command>SELECT INTO</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:415
+msgid "<symbol>SPI_OK_INSERT</symbol>"
+msgstr "<symbol>SPI_OK_INSERT</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:418
+msgid "if an <command>INSERT</command> was executed"
+msgstr "si un <command>INSERT</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:424
+msgid "<symbol>SPI_OK_DELETE</symbol>"
+msgstr "<symbol>SPI_OK_DELETE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:427
+msgid "if a <command>DELETE</command> was executed"
+msgstr "si un <command>DELETE</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:433
+msgid "<symbol>SPI_OK_UPDATE</symbol>"
+msgstr "<symbol>SPI_OK_UPDATE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:436
+msgid "if an <command>UPDATE</command> was executed"
+msgstr "si un <command>UPDATE</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:442
+msgid "<symbol>SPI_OK_MERGE</symbol>"
+msgstr "<symbol>SPI_OK_MERGE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:445
+msgid "if a <command>MERGE</command> was executed"
+msgstr "si un <command>MERGE</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:451
+msgid "<symbol>SPI_OK_INSERT_RETURNING</symbol>"
+msgstr "<symbol>SPI_OK_INSERT_RETURNING</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:454
+msgid "if an <command>INSERT RETURNING</command> was executed"
+msgstr "si un <command>INSERT RETURNING</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:460
+msgid "<symbol>SPI_OK_DELETE_RETURNING</symbol>"
+msgstr "<symbol>SPI_OK_DELETE_RETURNING</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:463
+msgid "if a <command>DELETE RETURNING</command> was executed"
+msgstr "si un <command>DELETE RETURNING</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:469
+msgid "<symbol>SPI_OK_UPDATE_RETURNING</symbol>"
+msgstr "<symbol>SPI_OK_UPDATE_RETURNING</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:472
+msgid "if an <command>UPDATE RETURNING</command> was executed"
+msgstr "si un <command>UPDATE RETURNING</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:478
+msgid "<symbol>SPI_OK_MERGE_RETURNING</symbol>"
+msgstr "<symbol>SPI_OK_MERGE_RETURNING</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:481
+msgid "if a <command>MERGE RETURNING</command> was executed"
+msgstr "si un <command>MERGE RETURNING</command> a été lancé"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:487
+msgid "<symbol>SPI_OK_UTILITY</symbol>"
+msgstr "<symbol>SPI_OK_UTILITY</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:490
+msgid ""
+"if a utility command (e.g., <command>CREATE TABLE</command>) was executed"
+msgstr ""
+"si une commande utilitaire (c'est-à-dire <command>CREATE TABLE</command>) a "
+"été lancée"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:497
+msgid "<symbol>SPI_OK_REWRITTEN</symbol>"
+msgstr "<symbol>SPI_OK_REWRITTEN</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:500
+msgid ""
+"if the command was rewritten into another kind of command (e.g., "
+"<command>UPDATE</command> became an <command>INSERT</command>) by a <link "
+"linkend=\"rules\">rule</link>."
+msgstr ""
+"si la commande a été réécrite dans un autre style de commande (c'est-à-dire "
+"que <command>UPDATE</command> devient un <command>INSERT</command>) par une "
+"<link linkend=\"rules\">règle</link>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:509 spi.sgml:3415 spi.sgml:3521 spi.sgml:3636
+msgid "On error, one of the following negative values is returned:"
+msgstr ""
+"Sur une erreur, l'une des valeurs négatives suivantes est renvoyée&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:513 spi.sgml:1764 spi.sgml:3307 spi.sgml:3419 spi.sgml:3525
+#: spi.sgml:3640 spi.sgml:4817
+msgid "<symbol>SPI_ERROR_ARGUMENT</symbol>"
+msgstr "<symbol>SPI_ERROR_ARGUMENT</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:516
+msgid ""
+"if <parameter>command</parameter> is <symbol>NULL</symbol> or "
+"<parameter>count</parameter> is less than 0"
+msgstr ""
+"si <parameter>command</parameter> est <symbol>NULL</symbol> ou "
+"<parameter>count</parameter> est inférieur à 0"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:523
+msgid "<symbol>SPI_ERROR_COPY</symbol>"
+msgstr "<symbol>SPI_ERROR_COPY</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:526
+msgid ""
+"if <command>COPY TO stdout</command> or <command>COPY FROM stdin</command> "
+"was attempted"
+msgstr ""
+"si <command>COPY TO stdout</command> ou <command>COPY FROM stdin</command> "
+"ont été tentés"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:533
+msgid "<symbol>SPI_ERROR_TRANSACTION</symbol>"
+msgstr "<symbol>SPI_ERROR_TRANSACTION</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:536
+msgid ""
+"if a transaction manipulation command was attempted "
+"(<command>BEGIN</command>, <command>COMMIT</command>, "
+"<command>ROLLBACK</command>, <command>SAVEPOINT</command>, <command>PREPARE "
+"TRANSACTION</command>, <command>COMMIT PREPARED</command>, <command>ROLLBACK "
+"PREPARED</command>, or any variant thereof)"
+msgstr ""
+"Si une commande de manipulation de transaction a été tentée "
+"(<command>BEGIN</command>, <command>COMMIT</command>, "
+"<command>ROLLBACK</command>, <command>SAVEPOINT</command>, <command>PREPARE "
+"TRANSACTION</command>, <command>COMMIT PREPARED</command>, <command>ROLLBACK "
+"PREPARED</command> ou toute variante de ces dernières)"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:550
+msgid "<symbol>SPI_ERROR_OPUNKNOWN</symbol>"
+msgstr "<symbol>SPI_ERROR_OPUNKNOWN</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:553
+msgid "if the command type is unknown (shouldn't happen)"
+msgstr "si le type de commande est inconnu (ce qui ne devrait pas arriver)"
+
+#. chapter/sect1/refentry/refsect1/title
+#: spi.sgml:571 spi.sgml:1095 spi.sgml:1238 spi.sgml:2755 spi.sgml:2844
+#: spi.sgml:2919 spi.sgml:3010 spi.sgml:3111 spi.sgml:3239 spi.sgml:3328
+msgid "Notes"
+msgstr "Notes"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:574
+msgid ""
+"All SPI query-execution functions set both <varname>SPI_processed</varname> "
+"and <varname>SPI_tuptable</varname> (just the pointer, not the contents of "
+"the structure). Save these two global variables into local C function "
+"variables if you need to access the result table of "
+"<function>SPI_execute</function> or another query-execution function across "
+"later calls."
+msgstr ""
+"Toutes les fonctions d'exécution de requêtes SPI changent à la fois "
+"<varname>SPI_processed</varname> et <varname>SPI_tuptable</varname> (juste le"
+" pointeur, pas le contenu de la structure). Sauvegardez ces deux variables "
+"globales dans des variables locales de fonctions C si vous voulez accéder à "
+"la table des résultats de <function>SPI_execute</function> ou d'une fonction "
+"d'exécution de requêtes sur plusieurs appels."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:588 spi.sgml:591
+msgid "SPI_exec"
+msgstr "SPI_exec"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:596
+msgid "<refname>SPI_exec</refname>"
+msgstr "<refname>SPI_exec</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:597
+msgid "execute a read/write command"
+msgstr "exécute une commande en lecture/écriture"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:610
+msgid ""
+"<function>SPI_exec</function> is the same as "
+"<function>SPI_execute</function>, with the latter's "
+"<parameter>read_only</parameter> parameter always taken as "
+"<literal>false</literal>."
+msgstr ""
+"<function>SPI_exec</function> est identique à "
+"<function>SPI_execute</function>, mais le paramètre "
+"<parameter>read_only</parameter> de ce dernier est bloqué sur la valeur "
+"<literal>false</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:646
+msgid "See <function>SPI_execute</function>."
+msgstr "Voir <function>SPI_execute</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:654 spi.sgml:657
+msgid "SPI_execute_extended"
+msgstr "SPI_execute_extended"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:662
+msgid "<refname>SPI_execute_extended</refname>"
+msgstr "<refname>SPI_execute_extended</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:663 spi.sgml:842
+msgid "execute a command with out-of-line parameters"
+msgstr "Exécute une commande avec des paramètres hors ligne"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:677
+msgid ""
+"<function>SPI_execute_extended</function> executes a command that might "
+"include references to externally supplied parameters. The command text refers"
+" to a parameter as <literal>$<replaceable>n</replaceable></literal>, and the "
+"<parameter>options-&gt;params</parameter> object (if supplied) provides "
+"values and type information for each such symbol. Various execution options "
+"can be specified in the <parameter>options</parameter> struct, too."
+msgstr ""
+"<function>SPI_execute_extended</function> exécute une commande qui peut "
+"inclure des références à des paramètres fournis en externe. Le texte de "
+"commande se réfère à un paramètre sous la forme "
+"<literal>$<replaceable>n</replaceable></literal>, et l'objet "
+"<parameter>options-&gt;params</parameter> (si fourni) donne des informations "
+"sur les valeurs et le type de chacun des symboles. De nombreuses options "
+"d'exécution peuvent aussi être spécifiées dans la structure "
+"<parameter>options</parameter>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:687 spi.sgml:2609
+msgid ""
+"The <parameter>options-&gt;params</parameter> object should normally mark "
+"each parameter with the <literal>PARAM_FLAG_CONST</literal> flag, since a "
+"one-shot plan is always used for the query."
+msgstr ""
+"L'objet <parameter>options-&gt;params</parameter> doit normalement marquer "
+"chaque paramètre avec le drapeau <literal>PARAM_FLAG_CONST</literal>, dès "
+"qu'un plan unique est toujours utilisé pour cette requête."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:693
+msgid ""
+"If <parameter>options-&gt;dest</parameter> is not NULL, then result tuples "
+"are passed to that object as they are generated by the executor, instead of "
+"being accumulated in <varname>SPI_tuptable</varname>. Using a caller-supplied"
+" <literal>DestReceiver</literal> object is particularly helpful for queries "
+"that might generate many tuples, since the data can be processed on-the-fly "
+"instead of being accumulated in memory."
+msgstr ""
+"Si <parameter>options-&gt;dest</parameter> n'est pas NULL, alors les lignes "
+"de résultats sont passées à cet objet lors de leur génération par "
+"l'exécuteur, au lieu d'être accumulées dans <varname>SPI_tuptable</varname>. "
+"Employer un objet <literal>DestReceiver</literal> fourni par l'appelant est "
+"particulièrement utile pour les requêtes qui peuvent générer de nombreuses "
+"lignes, dès lors que les données sont traitées à la volée au lieu de "
+"s'accumuler en mémoire."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:710 spi.sgml:893 spi.sgml:1052 spi.sgml:1193 spi.sgml:1295
+#: spi.sgml:1417 spi.sgml:2384 spi.sgml:2638
+msgid "command string"
+msgstr "Chaîne de caractères de la commande"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:716 spi.sgml:1859
+msgid ""
+"<literal>const SPIExecuteOptions * <parameter>options</parameter></literal>"
+msgstr ""
+"<literal>const SPIExecuteOptions * <parameter>options</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:719 spi.sgml:1304 spi.sgml:1862 spi.sgml:2647
+msgid "struct containing optional arguments"
+msgstr "Structure contenant les arguments optionnels"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:726 spi.sgml:1311 spi.sgml:1869 spi.sgml:2654
+msgid ""
+"Callers should always zero out the entire <parameter>options</parameter> "
+"struct, then fill whichever fields they want to set. This ensures forward "
+"compatibility of code, since any fields that are added to the struct in "
+"future will be defined to behave backwards-compatibly if they are zero. The "
+"currently available <parameter>options</parameter> fields are:"
+msgstr ""
+"Les codes appelants doivent toujours mettre à zéro l'entièreté de la "
+"structure <parameter>options</parameter>, et ensuite remplir les champs "
+"souhaités. Ceci permet d'assurer la compatibilité ascendante du code, car "
+"tous les champs ajoutés à la structure dans le futur seront définis comme "
+"étant rétrocompatibles s'ils sont mis à zéro. Les champs de "
+"<parameter>options</parameter> actuellement disponibles sont&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:735 spi.sgml:1878 spi.sgml:2030 spi.sgml:2537 spi.sgml:2663
+msgid "<literal>ParamListInfo <parameter>params</parameter></literal>"
+msgstr "<literal>ParamListInfo <parameter>params</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:738 spi.sgml:1881 spi.sgml:2666
+msgid ""
+"data structure containing query parameter types and values; NULL if none"
+msgstr ""
+"Structure de données contenant les types et valeurs des paramètres de "
+"requêtes&nbsp;; NULL si aucun."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:751 spi.sgml:1894
+msgid "<literal>bool <parameter>allow_nonatomic</parameter></literal>"
+msgstr "<literal>bool <parameter>no_snapshots</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:754 spi.sgml:1897
+msgid ""
+"<literal>true</literal> allows non-atomic execution of CALL and DO statements"
+" (but this field is ignored unless the <symbol>SPI_OPT_NONATOMIC</symbol> "
+"flag was passed to <function>SPI_connect_ext</function>)"
+msgstr ""
+"à <literal>true</literal>, autorise l'exécution non atomique des instructions"
+" CALL et DO (mais ce champ est ignoré sauf si le drapeau "
+"<symbol>SPI_OPT_NONATOMIC</symbol> a été passé à "
+"<function>SPI_connect_ext</function>)"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:763 spi.sgml:1906
+msgid "<literal>bool <parameter>must_return_tuples</parameter></literal>"
+msgstr "<literal>bool <parameter>must_return_tuples</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:766 spi.sgml:1909
+msgid ""
+"if <literal>true</literal>, raise error if the query is not of a kind that "
+"returns tuples (this does not forbid the case where it happens to return zero"
+" tuples)"
+msgstr ""
+"si <literal>true</literal>, lève une erreur si la requête n'est pas d'un type"
+" qui renvoie des lignes (ceci n'interdit pas le cas où elle pourrait renvoyer"
+" zéro ligne)"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:774 spi.sgml:1917
+msgid "<literal>uint64 <parameter>tcount</parameter></literal>"
+msgstr "<literal>uint64 <parameter>tcount</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:784 spi.sgml:1927
+msgid "<literal>DestReceiver * <parameter>dest</parameter></literal>"
+msgstr "<literal>DestReceiver * <parameter>dest</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:787
+msgid ""
+"<literal>DestReceiver</literal> object that will receive any tuples emitted "
+"by the query; if NULL, result tuples are accumulated into a "
+"<varname>SPI_tuptable</varname> structure, as in "
+"<function>SPI_execute</function>"
+msgstr ""
+"L'objet <literal>DestReceiver</literal> qui recevra toutes les lignes émises "
+"par la requête&nbsp;; si NULL, les lignes de résultats sont accumulés dans "
+"une structure <varname>SPI_tuptable</varname>, comme avec "
+"<function>SPI_execute</function>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:796 spi.sgml:1939
+msgid "<literal>ResourceOwner <parameter>owner</parameter></literal>"
+msgstr "<literal>ResourceOwner <parameter>owner</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:799
+msgid ""
+"This field is present for consistency with "
+"<function>SPI_execute_plan_extended</function>, but it is ignored, since the "
+"plan used by <function>SPI_execute_extended</function> is never saved."
+msgstr ""
+"Ce champ est présent pour la cohérence avec "
+"<function>SPI_execute_plan_extended</function>, mais est ignoré, puisque le "
+"plan utilisé par <function>SPI_execute_extended</function> n'est jamais "
+"sauvegardé."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:813 spi.sgml:972
+msgid "The return value is the same as for <function>SPI_execute</function>."
+msgstr ""
+"La valeur de retour est la même que pour <function>SPI_execute</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:817
+msgid ""
+"When <parameter>options-&gt;dest</parameter> is NULL, "
+"<varname>SPI_processed</varname> and <varname>SPI_tuptable</varname> are set "
+"as in <function>SPI_execute</function>. When "
+"<parameter>options-&gt;dest</parameter> is not NULL, "
+"<varname>SPI_processed</varname> is set to zero and "
+"<varname>SPI_tuptable</varname> is set to NULL. If a tuple count is required,"
+" the caller's <literal>DestReceiver</literal> object must calculate it."
+msgstr ""
+"Quand <parameter>options-&gt;dest</parameter> est NULL, "
+"<varname>SPI_processed</varname> et <varname>SPI_tuptable</varname> sont "
+"affectés comme dans <function>SPI_execute</function>. Quand "
+"<parameter>options-&gt;dest</parameter> n'est pas NULL, "
+"<varname>SPI_processed</varname> est mis à zéro et "
+"<varname>SPI_tuptable</varname> est mis à NULL. Si un comptage de lignes est "
+"requis, l'objet <literal>DestReceiver</literal> appelant doit s'en occuper."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:833 spi.sgml:836
+msgid "SPI_execute_with_args"
+msgstr "SPI_execute_with_args"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:841
+msgid "<refname>SPI_execute_with_args</refname>"
+msgstr "<refname>SPI_execute_with_args</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:858
+msgid ""
+"<function>SPI_execute_with_args</function> executes a command that might "
+"include references to externally supplied parameters. The command text refers"
+" to a parameter as <literal>$<replaceable>n</replaceable></literal>, and the "
+"call specifies data types and values for each such symbol. "
+"<parameter>read_only</parameter> and <parameter>count</parameter> have the "
+"same interpretation as in <function>SPI_execute</function>."
+msgstr ""
+"<function>SPI_execute_with_args</function> exécute une commande qui pourrait "
+"inclure des références à des paramètres fournis en externe. Le texte de "
+"commande fait référence à un paramètre avec "
+"<literal>$<replaceable>n</replaceable></literal> et l'appel spécifie les "
+"types et valeurs des données pour chaque symbole de ce type. "
+"<parameter>read_only</parameter> et <parameter>count</parameter> ont la même "
+"interprétation que dans <function>SPI_execute</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:867
+msgid ""
+"The main advantage of this routine compared to "
+"<function>SPI_execute</function> is that data values can be inserted into the"
+" command without tedious quoting/escaping, and thus with much less risk of "
+"SQL-injection attacks."
+msgstr ""
+"Le principal avantage de cette routine comparé à "
+"<function>SPI_execute</function> est que les valeurs de données peuvent être "
+"insérées dans la commande sans mise entre guillemets et échappements, et donc"
+" avec beaucoup moins de risques d'attaques du type injection SQL."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:874
+msgid ""
+"Similar results can be achieved with <function>SPI_prepare</function> "
+"followed by <function>SPI_execute_plan</function>; however, when using this "
+"function the query plan is always customized to the specific parameter values"
+" provided. For one-time query execution, this function should be preferred. "
+"If the same command is to be executed with many different parameters, either "
+"method might be faster, depending on the cost of re-planning versus the "
+"benefit of custom plans."
+msgstr ""
+"Des résultats similaires peuvent être réalisés avec "
+"<function>SPI_prepare</function> suivi par "
+"<function>SPI_execute_plan</function>&nbsp;; néanmoins, lors de l'utilisation"
+" de cette fonction, le plan de requête est toujours personnalisé avec les "
+"valeurs de paramètres spécifiques fournies. Pour une exécution simple, cette "
+"fonction doit être préférée. Si la même commande doit être exécutée avec "
+"plusieurs paramètres différents, chaque méthode peut être la plus rapide, le "
+"coût de la planification pouvant contrebalancer les bénéfices des plans "
+"personnalisés."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:899 spi.sgml:1058 spi.sgml:1199 spi.sgml:2390
+msgid "<literal>int <parameter>nargs</parameter></literal>"
+msgstr "<literal>int <parameter>nargs</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:902 spi.sgml:1061 spi.sgml:1202 spi.sgml:2393
+msgid ""
+"number of input parameters (<literal>$1</literal>, <literal>$2</literal>, "
+"etc.)"
+msgstr ""
+"nombre de paramètres en entrée (<literal>$1</literal>, <literal>$2</literal>,"
+" etc.)"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:908 spi.sgml:1067 spi.sgml:1208 spi.sgml:2399
+msgid "<literal>Oid * <parameter>argtypes</parameter></literal>"
+msgstr "<literal>Oid * <parameter>argtypes</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:911 spi.sgml:2402
+msgid ""
+"an array of length <parameter>nargs</parameter>, containing the "
+"<acronym>OID</acronym>s of the data types of the parameters"
+msgstr ""
+"un tableau de longueur <parameter>nargs</parameter>, contenant les "
+"<acronym>OID</acronym> des types de données des paramètres"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:918 spi.sgml:1705 spi.sgml:2118 spi.sgml:2259 spi.sgml:2409
+#: spi.sgml:4771
+msgid "<literal>Datum * <parameter>values</parameter></literal>"
+msgstr "<literal>Datum * <parameter>values</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:921 spi.sgml:2412
+msgid ""
+"an array of length <parameter>nargs</parameter>, containing the actual "
+"parameter values"
+msgstr ""
+"un tableau de longueur <parameter>nargs</parameter>, containing des valeurs "
+"réelles des paramètres"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:928 spi.sgml:1715 spi.sgml:2128 spi.sgml:2269 spi.sgml:2419
+#: spi.sgml:4781
+msgid "<literal>const char * <parameter>nulls</parameter></literal>"
+msgstr "<literal>const char * <parameter>nulls</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:931 spi.sgml:2422
+msgid ""
+"an array of length <parameter>nargs</parameter>, describing which parameters "
+"are null"
+msgstr "un tableau décrivant les paramètres NULL"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:936
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_execute_with_args</function> assumes that no parameters are "
+"null. Otherwise, each entry of the <parameter>nulls</parameter> array should "
+"be <literal>'&nbsp;'</literal> if the corresponding parameter value is non-"
+"null, or <literal>'n'</literal> if the corresponding parameter value is null."
+" (In the latter case, the actual value in the corresponding "
+"<parameter>values</parameter> entry doesn't matter.) Note that "
+"<parameter>nulls</parameter> is not a text string, just an array: it does not"
+" need a <literal>'\\0'</literal> terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_execute_with_args</function> suppose qu'aucun paramètre n'est "
+"NULL. Dans le cas contraire, chaque entrée du tableau "
+"<parameter>nulls</parameter> doit valoir <literal>'&nbsp;'</literal> si le "
+"paramètre correspondant est non NULL et <literal>'n'</literal> si le "
+"paramètre correspondant est NULL (dans ce dernier cas, la valeur réelle de "
+"l'entrée <parameter>values</parameter> correspondante n'a pas d'importance). "
+"Notez que <parameter>nulls</parameter> n'est pas une chaîne de texte. C'est "
+"un tableau et, de ce fait, il n'a pas besoin d'un caractère de fin "
+"<literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:976 spi.sgml:1786 spi.sgml:2169 spi.sgml:2837 spi.sgml:3003
+msgid ""
+"<varname>SPI_processed</varname> and <varname>SPI_tuptable</varname> are set "
+"as in <function>SPI_execute</function> if successful."
+msgstr ""
+"<varname>SPI_processed</varname> et <varname>SPI_tuptable</varname> sont "
+"configurés comme dans <function>SPI_execute</function> en cas de succès."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:986 spi.sgml:989
+msgid "SPI_prepare"
+msgstr "SPI_prepare"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:994
+msgid "<refname>SPI_prepare</refname>"
+msgstr "<refname>SPI_prepare</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:995 spi.sgml:1157 spi.sgml:1264 spi.sgml:1380
+msgid "prepare a statement, without executing it yet"
+msgstr "prépare une instruction sans l'exécuter tout de suite"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1008
+msgid ""
+"<function>SPI_prepare</function> creates and returns a prepared statement for"
+" the specified command, but doesn't execute the command. The prepared "
+"statement can later be executed repeatedly using "
+"<function>SPI_execute_plan</function>."
+msgstr ""
+"<function>SPI_prepare</function> crée et retourne une requête préparée pour "
+"la commande spécifiée mais ne lance pas la commande. La requête préparée peut"
+" être appelée plusieurs fois en utilisant "
+"<function>SPI_execute_plan</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1015
+msgid ""
+"When the same or a similar command is to be executed repeatedly, it is "
+"generally advantageous to perform parse analysis only once, and might "
+"furthermore be advantageous to re-use an execution plan for the command. "
+"<function>SPI_prepare</function> converts a command string into a prepared "
+"statement that encapsulates the results of parse analysis. The prepared "
+"statement also provides a place for caching an execution plan if it is found "
+"that generating a custom plan for each execution is not helpful."
+msgstr ""
+"Lorsque la même commande ou une commande semblable doit être lancée à "
+"plusieurs reprises, il est généralement avantageux de réaliser une analyse du"
+" plan d'exécution une fois et de réutiliser le plan d'exécution pour la "
+"commande. <function>SPI_prepare</function> convertit une chaîne de commande "
+"en une requête préparée qui encapsule le résultat de l'analyse du plan. La "
+"requête préparée fournit aussi une place pour mettre en cache un plan "
+"d'exécution s'il s'avère que la génération d'un plan personnalisé pour chaque"
+" exécution n'est pas utile."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1027
+msgid ""
+"A prepared command can be generalized by writing parameters "
+"(<literal>$1</literal>, <literal>$2</literal>, etc.) in place of what would "
+"be constants in a normal command. The actual values of the parameters are "
+"then specified when <function>SPI_execute_plan</function> is called. This "
+"allows the prepared command to be used over a wider range of situations than "
+"would be possible without parameters."
+msgstr ""
+"Une commande préparée peut être généralisée en utilisant les paramètres "
+"(<literal>$1</literal>, <literal>$2</literal>, etc.) en lieu et place de ce "
+"qui serait des constantes dans une commande normale. Les valeurs actuelles "
+"des paramètres sont alors spécifiées lorsque "
+"<function>SPI_executeplan</function> est appelée. Ceci permet à la commande "
+"préparée d'être utilisée sur une plage plus grande de situations que cela ne "
+"serait possible sans paramètres."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1036
+msgid ""
+"The statement returned by <function>SPI_prepare</function> can be used only "
+"in the current invocation of the C function, since "
+"<function>SPI_finish</function> frees memory allocated for such a statement. "
+"But the statement can be saved for longer using the functions "
+"<function>SPI_keepplan</function> or <function>SPI_saveplan</function>."
+msgstr ""
+"La requête renvoyée par <function>SPI_prepare</function> ne peut être utilisé"
+" que dans l'invocation courante de la fonction C puisque "
+"<function>SPI_finish</function> libère la mémoire allouée pour la requête. "
+"Mais l'instruction peut être sauvegardée plus longtemps par l'utilisation des"
+" fonctions <function>SPI_keepplan</function> ou "
+"<function>SPI_saveplan</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1070 spi.sgml:1211
+msgid ""
+"pointer to an array containing the <acronym>OID</acronym>s of the data types "
+"of the parameters"
+msgstr ""
+"pointeur vers un tableau contenant les <acronym>OID</acronym> des types de "
+"données des paramètres"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1082
+msgid ""
+"<function>SPI_prepare</function> returns a non-null pointer to an "
+"<type>SPIPlan</type>, which is an opaque struct representing a prepared "
+"statement. On error, <symbol>NULL</symbol> will be returned, and "
+"<varname>SPI_result</varname> will be set to one of the same error codes used"
+" by <function>SPI_execute</function>, except that it is set to "
+"<symbol>SPI_ERROR_ARGUMENT</symbol> if <parameter>command</parameter> is "
+"<symbol>NULL</symbol>, or if <parameter>nargs</parameter> is less than 0, or "
+"if <parameter>nargs</parameter> is greater than 0 and "
+"<parameter>argtypes</parameter> is <symbol>NULL</symbol>."
+msgstr ""
+"<function>SPI_prepare</function> retourne un pointeur non nul vers un plan "
+"d'exécution. En cas d'erreur, <symbol>NULL</symbol> sera retourné et "
+"<varname>SPI_result</varname> sera positionnée à un des mêmes codes d'erreur "
+"utilisés par <function>SPI_execute</function> sauf qu'il est positionné à "
+"<symbol>SPI_ERROR_ARGUMENT</symbol> si <parameter>command</parameter> est "
+"<symbol>NULL</symbol> ou si <parameter>nargs</parameter> est inférieur à 0 ou"
+" si <parameter>nargs</parameter> est supérieur à 0 et "
+"<parameter>typesargs</parameter> est <symbol>NULL</symbol>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1098
+msgid ""
+"If no parameters are defined, a generic plan will be created at the first use"
+" of <function>SPI_execute_plan</function>, and used for all subsequent "
+"executions as well. If there are parameters, the first few uses of "
+"<function>SPI_execute_plan</function> will generate custom plans that are "
+"specific to the supplied parameter values. After enough uses of the same "
+"prepared statement, <function>SPI_execute_plan</function> will build a "
+"generic plan, and if that is not too much more expensive than the custom "
+"plans, it will start using the generic plan instead of re-planning each time."
+" If this default behavior is unsuitable, you can alter it by passing the "
+"<literal>CURSOR_OPT_GENERIC_PLAN</literal> or "
+"<literal>CURSOR_OPT_CUSTOM_PLAN</literal> flag to "
+"<function>SPI_prepare_cursor</function>, to force use of generic or custom "
+"plans respectively."
+msgstr ""
+"Si aucun paramètre n'est défini, un plan générique sera créé lors de la "
+"première utilisation de <function>SPI_execute_plan</function>, et utilisé "
+"aussi pour toutes les exécutions suivantes. Si des paramètres sont fournis, "
+"les premières utilisations de <function>SPI_execute_plan</function> "
+"génèreront des plans personnalisés qui sont spécifiques aux valeurs fournies "
+"pour les paramètres. Après suffisamment d'utilisation de la même requête "
+"préparée, <function>SPI_execute_plan</function> construira un plan générique "
+"et, si ce n'est pas beaucoup plus coûteux que les plans personnalisés, cette "
+"fonction commencera à utiliser le plan générique au lieu de re-planifier à "
+"chaque fois. Si le comportement par défaut n'est pas tenable, vous pouvez le "
+"modifier en passant le drapeau <literal>CURSOR_OPT_GENERIC_PLAN</literal> ou "
+"<literal>CURSOR_OPT_CUSTOM_PLAN</literal> à "
+"<function>SPI_prepare_cursor</function> pour forcer l'utilisation, "
+"respectivement, de plans génériques ou personnalisés."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1114
+msgid ""
+"Although the main point of a prepared statement is to avoid repeated parse "
+"analysis and planning of the statement, <productname>PostgreSQL</productname>"
+" will force re-analysis and re-planning of the statement before using it "
+"whenever database objects used in the statement have undergone definitional "
+"(DDL) changes since the previous use of the prepared statement. Also, if the "
+"value of <xref linkend=\"guc-search-path\"/> changes from one use to the "
+"next, the statement will be re-parsed using the new "
+"<varname>search_path</varname>. (This latter behavior is new as of "
+"<productname>PostgreSQL</productname> 9.3.) See <xref linkend=\"sql-"
+"prepare\"/> for more information about the behavior of prepared statements."
+msgstr ""
+"Bien que le but principal d'une requête préparée est d'éviter les étapes "
+"d'analyse et de planification d'une requête, "
+"<productname>PostgreSQL</productname> forcera l'analyse et la planification "
+"de la requête avant de l'utiliser quand les objets de la base utilisés dans "
+"la requête ont subi des changements de définition (à partir de requêtes DDL) "
+"depuis la dernière utilisation de la requête préparée. De plus, si la valeur "
+"de <xref linkend=\"guc-search-path\"/> change d'une exécution à une autre, la"
+" requête sera de nouveau planifiée en utilisant le nouveau "
+"<varname>search_path</varname> (ce dernier comportement est une nouveauté de "
+"la version 9.3 de <productname>PostgreSQL</productname>). Voir <xref "
+"linkend=\"sql-prepare\"/> pour plus d'informations sur le comportement des "
+"requêtes préparées."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1128
+msgid "This function should only be called from a connected C function."
+msgstr ""
+"Cette fonction doit seulement être appelée à partir d'une fonction C "
+"connectée."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1132
+msgid ""
+"<type>SPIPlanPtr</type> is declared as a pointer to an opaque struct type in "
+"<filename>spi.h</filename>. It is unwise to try to access its contents "
+"directly, as that makes your code much more likely to break in future "
+"revisions of <productname>PostgreSQL</productname>."
+msgstr ""
+"<type>SPIPlanPtr</type> est déclaré comme un pointeur vers un type de "
+"structure opaque dans <filename>spi.h</filename>. Il est déconseillé "
+"d'essayer d'accéder à son contenu directement car cela rend votre code plus "
+"fragile aux futures versions de <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1139
+msgid ""
+"The name <type>SPIPlanPtr</type> is somewhat historical, since the data "
+"structure no longer necessarily contains an execution plan."
+msgstr ""
+"Le nom <type>SPIPlanPtr</type> est historique principalement car la structure"
+" des données ne contient plus nécessairement un plan d'exécution."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1148 spi.sgml:1151
+msgid "SPI_prepare_cursor"
+msgstr "SPI_prepare_cursor"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1156
+msgid "<refname>SPI_prepare_cursor</refname>"
+msgstr "<refname>SPI_prepare_cursor</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1171
+msgid ""
+"<function>SPI_prepare_cursor</function> is identical to "
+"<function>SPI_prepare</function>, except that it also allows specification of"
+" the planner's <quote>cursor options</quote> parameter. This is a bit mask "
+"having the values shown in <filename>nodes/parsenodes.h</filename> for the "
+"<structfield>options</structfield> field of "
+"<structname>DeclareCursorStmt</structname>. <function>SPI_prepare</function> "
+"always takes the cursor options as zero."
+msgstr ""
+"<function>SPI_prepare_cursor</function> est identique à "
+"<function>SPI_prepare</function>, sauf qu'il permet aussi la spécification du"
+" paramètre des <quote>options du curseur</quote> du planificateur. Il s'agit "
+"d'un champ de bits dont les valeurs sont indiquées dans "
+"<filename>nodes/parsenodes.h</filename> pour le champ "
+"<structfield>options</structfield> de "
+"<structname>DeclareCursorStmt</structname>. <function>SPI_prepare</function> "
+"utilise zéro pour les options du curseur."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1180 spi.sgml:1404
+msgid ""
+"This function is now deprecated in favor of "
+"<function>SPI_prepare_extended</function>."
+msgstr ""
+"Cette fonction est dépréciée en faveur de "
+"<function>SPI_prepare_extended</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1218 spi.sgml:1348 spi.sgml:1441 spi.sgml:2448 spi.sgml:2672
+msgid "<literal>int <parameter>cursorOptions</parameter></literal>"
+msgstr "<literal>int <parameter>cursorOptions</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1221 spi.sgml:1351 spi.sgml:1444 spi.sgml:2451 spi.sgml:2675
+msgid "integer bit mask of cursor options; zero produces default behavior"
+msgstr ""
+"champ de bits précisant les options du curseur&nbsp;; zéro est le "
+"comportement par défaut"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1232
+msgid ""
+"<function>SPI_prepare_cursor</function> has the same return conventions as "
+"<function>SPI_prepare</function>."
+msgstr ""
+"<function>SPI_prepare_cursor</function> a les mêmes conventions pour la "
+"valeur de retour que <function>SPI_prepare</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1241
+msgid ""
+"Useful bits to set in <parameter>cursorOptions</parameter> include "
+"<symbol>CURSOR_OPT_SCROLL</symbol>, <symbol>CURSOR_OPT_NO_SCROLL</symbol>, "
+"<symbol>CURSOR_OPT_FAST_PLAN</symbol>, "
+"<symbol>CURSOR_OPT_GENERIC_PLAN</symbol>, and "
+"<symbol>CURSOR_OPT_CUSTOM_PLAN</symbol>. Note in particular that "
+"<symbol>CURSOR_OPT_HOLD</symbol> is ignored."
+msgstr ""
+"Les bits utiles pour <parameter>cursorOptions</parameter> incluent "
+"<symbol>CURSOR_OPT_NO_SCROLL</symbol>, <symbol>CURSOR_OPT_FAST_PLAN</symbol>,"
+" <symbol>CURSOR_OPT_GENERIC_PLAN</symbol> et "
+"<symbol>CURSOR_OPT_CUSTOM_PLAN</symbol>. Notez en particulier que "
+"<symbol>CURSOR_OPT_HOLD</symbol> est ignoré."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1255 spi.sgml:1258
+msgid "SPI_prepare_extended"
+msgstr "SPI_prepare_extended"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1263
+msgid "<refname>SPI_prepare_extended</refname>"
+msgstr "<refname>SPI_prepare_extended</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1278
+msgid ""
+"<function>SPI_prepare_extended</function> creates and returns a prepared "
+"statement for the specified command, but doesn't execute the command. This "
+"function is equivalent to <function>SPI_prepare</function>, with the addition"
+" that the caller can specify options to control the parsing of external "
+"parameter references, as well as other facets of query parsing and planning."
+msgstr ""
+"<function>SPI_prepare_extended</function> crée et retourne une requête "
+"préparée pour une commande donnée, mais n'exécute pas la commande. Cette "
+"fonction est équivalente à <function>SPI_prepare</function>, avec en plus le "
+"fait que l'appelant peut spécifier des options pour contrôler l'analyse "
+"(<quote>parsing</quote>) des paramètres en référence externes, aussi bien que"
+" d'autres aspects de l'analyse et de la planification des requêtes."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1301
+msgid ""
+"<literal>const SPIPrepareOptions * <parameter>options</parameter></literal>"
+msgstr ""
+"<literal>const SPIPrepareOptions * <parameter>options</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1320 spi.sgml:1423
+msgid "<literal>ParserSetupHook <parameter>parserSetup</parameter></literal>"
+msgstr "<literal>ParserSetupHook <parameter>parserSetup</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1323 spi.sgml:1426
+msgid "Parser hook setup function"
+msgstr "Fonction de configuration de l'analyseur"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1329 spi.sgml:1432
+msgid "<literal>void * <parameter>parserSetupArg</parameter></literal>"
+msgstr "<literal>void * <parameter>parserSetupArg</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1332 spi.sgml:1435
+msgid "pass-through argument for <parameter>parserSetup</parameter>"
+msgstr "Argument passé à <parameter>parserSetup</parameter>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1338
+msgid "<literal>RawParseMode <parameter>parseMode</parameter></literal>"
+msgstr "<literal>RawParseMode <parameter>parseMode</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1341
+msgid ""
+"mode for raw parsing; <literal>RAW_PARSE_DEFAULT</literal> (zero) produces "
+"default behavior"
+msgstr ""
+"Mode pour l'analyse brute&nbsp;; <literal>RAW_PARSE_DEFAULT</literal> (zéro) "
+"génère le comportement par défaut"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1362
+msgid ""
+"<function>SPI_prepare_extended</function> has the same return conventions as "
+"<function>SPI_prepare</function>."
+msgstr ""
+"<function>SPI_prepare_extended</function> a la même convention de retour que "
+"<function>SPI_prepare</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1371 spi.sgml:1374
+msgid "SPI_prepare_params"
+msgstr "SPI_prepare_params"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1379
+msgid "<refname>SPI_prepare_params</refname>"
+msgstr "<refname>SPI_prepare_params</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1396
+msgid ""
+"<function>SPI_prepare_params</function> creates and returns a prepared "
+"statement for the specified command, but doesn't execute the command. This "
+"function is equivalent to <function>SPI_prepare_cursor</function>, with the "
+"addition that the caller can specify parser hook functions to control the "
+"parsing of external parameter references."
+msgstr ""
+"<function>SPI_prepare_params</function> crée et renvoie une requête préparée "
+"pour la commande indiquée mais n'exécute pas la commande. Cette fonction est "
+"équivalente à <function>SPI_prepare_cursor</function> avec en plus le fait "
+"que l'appelant peut indiquer des fonctions pour contrôler l'analyse de "
+"références de paramètres externes."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1455
+msgid ""
+"<function>SPI_prepare_params</function> has the same return conventions as "
+"<function>SPI_prepare</function>."
+msgstr ""
+"<function>SPI_prepare_params</function> a les mêmes conventions de retour que"
+" <function>SPI_prepare</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1464 spi.sgml:1467
+msgid "SPI_getargcount"
+msgstr "SPI_getargcount"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1472
+msgid "<refname>SPI_getargcount</refname>"
+msgstr "<refname>SPI_getargcount</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:1473
+msgid ""
+"return the number of arguments needed by a statement prepared by "
+"<function>SPI_prepare</function>"
+msgstr ""
+"renvoie le nombre d'arguments nécessaire à une requête par "
+"<function>SPI_prepare</function>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1487
+msgid ""
+"<function>SPI_getargcount</function> returns the number of arguments needed "
+"to execute a statement prepared by <function>SPI_prepare</function>."
+msgstr ""
+"<function>SPI_getargcount</function> renvoie le nombre d'arguments "
+"nécessaires pour exécuter une requête préparée par "
+"<function>SPI_prepare</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1497 spi.sgml:1555 spi.sgml:1632 spi.sgml:1696 spi.sgml:1850
+#: spi.sgml:2021 spi.sgml:2109 spi.sgml:2250 spi.sgml:2528 spi.sgml:3218
+#: spi.sgml:3288 spi.sgml:5007
+msgid "<literal>SPIPlanPtr <parameter>plan</parameter></literal>"
+msgstr "<literal>SPIPlanPtr <parameter>plan</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1500 spi.sgml:1558 spi.sgml:1635 spi.sgml:1699 spi.sgml:1853
+#: spi.sgml:2024 spi.sgml:2112 spi.sgml:2253 spi.sgml:2531
+msgid "prepared statement (returned by <function>SPI_prepare</function>)"
+msgstr "requête préparée (renvoyée par <function>SPI_prepare</function>)"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1510
+msgid ""
+"The count of expected arguments for the <parameter>plan</parameter>. If the "
+"<parameter>plan</parameter> is <symbol>NULL</symbol> or invalid, "
+"<varname>SPI_result</varname> is set to <symbol>SPI_ERROR_ARGUMENT</symbol> "
+"and -1 is returned."
+msgstr ""
+"Le nombre d'arguments attendus par le <parameter>plan</parameter>. Si "
+"<parameter>plan</parameter> est <symbol>NULL</symbol> ou invalide, "
+"<varname>SPI_result</varname> est initialisé à "
+"<symbol>SPI_ERROR_ARGUMENT</symbol> et -1 est renvoyé."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1521 spi.sgml:1524
+msgid "SPI_getargtypeid"
+msgstr "SPI_getargtypeid"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1529
+msgid "<refname>SPI_getargtypeid</refname>"
+msgstr "<refname>SPI_getargtypeid</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:1530
+msgid ""
+"return the data type OID for an argument of a statement prepared by "
+"<function>SPI_prepare</function>"
+msgstr ""
+"renvoie l'OID du type de données pour un argument de la requête préparée par "
+"<function>SPI_prepare</function>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1544
+msgid ""
+"<function>SPI_getargtypeid</function> returns the OID representing the type "
+"for the <parameter>argIndex</parameter>'th argument of a statement prepared "
+"by <function>SPI_prepare</function>. First argument is at index zero."
+msgstr ""
+"<function>SPI_getargtypeid</function> renvoie l'OID représentant le type pour"
+" le <parameter>argIndex</parameter>-ième argument d'une requête préparée par "
+"<function>SPI_prepare</function>. Le premier argument se trouve à l'index "
+"zéro."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:1564
+msgid "<literal>int <parameter>argIndex</parameter></literal>"
+msgstr "<literal>int <parameter>argIndex</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1567
+msgid "zero based index of the argument"
+msgstr "index de l'argument (à partir de zéro)"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1577
+msgid ""
+"The type OID of the argument at the given index. If the "
+"<parameter>plan</parameter> is <symbol>NULL</symbol> or invalid, or "
+"<parameter>argIndex</parameter> is less than 0 or not less than the number of"
+" arguments declared for the <parameter>plan</parameter>, "
+"<varname>SPI_result</varname> is set to <symbol>SPI_ERROR_ARGUMENT</symbol> "
+"and <symbol>InvalidOid</symbol> is returned."
+msgstr ""
+"L'OID du type de l'argument à l'index donné. Si le "
+"<parameter>plan</parameter> est <symbol>NULL</symbol> ou invalide, ou "
+"<parameter>argIndex</parameter> inférieur à 0 ou pas moins que le nombre "
+"d'arguments déclaré pour le <parameter>plan</parameter>, "
+"<varname>SPI_result</varname> est initialisé à "
+"<symbol>SPI_ERROR_ARGUMENT</symbol> et <symbol>InvalidOid</symbol> est "
+"renvoyé."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1591 spi.sgml:1594
+msgid "SPI_is_cursor_plan"
+msgstr "SPI_is_cursor_plan"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1599
+msgid "<refname>SPI_is_cursor_plan</refname>"
+msgstr "<refname>SPI_is_cursor_plan</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:1600
+msgid ""
+"return <symbol>true</symbol> if a statement prepared by "
+"<function>SPI_prepare</function> can be used with "
+"<function>SPI_cursor_open</function>"
+msgstr ""
+"renvoie <symbol>true</symbol> si la requête préparée par "
+"<function>SPI_prepare</function> peut être utilisé avec "
+"<function>SPI_cursor_open</function>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1615
+msgid ""
+"<function>SPI_is_cursor_plan</function> returns <symbol>true</symbol> if a "
+"statement prepared by <function>SPI_prepare</function> can be passed as an "
+"argument to <function>SPI_cursor_open</function>, or <symbol>false</symbol> "
+"if that is not the case. The criteria are that the "
+"<parameter>plan</parameter> represents one single command and that this "
+"command returns tuples to the caller; for example, <command>SELECT</command> "
+"is allowed unless it contains an <literal>INTO</literal> clause, and "
+"<command>UPDATE</command> is allowed only if it contains a "
+"<literal>RETURNING</literal> clause."
+msgstr ""
+"<function>SPI_is_cursor_plan</function> renvoie <symbol>true</symbol> si une "
+"requête préparée par <function>SPI_prepare</function> peut être passé comme "
+"un argument à <function>SPI_cursor_open</function> ou <symbol>false</symbol> "
+"si ce n'est pas le cas. Les critères sont que le <parameter>plan</parameter> "
+"représente une seule commande et que cette commande renvoie des lignes à "
+"l'appelant&nbsp;; par l'exemple, <command>SELECT</command> est autorisé sauf "
+"s'il contient une clause <literal>INTO</literal> et <command>UPDATE</command>"
+" est autorisé seulement s'il contient un <literal>RETURNING</literal>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1645
+msgid ""
+"<symbol>true</symbol> or <symbol>false</symbol> to indicate if the "
+"<parameter>plan</parameter> can produce a cursor or not, with "
+"<varname>SPI_result</varname> set to zero. If it is not possible to determine"
+" the answer (for example, if the <parameter>plan</parameter> is "
+"<symbol>NULL</symbol> or invalid, or if called when not connected to SPI), "
+"then <varname>SPI_result</varname> is set to a suitable error code and "
+"<symbol>false</symbol> is returned."
+msgstr ""
+"<symbol>true</symbol> ou <symbol>false</symbol> pour indiquer si "
+"<parameter>plan</parameter> peut produire un curseur ou non, avec "
+"<varname>SPI_result</varname> initialisé à zéro. S'il nest pas possible de "
+"déterminer la réponse (par exemple, si le <parameter>plan</parameter> vaut "
+"<symbol>NULL</symbol> ou est invalide, ou s'il est appelé en étant déconnecté"
+" de SPI), alors <varname>SPI_result</varname> est configuré avec un code "
+"d'erreur convenable et <symbol>false</symbol> est renvoyé."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1660 spi.sgml:1663
+msgid "SPI_execute_plan"
+msgstr "SPI_execute_plan"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1668
+msgid "<refname>SPI_execute_plan</refname>"
+msgstr "<refname>SPI_execute_plan</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:1669 spi.sgml:1805 spi.sgml:1984
+msgid "execute a statement prepared by <function>SPI_prepare</function>"
+msgstr "exécute une requête préparée par <function>SPI_prepare</function>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1683
+msgid ""
+"<function>SPI_execute_plan</function> executes a statement prepared by "
+"<function>SPI_prepare</function> or one of its siblings. "
+"<parameter>read_only</parameter> and <parameter>count</parameter> have the "
+"same interpretation as in <function>SPI_execute</function>."
+msgstr ""
+"<function>SPI_execute_plan</function> exécute une requête préparée par "
+"<function>SPI_prepare</function> ou une fonction du même type. "
+"<parameter>read_only</parameter> et <parameter>count</parameter> ont la même "
+"interprétation que dans <function>SPI_execute</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1708 spi.sgml:2121 spi.sgml:2262
+msgid ""
+"An array of actual parameter values. Must have same length as the statement's"
+" number of arguments."
+msgstr ""
+"Un tableau des vraies valeurs des paramètres. Doit avoir la même longueur que"
+" le nombre d'arguments de la requête."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1718 spi.sgml:2131 spi.sgml:2272
+msgid ""
+"An array describing which parameters are null. Must have same length as the "
+"statement's number of arguments."
+msgstr ""
+"Un tableau décrivant les paramètres nuls. Doit avoir la même longueur que le "
+"nombre d'arguments de la requête."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1723
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_execute_plan</function> assumes that no parameters are null. "
+"Otherwise, each entry of the <parameter>nulls</parameter> array should be "
+"<literal>'&nbsp;'</literal> if the corresponding parameter value is non-null,"
+" or <literal>'n'</literal> if the corresponding parameter value is null. (In "
+"the latter case, the actual value in the corresponding "
+"<parameter>values</parameter> entry doesn't matter.) Note that "
+"<parameter>nulls</parameter> is not a text string, just an array: it does not"
+" need a <literal>'\\0'</literal> terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_execute_plan</function> suppose qu'aucun paramètre n'est NULL. "
+"Dans le cas contraire, chaque entrée du tableau <parameter>nulls</parameter> "
+"doit valoir <literal>'&nbsp;'</literal> si le paramètre correspondant est non"
+" NULL et <literal>'n'</literal> si le paramètre correspondant est NULL (dans "
+"ce dernier cas, la valeur réelle de l'entrée <parameter>values</parameter> "
+"correspondante n'a pas d'importance). Notez que <parameter>nulls</parameter> "
+"n'est pas une chaîne de texte. C'est un tableau et, de ce fait, il n'a pas "
+"besoin d'un caractère de fin <literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1759
+msgid ""
+"The return value is the same as for <function>SPI_execute</function>, with "
+"the following additional possible error (negative) results:"
+msgstr ""
+"La valeur de retour est la même que pour <function>SPI_execute</function> "
+"avec les résultats d'erreurs (négatif) possibles&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:1767
+msgid ""
+"if <parameter>plan</parameter> is <symbol>NULL</symbol> or invalid, or "
+"<parameter>count</parameter> is less than 0"
+msgstr ""
+"si <parameter>plan</parameter> est <symbol>NULL</symbol> ou invalide ou "
+"<parameter>count</parameter> est inférieur à 0"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:1774
+msgid "<symbol>SPI_ERROR_PARAM</symbol>"
+msgstr "<symbol>SPI_ERROR_PARAM</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:1777
+msgid ""
+"if <parameter>values</parameter> is <symbol>NULL</symbol> and "
+"<parameter>plan</parameter> was prepared with some parameters"
+msgstr ""
+"si <parameter>values</parameter> est <symbol>NULL</symbol> et "
+"<parameter>plan</parameter> est préparé avec des paramètres"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1796 spi.sgml:1799
+msgid "SPI_execute_plan_extended"
+msgstr "SPI_execute_plan_extended"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1804
+msgid "<refname>SPI_execute_plan_extended</refname>"
+msgstr "<refname>SPI_execute_plan_extended</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1819
+msgid ""
+"<function>SPI_execute_plan_extended</function> executes a statement prepared "
+"by <function>SPI_prepare</function> or one of its siblings. This function is "
+"equivalent to <function>SPI_execute_plan</function>, except that information "
+"about the parameter values to be passed to the query is presented "
+"differently, and additional execution-controlling options can be passed."
+msgstr ""
+"<function>SPI_execute_plan_extended</function> exécute une requête préparée "
+"par <function>SPI_prepare</function> ou une similaire. La fonction est "
+"l'équivalent de <function>SPI_execute_plan</function>, à l'exception que "
+"l'information sur les valeurs des paramètres passées à la requête est "
+"présentée différemment, et des options supplémentaires de contrôle "
+"d'exécution peuvent être fournies."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1828
+msgid ""
+"Query parameter values are represented by a <literal>ParamListInfo</literal> "
+"struct, which is convenient for passing down values that are already "
+"available in that format. Dynamic parameter sets can also be used, via hook "
+"functions specified in <literal>ParamListInfo</literal>."
+msgstr ""
+"Les valeurs des paramètres de requêtes sont représentées par une structure "
+"<literal>ParamListInfo</literal>, ce qui est pratique pour fournir les "
+"valeurs qui sont déjà disponibles dans ce format. Des ensembles de paramètres"
+" dynamiques peuvent aussi être utilisées, à travers des fonctions "
+"d'accrochage spécifiées dans <literal>ParamListInfo</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1836
+msgid ""
+"Also, instead of always accumulating the result tuples into a "
+"<varname>SPI_tuptable</varname> structure, tuples can be passed to a caller-"
+"supplied <literal>DestReceiver</literal> object as they are generated by the "
+"executor. This is particularly helpful for queries that might generate many "
+"tuples, since the data can be processed on-the-fly instead of being "
+"accumulated in memory."
+msgstr ""
+"De plus, au lieu de toujours accumuler les lignes de résultats dans une "
+"structure <varname>SPI_tuptable</varname>, les lignes peuvent être passées à "
+"un objet <literal>DestReceiver</literal> fourni par l'appelant au fur et à "
+"mesure de leur génération par l'exécuteur de requête. Ceci est "
+"particulièrement utile pour les requêtes qui peuvent générer de nombreuses "
+"lignes, comme les données peuvent être traitées au fur et à mesure au lieu "
+"d'être accumulées en mémoire."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1930
+msgid ""
+"<literal>DestReceiver</literal> object that will receive any tuples emitted "
+"by the query; if NULL, result tuples are accumulated into a "
+"<varname>SPI_tuptable</varname> structure, as in "
+"<function>SPI_execute_plan</function>"
+msgstr ""
+"L'objet <literal>DestReceiver</literal> qui va recevoir toutes les lignes "
+"émises par la requête&nbsp;; si NULL, les lignes des résultats sont "
+"accumulées dans une structure <varname>SPI_tuptable</varname>, comme dans "
+"<function>SPI_execute_plan</function>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:1942
+msgid ""
+"The resource owner that will hold a reference count on the plan while it is "
+"executed. If NULL, CurrentResourceOwner is used. Ignored for non-saved plans,"
+" as SPI does not acquire reference counts on those."
+msgstr ""
+"Le propriétaire de ressources qui va garder un compteur de référence sur le "
+"plan pendant qu'il est exécuté. Si NULL, CurrentResourceOwner est utilisé. Ce"
+" champ est ignoré pour les plans non sauvegardés, comme SPI n'acquiert pas de"
+" compteur de référence dessus."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1955 spi.sgml:2061
+msgid ""
+"The return value is the same as for <function>SPI_execute_plan</function>."
+msgstr ""
+"La valeur retournée est la même que pour "
+"<function>SPI_execute_plan</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:1959
+msgid ""
+"When <parameter>options-&gt;dest</parameter> is NULL, "
+"<varname>SPI_processed</varname> and <varname>SPI_tuptable</varname> are set "
+"as in <function>SPI_execute_plan</function>. When "
+"<parameter>options-&gt;dest</parameter> is not NULL, "
+"<varname>SPI_processed</varname> is set to zero and "
+"<varname>SPI_tuptable</varname> is set to NULL. If a tuple count is required,"
+" the caller's <literal>DestReceiver</literal> object must calculate it."
+msgstr ""
+"Quand <parameter>options-&gt;dest</parameter> est NULL, "
+"<varname>SPI_processed</varname> et <varname>SPI_tuptable</varname> sont "
+"affectés comme dans <function>SPI_execute_plan</function>. Quand "
+"<parameter>options-&gt;dest</parameter> n'est pas NULL, "
+"<varname>SPI_processed</varname> est mis à zéro et "
+"<varname>SPI_tuptable</varname> est mis à NULL. Si un comptage de lignes est "
+"requis, l'appellant de l'objet <literal>DestReceiver</literal> doit s'en "
+"charger."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:1975 spi.sgml:1978
+msgid "SPI_execute_plan_with_paramlist"
+msgstr "SPI_execute_plan_with_paramlist"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:1983
+msgid "<refname>SPI_execute_plan_with_paramlist</refname>"
+msgstr "<refname>SPI_execute_plan_with_paramlist</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2000
+msgid ""
+"<function>SPI_execute_plan_with_paramlist</function> executes a statement "
+"prepared by <function>SPI_prepare</function>. This function is equivalent to "
+"<function>SPI_execute_plan</function> except that information about the "
+"parameter values to be passed to the query is presented differently. The "
+"<literal>ParamListInfo</literal> representation can be convenient for passing"
+" down values that are already available in that format. It also supports use "
+"of dynamic parameter sets via hook functions specified in "
+"<literal>ParamListInfo</literal>."
+msgstr ""
+"<function>SPI_execute_plan_with_paramlist</function> exécute une requête "
+"préparée par <function>SPI_prepare</function>. Cette fonction est "
+"l'équivalent de <function>SPI_execute_plan</function>, sauf que les "
+"informations sur les valeurs des paramètres à passer à la requête sont "
+"présentées différemment. La représentation <literal>ParamListInfo</literal> "
+"peut être utilisée pour passer des valeurs qui sont déjà disponibles dans ce "
+"format. Elle supporte aussi l'utilisation d'ensemble de paramètres dynamiques"
+" indiqués via des fonctions dans <literal>ParamListInfo</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2011
+msgid ""
+"This function is now deprecated in favor of "
+"<function>SPI_execute_plan_extended</function>."
+msgstr ""
+"This function is now deprecated in favor of "
+"<function>SPI_execute_plan_extended</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2033 spi.sgml:2540
+msgid "data structure containing parameter types and values; NULL if none"
+msgstr ""
+"structure de données contenant les types et valeurs de paramètres&nbsp;; NULL"
+" si aucune structure"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2065
+msgid ""
+"<varname>SPI_processed</varname> and <varname>SPI_tuptable</varname> are set "
+"as in <function>SPI_execute_plan</function> if successful."
+msgstr ""
+"<varname>SPI_processed</varname> et <varname>SPI_tuptable</varname> sont "
+"initialisés de la même façon que pour <function>SPI_execute_plan</function> "
+"en cas de réussite."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2075 spi.sgml:2078
+msgid "SPI_execp"
+msgstr "SPI_execp"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2083
+msgid "<refname>SPI_execp</refname>"
+msgstr "<refname>SPI_execp</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2084
+msgid "execute a statement in read/write mode"
+msgstr "exécute une requête en mode lecture/écriture"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2097
+msgid ""
+"<function>SPI_execp</function> is the same as "
+"<function>SPI_execute_plan</function>, with the latter's "
+"<parameter>read_only</parameter> parameter always taken as "
+"<literal>false</literal>."
+msgstr ""
+"<function>SPI_execp</function> est identique à "
+"<function>SPI_execute_plan</function> mais le paramètre "
+"<parameter>read_only</parameter> de ce dernier vaut toujours "
+"<literal>false</literal>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2136
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_execp</function> assumes that no parameters are null. "
+"Otherwise, each entry of the <parameter>nulls</parameter> array should be "
+"<literal>'&nbsp;'</literal> if the corresponding parameter value is non-null,"
+" or <literal>'n'</literal> if the corresponding parameter value is null. (In "
+"the latter case, the actual value in the corresponding "
+"<parameter>values</parameter> entry doesn't matter.) Note that "
+"<parameter>nulls</parameter> is not a text string, just an array: it does not"
+" need a <literal>'\\0'</literal> terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_executep</function> suppose qu'aucun paramètre n'est NULL. Dans"
+" le cas contraire, chaque entrée du tableau <parameter>nulls</parameter> doit"
+" valoir <literal>'&nbsp;'</literal> si le paramètre correspondant est non "
+"NULL et <literal>'n'</literal> si le paramètre correspondant est NULL (dans "
+"ce dernier cas, la valeur réelle de l'entrée <parameter>values</parameter> "
+"correspondante n'a pas d'importance). Notez que <parameter>nulls</parameter> "
+"n'est pas une chaîne de texte. C'est un tableau et, de ce fait, il n'a pas "
+"besoin d'un caractère de fin <literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2165
+msgid "See <function>SPI_execute_plan</function>."
+msgstr "Voir <function>SPI_execute_plan</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2179 spi.sgml:2182
+msgid "SPI_cursor_open"
+msgstr "SPI_cursor_open"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2187
+msgid "<refname>SPI_cursor_open</refname>"
+msgstr "<refname>SPI_cursor_open</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2188
+msgid ""
+"set up a cursor using a statement created with "
+"<function>SPI_prepare</function>"
+msgstr ""
+"met en place un curseur en utilisant une requête créée avec "
+"<function>SPI_prepare</function>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2203
+msgid ""
+"<function>SPI_cursor_open</function> sets up a cursor (internally, a portal) "
+"that will execute a statement prepared by <function>SPI_prepare</function>. "
+"The parameters have the same meanings as the corresponding parameters to "
+"<function>SPI_execute_plan</function>."
+msgstr ""
+"<function>SPI_cursor_open</function> met en place un curseur (en interne, un "
+"portail) qui lancera une requête préparée par "
+"<function>SPI_prepare</function>. Les paramètres ont la même signification "
+"que les paramètres correspondant à <function>SPI_execute_plan</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2211
+msgid ""
+"Using a cursor instead of executing the statement directly has two benefits. "
+"First, the result rows can be retrieved a few at a time, avoiding memory "
+"overrun for queries that return many rows. Second, a portal can outlive the "
+"current C function (it can, in fact, live to the end of the current "
+"transaction). Returning the portal name to the C function's caller provides a"
+" way of returning a row set as result."
+msgstr ""
+"Utiliser un curseur au lieu de lancer une requête directement à deux "
+"avantages. Premièrement, les lignes de résultats peuvent être récupérées un "
+"certain nombre à la fois, évitant la saturation de mémoire pour les requêtes "
+"qui retournent trop de lignes. Deuxièmement, un portail peut survivre à la "
+"fonction C courante (elle peut, en fait, vivre jusqu'à la fin de la "
+"transaction courante). Renvoyer le nom du portail à l'appelant de la fonction"
+" C donne un moyen de retourner une série de lignes en tant que résultat."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2221 spi.sgml:2355 spi.sgml:2508 spi.sgml:2615
+msgid ""
+"The passed-in parameter data will be copied into the cursor's portal, so it "
+"can be freed while the cursor still exists."
+msgstr ""
+"Les données passées seront copiées dans le portail du curseur, donc il peut "
+"être libéré alors que le curseur existe toujours."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2226
+msgid ""
+"In most cases, a cursor remains until it is explicitly closed, even after the"
+" function returns. As an exception, if ephemeral named relations or "
+"transition tables are registered on the SPI connection with "
+"<function>SPI_register_relation</function> or "
+"<function>SPI_register_trigger_data</function>, all cursors are automatically"
+" closed when the function exits."
+msgstr ""
+"Cette fonction est maintenant dépréciée en faveur de "
+"<function>SPI_cursor_parse_open</function>, qui fournit une fonctionnalité "
+"équivalente en utilisant une API plus moderne pour gérer les paramètres de "
+"requêtes."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:2240 spi.sgml:2371 spi.sgml:2518 spi.sgml:2625 spi.sgml:2735
+#: spi.sgml:3491
+msgid "<literal>const char * <parameter>name</parameter></literal>"
+msgstr "<literal>const char * <parameter>name</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2243 spi.sgml:2374 spi.sgml:2521 spi.sgml:2628
+msgid ""
+"name for portal, or <symbol>NULL</symbol> to let the system select a name"
+msgstr ""
+"nom pour le portail ou <symbol>NULL</symbol> pour laisser le système choisir "
+"un nom"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2277
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_cursor_open</function> assumes that no parameters are null. "
+"Otherwise, each entry of the <parameter>nulls</parameter> array should be "
+"<literal>'&nbsp;'</literal> if the corresponding parameter value is non-null,"
+" or <literal>'n'</literal> if the corresponding parameter value is null. (In "
+"the latter case, the actual value in the corresponding "
+"<parameter>values</parameter> entry doesn't matter.) Note that "
+"<parameter>nulls</parameter> is not a text string, just an array: it does not"
+" need a <literal>'\\0'</literal> terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_cursor_open</function> suppose qu'aucun paramètre n'est NULL. "
+"Dans le cas contraire, chaque entrée du tableau <parameter>nulls</parameter> "
+"doit valoir <literal>'&nbsp;'</literal> si le paramètre correspondant est non"
+" NULL et <literal>'n'</literal> si le paramètre correspondant est NULL (dans "
+"ce dernier cas, la valeur réelle de l'entrée <parameter>values</parameter> "
+"correspondante n'a pas d'importance). Notez que <parameter>nulls</parameter> "
+"n'est pas une chaîne de texte. C'est un tableau et, de ce fait, il n'a pas "
+"besoin d'un caractère de fin <literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2303 spi.sgml:2462 spi.sgml:2558 spi.sgml:2693
+msgid ""
+"Pointer to portal containing the cursor. Note there is no error return "
+"convention; any error will be reported via <function>elog</function>."
+msgstr ""
+"Pointeur vers le portail contenant le curseur. Notez qu'il n'y a pas de "
+"convention pour le renvoi d'une erreur&nbsp;; toute erreur sera rapportée via"
+" <function>elog</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2312 spi.sgml:2315
+msgid "SPI_cursor_open_with_args"
+msgstr "SPI_cursor_open_with_args"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2320
+msgid "<refname>SPI_cursor_open_with_args</refname>"
+msgstr "<refname>SPI_cursor_open_with_args</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2321
+msgid "set up a cursor using a query and parameters"
+msgstr "ouvre un curseur en utilisant une requête et des paramètres"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2346
+msgid ""
+"For one-time query execution, this function should be preferred over "
+"<function>SPI_prepare_cursor</function> followed by "
+"<function>SPI_cursor_open</function>. If the same command is to be executed "
+"with many different parameters, either method might be faster, depending on "
+"the cost of re-planning versus the benefit of custom plans."
+msgstr ""
+"<function>SPI_cursor_open_with_args</function> initialise un curseur (en "
+"interne, un portail) qui exécutera la requête spécifiée. La plupart des "
+"paramètres ont la même signification que les paramètres correspondant de "
+"<function>SPI_prepare_cursor</function> et "
+"<function>SPI_cursor_open</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2360
+msgid ""
+"This function is now deprecated in favor of "
+"<function>SPI_cursor_parse_open</function>, which provides equivalent "
+"functionality using a more modern API for handling query parameters."
+msgstr ""
+"Les données passées seront copiées dans le portail du curseur, donc elles "
+"seront libérées alors que le curseur existe toujours."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2427
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_cursor_open_with_args</function> assumes that no parameters are"
+" null. Otherwise, each entry of the <parameter>nulls</parameter> array should"
+" be <literal>'&nbsp;'</literal> if the corresponding parameter value is non-"
+"null, or <literal>'n'</literal> if the corresponding parameter value is null."
+" (In the latter case, the actual value in the corresponding "
+"<parameter>values</parameter> entry doesn't matter.) Note that "
+"<parameter>nulls</parameter> is not a text string, just an array: it does not"
+" need a <literal>'\\0'</literal> terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_cursor_open_with_args</function> suppose qu'aucun paramètre "
+"n'est NULL. Dans le cas contraire, chaque entrée du tableau "
+"<parameter>nulls</parameter> doit valoir <literal>'&nbsp;'</literal> si le "
+"paramètre correspondant est non NULL et <literal>'n'</literal> si le "
+"paramètre correspondant est NULL (dans ce dernier cas, la valeur réelle de "
+"l'entrée <parameter>values</parameter> correspondante n'a pas d'importance). "
+"Notez que <parameter>nulls</parameter> n'est pas une chaîne de texte. C'est "
+"un tableau et, de ce fait, il n'a pas besoin d'un caractère de fin "
+"<literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2471 spi.sgml:2474
+msgid "SPI_cursor_open_with_paramlist"
+msgstr "SPI_cursor_open_with_paramlist"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2479
+msgid "<refname>SPI_cursor_open_with_paramlist</refname>"
+msgstr "<refname>SPI_cursor_open_with_paramlist</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2480
+msgid "set up a cursor using parameters"
+msgstr "ouvre un curseur en utilisant les paramètres"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2496
+msgid ""
+"<function>SPI_cursor_open_with_paramlist</function> sets up a cursor "
+"(internally, a portal) that will execute a statement prepared by "
+"<function>SPI_prepare</function>. This function is equivalent to "
+"<function>SPI_cursor_open</function> except that information about the "
+"parameter values to be passed to the query is presented differently. The "
+"<literal>ParamListInfo</literal> representation can be convenient for passing"
+" down values that are already available in that format. It also supports use "
+"of dynamic parameter sets via hook functions specified in "
+"<literal>ParamListInfo</literal>."
+msgstr ""
+"<function>SPI_cursor_open_with_paramlist</function> prépare un curseur (en "
+"interne un portail), qui exécutera une requête préparée par "
+"<function>SPI_prepare</function>. Cette fonction est équivalente à "
+"<function>SPI_cursor_open</function> sauf que les informations sur les "
+"valeurs des paramètres passées à la requête sont présentées différemment. La "
+"représentation de <literal>ParamListInfo</literal> peut être utile pour "
+"fournir des valeurs déjà disponibles dans ce format. Elle supporte aussi "
+"l'utilisation d'ensemble de paramètres dynamiques via des fonctions "
+"spécifiées dans <literal>ParamListInfo</literal>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2567 spi.sgml:2570
+msgid "SPI_cursor_parse_open"
+msgstr "SPI_cursor_parse_open"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2575
+msgid "<refname>SPI_cursor_parse_open</refname>"
+msgstr "<refname>SPI_cursor_parse_open</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2576
+msgid "set up a cursor using a query string and parameters"
+msgstr ""
+"provisionne un curseur en utilisant une requête sous forme chaîne et des "
+"paramètres"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2591
+msgid ""
+"<function>SPI_cursor_parse_open</function> sets up a cursor (internally, a "
+"portal) that will execute the specified query string. This is comparable to "
+"<function>SPI_prepare_cursor</function> followed by "
+"<function>SPI_cursor_open_with_paramlist</function>, except that parameter "
+"references within the query string are handled entirely by supplying a "
+"<literal>ParamListInfo</literal> object."
+msgstr ""
+"La fonction <function>SPI_cursor_parse_open</function> provisionne un curseur"
+" (en interne, un portail) qui exécutera une requête spécifiée dans une "
+"chaine. Elle est comparable à l'appel de "
+"<function>SPI_prepare_cursor</function> suivie de "
+"<function>SPI_cursor_open_with_paramlist</function>, à l'exception que les "
+"références des paramètres dans la chaine de la requête sont entièrement "
+"gérées en fournissant un objet <literal>ParamListInfo</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2600
+msgid ""
+"For one-time query execution, this function should be preferred over "
+"<function>SPI_prepare_cursor</function> followed by "
+"<function>SPI_cursor_open_with_paramlist</function>. If the same command is "
+"to be executed with many different parameters, either method might be faster,"
+" depending on the cost of re-planning versus the benefit of custom plans."
+msgstr ""
+"Pour une exécution unique d'une requête, cette fonction devrait être préférée"
+" à l'appel de <function>SPI_prepare_cursor</function> suivie par "
+"<function>SPI_cursor_open_with_paramlist</function>. Si la même commande doit"
+" être exécutée avec de nombreux paramètres différents, l'une ou l'autre "
+"méthode pourrait être plus rapide, en fonction du coût de recalcul du plan "
+"par rapport aux bénéfices des plans personnalisés."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:2644
+msgid ""
+"<literal>const SPIParseOpenOptions * <parameter>options</parameter></literal>"
+msgstr ""
+"<literal>const SPIParseOpenOptions * <parameter>options</parameter></literal>"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2702 spi.sgml:2705
+msgid "SPI_cursor_find"
+msgstr "SPI_cursor_find"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2710
+msgid "<refname>SPI_cursor_find</refname>"
+msgstr "<refname>SPI_cursor_find</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2711
+msgid "find an existing cursor by name"
+msgstr "recherche un curseur existant par nom"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2724
+msgid ""
+"<function>SPI_cursor_find</function> finds an existing portal by name. This "
+"is primarily useful to resolve a cursor name returned as text by some other "
+"function."
+msgstr ""
+"<function>SPI_cursor_find</function> recherche un portail par nom. Ceci est "
+"principalement utile pour résoudre un nom de curseur renvoyé en tant que "
+"texte par une autre fonction."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2738
+msgid "name of the portal"
+msgstr "nom du portail"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2749
+msgid ""
+"pointer to the portal with the specified name, or <symbol>NULL</symbol> if "
+"none was found"
+msgstr ""
+"Pointeur vers le portail portant le nom spécifié ou <symbol>NULL</symbol> si "
+"aucun n'a été trouvé"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2758
+msgid ""
+"Beware that this function can return a <type>Portal</type> object that does "
+"not have cursor-like properties; for example it might not return tuples. If "
+"you simply pass the <type>Portal</type> pointer to other SPI functions, they "
+"can defend themselves against such cases, but caution is appropriate when "
+"directly inspecting the <type>Portal</type>."
+msgstr ""
+"Attention, cette fonction peut renvoyer un objet <type>Portal</type> qui n'a "
+"pas de propriétés identiques aux curseurs&nbsp;; par exemple, elle pourrait "
+"ne pas renvoyer de lignes. Si vous lui passez simplement un pointeur "
+"<type>Portal</type> vers d'autres fonctions SPI, elles peuvent se défendre de"
+" tels cas mais une attention est nécessaire lors d'une inspection directe du "
+"<type>Portal</type>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2771 spi.sgml:2774
+msgid "SPI_cursor_fetch"
+msgstr "SPI_cursor_fetch"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2779
+msgid "<refname>SPI_cursor_fetch</refname>"
+msgstr "<refname>SPI_cursor_fetch</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2780 spi.sgml:2940
+msgid "fetch some rows from a cursor"
+msgstr "extrait des lignes à partir d'un curseur"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2793
+msgid ""
+"<function>SPI_cursor_fetch</function> fetches some rows from a cursor. This "
+"is equivalent to a subset of the SQL command <command>FETCH</command> (see "
+"<function>SPI_scroll_cursor_fetch</function> for more functionality)."
+msgstr ""
+"<function>SPI_cursor_fetch</function> extrait des lignes à partir d'un "
+"curseur. Ceci est équivalent à un sous-ensemble de la commande SQL "
+"<command>FETCH</command> (voir <function>SPI_scroll_cursor_fetch</function> "
+"pour plus de détails)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:2805 spi.sgml:2890 spi.sgml:2964 spi.sgml:3064 spi.sgml:3169
+msgid "<literal>Portal <parameter>portal</parameter></literal>"
+msgstr "<literal>Portal <parameter>portal</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2808 spi.sgml:2893 spi.sgml:2967 spi.sgml:3067 spi.sgml:3172
+msgid "portal containing the cursor"
+msgstr "portail contenant le curseur"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:2814 spi.sgml:2899
+msgid "<literal>bool <parameter>forward</parameter></literal>"
+msgstr "<literal>bool <parameter>forward</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2817
+msgid "true for fetch forward, false for fetch backward"
+msgstr "vrai pour une extraction en avant, faux pour une extraction en arrière"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2826
+msgid "maximum number of rows to fetch"
+msgstr "nombre maximum de lignes à récupérer"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2847
+msgid ""
+"Fetching backward may fail if the cursor's plan was not created with the "
+"<symbol>CURSOR_OPT_SCROLL</symbol> option."
+msgstr ""
+"Récupérer en sens inverse pourrait échouer si le plan du curseur n'était pas "
+"créé avec l'option <symbol>CURSOR_OPT_SCROLL</symbol>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2856 spi.sgml:2859
+msgid "SPI_cursor_move"
+msgstr "SPI_cursor_move"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2864
+msgid "<refname>SPI_cursor_move</refname>"
+msgstr "<refname>SPI_cursor_move</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:2865 spi.sgml:3039
+msgid "move a cursor"
+msgstr "déplace un curseur"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2878
+msgid ""
+"<function>SPI_cursor_move</function> skips over some number of rows in a "
+"cursor. This is equivalent to a subset of the SQL command "
+"<command>MOVE</command> (see <function>SPI_scroll_cursor_move</function> for "
+"more functionality)."
+msgstr ""
+"<function>SPI_cursor_move</function> saute un certain nombre de lignes dans "
+"un curseur. Ceci est équivalent à un sous-ensemble de la commande SQL "
+"<command>MOVE</command> (voir <function>SPI_scroll_cursor_move</function> "
+"pour plus de détails)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2902
+msgid "true for move forward, false for move backward"
+msgstr "vrai pour un saut en avant, faux pour un saut en arrière"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2911
+msgid "maximum number of rows to move"
+msgstr "nombre maximum de lignes à déplacer"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2922
+msgid ""
+"Moving backward may fail if the cursor's plan was not created with the "
+"<symbol>CURSOR_OPT_SCROLL</symbol> option."
+msgstr ""
+"Se déplacer en sens inverse pourrait échouer si le plan du curseur n'a pas "
+"été créé avec l'option <symbol>CURSOR_OPT_SCROLL</symbol> option."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:2931 spi.sgml:2934
+msgid "SPI_scroll_cursor_fetch"
+msgstr "SPI_scroll_cursor_fetch"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:2939
+msgid "<refname>SPI_scroll_cursor_fetch</refname>"
+msgstr "<refname>SPI_scroll_cursor_fetch</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:2954
+msgid ""
+"<function>SPI_scroll_cursor_fetch</function> fetches some rows from a cursor."
+" This is equivalent to the SQL command <command>FETCH</command>."
+msgstr ""
+"<function>SPI_scroll_cursor_fetch</function> récupère quelques lignes à "
+"partir d'un curseur. C'est équivalent à la commande SQL "
+"<command>FETCH</command>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:2973 spi.sgml:3073
+msgid "<literal>FetchDirection <parameter>direction</parameter></literal>"
+msgstr "<literal>FetchDirection <parameter>direction</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2976 spi.sgml:3076
+msgid ""
+"one of <symbol>FETCH_FORWARD</symbol>, <symbol>FETCH_BACKWARD</symbol>, "
+"<symbol>FETCH_ABSOLUTE</symbol> or <symbol>FETCH_RELATIVE</symbol>"
+msgstr ""
+"un parmi <symbol>FETCH_FORWARD</symbol>, <symbol>FETCH_BACKWARD</symbol>, "
+"<symbol>FETCH_ABSOLUTE</symbol> ou <symbol>FETCH_RELATIVE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:2988
+msgid ""
+"number of rows to fetch for <symbol>FETCH_FORWARD</symbol> or "
+"<symbol>FETCH_BACKWARD</symbol>; absolute row number to fetch for "
+"<symbol>FETCH_ABSOLUTE</symbol>; or relative row number to fetch for "
+"<symbol>FETCH_RELATIVE</symbol>"
+msgstr ""
+"nombre de lignes à récupérer pour <symbol>FETCH_FORWARD</symbol> ou "
+"<symbol>FETCH_BACKWARD</symbol>&nbsp;; nombre de lignes absolu à récupérer "
+"pour <symbol>FETCH_ABSOLUTE</symbol>&nbsp;; ou nombre de lignes relatif à "
+"récupérer pour <symbol>FETCH_RELATIVE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3013 spi.sgml:3114
+msgid ""
+"See the SQL <xref linkend=\"sql-fetch\"/> command for details of the "
+"interpretation of the <parameter>direction</parameter> and "
+"<parameter>count</parameter> parameters."
+msgstr ""
+"Voir la commande SQL <xref linkend=\"sql-fetch\"/> pour des détails sur "
+"l'interprétation des paramètres <parameter>direction</parameter> et "
+"<parameter>count</parameter>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3020 spi.sgml:3121
+msgid ""
+"Direction values other than <symbol>FETCH_FORWARD</symbol> may fail if the "
+"cursor's plan was not created with the <symbol>CURSOR_OPT_SCROLL</symbol> "
+"option."
+msgstr ""
+"Les valeurs de direction autres que <symbol>FETCH_FORWARD</symbol> peuvent "
+"échouer si le plan du curseur n'a pas été créé avec l'option "
+"<symbol>CURSOR_OPT_SCROLL</symbol>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3030 spi.sgml:3033
+msgid "SPI_scroll_cursor_move"
+msgstr "SPI_scroll_cursor_move"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3038
+msgid "<refname>SPI_scroll_cursor_move</refname>"
+msgstr "<refname>SPI_scroll_cursor_move</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3053
+msgid ""
+"<function>SPI_scroll_cursor_move</function> skips over some number of rows in"
+" a cursor. This is equivalent to the SQL command <command>MOVE</command>."
+msgstr ""
+"<function>SPI_scroll_cursor_move</function> ignore un certain nombre de "
+"lignes dans un curseur. C'est l'équivalent de la commande SQL "
+"<command>MOVE</command>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3088
+msgid ""
+"number of rows to move for <symbol>FETCH_FORWARD</symbol> or "
+"<symbol>FETCH_BACKWARD</symbol>; absolute row number to move to for "
+"<symbol>FETCH_ABSOLUTE</symbol>; or relative row number to move to for "
+"<symbol>FETCH_RELATIVE</symbol>"
+msgstr ""
+"nombre de lignes à déplacer pour <symbol>FETCH_FORWARD</symbol> ou "
+"<symbol>FETCH_BACKWARD</symbol>&nbsp;; nombre de lignes absolu à déplacer "
+"pour <symbol>FETCH_ABSOLUTE</symbol>&nbsp;; ou nombre de lignes relatif à "
+"déplacer pour <symbol>FETCH_RELATIVE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3103
+msgid ""
+"<varname>SPI_processed</varname> is set as in "
+"<function>SPI_execute</function> if successful. "
+"<varname>SPI_tuptable</varname> is set to <symbol>NULL</symbol>, since no "
+"rows are returned by this function."
+msgstr ""
+"<varname>SPI_processed</varname> est configuré comme "
+"<function>SPI_execute</function> en cas de succès. "
+"<varname>SPI_tuptable</varname> est configuré à <symbol>NULL</symbol> car "
+"aucune ligne n'est renvoyée par cette fonction."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3131 spi.sgml:3134
+msgid "SPI_cursor_close"
+msgstr "SPI_cursor_close"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3139
+msgid "<refname>SPI_cursor_close</refname>"
+msgstr "<refname>SPI_cursor_close</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3140
+msgid "close a cursor"
+msgstr "Fermer un curseur"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3153
+msgid ""
+"<function>SPI_cursor_close</function> closes a previously created cursor and "
+"releases its portal storage."
+msgstr ""
+"<function>SPI_cursor_close</function> ferme un curseur créé précédemment et "
+"libère la mémoire du portail."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3158
+msgid ""
+"All open cursors are closed automatically at the end of a transaction. "
+"<function>SPI_cursor_close</function> need only be invoked if it is desirable"
+" to release resources sooner."
+msgstr ""
+"Tous les curseurs ouverts sont fermés automatiquement à la fin de la "
+"transaction. <function>SPI_cursor_close</function> n'a besoin d'être invoqué "
+"que s'il est désirable de libérer les ressources plus tôt."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3183 spi.sgml:3186
+msgid "SPI_keepplan"
+msgstr "SPI_keepplan"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3191
+msgid "<refname>SPI_keepplan</refname>"
+msgstr "<refname>SPI_keepplan</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3192 spi.sgml:3261
+msgid "save a prepared statement"
+msgstr "sauvegarde une instruction préparée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3205
+msgid ""
+"<function>SPI_keepplan</function> saves a passed statement (prepared by "
+"<function>SPI_prepare</function>) so that it will not be freed by "
+"<function>SPI_finish</function> nor by the transaction manager. This gives "
+"you the ability to reuse prepared statements in the subsequent invocations of"
+" your C function in the current session."
+msgstr ""
+"<function>SPI_keepplan</function> sauvegarde une instruction passée (préparée"
+" par <function>SPI_prepare</function>) pour qu'elle ne soit pas libérée par "
+"<function>SPI_finish</function> ou par le gestionnaire des transactions. Cela"
+" vous donne la possibilité de réutiliser les instructions préparées dans les "
+"prochains appels à votre fonction C dans la session courante."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3221 spi.sgml:3291
+msgid "the prepared statement to be saved"
+msgstr "l'instruction préparée à sauvegarder"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3232 spi.sgml:5021
+msgid ""
+"0 on success; <symbol>SPI_ERROR_ARGUMENT</symbol> if "
+"<parameter>plan</parameter> is <symbol>NULL</symbol> or invalid"
+msgstr ""
+"0 en cas de succès&nbsp;; <symbol>SPI_ERROR_ARGUMENT</symbol> si "
+"<parameter>plan</parameter> vaut <symbol>NULL</symbol> ou est invalide"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3242
+msgid ""
+"The passed-in statement is relocated to permanent storage by means of pointer"
+" adjustment (no data copying is required). If you later wish to delete it, "
+"use <function>SPI_freeplan</function> on it."
+msgstr ""
+"L'instruction passée est relocalisée dans un stockage permanent par "
+"l'ajustement de pointeur (pas de copie de données requise). Si vous souhaitez"
+" la supprimer plus tard, utilisez <function>SPI_freeplan</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3252 spi.sgml:3255
+msgid "SPI_saveplan"
+msgstr "SPI_saveplan"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3260
+msgid "<refname>SPI_saveplan</refname>"
+msgstr "<refname>SPI_saveplan</refname>"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3274
+msgid ""
+"<function>SPI_saveplan</function> copies a passed statement (prepared by "
+"<function>SPI_prepare</function>) into memory that will not be freed by "
+"<function>SPI_finish</function> nor by the transaction manager, and returns a"
+" pointer to the copied statement. This gives you the ability to reuse "
+"prepared statements in the subsequent invocations of your C function in the "
+"current session."
+msgstr ""
+"<function>SPI_saveplan</function> copie une instruction passée (préparée par "
+"<function>SPI_prepare</function>) en mémoire qui ne serait pas libérée par "
+"<function>SPI_finish</function> ou par le gestionnaire de transactions, et "
+"renvoie un pointeur vers l'instruction copiée. Cela vous donne la possibilité"
+" de réutiliser des instructions préparées dans les appels suivants de votre "
+"fonction C dans la session courante."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3302
+msgid ""
+"Pointer to the copied statement; or <symbol>NULL</symbol> if unsuccessful. On"
+" error, <varname>SPI_result</varname> is set thus:"
+msgstr ""
+"Pointeur vers la requête copiée&nbsp;; <symbol>NULL</symbol> en cas d'échec. "
+"En cas d'erreur, <varname>SPI_result</varname> est positionnée comme "
+"suit&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3310
+msgid "if <parameter>plan</parameter> is <symbol>NULL</symbol> or invalid"
+msgstr "si <parameter>plan</parameter> est <symbol>NULL</symbol> ou invalide"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3331
+msgid ""
+"The originally passed-in statement is not freed, so you might wish to do "
+"<function>SPI_freeplan</function> on it to avoid leaking memory until "
+"<function>SPI_finish</function>."
+msgstr ""
+"La requête passée n'est pas libérée, donc vous pouvez souhaiter exécuter "
+"<function>SPI_freeplan</function> sur ce dernier pour éviter des pertes "
+"mémoire jusqu'à <function>SPI_finish</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3337
+msgid ""
+"In most cases, <function>SPI_keepplan</function> is preferred to this "
+"function, since it accomplishes largely the same result without needing to "
+"physically copy the prepared statement's data structures."
+msgstr ""
+"Dans la plupart des cas, <function>SPI_keepplan</function> est préférée à "
+"cette fonction car elle accomplit largement le même résultat sans avoir "
+"besoin de copier physiquement la structure de données des instructions "
+"préparées."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3347 spi.sgml:3355
+msgid "SPI_register_relation"
+msgstr "SPI_register_relation"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3350 spi.sgml:3457 spi.sgml:3562
+msgid "ephemeral named relation"
+msgstr "relation nommée éphémère"
+
+#. chapter/sect1/refentry/indexterm/secondary
+#: spi.sgml:3351 spi.sgml:3563
+msgid "registering with SPI"
+msgstr "s'enregistre auprès de SPI"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3360
+msgid "<refname>SPI_register_relation</refname>"
+msgstr "<refname>SPI_register_relation</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3361
+msgid "make an ephemeral named relation available by name in SPI queries"
+msgstr ""
+"rend une relation nommée éphémère disponible par son nom dans les requêtes "
+"SPI"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3374
+msgid ""
+"<function>SPI_register_relation</function> makes an ephemeral named relation,"
+" with associated information, available to queries planned and executed "
+"through the current SPI connection."
+msgstr ""
+"<function>SPI_register_relation</function> rends une relation nommée éphémère"
+" - tout comme son information associée - disponible aux requêtes planifiées "
+"et exécutées par la connexion SPI en cours."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3385
+msgid "<literal>EphemeralNamedRelation <parameter>enr</parameter></literal>"
+msgstr "<literal>EphemeralNamedRelation <parameter>enr</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3388
+msgid "the ephemeral named relation registry entry"
+msgstr "l'entrée du registre de la relation nommée éphémère"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3399 spi.sgml:3505 spi.sgml:3620
+msgid ""
+"If the execution of the command was successful then the following "
+"(nonnegative) value will be returned:"
+msgstr ""
+"Si l'exécution de la commande a réussi, alors la valeur (non négative) "
+"suivante sera retournée&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:3404
+msgid "<symbol>SPI_OK_REL_REGISTER</symbol>"
+msgstr "<symbol>SPI_OK_REL_REGISTER</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3407
+msgid "if the relation has been successfully registered by name"
+msgstr "si la relation a bien été enregistrée avec succès par son nom"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3422
+msgid ""
+"if <parameter>enr</parameter> is <symbol>NULL</symbol> or its "
+"<varname>name</varname> field is <symbol>NULL</symbol>"
+msgstr ""
+"si <parameter>enr</parameter> est <symbol>NULL</symbol> ou si son champ "
+"<varname>name</varname> est <symbol>NULL</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:3438 spi.sgml:3658
+msgid "<symbol>SPI_ERROR_REL_DUPLICATE</symbol>"
+msgstr "<symbol>SPI_ERROR_REL_DUPLICATE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3441
+msgid ""
+"if the name specified in the <varname>name</varname> field of "
+"<parameter>enr</parameter> is already registered for this connection"
+msgstr ""
+"si le nom spécifié dans le champ <varname>name</varname> de "
+"<parameter>enr</parameter> est déjà enregistré pour cette connexion"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3454 spi.sgml:3462
+msgid "SPI_unregister_relation"
+msgstr "SPI_unregister_relation"
+
+#. chapter/sect1/refentry/indexterm/secondary
+#: spi.sgml:3458
+msgid "unregistering from SPI"
+msgstr "désinscription de SPI"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3467
+msgid "<refname>SPI_unregister_relation</refname>"
+msgstr "<refname>SPI_unregister_relation</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3468
+msgid "remove an ephemeral named relation from the registry"
+msgstr "supprime une relation nommée éphémère du registre"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3481
+msgid ""
+"<function>SPI_unregister_relation</function> removes an ephemeral named "
+"relation from the registry for the current connection."
+msgstr ""
+"<function>SPI_unregister_relation</function> supprime une relation nommée "
+"éphémère du registre pour la connexion courante"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3494
+msgid "the relation registry entry name"
+msgstr "le nom de l'entrée du registre de la relation"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:3510
+msgid "<symbol>SPI_OK_REL_UNREGISTER</symbol>"
+msgstr "<symbol>SPI_OK_REL_UNREGISTER</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3513
+msgid "if the tuplestore has been successfully removed from the registry"
+msgstr "si le tuplestore a été correctement supprimé du registre"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3528
+msgid "if <parameter>name</parameter> is <symbol>NULL</symbol>"
+msgstr "si <parameter>name</parameter> est <symbol>NULL</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:3543
+msgid "<symbol>SPI_ERROR_REL_NOT_FOUND</symbol>"
+msgstr "<symbol>SPI_ERROR_REL_NOT_FOUND</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3546
+msgid ""
+"if <parameter>name</parameter> is not found in the registry for the current "
+"connection"
+msgstr ""
+"si <parameter>name</parameter> est absent du registre pour la connexion "
+"courante"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3559 spi.sgml:3572
+msgid "SPI_register_trigger_data"
+msgstr "SPI_register_trigger_data"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3567
+msgid "transition tables"
+msgstr "tables de transition"
+
+#. chapter/sect1/refentry/indexterm/secondary
+#: spi.sgml:3568
+msgid "implementation in PLs"
+msgstr "implémentation en PL"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3577
+msgid "<refname>SPI_register_trigger_data</refname>"
+msgstr "<refname>SPI_register_trigger_data</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3578
+msgid "make ephemeral trigger data available in SPI queries"
+msgstr "rends les données de triggers disponibles dans les requêtes SPI"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3591
+msgid ""
+"<function>SPI_register_trigger_data</function> makes any ephemeral relations "
+"captured by a trigger available to queries planned and executed through the "
+"current SPI connection. Currently, this means the transition tables captured "
+"by an <literal>AFTER</literal> trigger defined with a <literal>REFERENCING "
+"OLD/NEW TABLE AS</literal> ... clause. This function should be called by a PL"
+" trigger handler function after connecting."
+msgstr ""
+"Avec <function>SPI_register_trigger_data</function>, toutes les relations "
+"éphémères capturées par un trigger sont disponibles pour les requêtes "
+"planifiées et exécutées par la connexion SPI courante. Actuellement, cela "
+"concerne les tables de transition capturées par un trigger "
+"<literal>AFTER</literal> défini avec une clause <literal>REFERENCING OLD/NEW "
+"TABLE AS</literal> ... Cette fonction doit être appelée par une fonction PL "
+"de gestion de trigger après connexion."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3605
+msgid "<literal>TriggerData *<parameter>tdata</parameter></literal>"
+msgstr "<literal>TriggerData *<parameter>tdata</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3608
+msgid ""
+"the <structname>TriggerData</structname> object passed to a trigger handler "
+"function as <literal>fcinfo->context</literal>"
+msgstr ""
+"L'objet <structname>TriggerData</structname> passé à une fonction de gestion "
+"de trigger en tant que <literal>fcinfo->context</literal>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:3625
+msgid "<symbol>SPI_OK_TD_REGISTER</symbol>"
+msgstr "<symbol>SPI_OK_TD_REGISTER</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3628
+msgid "if the captured trigger data (if any) has been successfully registered"
+msgstr ""
+"si les données capturées par le trigger (s'il y en a) ont été correctement "
+"enregistrées"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3643
+msgid "if <parameter>tdata</parameter> is <symbol>NULL</symbol>"
+msgstr "si <parameter>tdata</parameter> est <symbol>NULL</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:3661
+msgid ""
+"if the name of any trigger data transient relation is already registered for "
+"this connection"
+msgstr ""
+"si le nom d'une relation éphémère de données de trigger est déjà enregistré "
+"pour cette connexion"
+
+#. chapter/sect1/title
+#: spi.sgml:3676
+msgid "Interface Support Functions"
+msgstr "Fonctions de support d'interface"
+
+#. chapter/sect1/para
+#: spi.sgml:3679
+msgid ""
+"The functions described here provide an interface for extracting information "
+"from result sets returned by <function>SPI_execute</function> and other SPI "
+"functions."
+msgstr ""
+"Les fonctions décrites ici donnent une interface pour extraire les "
+"informations des séries de résultats renvoyés par "
+"<function>SPI_execute</function> et les autres fonctions SPI."
+
+#. chapter/sect1/para
+#: spi.sgml:3685
+msgid ""
+"All functions described in this section can be used by both connected and "
+"unconnected C functions."
+msgstr ""
+"Toutes les fonctions décrites dans cette section peuvent être utilisées par "
+"toutes les fonctions C, connectées et non connectées."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3692 spi.sgml:3695
+msgid "SPI_fname"
+msgstr "SPI_fname"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3700
+msgid "<refname>SPI_fname</refname>"
+msgstr "<refname>SPI_fname</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3701
+msgid "determine the column name for the specified column number"
+msgstr "détermine le nom de colonne pour le numéro de colonne spécifié"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3714
+msgid ""
+"<function>SPI_fname</function> returns a copy of the column name of the "
+"specified column. (You can use <function>pfree</function> to release the copy"
+" of the name when you don't need it anymore.)"
+msgstr ""
+"<function>SPI_fname</function> retourne une copie du nom de colonne d'une "
+"colonne spécifiée (vous pouvez utiliser <function>pfree</function> pour "
+"libérer la copie du nom lorsque vous n'en avez plus besoin)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3725 spi.sgml:3800 spi.sgml:3881 spi.sgml:3965 spi.sgml:4045
+#: spi.sgml:4110 spi.sgml:4666
+msgid "<literal>TupleDesc <parameter>rowdesc</parameter></literal>"
+msgstr "<literal>TupleDesc <parameter>rowdesc</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3728 spi.sgml:3803 spi.sgml:3884 spi.sgml:3968 spi.sgml:4048
+#: spi.sgml:4113
+msgid "input row description"
+msgstr "description de rangée d'entrée"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3734 spi.sgml:3890 spi.sgml:3974 spi.sgml:4054 spi.sgml:4119
+msgid "<literal>int <parameter>colnumber</parameter></literal>"
+msgstr "<literal>int <parameter>colnumber</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3737 spi.sgml:3893 spi.sgml:3977 spi.sgml:4057 spi.sgml:4122
+msgid "column number (count starts at 1)"
+msgstr "nombre de colonne (le compte commence à 1)"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3748
+msgid ""
+"The column name; <symbol>NULL</symbol> if <parameter>colnumber</parameter> is"
+" out of range. <varname>SPI_result</varname> set to "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> on error."
+msgstr ""
+"Le nom de colonne&nbsp;; <symbol>NULL</symbol> si "
+"<parameter>colnumber</parameter> est hors de portée. "
+"<varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> en cas d'échec."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3759 spi.sgml:3762
+msgid "SPI_fnumber"
+msgstr "SPI_fnumber"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3767
+msgid "<refname>SPI_fnumber</refname>"
+msgstr "<refname>SPI_fnumber</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3768
+msgid "determine the column number for the specified column name"
+msgstr "détermine le numéro de colonne pour le nom de colonne spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3781
+msgid ""
+"<function>SPI_fnumber</function> returns the column number for the column "
+"with the specified name."
+msgstr ""
+"<function>SPI_fnumber</function> renvoie le numéro de colonne pour la colonne"
+" portant le nom spécifié."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3786
+msgid ""
+"If <parameter>colname</parameter> refers to a system column (e.g., "
+"<literal>ctid</literal>) then the appropriate negative column number will be "
+"returned. The caller should be careful to test the return value for exact "
+"equality to <symbol>SPI_ERROR_NOATTRIBUTE</symbol> to detect an error; "
+"testing the result for less than or equal to 0 is not correct unless system "
+"columns should be rejected."
+msgstr ""
+"Si <parameter>colname</parameter> réfère à une colonne système (c'est-à-dire "
+"<literal>ctid</literal>), alors le numéro de colonne négatif approprié sera "
+"renvoyé. L'appelant devra faire attention à tester la valeur de retour pour "
+"égalité exacte à <symbol>SPI_ERROR_NOATTRIBUTE</symbol> pour détecter une "
+"erreur&nbsp;; tester le résultat pour une valeur inférieure ou égale à 0 "
+"n'est pas correcte sauf si les colonnes systèmes doivent être rejetées."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3809
+msgid "<literal>const char * <parameter>colname</parameter></literal>"
+msgstr "<literal>const char * <parameter>colname</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3812
+msgid "column name"
+msgstr "nom de colonne"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3823
+msgid ""
+"Column number (count starts at 1 for user-defined columns), or "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> if the named column was not found."
+msgstr ""
+"Numéro de colonne (le compte commence à 1 pour les colonnes utilisateurs) ou "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> si la colonne nommée n'est pas "
+"trouvée."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3833 spi.sgml:3836
+msgid "SPI_getvalue"
+msgstr "SPI_getvalue"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3841
+msgid "<refname>SPI_getvalue</refname>"
+msgstr "<refname>SPI_getvalue</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3842
+msgid "return the string value of the specified column"
+msgstr "renvoie la valeur de chaîne de la colonne spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3855
+msgid ""
+"<function>SPI_getvalue</function> returns the string representation of the "
+"value of the specified column."
+msgstr ""
+"<function>SPI_getvalue</function> retourne la représentation chaîne de la "
+"valeur de la colonne spécifiée."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3860
+msgid ""
+"The result is returned in memory allocated using <function>palloc</function>."
+" (You can use <function>pfree</function> to release the memory when you don't"
+" need it anymore.)"
+msgstr ""
+"Le résultat est retourné en mémoire allouée en utilisant "
+"<function>palloc</function> (vous pouvez utiliser <function>pfree</function> "
+"pour libérer la mémoire lorsque vous n'en avez plus besoin)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3872 spi.sgml:3956 spi.sgml:4588 spi.sgml:4657 spi.sgml:4743
+#: spi.sgml:4893
+msgid "<literal>HeapTuple <parameter>row</parameter></literal>"
+msgstr "<literal>HeapTuple <parameter>row</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3875 spi.sgml:3959
+msgid "input row to be examined"
+msgstr "ligne d'entrée à examiner"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3904
+msgid ""
+"Column value, or <symbol>NULL</symbol> if the column is null, "
+"<parameter>colnumber</parameter> is out of range "
+"(<varname>SPI_result</varname> is set to "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol>), or no output function is available "
+"(<varname>SPI_result</varname> is set to "
+"<symbol>SPI_ERROR_NOOUTFUNC</symbol>)."
+msgstr ""
+"Valeur de colonne ou <symbol>NULL</symbol> si la colonne est NULL, si "
+"<parameter>colnumber</parameter> est hors de portée "
+"(<varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol>) ou si aucune fonction de sortie n'est"
+" disponible (<varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOOUTFUNC</symbol>)."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:3917 spi.sgml:3920
+msgid "SPI_getbinval"
+msgstr "SPI_getbinval"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:3925
+msgid "<refname>SPI_getbinval</refname>"
+msgstr "<refname>SPI_getbinval</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:3926
+msgid "return the binary value of the specified column"
+msgstr "retourne la valeur binaire de la colonne spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3940
+msgid ""
+"<function>SPI_getbinval</function> returns the value of the specified column "
+"in the internal form (as type <type>Datum</type>)."
+msgstr ""
+"<function>SPI_getbinval</function> retourne la valeur de la colonne spécifiée"
+" dans le format interne (en tant que type <type>Datum</type>)."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3945
+msgid ""
+"This function does not allocate new space for the datum. In the case of a "
+"pass-by-reference data type, the return value will be a pointer into the "
+"passed row."
+msgstr ""
+"Cette fonction n'alloue pas de nouvel espace pour le datum. Dans le cas d'un "
+"type de données passé par référence, la valeur de retour sera un pointeur "
+"dans la ligne passée."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:3983
+msgid "<literal>bool * <parameter>isnull</parameter></literal>"
+msgstr "<literal>bool * <parameter>isNULL</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:3986
+msgid "flag for a null value in the column"
+msgstr "indique une valeur NULL dans la colonne"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:3997
+msgid ""
+"The binary value of the column is returned. The variable pointed to by "
+"<parameter>isnull</parameter> is set to true if the column is null, else to "
+"false."
+msgstr ""
+"La valeur binaire de la colonne est retournée. La variable vers laquelle "
+"pointe <parameter>isNULL</parameter> est positionnée à vrai si la colonne est"
+" NULL et sinon à faux."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4003
+msgid ""
+"<varname>SPI_result</varname> is set to "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> on error."
+msgstr ""
+"<varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> en cas d'erreur."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4012 spi.sgml:4015
+msgid "SPI_gettype"
+msgstr "SPI_gettype"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4020
+msgid "<refname>SPI_gettype</refname>"
+msgstr "<refname>SPI_gettype</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4021
+msgid "return the data type name of the specified column"
+msgstr "retourne le nom du type de donnée de la colonne spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4034
+msgid ""
+"<function>SPI_gettype</function> returns a copy of the data type name of the "
+"specified column. (You can use <function>pfree</function> to release the copy"
+" of the name when you don't need it anymore.)"
+msgstr ""
+"<function>SPI_gettype</function> retourne une copie du nom du type de donnée "
+"de la colonne spécifiée (vous pouvez utiliser <function>pfree</function> pour"
+" libérer la copie du nom lorsque vous n'en avez plus besoin)."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4068
+msgid ""
+"The data type name of the specified column, or <symbol>NULL</symbol> on "
+"error. <varname>SPI_result</varname> is set to "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> on error."
+msgstr ""
+"Le nom de type de donnée de la colonne spécifiée ou <symbol>NULL</symbol> en "
+"cas d'erreur. <varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol> en cas d'erreur."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4078 spi.sgml:4081
+msgid "SPI_gettypeid"
+msgstr "SPI_gettypeid"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4086
+msgid "<refname>SPI_gettypeid</refname>"
+msgstr "<refname>SPI_gettypeid</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4087
+msgid "return the data type <acronym>OID</acronym> of the specified column"
+msgstr ""
+"retourne l'<acronym>OID</acronym> de type de donnée de la colonne spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4100
+msgid ""
+"<function>SPI_gettypeid</function> returns the <acronym>OID</acronym> of the "
+"data type of the specified column."
+msgstr ""
+"<function>SPI_gettypeid</function> retourne l'<acronym>OID</acronym> du type "
+"de donnée de la colonne spécifiée."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4133
+msgid ""
+"The <acronym>OID</acronym> of the data type of the specified column or "
+"<symbol>InvalidOid</symbol> on error. On error, <varname>SPI_result</varname>"
+" is set to <symbol>SPI_ERROR_NOATTRIBUTE</symbol>."
+msgstr ""
+"L'<acronym>OID</acronym> du type de donnée de la colonne spécifiée ou "
+"<symbol>InvalidOid</symbol> en cas d'erreur. En cas d'erreur, "
+"<varname>SPI_result</varname> est positionnée à "
+"<symbol>SPI_ERROR_NOATTRIBUTE</symbol>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4144 spi.sgml:4147
+msgid "SPI_getrelname"
+msgstr "SPI_getrelname"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4152
+msgid "<refname>SPI_getrelname</refname>"
+msgstr "<refname>SPI_getrelname</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4153
+msgid "return the name of the specified relation"
+msgstr "retourne le nom de la relation spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4166
+msgid ""
+"<function>SPI_getrelname</function> returns a copy of the name of the "
+"specified relation. (You can use <function>pfree</function> to release the "
+"copy of the name when you don't need it anymore.)"
+msgstr ""
+"<function>SPI_getrelname</function> retourne une copie du nom de la relation "
+"spécifiée (vous pouvez utiliser <function>pfree</function> pour libérer la "
+"copie du nom lorsque vous n'en avez plus besoin)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4177 spi.sgml:4232 spi.sgml:4732
+msgid "<literal>Relation <parameter>rel</parameter></literal>"
+msgstr "<literal>Relation <parameter>rel</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4180 spi.sgml:4235
+msgid "input relation"
+msgstr "relation d'entrée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4191
+msgid "The name of the specified relation."
+msgstr "Le nom de la relation spécifiée."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4197 spi.sgml:4200
+msgid "SPI_getnspname"
+msgstr "SPI_getnspname"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4205
+msgid "<refname>SPI_getnspname</refname>"
+msgstr "<refname>SPI_getnspname</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4206
+msgid "return the namespace of the specified relation"
+msgstr "renvoie l'espace de noms de la relation spécifiée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4219
+msgid ""
+"<function>SPI_getnspname</function> returns a copy of the name of the "
+"namespace that the specified <structname>Relation</structname> belongs to. "
+"This is equivalent to the relation's schema. You should "
+"<function>pfree</function> the return value of this function when you are "
+"finished with it."
+msgstr ""
+"<function>SPI_getnspname</function> renvoie une copie du nom de l'espace de "
+"nom auquel appartient la <structname>Relation</structname> spécifiée. Ceci "
+"est équivalent au schéma de la relation. Vous devriez libérer "
+"(<function>pfree</function>) la valeur de retour de cette fonction lorsque "
+"vous en avez fini avec elle."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4246
+msgid "The name of the specified relation's namespace."
+msgstr "Le nom de l'espace de noms de la relation spécifiée."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4252 spi.sgml:4255
+msgid "SPI_result_code_string"
+msgstr "SPI_result_code_string"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4260
+msgid "<refname>SPI_result_code_string</refname>"
+msgstr "<refname>SPI_result_code_string</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4261
+msgid "return error code as string"
+msgstr "renvoie un code d'erreur sous la forme d'une chaîne de caractères"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4274
+msgid ""
+"<function>SPI_result_code_string</function> returns a string representation "
+"of the result code returned by various SPI functions or stored in "
+"<varname>SPI_result</varname>."
+msgstr ""
+"<function>SPI_result_code_string</function> renvoie une chaîne contenant la "
+"représentation du code résultat renvoyé par différentes fonctions ou "
+"procédures SPI dans <varname>SPI_result</varname>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4285
+msgid "<literal>int <parameter>code</parameter></literal>"
+msgstr "<literal>int <parameter>code</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4288
+msgid "result code"
+msgstr "code résultat"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4299
+msgid "A string representation of the result code."
+msgstr "Une chaîne représentant le code résultat."
+
+#. chapter/sect1/title
+#: spi.sgml:4307
+msgid "Memory Management"
+msgstr "Gestion de la mémoire"
+
+#. chapter/sect1/para/indexterm/primary
+#: spi.sgml:4311
+msgid "memory context"
+msgstr "contexte mémoire"
+
+#. chapter/sect1/para/indexterm/secondary
+#: spi.sgml:4312
+msgid "in SPI"
+msgstr "dans SPI"
+
+#. chapter/sect1/para
+#: spi.sgml:4314
+msgid ""
+"<productname>PostgreSQL</productname> allocates memory within "
+"<firstterm>memory contexts</firstterm>, which provide a convenient method of "
+"managing allocations made in many different places that need to live for "
+"differing amounts of time. Destroying a context releases all the memory that "
+"was allocated in it. Thus, it is not necessary to keep track of individual "
+"objects to avoid memory leaks; instead only a relatively small number of "
+"contexts have to be managed. <function>palloc</function> and related "
+"functions allocate memory from the <quote>current</quote> context."
+msgstr ""
+"<productname>PostgreSQL</productname> alloue de la mémoire dans des "
+"<firstterm>contextes mémoire</firstterm> qui donnent une méthode pratique "
+"pour gérer les allocations faites dans plusieurs endroits qui ont besoin de "
+"vivre pour des durées différentes. Détruire un contexte libère toute la "
+"mémoire qui y était allouée. Donc, il n'est pas nécessaire de garder la trace"
+" des objets individuels pour éviter les fuites de mémoire&nbsp;; à la place, "
+"seul un petit nombre de contextes doivent être gérés. "
+"<function>palloc</function> et les fonctions liées allouent de la mémoire du "
+"contexte <quote>courant</quote>."
+
+#. chapter/sect1/para
+#: spi.sgml:4326
+msgid ""
+"<function>SPI_connect</function> creates a new memory context and makes it "
+"current. <function>SPI_finish</function> restores the previous current memory"
+" context and destroys the context created by "
+"<function>SPI_connect</function>. These actions ensure that transient memory "
+"allocations made inside your C function are reclaimed at C function exit, "
+"avoiding memory leakage."
+msgstr ""
+"<function>SPI_connect</function> crée un nouveau contexte mémoire et le rend "
+"courant. <function>SPI_finish</function> restaure le contexte mémoire "
+"précédant et détruit le contexte créé par <function>SPI_connect</function>. "
+"Ces actions garantissent que les allocations temporaires de mémoire faites "
+"dans votre fonction C soient réclamées lors de la sortie de la fonction C, "
+"évitant les fuites de mémoire."
+
+#. chapter/sect1/para
+#: spi.sgml:4335
+msgid ""
+"However, if your C function needs to return an object in allocated memory "
+"(such as a value of a pass-by-reference data type), you cannot allocate that "
+"memory using <function>palloc</function>, at least not while you are "
+"connected to SPI. If you try, the object will be deallocated by "
+"<function>SPI_finish</function>, and your C function will not work reliably. "
+"To solve this problem, use <function>SPI_palloc</function> to allocate memory"
+" for your return object. <function>SPI_palloc</function> allocates memory in "
+"the <quote>upper executor context</quote>, that is, the memory context that "
+"was current when <function>SPI_connect</function> was called, which is "
+"precisely the right context for a value returned from your C function. "
+"Several of the other utility functions described in this section also return "
+"objects created in the upper executor context."
+msgstr ""
+"En revanche, si votre fonction C a besoin de renvoyer un objet dans de la "
+"mémoire allouée (tel que la valeur d'un type de donnée passé par référence), "
+"vous ne pouvez pas allouer cette mémoire en utilisant "
+"<function>palloc</function>, au moins pas tant que vous êtes connecté à SPI. "
+"Si vous essayez, l'objet sera désalloué par <function>SPI_finish</function> "
+"et votre fonction C ne fonctionnera pas de manière fiable. Pour résoudre ce "
+"problème, utilisez <function>SPI_palloc</function> pour allouer de la mémoire"
+" pour votre objet de retour. <function>SPI_palloc</function> alloue de la "
+"mémoire dans le <quote>contexte de mémoire courant</quote>, c'est-à-dire le "
+"contexte de mémoire qui était courant lorsque "
+"<function>SPI_connect</function> a été appelée, ce qui est précisément le bon"
+" contexte pour une valeur renvoyée à partir de votre fonction C. Plusieurs "
+"autres procédures utilitaires décrites dans cette section renvoient également"
+" des objets créés dans le contexte mémoire de l'appelant."
+
+#. chapter/sect1/para
+#: spi.sgml:4351
+msgid ""
+"When <function>SPI_connect</function> is called, the private context of the C"
+" function, which is created by <function>SPI_connect</function>, is made the "
+"current context. All allocations made by <function>palloc</function>, "
+"<function>repalloc</function>, or SPI utility functions (except as described "
+"in this section) are made in this context. When a C function disconnects from"
+" the SPI manager (via <function>SPI_finish</function>) the current context is"
+" restored to the upper executor context, and all allocations made in the C "
+"function memory context are freed and cannot be used any more."
+msgstr ""
+"Quand <function>SPI_connect</function> est appelée, le contexte privé de la "
+"fonction C, qui est créé par <function>SPI_connect</function>, est nommé le "
+"contexte courant. Toute allocation faîte par <function>palloc</function>, "
+"<function>repalloc</function> ou une fonction utilitaire SPI (à part celles "
+"décrites dans cette section) sont faites dans ce contexte. Quand une fonction"
+" C se déconnecte du gestionnaire SPI (via <function>SPI_finish</function>), "
+"le contexte courant est restauré au contexte de mémoire courant et toutes les"
+" allocations faites dans le contexte de mémoire de la fonction C sont "
+"libérées et ne peuvent plus être utilisées."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4366 spi.sgml:4369
+msgid "SPI_palloc"
+msgstr "SPI_palloc"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4374
+msgid "<refname>SPI_palloc</refname>"
+msgstr "<refname>SPI_palloc</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4375
+msgid "allocate memory in the upper executor context"
+msgstr "alloue de la mémoire dans le contexte de mémoire courant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4388
+msgid ""
+"<function>SPI_palloc</function> allocates memory in the upper executor "
+"context."
+msgstr ""
+"<function>SPI_palloc</function> alloue de la mémoire dans le contexte de "
+"mémoire courant."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4393
+msgid ""
+"This function can only be used while connected to SPI. Otherwise, it throws "
+"an error."
+msgstr ""
+"Cette fonction peut seulement être utilisée durant une connexion SPI. Sinon, "
+"elle renvoie une erreur."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4403 spi.sgml:4472
+msgid "<literal>Size <parameter>size</parameter></literal>"
+msgstr "<literal>Size <parameter>size</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4406 spi.sgml:4475
+msgid "size in bytes of storage to allocate"
+msgstr "taille en octets du stockage à allouer"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4417
+msgid "pointer to new storage space of the specified size"
+msgstr "Pointeur vers le nouvel espace de stockage de la taille spécifiée"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4425 spi.sgml:4428
+msgid "SPI_repalloc"
+msgstr "SPI_repalloc"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4433
+msgid "<refname>SPI_repalloc</refname>"
+msgstr "<refname>SPI_repalloc</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4434
+msgid "reallocate memory in the upper executor context"
+msgstr "ré-alloue de la mémoire dans le contexte de mémoire courant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4447
+msgid ""
+"<function>SPI_repalloc</function> changes the size of a memory segment "
+"previously allocated using <function>SPI_palloc</function>."
+msgstr ""
+"<function>SPI_repalloc</function> change la taille d'un segment de mémoire "
+"alloué auparavant en utilisant <function>SPI_palloc</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4452
+msgid ""
+"This function is no longer different from plain "
+"<function>repalloc</function>. It's kept just for backward compatibility of "
+"existing code."
+msgstr ""
+"Cette fonction n'est plus différente du <function>repalloc</function> "
+"standard. Elle n'est gardée que pour la compatibilité du code existant."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4463 spi.sgml:4534
+msgid "<literal>void * <parameter>pointer</parameter></literal>"
+msgstr "<literal>void * <parameter>pointer</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4466
+msgid "pointer to existing storage to change"
+msgstr "pointeur vers l'espace de stockage à modifier"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4486
+msgid ""
+"pointer to new storage space of specified size with the contents copied from "
+"the existing area"
+msgstr ""
+"Pointeur vers le nouvel espace de stockage de taille spécifiée avec le "
+"contenu copié de l'espace existant"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4495 spi.sgml:4498
+msgid "SPI_pfree"
+msgstr "SPI_pfree"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4503
+msgid "<refname>SPI_pfree</refname>"
+msgstr "<refname>SPI_pfree</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4504
+msgid "free memory in the upper executor context"
+msgstr "libère de la mémoire dans le contexte de mémoire courant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4517
+msgid ""
+"<function>SPI_pfree</function> frees memory previously allocated using "
+"<function>SPI_palloc</function> or <function>SPI_repalloc</function>."
+msgstr ""
+"<function>SPI_pfree</function> libère de la mémoire allouée auparavant par "
+"<function>SPI_palloc</function> ou <function>SPI_repalloc</function>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4523
+msgid ""
+"This function is no longer different from plain <function>pfree</function>. "
+"It's kept just for backward compatibility of existing code."
+msgstr ""
+"Cette fonction n'est plus différente du <function>pfree</function> standard. "
+"Elle n'est conservée que pour la compatibilité du code existant."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4537
+msgid "pointer to existing storage to free"
+msgstr "pointeur vers l'espace de stockage à libérer"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4548 spi.sgml:4551
+msgid "SPI_copytuple"
+msgstr "SPI_copytuple"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4556
+msgid "<refname>SPI_copytuple</refname>"
+msgstr "<refname>SPI_copytuple</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4557
+msgid "make a copy of a row in the upper executor context"
+msgstr "effectue une copie d'une ligne dans le contexte de mémoire courant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4570
+msgid ""
+"<function>SPI_copytuple</function> makes a copy of a row in the upper "
+"executor context. This is normally used to return a modified row from a "
+"trigger. In a function declared to return a composite type, use "
+"<function>SPI_returntuple</function> instead."
+msgstr ""
+"<function>SPI_copytuple</function> crée une copie d'une ligne dans le "
+"contexte de mémoire courant. Ceci est normalement utilisé pour renvoyer une "
+"ligne modifiée à partir d'un trigger. Dans une fonction déclarée pour "
+"renvoyer un type composite, utilisez <function>SPI_returntuple</function> à "
+"la place."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4577 spi.sgml:4640 spi.sgml:4721
+msgid ""
+"This function can only be used while connected to SPI. Otherwise, it returns "
+"NULL and sets <varname>SPI_result</varname> to "
+"<symbol>SPI_ERROR_UNCONNECTED</symbol>."
+msgstr ""
+"Cette fonction peut seulement être utilisée durant une connexion SPI. Sinon, "
+"elle renvoie NULL et affecte <symbol>SPI_ERROR_UNCONNECTED</symbol> à "
+"<varname>SPI_result</varname>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4591 spi.sgml:4660
+msgid "row to be copied"
+msgstr "ligne à copier"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4602
+msgid ""
+"the copied row, or <symbol>NULL</symbol> on error (see "
+"<varname>SPI_result</varname> for an error indication)"
+msgstr ""
+"la ligne copiée ou <symbol>NULL</symbol> en cas d'erreur (voir "
+"<varname>SPI_result</varname> pour une indication sur l'erreur)"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4611 spi.sgml:4614
+msgid "SPI_returntuple"
+msgstr "SPI_returntuple"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4619
+msgid "<refname>SPI_returntuple</refname>"
+msgstr "<refname>SPI_returntuple</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4620
+msgid "prepare to return a tuple as a Datum"
+msgstr "prépare le renvoi d'une ligne en tant que Datum"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4633
+msgid ""
+"<function>SPI_returntuple</function> makes a copy of a row in the upper "
+"executor context, returning it in the form of a row type <type>Datum</type>. "
+"The returned pointer need only be converted to <type>Datum</type> via "
+"<function>PointerGetDatum</function> before returning."
+msgstr ""
+"<function>SPI_returntuple</function> crée une copie d'une ligne dans le "
+"contexte de l'exécuteur supérieur, la renvoyant sous la forme d'une ligne de "
+"type <type>Datum</type>. Le pointeur renvoyé a seulement besoin d'être "
+"converti en <type>Datum</type> via <function>PointerGetDatum</function> avant"
+" d'être renvoyé."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4646
+msgid ""
+"Note that this should be used for functions that are declared to return "
+"composite types. It is not used for triggers; use "
+"<function>SPI_copytuple</function> for returning a modified row in a trigger."
+msgstr ""
+"Notez que ceci devrait être utilisé pour les fonctions qui déclarent renvoyer"
+" des types composites. Ce n'est pas utilisé pour les triggers&nbsp;; utilisez"
+" <function>SPI_copytuple</function> pour renvoyer une ligne modifiée dans un "
+"trigger."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4669
+msgid ""
+"descriptor for row (pass the same descriptor each time for most effective "
+"caching)"
+msgstr ""
+"descripteur pour la ligne (passez le même descripteur chaque fois pour un "
+"cache plus efficace)"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4681
+msgid ""
+"<type>HeapTupleHeader</type> pointing to copied row, or <symbol>NULL</symbol>"
+" on error (see <varname>SPI_result</varname> for an error indication)"
+msgstr ""
+"<type>HeapTupleHeader</type> pointant vers la ligne copiée ou "
+"<symbol>NULL</symbol> en cas d'erreur (voir <varname>SPI_result</varname> "
+"pour une indication sur l'erreur)"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4691 spi.sgml:4694
+msgid "SPI_modifytuple"
+msgstr "SPI_modifytuple"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4699
+msgid "<refname>SPI_modifytuple</refname>"
+msgstr "<refname>SPI_modifytuple</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4700
+msgid "create a row by replacing selected fields of a given row"
+msgstr ""
+"crée une ligne en remplaçant les champs sélectionnés d'une ligne donnée"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4714
+msgid ""
+"<function>SPI_modifytuple</function> creates a new row by substituting new "
+"values for selected columns, copying the original row's columns at other "
+"positions. The input row is not modified. The new row is returned in the "
+"upper executor context."
+msgstr ""
+"<function>SPI_modifytuple</function> crée une nouvelle ligne en retirant les "
+"nouvelles valeurs pour les colonnes sélectionnées et en copiant les colonnes "
+"de la ligne d'origine à d'autres positions. La ligne d'entrée n'est pas "
+"modifiée. La nouvelle ligne est retournée dans le contexte de l'exécuteur "
+"supérieur."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4735
+msgid ""
+"Used only as the source of the row descriptor for the row. (Passing a "
+"relation rather than a row descriptor is a misfeature.)"
+msgstr ""
+"Utilisé seulement en tant que source du descripteur de ligne pour la ligne "
+"(passez une relation plutôt qu'un descripteur de ligne est une erreur)."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4746
+msgid "row to be modified"
+msgstr "rangée à modifier"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4752
+msgid "<literal>int <parameter>ncols</parameter></literal>"
+msgstr "<literal>int <parameter>ncols</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4755
+msgid "number of columns to be changed"
+msgstr "nombre de numéros de colonnes à changer"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4761
+msgid "<literal>int * <parameter>colnum</parameter></literal>"
+msgstr "<literal>int * <parameter>colnum</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4764
+msgid ""
+"an array of length <parameter>ncols</parameter>, containing the numbers of "
+"the columns that are to be changed (column numbers start at 1)"
+msgstr ""
+"tableau de longueur <parameter>ncols</parameter>, contenant les numéros de "
+"colonnes à modifier (le numéro des colonnes commence à 1)"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4774
+msgid ""
+"an array of length <parameter>ncols</parameter>, containing the new values "
+"for the specified columns"
+msgstr ""
+"tableau de longueur <parameter>ncols</parameter>, contenant les nouvelles "
+"valeurs pour les colonnes spécifiées"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4784
+msgid ""
+"an array of length <parameter>ncols</parameter>, describing which new values "
+"are null"
+msgstr ""
+"tableau de longueur <parameter>ncols</parameter>, décrivant les nouvelles "
+"valeurs NULL"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4789
+msgid ""
+"If <parameter>nulls</parameter> is <symbol>NULL</symbol> then "
+"<function>SPI_modifytuple</function> assumes that no new values are null. "
+"Otherwise, each entry of the <parameter>nulls</parameter> array should be "
+"<literal>'&nbsp;'</literal> if the corresponding new value is non-null, or "
+"<literal>'n'</literal> if the corresponding new value is null. (In the latter"
+" case, the actual value in the corresponding <parameter>values</parameter> "
+"entry doesn't matter.) Note that <parameter>nulls</parameter> is not a text "
+"string, just an array: it does not need a <literal>'\\0'</literal> "
+"terminator."
+msgstr ""
+"Si <parameter>nulls</parameter> vaut <symbol>NULL</symbol>, alors "
+"<function>SPI_modifytuple</function> suppose qu'aucune valeur n'est NULL. "
+"Dans le cas contraire, chaque entrée du tableau <parameter>nulls</parameter> "
+"doit valoir <literal>'&nbsp;'</literal> si la nouvelle valeur correspondante "
+"est non NULL et <literal>'n'</literal> si la nouvelle valeur correspondante "
+"est NULL (dans ce dernier cas, la valeur réelle de l'entrée "
+"<parameter>values</parameter> correspondante n'a pas d'importance). Notez que"
+" <parameter>nulls</parameter> n'est pas une chaîne de texte. C'est un tableau"
+" et, de ce fait, il n'a pas besoin d'un caractère de fin "
+"<literal>'\\0'</literal>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4808
+msgid ""
+"new row with modifications, allocated in the upper executor context, or "
+"<symbol>NULL</symbol> on error (see <varname>SPI_result</varname> for an "
+"error indication)"
+msgstr ""
+"nouvelle ligne avec modifications, allouée dans le contexte de mémoire "
+"courant, ou <symbol>NULL</symbol> en cas d'erreur (voir "
+"<varname>SPI_result</varname> pour une indication de l'erreur)"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4814
+msgid "On error, <varname>SPI_result</varname> is set as follows:"
+msgstr ""
+"En cas d'erreur, <varname>SPI_result</varname> est positionnée comme "
+"suit&nbsp;:"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:4820
+msgid ""
+"if <parameter>rel</parameter> is <symbol>NULL</symbol>, or if "
+"<parameter>row</parameter> is <symbol>NULL</symbol>, or if "
+"<parameter>ncols</parameter> is less than or equal to 0, or if "
+"<parameter>colnum</parameter> is <symbol>NULL</symbol>, or if "
+"<parameter>values</parameter> is <symbol>NULL</symbol>."
+msgstr ""
+"si <parameter>colnum</parameter> contient un numéro de colonne invalide (0 ou"
+" moins, ou plus que le nombre de colonnes dans <parameter>row</parameter>) "
+"<parameter>row</parameter>)"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/term
+#: spi.sgml:4829
+msgid "<symbol>SPI_ERROR_NOATTRIBUTE</symbol>"
+msgstr "<symbol>SPI_ERROR_NOATTRIBUTE</symbol>"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:4832
+msgid ""
+"if <parameter>colnum</parameter> contains an invalid column number (less than"
+" or equal to 0 or greater than the number of columns in "
+"<parameter>row</parameter>)"
+msgstr ""
+"si <parameter>nocolonne</parameter> contient un numéro de colonne invalide "
+"(inférieur ou égal à 0 ou supérieur au numéro de colonne dans "
+"<parameter>row</parameter>)"
+
+#. chapter/sect1/refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: spi.sgml:4843
+msgid "if SPI is not active"
+msgstr "si SPI n'est pas actif"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4855 spi.sgml:4858
+msgid "SPI_freetuple"
+msgstr "SPI_freetuple"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4863
+msgid "<refname>SPI_freetuple</refname>"
+msgstr "<refname>SPI_freetuple</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4864
+msgid "free a row allocated in the upper executor context"
+msgstr "libère une ligne allouée dans le contexte de mémoire courant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4877
+msgid ""
+"<function>SPI_freetuple</function> frees a row previously allocated in the "
+"upper executor context."
+msgstr ""
+"<function>SPI_freetuple</function> libère une rangée allouée auparavant dans "
+"le contexte de mémoire courant."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4882
+msgid ""
+"This function is no longer different from plain "
+"<function>heap_freetuple</function>. It's kept just for backward "
+"compatibility of existing code."
+msgstr ""
+"Cette fonction n'est plus différente du standard "
+"<function>heap_freetuple</function>. Elle est gardée juste pour la "
+"compatibilité du code existant."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4896
+msgid "row to free"
+msgstr "rangée à libérer"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4907 spi.sgml:4910
+msgid "SPI_freetuptable"
+msgstr "SPI_freetuptable"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4915
+msgid "<refname>SPI_freetuptable</refname>"
+msgstr "<refname>SPI_freetuptable</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4916
+msgid ""
+"free a row set created by <function>SPI_execute</function> or a similar "
+"function"
+msgstr ""
+"libère une série de lignes créée par <function>SPI_execute</function> ou une "
+"fonction semblable"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4930
+msgid ""
+"<function>SPI_freetuptable</function> frees a row set created by a prior SPI "
+"command execution function, such as <function>SPI_execute</function>. "
+"Therefore, this function is often called with the global variable "
+"<varname>SPI_tuptable</varname> as argument."
+msgstr ""
+"<function>SPI_freetuptable</function> libère une série de lignes créée "
+"auparavant par une fonction d'exécution de commandes SPI, tel que "
+"<function>SPI_execute</function>. Par conséquent, cette fonction est souvent "
+"appelée avec la variable globale <varname>SPI_tupletable</varname> comme "
+"argument."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4938
+msgid ""
+"This function is useful if an SPI-using C function needs to execute multiple "
+"commands and does not want to keep the results of earlier commands around "
+"until it ends. Note that any unfreed row sets will be freed anyway at "
+"<function>SPI_finish</function>. Also, if a subtransaction is started and "
+"then aborted within execution of an SPI-using C function, SPI automatically "
+"frees any row sets created while the subtransaction was running."
+msgstr ""
+"Cette fonction est utile si une fonction C SPI a besoin d'exécuter de "
+"multiples commandes et ne veut pas garder les résultats de commandes "
+"précédentes en mémoire jusqu'à sa fin. Notez que toute série de lignes non "
+"libérées est libérée quand même lors de <function>SPI_finish</function>. De "
+"plus, si une sous-transaction est commencée puis annulée lors de l'exécution "
+"d'une fonction C SPI, SPI libère automatiquement tous les ensembles de lignes"
+" créés lors de l'exécution de la sous-transaction."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4948
+msgid ""
+"Beginning in <productname>PostgreSQL</productname> 9.3, "
+"<function>SPI_freetuptable</function> contains guard logic to protect against"
+" duplicate deletion requests for the same row set. In previous releases, "
+"duplicate deletions would lead to crashes."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 9.3, "
+"<function>SPI_freetuptable</function> contient la logique de sécurité pour "
+"protéger contre les demandes dupliquées de suppression à partir du même "
+"ensemble de lignes. Avec les versions précédentes, les suppressions "
+"dupliquées auraient amené à des crashs."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/term
+#: spi.sgml:4960
+msgid "<literal>SPITupleTable * <parameter>tuptable</parameter></literal>"
+msgstr "<literal>SPITupleTable * <parameter>tuptable</parameter></literal>"
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:4963
+msgid "pointer to row set to free, or NULL to do nothing"
+msgstr "pointeur vers la série de lignes à libérer, ou NULL pour ne rien faire"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:4974 spi.sgml:4977
+msgid "SPI_freeplan"
+msgstr "SPI_freeplan"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:4982
+msgid "<refname>SPI_freeplan</refname>"
+msgstr "<refname>SPI_freeplan</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:4983
+msgid "free a previously saved prepared statement"
+msgstr "libère une requête préparée sauvegardée auparavant"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:4996
+msgid ""
+"<function>SPI_freeplan</function> releases a prepared statement previously "
+"returned by <function>SPI_prepare</function> or saved by "
+"<function>SPI_keepplan</function> or <function>SPI_saveplan</function>."
+msgstr ""
+"<function>SPI_freeplan</function> libère une requête préparée retournée "
+"auparavant par <function>SPI_prepare</function> ou sauvegardée par "
+"<function>SPI_keepplan</function> ou <function>SPI_saveplan</function>."
+
+#. chapter/sect1/refentry/refsect1/variablelist/varlistentry/listitem/para
+#: spi.sgml:5010
+msgid "pointer to statement to free"
+msgstr "pointeur vers la requête à libérer"
+
+#. chapter/sect1/title
+#: spi.sgml:5031
+msgid "Transaction Management"
+msgstr "Gestion des transactions"
+
+#. chapter/sect1/para
+#: spi.sgml:5034
+msgid ""
+"It is not possible to run transaction control commands such as "
+"<command>COMMIT</command> and <command>ROLLBACK</command> through SPI "
+"functions such as <function>SPI_execute</function>. There are, however, "
+"separate interface functions that allow transaction control through SPI."
+msgstr ""
+"Il n'est pas possible d'exécuter des commandes de contrôle des transactions, "
+"telles que <command>COMMIT</command> et <command>ROLLBACK</command> via une "
+"fonction SPI comme <function>SPI_execute</function>. Cependant, il existe des"
+" fonctions d'interface séparées qui permettent le contrôle des transactions "
+"via SPI."
+
+#. chapter/sect1/para
+#: spi.sgml:5041
+msgid ""
+"It is not generally safe and sensible to start and end transactions in "
+"arbitrary user-defined SQL-callable functions without taking into account the"
+" context in which they are called. For example, a transaction boundary in the"
+" middle of a function that is part of a complex SQL expression that is part "
+"of some SQL command will probably result in obscure internal errors or "
+"crashes. The interface functions presented here are primarily intended to be "
+"used by procedural language implementations to support transaction management"
+" in SQL-level procedures that are invoked by the <command>CALL</command> "
+"command, taking the context of the <command>CALL</command> invocation into "
+"account. SPI-using procedures implemented in C can implement the same logic, "
+"but the details of that are beyond the scope of this documentation."
+msgstr ""
+"Il n'est généralement pas sûr et sensible de démarrer et terminer des "
+"transactions dans des fonctions définies par l'utilisateur et appelables en "
+"SQL sans prendre en compte le contexte dans lequel elles sont appelées. Par "
+"exemple, une limite de transaction dans le milieu d'une fonction qui fait "
+"partie d'une expression SQL complexe, elle-même partie d'une commande SQL, "
+"aura probablement comme résultat des erreurs internes obscures ou des crashs."
+" Les fonctions d'interface présentées ici ont principalement comme but d'être"
+" utilisées par les implémentations de langage de procédure pour supporter la "
+"gestion des transactions dans les procédures niveau SQL appelées par la "
+"commande <command>CALL</command>, en prenant en compte le contexte de l'appel"
+" à <command>CALL</command>. Les procédures utilisant SPI implémentées en C "
+"peuvent implémenter la même logique mais les détails de cette implémentation "
+"dépassent le cadre de cette documentation."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:5057 spi.sgml:5061
+msgid "SPI_commit"
+msgstr "SPI_commit"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:5058
+msgid "SPI_commit_and_chain"
+msgstr "SPI_commit_and_chain"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:5066
+msgid "<refname>SPI_commit</refname> <refname>SPI_commit_and_chain</refname>"
+msgstr "<refname>SPI_commit</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:5068
+msgid "commit the current transaction"
+msgstr "Valider la transaction en cours"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5085
+msgid ""
+"<function>SPI_commit</function> commits the current transaction. It is "
+"approximately equivalent to running the SQL command "
+"<command>COMMIT</command>. After the transaction is committed, a new "
+"transaction is automatically started using default transaction "
+"characteristics, so that the caller can continue using SPI facilities. If "
+"there is a failure during commit, the current transaction is instead rolled "
+"back and a new transaction is started, after which the error is thrown in the"
+" usual way."
+msgstr ""
+"<function>SPI_commit</function> valide la transaction en cours. C'est "
+"approximativement équivalent à exécuter la commande SQL "
+"<command>COMMIT</command>. Une fois la transaction validée, une nouvelle "
+"transaction est automatiquement démarrée en utilisant les caractéristiques "
+"par défaut de la transaction, pour que l'appelant puisse continuer à utiliser"
+" les possibilités offertes par SPI. Si la validation échoue, la transaction "
+"en cours est en fait annulée et une nouvelle transaction est lancée, et enfin"
+" une erreur est levée de la façon habituelle."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5096
+msgid ""
+"<function>SPI_commit_and_chain</function> is the same, but the new "
+"transaction is started with the same transaction characteristics as the just "
+"finished one, like with the SQL command <command>COMMIT AND CHAIN</command>."
+msgstr ""
+"<function>SPI_commit_and_chain</function> est identique mais la nouvelle "
+"transaction est démarrée avec les mêmes caractéristiques que la transaction "
+"qui vient de se terminer, tout comme avec la commande SQL <command>COMMIT AND"
+" CHAIN</command>."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5103 spi.sgml:5154
+msgid ""
+"These functions can only be executed if the SPI connection has been set as "
+"nonatomic in the call to <function>SPI_connect_ext</function>."
+msgstr ""
+"Ces fonctions peuvent seulement être exécutées si la connexion SPI a été "
+"configurée comme non atomique dans l'appel à "
+"<function>SPI_connect_ext</function>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:5112 spi.sgml:5116
+msgid "SPI_rollback"
+msgstr "SPI_rollback"
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:5113
+msgid "SPI_rollback_and_chain"
+msgstr "SPI_rollback_and_chain"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:5121
+msgid ""
+"<refname>SPI_rollback</refname> <refname>SPI_rollback_and_chain</refname>"
+msgstr ""
+"<refname>SPI_rollback</refname> <refname>SPI_rollback_and_chain</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:5123
+msgid "abort the current transaction"
+msgstr "Interrompre la transaction en cours"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5140
+msgid ""
+"<function>SPI_rollback</function> rolls back the current transaction. It is "
+"approximately equivalent to running the SQL command "
+"<command>ROLLBACK</command>. After the transaction is rolled back, a new "
+"transaction is automatically started using default transaction "
+"characteristics, so that the caller can continue using SPI facilities."
+msgstr ""
+"<function>SPI_rollback</function> annule la transaction en cours. C'est "
+"approximativement équivalent à exécuter la commande SQL "
+"<command>ROLLBACK</command>. Après l'annulation de la transaction, une "
+"nouvelle transaction est automatiquement démarrée en utilisant les "
+"caractéristiques par défaut de la transaction, pour que l'appelant puisse "
+"continuer à utiliser les possibilités offertes par SPI."
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5147
+msgid ""
+"<function>SPI_rollback_and_chain</function> is the same, but the new "
+"transaction is started with the same transaction characteristics as the just "
+"finished one, like with the SQL command <command>ROLLBACK AND "
+"CHAIN</command>."
+msgstr ""
+"<function>SPI_rollback_and_chain</function> est identique mais la nouvelle "
+"transaction est démarrée avec les mêmes caractéristiques que la transaction "
+"qui vient de se terminer, tout comme avec la commande SQL <command>ROLLBACK "
+"AND CHAIN</command>."
+
+#. chapter/sect1/refentry/indexterm/primary
+#: spi.sgml:5163 spi.sgml:5166
+msgid "SPI_start_transaction"
+msgstr "SPI_start_transaction"
+
+#. chapter/sect1/refentry/refnamediv
+#: spi.sgml:5171
+msgid "<refname>SPI_start_transaction</refname>"
+msgstr "<refname>SPI_start_transaction</refname>"
+
+#. chapter/sect1/refentry/refnamediv/refpurpose
+#: spi.sgml:5172
+msgid "obsolete function"
+msgstr "fonction obsolète"
+
+#. chapter/sect1/refentry/refsect1/para
+#: spi.sgml:5185
+msgid ""
+"<function>SPI_start_transaction</function> does nothing, and exists only for "
+"code compatibility with earlier <productname>PostgreSQL</productname> "
+"releases. It used to be required after calling "
+"<function>SPI_commit</function> or <function>SPI_rollback</function>, but now"
+" those functions start a new transaction automatically."
+msgstr ""
+"<function>SPI_start_transaction</function> ne fait rien. Elle n'existe que "
+"pour la compatibilité du code avec les versions précédentes de "
+"<productname>PostgreSQL</productname>. Elle était requise après un appel à "
+"<function>SPI_commit</function> ou ou <function>SPI_rollback</function>, mais"
+" maintenant, ces fonctions lancent automatiquement une nouvelle transaction."
+
+#. chapter/sect1/title
+#: spi.sgml:5198
+msgid "Visibility of Data Changes"
+msgstr "Visibilité des modifications de données"
+
+#. chapter/sect1/para
+#: spi.sgml:5201
+msgid ""
+"The following rules govern the visibility of data changes in functions that "
+"use SPI (or any other C function):"
+msgstr ""
+"Les règles suivantes gouvernent la visibilité des modifications de données "
+"dans les fonctions qui utilisent SPI (ou tout autre fonction C)&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: spi.sgml:5207
+msgid ""
+"During the execution of an SQL command, any data changes made by the command "
+"are invisible to the command itself. For example, in:"
+msgstr ""
+"Pendant l'exécution de la commande SQL, toute modification de données faite "
+"par la commande est invisible à la commande. Par exemple, dans la "
+"commande&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: spi.sgml:5213
+msgid "the inserted rows are invisible to the <command>SELECT</command> part."
+msgstr ""
+"les lignes insérées sont invisibles à la partie <command>SELECT</command>."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: spi.sgml:5220
+msgid ""
+"Changes made by a command C are visible to all commands that are started "
+"after C, no matter whether they are started inside C (during the execution of"
+" C) or after C is done."
+msgstr ""
+"Les modifications effectuées par une commande C sont visibles par toutes les "
+"commandes qui sont lancées après C, peu importe qu'elles soient lancées à "
+"l'intérieur de C (pendant l'exécution de C) ou après que C soit terminée."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: spi.sgml:5228
+msgid ""
+"Commands executed via SPI inside a function called by an SQL command (either "
+"an ordinary function or a trigger) follow one or the other of the above rules"
+" depending on the read/write flag passed to SPI. Commands executed in read-"
+"only mode follow the first rule: they cannot see changes of the calling "
+"command. Commands executed in read-write mode follow the second rule: they "
+"can see all changes made so far."
+msgstr ""
+"Les commandes exécutées via SPI à l'intérieur d'une fonction appelée par une "
+"commande SQL (soit une fonction ordinaire, soit un trigger) suivent une des "
+"règles ci-dessus suivant le commutateur lecture/écriture passé à SPI. Les "
+"commandes exécutées en mode lecture seule suivent la première règle&nbsp;: "
+"elles ne peuvent pas voir les modifications de la commande appelante. Les "
+"commandes exécutées en mode lecture/écriture suivent la deuxième règle&nbsp;:"
+" elles peuvent voir toutes les modifications réalisées jusqu'à maintenant."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: spi.sgml:5240
+msgid ""
+"All standard procedural languages set the SPI read-write mode depending on "
+"the volatility attribute of the function. Commands of "
+"<literal>STABLE</literal> and <literal>IMMUTABLE</literal> functions are done"
+" in read-only mode, while commands of <literal>VOLATILE</literal> functions "
+"are done in read-write mode. While authors of C functions are able to violate"
+" this convention, it's unlikely to be a good idea to do so."
+msgstr ""
+"Tous les langages standards de procédures initialisent le mode "
+"lecture/écriture suivant l'attribut de volatilité de la fonction. Les "
+"commandes des fonctions <literal>STABLE</literal> et "
+"<literal>IMMUTABLE</literal> sont réalisées en mode lecture seule alors que "
+"les fonctions <literal>VOLATILE</literal> sont réalisées en mode "
+"lecture/écriture. Alors que les auteurs de fonctions C sont capables de "
+"violer cette convention, il est peu probable que cela soit une bonne idée de "
+"le faire."
+
+#. chapter/sect1/para
+#: spi.sgml:5252
+msgid ""
+"The next section contains an example that illustrates the application of "
+"these rules."
+msgstr ""
+"La section suivante contient un exemple qui illustre l'application de ces "
+"règles."
+
+#. chapter/sect1/title
+#: spi.sgml:5258
+msgid "Examples"
+msgstr "Exemples"
+
+#. chapter/sect1/para
+#: spi.sgml:5261
+msgid ""
+"This section contains a very simple example of SPI usage. The C function "
+"<function>execq</function> takes an SQL command as its first argument and a "
+"row count as its second, executes the command using "
+"<function>SPI_exec</function> and returns the number of rows that were "
+"processed by the command. You can find more complex examples for SPI in the "
+"source tree in <filename>src/test/regress/regress.c</filename> and in the "
+"<xref linkend=\"contrib-spi\"/> module."
+msgstr ""
+"Cette section contient un exemple très simple d'utilisation de SPI. La "
+"fonction C <function>execq</function> prend une commande SQL comme premier "
+"argument et un compteur de lignes comme second, exécute la commande en "
+"utilisant <function>SPI_exec</function> et renvoie le nombre de lignes qui "
+"ont été traitées par la commande. Vous trouverez des exemples plus complexes "
+"pour SPI dans l'arborescence source dans "
+"<filename>src/test/regress/regress.c</filename> et dans le module <xref "
+"linkend=\"contrib-spi\"/>."
+
+#. chapter/sect1/para
+#: spi.sgml:5330
+msgid ""
+"This is how you declare the function after having compiled it into a shared "
+"library (details are in <xref linkend=\"dfunc\"/>.):"
+msgstr ""
+"Voici comment déclarer la fonction après l'avoir compilée en une bibliothèque"
+" partagée (les détails sont dans <xref linkend=\"dfunc\"/>)&nbsp;:"
+
+#. chapter/sect1/para
+#: spi.sgml:5341
+msgid "Here is a sample session:"
+msgstr "Voici une session d'exemple&nbsp;:"

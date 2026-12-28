@@ -1,0 +1,366 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 35 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_language.sgml:8 ref/create_language.sgml:12
+msgid "CREATE LANGUAGE"
+msgstr "CREATE LANGUAGE"
+
+#. refentry/refmeta
+#: ref/create_language.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_language.sgml:18
+msgid "<refname>CREATE LANGUAGE</refname>"
+msgstr "<refname>CREATE LANGUAGE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_language.sgml:19
+msgid "define a new procedural language"
+msgstr "Définir un nouveau langage procédural"
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:34
+msgid ""
+"<command>CREATE LANGUAGE</command> registers a new procedural language with a"
+" <productname>PostgreSQL</productname> database. Subsequently, functions and "
+"procedures can be defined in this new language."
+msgstr ""
+"<command>CREATE LANGUAGE</command> enregistre un nouveau langage procédural à"
+" une base de données <productname>PostgreSQL</productname>. En conséquence, "
+"les fonctions et procédures peuvent être définies dans ce nouveau langage."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:41
+msgid ""
+"<command>CREATE LANGUAGE</command> effectively associates the language name "
+"with handler function(s) that are responsible for executing functions written"
+" in the language. Refer to <xref linkend=\"plhandler\"/> for more information"
+" about language handlers."
+msgstr ""
+"<command>CREATE LANGUAGE</command> associe en fait le nom du langage à un ou "
+"des fonctions de gestion qui sont responsable de l'exécution des fonctions "
+"écrites dans le langage. <xref linkend=\"xplang\"/> offre de plus amples "
+"informations sur les gestionnaires de fonctions."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:48
+msgid ""
+"<command>CREATE OR REPLACE LANGUAGE</command> will either create a new "
+"language, or replace an existing definition. If the language already exists, "
+"its parameters are updated according to the command, but the language's "
+"ownership and permissions settings do not change, and any existing functions "
+"written in the language are assumed to still be valid."
+msgstr ""
+"<command>CREATE OR REPLACE LANGUAGE</command> va soit créer un nouveau "
+"langage, soit remplacer une définition existante. Si le langage existe déjà, "
+"ses paramètres sont mis à jour suivant la commande, mais le propriétaire et "
+"les droits ne changent pas, et toutes les fonctions existantes écrite dans ce"
+" langage sont supposées être toujours valides."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:57
+msgid ""
+"One must have the <productname>PostgreSQL</productname> superuser privilege "
+"to register a new language or change an existing language's parameters. "
+"However, once the language is created it is valid to assign ownership of it "
+"to a non-superuser, who may then drop it, change its permissions, rename it, "
+"or assign it to a new owner. (Do not, however, assign ownership of the "
+"underlying C functions to a non-superuser; that would create a privilege "
+"escalation path for that user.)"
+msgstr ""
+"Un utilisateur doit être un superutilisateur "
+"<productname>PostgreSQL</productname> pour enregistrer un nouveau langage ou "
+"modifier les paramètres d'un langage existant. Néanmoins, une fois que le "
+"langage est créé, il est possible d'affecter un propriétaire autre qu'un "
+"superutilisateur, qui pourrait le supprimer, modifier ses droits, le renommer"
+" ou lui affecter un autre propriétaire. (Néanmoins, n'affectez pas un "
+"utilisateur standard comme propriétaire d'une fonction C&nbsp;; cela créerait"
+" un moyen d'escalade de droits pour cet utilisateur."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:68
+msgid ""
+"The form of <command>CREATE LANGUAGE</command> that does not supply any "
+"handler function is obsolete. For backwards compatibility with old dump "
+"files, it is interpreted as <command>CREATE EXTENSION</command>. That will "
+"work if the language has been packaged into an extension of the same name, "
+"which is the conventional way to set up procedural languages."
+msgstr ""
+"La syntaxe de <command>CREATE LANGUAGE</command> qui ne fournit pas de "
+"fonction de gestion est obsolète. Pour des raisons de compatibilité "
+"ascendante avec les anciens fichiers de sauvegarde, c'est interprété comme un"
+" <command>CREATE EXTENSION</command>. Ceci fonctionnera si le langage a été "
+"préparé sous la forme d'une extension de même nom, ce qui est la façon "
+"conventionnelle de configurer les langages de procédures."
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:78
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:82
+msgid "<literal>TRUSTED</literal>"
+msgstr "<literal>TRUSTED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:85
+msgid ""
+"<literal>TRUSTED</literal> specifies that the language does not grant access "
+"to data that the user would not otherwise have. If this key word is omitted "
+"when registering the language, only users with the "
+"<productname>PostgreSQL</productname> superuser privilege can use this "
+"language to create new functions."
+msgstr ""
+"<literal>TRUSTED</literal> indique que le langage ne donne pas accès aux "
+"données auquel l'utilisateur n'a pas normalement accès. Si ce mot clé est "
+"omis à l'enregistrement du langage, seuls les superutilisateurs peuvent "
+"utiliser ce langage pour créer de nouvelles fonctions."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:96
+msgid "<literal>PROCEDURAL</literal>"
+msgstr "<literal>PROCEDURAL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:100
+msgid "This is a noise word."
+msgstr ""
+"Le mot clé <literal>PROCEDURAL</literal> n'est pas nécessaire. Il peut être "
+"omis."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:106
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:110
+msgid ""
+"The name of the new procedural language. The name must be unique among the "
+"languages in the database."
+msgstr ""
+"Le nom du nouveau langage procédural. Il ne peut y avoir deux langages "
+"portant le même nom au sein de la base de données."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:117
+msgid ""
+"<literal>HANDLER</literal> <replaceable "
+"class=\"parameter\">call_handler</replaceable>"
+msgstr ""
+"<literal>HANDLER</literal> <replaceable "
+"class=\"parameter\">gestionnaire_appel</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:120
+msgid ""
+"<replaceable class=\"parameter\">call_handler</replaceable> is the name of a "
+"previously registered function that will be called to execute the procedural "
+"language's functions. The call handler for a procedural language must be "
+"written in a compiled language such as C with version 1 call convention and "
+"registered with <productname>PostgreSQL</productname> as a function taking no"
+" arguments and returning the <type>language_handler</type> type, a "
+"placeholder type that is simply used to identify the function as a call "
+"handler."
+msgstr ""
+"<replaceable class=\"parameter\">gestionnaire_appel</replaceable> est le nom "
+"d'une fonction précédemment enregistrée. C'est elle qui est appelée pour "
+"exécuter les fonctions du langage procédural. Le gestionnaire d'appels d'un "
+"langage procédural doit être écrit dans un langage compilé, tel que le C, "
+"avec la convention d'appel version 1 et enregistré dans "
+"<productname>PostgreSQL</productname> comme une fonction ne prenant aucun "
+"argument et retournant le type <type>language_handler</type>, type servant "
+"essentiellement à identifier la fonction comme gestionnaire d'appels."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:134
+msgid ""
+"<literal>INLINE</literal> <replaceable "
+"class=\"parameter\">inline_handler</replaceable>"
+msgstr ""
+"<literal>INLINE</literal> <replaceable "
+"class=\"parameter\">gestionnaire_en_ligne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:137
+msgid ""
+"<replaceable class=\"parameter\">inline_handler</replaceable> is the name of "
+"a previously registered function that will be called to execute an anonymous "
+"code block (<link linkend=\"sql-do\"><command>DO</command></link> command) in"
+" this language. If no <replaceable "
+"class=\"parameter\">inline_handler</replaceable> function is specified, the "
+"language does not support anonymous code blocks. The handler function must "
+"take one argument of type <type>internal</type>, which will be the "
+"<command>DO</command> command's internal representation, and it will "
+"typically return <type>void</type>. The return value of the handler is "
+"ignored."
+msgstr ""
+"<replaceable class=\"parameter\">gestionnaire_en_ligne</replaceable> est le "
+"nom d'une fonction déjà enregistrée qui sera appelée pour exécuter un bloc de"
+" code anonyme (voir la commande <link linkend=\"sql-"
+"do\"><command>DO</command></link>) dans ce langage. Si aucune fonction "
+"<replaceable class=\"parameter\">gestionnaire_en_ligne</replaceable> n'est "
+"indiquée, le langage ne supporte pas les blocs de code anonymes. La fonction "
+"de gestion doit prendre un argument du type <type>internal</type>, qui sera "
+"la représentation interne de la commande <command>DO</command>, et il "
+"renverra le type <type>void</type>. La valeur de retour du gestionnaire est "
+"ignorée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_language.sgml:154
+msgid ""
+"<literal>VALIDATOR</literal> <replaceable "
+"class=\"parameter\">valfunction</replaceable>"
+msgstr ""
+"<literal>VALIDATOR</literal> <replaceable "
+"class=\"parameter\">fonction_validation</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:157
+msgid ""
+"<replaceable class=\"parameter\">valfunction</replaceable> is the name of a "
+"previously registered function that will be called when a new function in the"
+" language is created, to validate the new function. If no validator function "
+"is specified, then a new function will not be checked when it is created. The"
+" validator function must take one argument of type <type>oid</type>, which "
+"will be the OID of the to-be-created function, and will typically return "
+"<type>void</type>."
+msgstr ""
+"<replaceable class=\"parameter\">fonction_validation</replaceable> est le nom"
+" d'une fonction précédemment enregistrée. C'est elle qui est appelée pour "
+"valider toute nouvelle fonction écrite dans ce langage. Si aucune fonction de"
+" validation n'est spécifiée, alors toute nouvelle fonction n'est pas vérifiée"
+" à sa création. La fonction de validation prend obligatoirement un argument "
+"de type <type>oid</type>, OID de la fonction à créer, et renvoie par "
+"convention <type>void</type>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_language.sgml:170
+msgid ""
+"A validator function would typically inspect the function body for "
+"syntactical correctness, but it can also look at other properties of the "
+"function, for example if the language cannot handle certain argument types. "
+"To signal an error, the validator function should use the "
+"<function>ereport()</function> function. The return value of the function is "
+"ignored."
+msgstr ""
+"Une fonction de validation contrôle généralement le corps de la fonction pour"
+" s'assurer de sa justesse syntaxique mais peut également vérifier d'autres "
+"propriétés de la fonction (l'incapacité du langage à gérer certains types "
+"d'argument, par exemple). Le signalement d'erreur se fait à l'aide de la "
+"fonction <function>ereport()</function>. La valeur de retour de la fonction "
+"est ignorée."
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:183
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:186
+msgid ""
+"Use <link linkend=\"sql-droplanguage\"><command>DROP "
+"LANGUAGE</command></link> to drop procedural languages."
+msgstr ""
+"Utiliser <link linkend=\"sql-droplanguage\"><command>DROP "
+"LANGUAGE</command></link> pour supprimer un langage procédural."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:190
+msgid ""
+"The system catalog <classname>pg_language</classname> (see <xref "
+"linkend=\"catalog-pg-language\"/>) records information about the currently "
+"installed languages. Also, the <application>psql</application> command "
+"<command>\\dL</command> lists the installed languages."
+msgstr ""
+"Le catalogue système <classname>pg_language</classname> (voir <xref "
+"linkend=\"catalog-pg-language\"/>) contient des informations sur les langages"
+" installés. De plus, la commande <application>psql</application>&nbsp; "
+"<command>\\dL</command> liste les langages installées."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:197
+msgid ""
+"To create functions in a procedural language, a user must have the "
+"<literal>USAGE</literal> privilege for the language. By default, "
+"<literal>USAGE</literal> is granted to <literal>PUBLIC</literal> (i.e., "
+"everyone) for trusted languages. This can be revoked if desired."
+msgstr ""
+"Pour créer des fonctions dans un langage procédural, l'utilisateur doit "
+"posséder le droit <literal>USAGE</literal> pour ce langage. Par défaut, "
+"<literal>USAGE</literal> est donné à <literal>PUBLIC</literal> (c'est-à-dire "
+"tout le monde) pour les langages de confiance. Ce droit peut être révoqué si "
+"nécessaire."
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:204
+msgid ""
+"Procedural languages are local to individual databases. However, a language "
+"can be installed into the <literal>template1</literal> database, which will "
+"cause it to be available automatically in all subsequently-created databases."
+msgstr ""
+"Les langages procéduraux sont installées par base. Néanmoins, un langage peut"
+" être installé dans la base de données <literal>template1</literal>, ce qui "
+"le rend automatiquement disponible dans toutes les bases de données créées "
+"par la suite."
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:212
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:215
+msgid "A minimal sequence for creating a new procedural language is:"
+msgstr "Voici une séquence minimale pour créer un langage de procédures&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:223
+msgid ""
+"Typically that would be written in an extension's creation script, and users "
+"would do this to install the extension:"
+msgstr ""
+"Habituellement, cela devrait être écrit dans le script de création de "
+"l'extension, et les utilisateurs feraient ceci pour installer "
+"l'extension&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:231
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_language.sgml:234
+msgid ""
+"<command>CREATE LANGUAGE</command> is a <productname>PostgreSQL</productname>"
+" extension."
+msgstr ""
+"<command>CREATE LANGUAGE</command> est une extension de "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_language.sgml:240
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,787 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 92 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: intarray.sgml:4
+msgid "intarray &mdash; manipulate arrays of integers"
+msgstr "intarray &mdash; manipuler des tableaux d'entiers"
+
+#. sect1/indexterm/primary
+#: intarray.sgml:7
+msgid "intarray"
+msgstr "intarray"
+
+#. sect1/para
+#: intarray.sgml:11
+msgid ""
+"The <filename>intarray</filename> module provides a number of useful "
+"functions and operators for manipulating null-free arrays of integers. There "
+"is also support for indexed searches using some of the operators."
+msgstr ""
+"Le module <filename>intarray</filename> fournit un certain nombre de "
+"fonctions et d'opérateurs utiles pour manipuler des tableaux d'entiers sans "
+"valeurs NULL. Il y a aussi un support pour les recherches par index en "
+"utilisant certains des opérateurs."
+
+#. sect1/para
+#: intarray.sgml:17
+msgid ""
+"All of these operations will throw an error if a supplied array contains any "
+"NULL elements."
+msgstr ""
+"Toutes ces opérations rejeteront une erreur si un tableau fourni contient des"
+" éléments NULL."
+
+#. sect1/para
+#: intarray.sgml:22
+msgid ""
+"Many of these operations are only sensible for one-dimensional arrays. "
+"Although they will accept input arrays of more dimensions, the data is "
+"treated as though it were a linear array in storage order."
+msgstr ""
+"La plupart des opérations sont seulement intéressantes pour des tableaux à "
+"une dimension. Bien qu'elles acceptent des tableaux à plusieurs dimensions, "
+"les données sont traitées comme s'il y avait un tableau linéaire."
+
+#. sect1/para
+#: intarray.sgml:28
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: intarray.sgml:34
+msgid "<filename>intarray</filename> Functions and Operators"
+msgstr "Fonctions et opérateurs d'<filename>intarray</filename>"
+
+#. sect1/sect2/para
+#: intarray.sgml:37
+msgid ""
+"The functions provided by the <filename>intarray</filename> module are shown "
+"in <xref linkend=\"intarray-func-table\"/>, the operators in <xref "
+"linkend=\"intarray-op-table\"/>."
+msgstr ""
+"Les fonctions fournies par le module <filename>intarray</filename> sont "
+"affichées dans <xref linkend=\"intarray-func-table\"/> alors que les "
+"opérateurs sont indiqués dans <xref linkend=\"intarray-op-table\"/>."
+
+#. sect1/sect2/table/title
+#: intarray.sgml:43
+msgid "<filename>intarray</filename> Functions"
+msgstr "Fonctions <filename>intarray</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: intarray.sgml:48
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: intarray.sgml:51 intarray.sgml:221
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: intarray.sgml:54
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:62
+msgid "icount"
+msgstr "icount"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:63
+msgid ""
+"<function>icount</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>icount</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:67 intarray.sgml:263
+msgid "Returns the number of elements in the array."
+msgstr "Retourne le nombre d'éléments dans le tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:70
+msgid ""
+"<literal>icount('{1,2,3}'::integer[])</literal> <returnvalue>3</returnvalue>"
+msgstr ""
+"<literal>icount('{1,2,3}'::integer[])</literal> <returnvalue>3</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:77
+msgid "sort"
+msgstr "sort"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:78
+msgid ""
+"<function>sort</function> ( <type>integer[]</type>, "
+"<parameter>dir</parameter> <type>text</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>sort</function> ( <type>integer[]</type>, "
+"<parameter>dir</parameter> <type>text</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:82
+msgid ""
+"Sorts the array in either ascending or descending order. "
+"<parameter>dir</parameter> must be <literal>asc</literal> or "
+"<literal>desc</literal>."
+msgstr ""
+"Trie le tableau par ordre croissant ou décroissant. "
+"<parameter>dir</parameter> doit valoir <literal>asc</literal> ou "
+"<literal>desc</literal>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:87
+msgid ""
+"<literal>sort('{1,3,2}'::integer[], 'desc')</literal> "
+"<returnvalue>{3,2,1}</returnvalue>"
+msgstr ""
+"<literal>sort('{1,3,2}'::integer[], 'desc')</literal> "
+"<returnvalue>{3,2,1}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:94
+msgid ""
+"<function>sort</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>sort</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:98
+msgid "sort_asc"
+msgstr "sort_asc"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:99
+msgid ""
+"<function>sort_asc</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>sort_asc</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:103
+msgid "Sorts in ascending order."
+msgstr "Trie par ordre croissant."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:106
+msgid ""
+"<literal>sort(array[11,77,44])</literal> "
+"<returnvalue>{11,44,77}</returnvalue>"
+msgstr ""
+"<literal>sort(array[11,77,44])</literal> "
+"<returnvalue>{11,44,77}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:113
+msgid "sort_desc"
+msgstr "sort_desc"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:114
+msgid ""
+"<function>sort_desc</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>sort_desc</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:118
+msgid "Sorts in descending order."
+msgstr "Trie par ordre décroissant."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:121
+msgid ""
+"<literal>sort_desc(array[11,77,44])</literal> "
+"<returnvalue>{77,44,11}</returnvalue>"
+msgstr ""
+"<literal>sort_desc(array[11,77,44])</literal> "
+"<returnvalue>{77,44,11}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:128
+msgid "uniq"
+msgstr "uniq"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:129
+msgid ""
+"<function>uniq</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>uniq</function> ( <type>integer[]</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:133
+msgid ""
+"Removes adjacent duplicates. Often used with <function>sort</function> to "
+"remove all duplicates."
+msgstr ""
+"Supprime les doublons adjacents. Souvent utilisé avec "
+"<function>sort</function> pour supprimer tous les doublons."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:137
+msgid ""
+"<literal>uniq('{1,2,2,3,1,1}'::integer[])</literal> "
+"<returnvalue>{1,2,3,1}</returnvalue>"
+msgstr ""
+"<literal>uniq('{1,2,2,3,1,1}'::integer[])</literal> "
+"<returnvalue>{1,2,3,1}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:141
+msgid ""
+"<literal>uniq(sort('{1,2,3,2,1}'::integer[]))</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+msgstr ""
+"<literal>uniq(sort('{1,2,3,2,1}'::integer[]))</literal> "
+"<returnvalue>{1,2,3}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:148
+msgid "idx"
+msgstr "idx"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:149
+msgid ""
+"<function>idx</function> ( <type>integer[]</type>, "
+"<parameter>item</parameter> <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>idx</function> ( <type>integer[]</type>, "
+"<parameter>item</parameter> <type>integer</type> ) "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:153
+msgid ""
+"Returns index of the first array element matching "
+"<parameter>item</parameter>, or 0 if no match."
+msgstr ""
+"Retourne l'index du premier élément correspondant à "
+"<parameter>item</parameter>, ou 0 si pas de correspondance."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:157
+msgid ""
+"<literal>idx(array[11,22,33,22,11], 22)</literal> "
+"<returnvalue>2</returnvalue>"
+msgstr ""
+"<literal>idx(array[11,22,33,22,11], 22)</literal> "
+"<returnvalue>2</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:164
+msgid "subarray"
+msgstr "subarray"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:165
+msgid ""
+"<function>subarray</function> ( <type>integer[]</type>, "
+"<parameter>start</parameter> <type>integer</type>, <parameter>len</parameter>"
+" <type>integer</type> ) <returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>subarray</function> ( <type>integer[]</type>, "
+"<parameter>start</parameter> <type>integer</type>, <parameter>len</parameter>"
+" <type>integer</type> ) <returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:169
+msgid ""
+"Extracts the portion of the array starting at position "
+"<parameter>start</parameter>, with <parameter>len</parameter> elements."
+msgstr ""
+"Extrait une partie d'un tableau depuis la position "
+"<parameter>start</parameter>, avec <parameter>len</parameter> éléments."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:174
+msgid ""
+"<literal>subarray('{1,2,3,2,1}'::integer[], 2, 3)</literal> "
+"<returnvalue>{2,3,2}</returnvalue>"
+msgstr ""
+"<literal>subarray('{1,2,3,2,1}'::integer[], 2, 3)</literal> "
+"<returnvalue>{2,3,2}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:181
+msgid ""
+"<function>subarray</function> ( <type>integer[]</type>, "
+"<parameter>start</parameter> <type>integer</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>subarray</function> ( <type>integer[]</type>, "
+"<parameter>start</parameter> <type>integer</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:185
+msgid ""
+"Extracts the portion of the array starting at position "
+"<parameter>start</parameter>."
+msgstr ""
+"Extrait une partie de tableau en commençant à la position "
+"<parameter>start</parameter>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:189
+msgid ""
+"<literal>subarray('{1,2,3,2,1}'::integer[], 2)</literal> "
+"<returnvalue>{2,3,2,1}</returnvalue>"
+msgstr ""
+"<literal>subarray('{1,2,3,2,1}'::integer[], 2)</literal> "
+"<returnvalue>{2,3,2,1}</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: intarray.sgml:196
+msgid "intset"
+msgstr "intset"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:197
+msgid ""
+"<function>intset</function> ( <type>integer</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<function>intset</function> ( <type>integer</type> ) "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:201
+msgid "Makes a single-element array."
+msgstr "Crée un tableau d'un seul élément."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:204
+msgid "<literal>intset(42)</literal> <returnvalue>{42}</returnvalue>"
+msgstr "<literal>intset(42)</literal> <returnvalue>{42}</returnvalue>"
+
+#. sect1/sect2/table/title
+#: intarray.sgml:213
+msgid "<filename>intarray</filename> Operators"
+msgstr "Opérateurs d'<filename>intarray</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: intarray.sgml:218
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:229
+msgid ""
+"<type>integer[]</type> <literal>&amp;&amp;</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>&amp;&amp;</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:233
+msgid "Do arrays overlap (have at least one element in common)?"
+msgstr ""
+"Est-ce que les tableaux se recoupent (ont-ils au moins un élément en "
+"commun)&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:239
+msgid ""
+"<type>integer[]</type> <literal>@&gt;</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>@&gt;</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:243
+msgid "Does left array contain right array?"
+msgstr "Est-ce que le tableau contient le tableau de droite&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:249
+msgid ""
+"<type>integer[]</type> <literal>&lt;@</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>&lt;@</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:253
+msgid "Is left array contained in right array?"
+msgstr ""
+"Est-ce que le tableau de gauche est contenu dans le tableau de droite&nbsp;?"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:259
+msgid ""
+"<type></type> <literal>#</literal> <type>integer[]</type> "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<type></type> <literal>#</literal> <type>integer[]</type> "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:269
+msgid ""
+"<type>integer[]</type> <literal>#</literal> <type>integer</type> "
+"<returnvalue>integer</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>#</literal> <type>integer</type> "
+"<returnvalue>integer</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:273
+msgid ""
+"Returns index of the first array element matching the right argument, or 0 if"
+" no match. (Same as <function>idx</function> function.)"
+msgstr ""
+"Retourne l'indice du premier élément du tableau correspondant à l'argument de"
+" droite, ou 0 s'il n'y a pas de correspondance. (Identique à la fonction "
+"<function>idx</function>.)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:281
+msgid ""
+"<type>integer[]</type> <literal>+</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>+</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:285
+msgid "Adds element to end of array."
+msgstr "Ajoute un élement en fin de tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:291
+msgid ""
+"<type>integer[]</type> <literal>+</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>+</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:295
+msgid "Concatenates the arrays."
+msgstr "Concatène les tableaux."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:301
+msgid ""
+"<type>integer[]</type> <literal>-</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>-</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:305
+msgid "Removes entries matching the right argument from the array."
+msgstr ""
+"Supprime les entrées correspondantes à l'argument de droite dans le tableau."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:311
+msgid ""
+"<type>integer[]</type> <literal>-</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>-</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:315
+msgid "Removes elements of the right array from the left array."
+msgstr "Supprime les éléments du tableau de droite dans le tableau de gauche."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:321
+msgid ""
+"<type>integer[]</type> <literal>|</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>|</literal> <type>integer</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:325 intarray.sgml:335
+msgid "Computes the union of the arguments."
+msgstr "Calcule l'union des arguments."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:331
+msgid ""
+"<type>integer[]</type> <literal>|</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>|</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:341
+msgid ""
+"<type>integer[]</type> <literal>&amp;</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>&amp;</literal> <type>integer[]</type> "
+"<returnvalue>integer[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:345
+msgid "Computes the intersection of the arguments."
+msgstr "Calcule l'intersection des tableaux en arguments."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:351
+msgid ""
+"<type>integer[]</type> <literal>@@</literal> <type>query_int</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>integer[]</type> <literal>@@</literal> <type>query_int</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:355
+msgid "Does array satisfy query? (see below)"
+msgstr "Est-ce que le tableau satisfait la requête&nbsp;? (voir ci-dessous)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:361
+msgid ""
+"<type>query_int</type> <literal>~~</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>query_int</type> <literal>~~</literal> <type>integer[]</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: intarray.sgml:365
+msgid "Does array satisfy query? (commutator of <literal>@@</literal>)"
+msgstr ""
+"Est-ce que le tableau satisfait la requête&nbsp;? (commuteur pour "
+"<literal>@@</literal>)"
+
+#. sect1/sect2/para
+#: intarray.sgml:373
+msgid ""
+"The operators <literal>&amp;&amp;</literal>, <literal>@&gt;</literal> and "
+"<literal>&lt;@</literal> are equivalent to "
+"<productname>PostgreSQL</productname>'s built-in operators of the same names,"
+" except that they work only on integer arrays that do not contain nulls, "
+"while the built-in operators work for any array type. This restriction makes "
+"them faster than the built-in operators in many cases."
+msgstr ""
+"Les opérateurs <literal>&amp;&amp;</literal>, <literal>@&gt;</literal> et "
+"<literal>&lt;@</literal> sont équivalents aux opérateurs internes "
+"<productname>PostgreSQL</productname> de même nom, sauf qu'ils travaillent "
+"sur des tableaux d'entiers, sans valeurs NULL, alors que les opérateurs "
+"internes travaillent sur des tableaux de tout type. Cette restriction les "
+"rend plus rapides que les opérateurs internes dans de nombreux cas."
+
+#. sect1/sect2/para
+#: intarray.sgml:382
+msgid ""
+"The <literal>@@</literal> and <literal>~~</literal> operators test whether an"
+" array satisfies a <firstterm>query</firstterm>, which is expressed as a "
+"value of a specialized data type <type>query_int</type>. A "
+"<firstterm>query</firstterm> consists of integer values that are checked "
+"against the elements of the array, possibly combined using the operators "
+"<literal>&amp;</literal> (AND), <literal>|</literal> (OR), and "
+"<literal>!</literal> (NOT). Parentheses can be used as needed. For example, "
+"the query <literal>1&amp;(2|3)</literal> matches arrays that contain 1 and "
+"also contain either 2 or 3."
+msgstr ""
+"Les opérateurs <literal>@@</literal> et <literal>~~</literal> testent si un "
+"tableau satisfait une <firstterm>requête</firstterm>, qui est exprimée comme "
+"une valeur d'un type de données spécialisé <type>query_int</type>. Une "
+"<firstterm>requête</firstterm> consiste en des valeurs de type integer qui "
+"sont vérifiées avec les éléments du tableau, parfois combinées en utilisant "
+"les opérateurs <literal>&amp;</literal> (AND), <literal>|</literal> (OR) et "
+"<literal>!</literal> (NOT). Les parenthèses peuvent être utilisées si "
+"nécessaire. Par exemple, la requête <literal>1&amp;(2|3)</literal> établit "
+"une correspondance avec les tableaux qui contiennent 1 et aussi soit 2 soit "
+"3."
+
+#. sect1/sect2/title
+#: intarray.sgml:395
+msgid "Index Support"
+msgstr "Support des index"
+
+#. sect1/sect2/para
+#: intarray.sgml:398
+msgid ""
+"<filename>intarray</filename> provides index support for the "
+"<literal>&amp;&amp;</literal>, <literal>@&gt;</literal>, and "
+"<literal>@@</literal> operators, as well as regular array equality."
+msgstr ""
+"<filename>intarray</filename> fournit un support d'index pour les opérateurs "
+"<literal>&amp;&amp;</literal>, <literal>@&gt;</literal> et "
+"<literal>@@</literal>, ainsi que pour l'égalité de tableaux."
+
+#. sect1/sect2/para
+#: intarray.sgml:404
+msgid ""
+"Two parameterized GiST index operator classes are provided: "
+"<literal>gist__int_ops</literal> (used by default) is suitable for small- to "
+"medium-size data sets, while <literal>gist__intbig_ops</literal> uses a "
+"larger signature and is more suitable for indexing large data sets (i.e., "
+"columns containing a large number of distinct array values). The "
+"implementation uses an RD-tree data structure with built-in lossy "
+"compression."
+msgstr ""
+"Deux classes d'opérateurs pour index GiST, avec paramètres, sont "
+"fournies&nbsp;: <literal>gist__int_ops</literal> (utilisé par défaut) "
+"convient pour des tableaux d'ensembles de données de petites et moyennes "
+"tailles alors que <literal>gist__intbig_ops</literal> utilise une signature "
+"plus importante et est donc plus intéressant pour indexer des gros ensembles "
+"de données. (c'est-à-dire les colonnes contenant un grand nombre de valeurs "
+"de tableaux distinctes). L'implantation utilise une structure de données RD-"
+"tree avec une compression interne à perte."
+
+#. sect1/sect2/para
+#: intarray.sgml:415
+msgid ""
+"<literal>gist__int_ops</literal> approximates an integer set as an array of "
+"integer ranges. Its optional integer parameter <literal>numranges</literal> "
+"determines the maximum number of ranges in one index key. The default value "
+"of <literal>numranges</literal> is 100. Valid values are between 1 and 253. "
+"Using larger arrays as GiST index keys leads to a more precise search "
+"(scanning a smaller fraction of the index and fewer heap pages), at the cost "
+"of a larger index."
+msgstr ""
+"<literal>gist__int_ops</literal> donne une approximation d'un ensemble "
+"d'entiers sous forme d'un tableau d'intervalles d'entiers. Son paramètre "
+"entier optionnel <literal>numranges</literal> détermine le nombre maximal "
+"d'intervalles dans une clé d'index. La valeur par défaut de "
+"<literal>numranges</literal> est 100. Les valeurs valides sont entre 1 et "
+"253. Utiliser des tableaux plus grands comme clés d'index GiST entraîne une "
+"recherche plus précise (en parcourant une fraction plus petite de l'index et "
+"donc moins de pages de la table), au détriment d'un index plus gros."
+
+#. sect1/sect2/para
+#: intarray.sgml:425
+msgid ""
+"<literal>gist__intbig_ops</literal> approximates an integer set as a bitmap "
+"signature. Its optional integer parameter <literal>siglen</literal> "
+"determines the signature length in bytes. The default signature length is 16 "
+"bytes. Valid values of signature length are between 1 and 2024 bytes. Longer "
+"signatures lead to a more precise search (scanning a smaller fraction of the "
+"index and fewer heap pages), at the cost of a larger index."
+msgstr ""
+"<literal>gist__intbig_ops</literal> donne une approximation d'un ensemble "
+"d'entiers sous forme d'une signature bitmap. Son paramètre entier optionnel "
+"<literal>siglen</literal> détermine la taille de la signature en octets. La "
+"taille de signature par défaut est 16 octets. Les valeurs valides pour la "
+"taille de signature est entre 1 et 2024 octets. Une signature plus longue "
+"entraîne une recherche plus précise (en parcourant une fraction plus petite "
+"de l'index et donc moins de pages de la table), au détriment d'un index plus "
+"gros."
+
+#. sect1/sect2/para
+#: intarray.sgml:435
+msgid ""
+"There is also a non-default GIN operator class "
+"<literal>gin__int_ops</literal>, which supports these operators as well as "
+"<literal>&lt;@</literal>."
+msgstr ""
+"Il y a aussi une classe d'opérateurs GIN,<literal>gin__int_ops</literal> "
+"supportant les mêmes opérateurs ainsi que <literal>&lt;@</literal>, mais qui "
+"n'est pas disponible par défaut."
+
+#. sect1/sect2/para
+#: intarray.sgml:441
+msgid ""
+"The choice between GiST and GIN indexing depends on the relative performance "
+"characteristics of GiST and GIN, which are discussed elsewhere."
+msgstr ""
+"Le choix d'un indexage GiST ou IN dépend des caractéristiques relatives de "
+"performance qui sont discutées ailleurs."
+
+#. sect1/sect2/title
+#: intarray.sgml:447
+msgid "Example"
+msgstr "Exemple"
+
+#. sect1/sect2/title
+#: intarray.sgml:468
+msgid "Benchmark"
+msgstr "Tests de performance"
+
+#. sect1/sect2/para
+#: intarray.sgml:471
+msgid ""
+"The source directory <filename>contrib/intarray/bench</filename> contains a "
+"benchmark test suite, which can be run against an installed "
+"<productname>PostgreSQL</productname> server. (It also requires "
+"<filename>DBD::Pg</filename> to be installed.) To run:"
+msgstr ""
+"Le répertoire des sources (<filename>contrib/intarray/bench</filename>) "
+"contient une suite de tests de performance, qui peut être exécutée sur un "
+"serveur <productname>PostgreSQL</productname> déjà installé. (Cela nécessite "
+"aussi l'installation de <filename>DBD::Pg</filename>.). Pour "
+"l'exécuter&nbsp;:"
+
+#. sect1/sect2/para
+#: intarray.sgml:486
+msgid ""
+"The <filename>bench.pl</filename> script has numerous options, which are "
+"displayed when it is run without any arguments."
+msgstr ""
+"Le script <filename>bench.pl</filename> contient un grand nombre d'options. "
+"Elles sont affichées quand il est exécuté sans arguments."
+
+#. sect1/sect2/title
+#: intarray.sgml:492
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: intarray.sgml:495
+msgid ""
+"All work was done by Teodor Sigaev (<email>teodor@sigaev.ru</email>) and Oleg"
+" Bartunov (<email>oleg@sai.msu.su</email>). See <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/\"></ulink> for additional "
+"information. Andrey Oktyabrski did a great work on adding new functions and "
+"operations."
+msgstr ""
+"Ce travail a été réalisé par Teodor Sigaev (<email>teodor@sigaev.ru</email>) "
+"et Oleg Bartunov (<email>oleg@sai.msu.su</email>). Voir le <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist\">site de GiST</ulink> pour"
+" des informations supplémentaires. Andrey Oktyabrski a fait un gros travail "
+"en ajoutant de nouvelles fonctions et opérateurs."

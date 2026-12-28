@@ -1,0 +1,70 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 9 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_user.sgml:8 ref/alter_user.sgml:12
+msgid "ALTER USER"
+msgstr "ALTER USER"
+
+#. refentry/refmeta
+#: ref/alter_user.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_user.sgml:18
+msgid "<refname>ALTER USER</refname>"
+msgstr "<refname>ALTER USER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_user.sgml:19
+msgid "change a database role"
+msgstr "Modifier un rôle de base de données"
+
+#. refentry/refsect1/title
+#: ref/alter_user.sgml:56
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_user.sgml:59
+msgid ""
+"<command>ALTER USER</command> is now an alias for <link linkend=\"sql-"
+"alterrole\"><command>ALTER ROLE</command></link>."
+msgstr ""
+"<command>ALTER USER</command> est désormais un alias de <link linkend=\"sql-"
+"alterrole\"><command>ALTER ROLE</command></link>."
+
+#. refentry/refsect1/title
+#: ref/alter_user.sgml:65
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_user.sgml:68
+msgid ""
+"The <command>ALTER USER</command> statement is a "
+"<productname>PostgreSQL</productname> extension. The SQL standard leaves the "
+"definition of users to the implementation."
+msgstr ""
+"La commande <command>ALTER USER</command> est une extension "
+"<productname>PostgreSQL</productname>. En effet, le standard SQL laisse le "
+"choix de la définition des utilisateurs au SGBD."
+
+#. refentry/refsect1/title
+#: ref/alter_user.sgml:75
+msgid "See Also"
+msgstr "Voir aussi"

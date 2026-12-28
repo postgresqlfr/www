@@ -1,0 +1,856 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/para
+#: xoper.sgml:23
+msgid ""
+"<productname>PostgreSQL</productname> supports prefix and binary (or infix) "
+"operators. Operators can be overloaded;"
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 67 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: xoper.sgml:4
+msgid "User-Defined Operators"
+msgstr "Opérateurs définis par l'utilisateur"
+
+#. sect1/indexterm/primary
+#: xoper.sgml:7
+msgid "operator"
+msgstr "opérateur"
+
+#. sect1/indexterm/secondary
+#: xoper.sgml:8
+msgid "user-defined"
+msgstr "extension"
+
+#. sect1/para
+#: xoper.sgml:12
+msgid ""
+"Every operator is <quote>syntactic sugar</quote> for a call to an underlying "
+"function that does the real work; so you must first create the underlying "
+"function before you can create the operator. However, an operator is "
+"<emphasis>not merely</emphasis> syntactic sugar, because it carries "
+"additional information that helps the query planner optimize queries that use"
+" the operator. The next section will be devoted to explaining that additional"
+" information."
+msgstr ""
+"chaque opérateur est un <quote>sucre syntaxique</quote> pour l'appel d'une "
+"fonction sous-jacente qui effectue le véritable travail&nbsp;; aussi devez-"
+"vous en premier lieu créer cette fonction avant de pouvoir créer l'opérateur."
+" Toutefois, un opérateur n'est pas <emphasis>simplement</emphasis> un "
+"<quote>sucre syntaxique</quote> car il apporte des informations "
+"supplémentaires qui aident le planificateur de requête à optimiser les "
+"requêtes utilisées par l'opérateur. La prochaine section est consacrée à "
+"l'explication de ces informations additionnelles."
+
+#. sect1/para/indexterm/primary
+#: xoper.sgml:25
+msgid "overloading"
+msgstr "surcharge"
+
+#. sect1/para/indexterm/secondary
+#: xoper.sgml:25
+msgid "operators"
+msgstr "opérateurs"
+
+#. sect1/para
+#: xoper.sgml:26
+msgid ""
+"that is, the same operator name can be used for different operators that have"
+" different numbers and types of operands. When a query is executed, the "
+"system determines the operator to call from the number and types of the "
+"provided operands."
+msgstr ""
+"<productname>postgresql</productname> accepte les opérateurs préfixes et "
+"infixes. Les opérateurs peuvent être surchargés&nbsp;; c'est-à-dire que le "
+"même nom d'opérateur peut être utilisé pour différents opérateurs à condition"
+" qu'ils aient des nombres et des types différents d'opérandes. Quand une "
+"requête est exécutée, le système détermine l'opérateur à appeler en fonction "
+"du nombre et des types d'opérandes fournis."
+
+#. sect1/para
+#: xoper.sgml:33
+msgid ""
+"Here is an example of creating an operator for adding two complex numbers. We"
+" assume we've already created the definition of type <type>complex</type> "
+"(see <xref linkend=\"xtypes\"/>). First we need a function that does the "
+"work, then we can define the operator:"
+msgstr ""
+"Voici un exemple de création d'opérateur pour l'addition de deux nombres "
+"complexes. Nous supposons avoir déjà créé la définition du type "
+"<type>complex</type> (voir la <xref linkend=\"xtypes\"/>). premièrement, nous"
+" avons besoin d'une fonction qui fasse le travail, ensuite nous pouvons "
+"définir l'opérateur&nbsp;:"
+
+#. sect1/para
+#: xoper.sgml:54
+msgid "Now we could execute a query like this:"
+msgstr "Maintenant nous pouvons exécuter la requête comme ceci&nbsp;:"
+
+#. sect1/para
+#: xoper.sgml:67
+msgid ""
+"We've shown how to create a binary operator here. To create a prefix "
+"operator, just omit the <literal>leftarg</literal>. The "
+"<literal>function</literal> clause and the argument clauses are the only "
+"required items in <command>CREATE OPERATOR</command>. The "
+"<literal>commutator</literal> clause shown in the example is an optional hint"
+" to the query optimizer. Further details about <literal>commutator</literal> "
+"and other optimizer hints appear in the next section."
+msgstr ""
+"Nous avons montré comment créer un opérateur binaire. Pour créer des "
+"opérateurs préfixes, il suffit d'omettre <literal>leftarg</literal>. La "
+"clause <literal>function</literal> et les clauses argument sont les seuls "
+"éléments requis dans la commande <command>create operator</command>. la "
+"clause <literal>commutator</literal> montrée dans l'exemple est une "
+"indication optionnelle pour l'optimiseur de requête. Des détails "
+"supplémentaires sur la clause <literal>commutator</literal> et d'autres "
+"compléments d'optimisation sont donnés dans la prochaine section."
+
+#. sect1/title
+#: xoper.sgml:79
+msgid "Operator Optimization Information"
+msgstr "Informations sur l'optimisation d'un opérateur"
+
+#. sect1/indexterm/primary
+#: xoper.sgml:82
+msgid "optimization information"
+msgstr "informations d'optimisation"
+
+#. sect1/indexterm/secondary
+#: xoper.sgml:83
+msgid "for operators"
+msgstr "pour les opérateurs"
+
+#. sect1/para
+#: xoper.sgml:87
+msgid ""
+"A <productname>PostgreSQL</productname> operator definition can include "
+"several optional clauses that tell the system useful things about how the "
+"operator behaves. These clauses should be provided whenever appropriate, "
+"because they can make for considerable speedups in execution of queries that "
+"use the operator. But if you provide them, you must be sure that they are "
+"right! Incorrect use of an optimization clause can result in slow queries, "
+"subtly wrong output, or other Bad Things. You can always leave out an "
+"optimization clause if you are not sure about it; the only consequence is "
+"that queries might run slower than they need to."
+msgstr ""
+"Une définition d'opérateur <productname>PostgreSQL</productname> peut inclure"
+" plusieurs clauses optionnelles qui donnent au système des informations "
+"utiles sur le comportement de l'opérateur. Ces clauses devraient être "
+"fournies chaque fois que c'est utile car elles peuvent considérablement "
+"accélérer l'exécution des requêtes utilisant cet opérateur. Mais si vous le "
+"faites, vous devez être sûr de leur justesse&nbsp;! L'usage incorrect d'une "
+"clause d'optimisation peut être la cause de requêtes lentes, des sorties "
+"subtilement fausses ou d'autres effets pervers. Vous pouvez toujours "
+"abandonner une clause d'optimisation si vous n'êtes pas sûr d'elle&nbsp;; la "
+"seule conséquence est un possible ralentissement des requêtes."
+
+#. sect1/para
+#: xoper.sgml:100
+msgid ""
+"Additional optimization clauses might be added in future versions of "
+"<productname>PostgreSQL</productname>. The ones described here are all the "
+"ones that release &version; understands."
+msgstr ""
+"Des clauses additionnelles d'optimisation pourront être ajoutées dans les "
+"futures versions de <productname>postgresql</productname>. celles décrites "
+"ici sont toutes celles que cette version comprend."
+
+#. sect1/para
+#: xoper.sgml:106
+msgid ""
+"It is also possible to attach a planner support function to the function that"
+" underlies an operator, providing another way of telling the system about the"
+" behavior of the operator. See <xref linkend=\"xfunc-optimization\"/> for "
+"more information."
+msgstr ""
+"Il est aussi possible d'attacher une fonction de support pour l'optimiseur à "
+"la fonction sous-jacente d'un opérateur, fournissant une autre façon de dire "
+"au système la façon dont se comporte l'opérateur. Voir <xref linkend=\"xfunc-"
+"optimization\"/> pour plus d'informations."
+
+#. sect1/sect2/title
+#: xoper.sgml:113
+msgid "<literal>COMMUTATOR</literal>"
+msgstr "<literal>COMMUTATOR</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:116
+msgid ""
+"The <literal>COMMUTATOR</literal> clause, if provided, names an operator that"
+" is the commutator of the operator being defined. We say that operator A is "
+"the commutator of operator B if (x A y) equals (y B x) for all possible input"
+" values x, y. Notice that B is also the commutator of A. For example, "
+"operators <literal>&lt;</literal> and <literal>&gt;</literal> for a "
+"particular data type are usually each others' commutators, and operator "
+"<literal>+</literal> is usually commutative with itself. But operator "
+"<literal>-</literal> is usually not commutative with anything."
+msgstr ""
+"La clause <literal>COMMUTATOR</literal>, lorsqu'elle est fournie, nomme "
+"l'opérateur qui est le commutateur de l'opérateur en cours de définition. "
+"Nous disons que l'opérateur A est le commutateur de l'opérateur B si (x A y) "
+"est équivalent à (y B x) pour toutes les valeurs x et y possibles en entrée. "
+"Notez que B est aussi le commutateur de A. Par exemple, les opérateurs "
+"<literal>&lt;</literal> et <literal>&gt;</literal> pour un type de données "
+"particulier sont habituellement des commutateurs entre eux, et l'opérateur "
+"<literal>+</literal> est habituellement commutatif avec lui-même. Mais "
+"l'opérateur <literal>-</literal> n'est habituellement pas commutatif avec "
+"quoi que ce soit."
+
+#. sect1/sect2/para
+#: xoper.sgml:126
+msgid ""
+"The left operand type of a commutable operator is the same as the right "
+"operand type of its commutator, and vice versa. So the name of the commutator"
+" operator is all that <productname>PostgreSQL</productname> needs to be given"
+" to look up the commutator, and that's all that needs to be provided in the "
+"<literal>COMMUTATOR</literal> clause."
+msgstr ""
+"Le type de l'opérande gauche d'un opérateur commutable est le même que le "
+"type de l'opérande droit de son commutateur, et vice versa. Donc le nom de "
+"l'opérateur commutateur est tout ce dont "
+"<productname>PostgreSQL</productname> a besoin pour rechercher le "
+"commutateur, et c'est tout ce qui est nécessaire à fournir à la clause "
+"<literal>COMMUTATOR</literal>."
+
+#. sect1/sect2/para
+#: xoper.sgml:134
+msgid ""
+"It's critical to provide commutator information for operators that will be "
+"used in indexes and join clauses, because this allows the query optimizer to "
+"<quote>flip around</quote> such a clause to the forms needed for different "
+"plan types. For example, consider a query with a WHERE clause like "
+"<literal>tab1.x = tab2.y</literal>, where <literal>tab1.x</literal> and "
+"<literal>tab2.y</literal> are of a user-defined type, and suppose that "
+"<literal>tab2.y</literal> is indexed. The optimizer cannot generate an index "
+"scan unless it can determine how to flip the clause around to <literal>tab2.y"
+" = tab1.x</literal>, because the index-scan machinery expects to see the "
+"indexed column on the left of the operator it is given. "
+"<productname>PostgreSQL</productname> will <emphasis>not</emphasis> simply "
+"assume that this is a valid transformation &mdash; the creator of the "
+"<literal>=</literal> operator must specify that it is valid, by marking the "
+"operator with commutator information."
+msgstr ""
+"Fournir l'information du commutateur pour les opérateurs est critique pour "
+"leur utilisation dans les index et les clauses de jointure parce que cela "
+"permet à l'optimiseur de requête de <quote>retourner</quote> une telle clause"
+" en des formes nécessaires pour différentes types de plan. Par exemple, "
+"regardez la requête avec une clause WHERE comme <literal>tab1.x = "
+"tab2.y</literal>, où <literal>tab1.x</literal> et <literal>tab2.y</literal> "
+"sont d'un type défini par l'utilisateur et supposez que "
+"<literal>tab2.y</literal> est indexé. L'optimiseur ne peut pas générer un "
+"parcours d'index sauf s'il détermine comment retourner la clause en "
+"<literal>tab2.y = tab1.x</literal>, car le parcours d'index s'attend à voir "
+"la colonne indexée sur la gauche de l'opérateur. "
+"<productname>PostgreSQL</productname> ne pensera <emphasis>pas</emphasis> "
+"qu'il s'agit d'une transformation valide &mdash; le créateur de l'opérateur "
+"<literal>=</literal> doit préciser que c'est valide en marquant l'opérateur "
+"avec l'information du commutateur."
+
+#. sect1/sect2/title
+#: xoper.sgml:152
+msgid "<literal>NEGATOR</literal>"
+msgstr "<literal>NEGATOR</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:155
+msgid ""
+"The <literal>NEGATOR</literal> clause, if provided, names an operator that is"
+" the negator of the operator being defined. We say that operator A is the "
+"negator of operator B if both return Boolean results and (x A y) equals NOT "
+"(x B y) for all possible inputs x, y. Notice that B is also the negator of A."
+" For example, <literal>&lt;</literal> and <literal>&gt;=</literal> are a "
+"negator pair for most data types. An operator can never validly be its own "
+"negator."
+msgstr ""
+"La clause <literal>negator</literal> dénomme un opérateur qui est l'opérateur"
+" de négation de l'opérateur en cours de définition. Nous disons qu'un "
+"opérateur A est l'opérateur de négation de l'opérateur B si tous les deux "
+"renvoient des résultats booléens et si (x A y) est égal à NOT (x B y) pour "
+"toutes les entrées possible x, y. Notez que B est aussi l'opérateur de "
+"négation de A. Par exemple, <literal>&lt;</literal> et "
+"<literal>&gt;=</literal> forment une paire d'opérateurs de négation pour la "
+"plupart des types de données. Un opérateur ne peut jamais être validé comme "
+"son propre opérateur de négation ."
+
+#. sect1/sect2/para
+#: xoper.sgml:165
+msgid ""
+"Unlike commutators, a pair of unary operators could validly be marked as each"
+" other's negators; that would mean (A x) equals NOT (B x) for all x."
+msgstr ""
+"Au contraire des commutateurs, une paire d'opérateurs unaires peut être "
+"validée comme une paire d'opérateurs de négation réciproques&nbsp;; ce qui "
+"signifie que (A x) est égal à NOT (B x) pour tout x."
+
+#. sect1/sect2/para
+#: xoper.sgml:171
+msgid ""
+"An operator's negator must have the same left and/or right operand types as "
+"the operator to be defined, so just as with <literal>COMMUTATOR</literal>, "
+"only the operator name need be given in the <literal>NEGATOR</literal> "
+"clause."
+msgstr ""
+"L'opérateur de négation d'un opérateur doit avoir les mêmes types d'opérandes"
+" gauche et/ou droit que l'opérateur à définir comme avec "
+"<literal>commutator</literal>. seul le nom de l'opérateur doit être donné "
+"dans la clause <literal>negator</literal>."
+
+#. sect1/sect2/para
+#: xoper.sgml:177
+msgid ""
+"Providing a negator is very helpful to the query optimizer since it allows "
+"expressions like <literal>NOT (x = y)</literal> to be simplified into "
+"<literal>x &lt;&gt; y</literal>. This comes up more often than you might "
+"think, because <literal>NOT</literal> operations can be inserted as a "
+"consequence of other rearrangements."
+msgstr ""
+"Définir un opérateur de négation est très utile pour l'optimiseur de requêtes"
+" car il permet de simplifier des expressions telles que <literal>not (x = "
+"y)</literal> en <literal>x &lt;&gt; y</literal>. ceci arrive souvent parce "
+"que les opérations <literal>not</literal> peuvent être insérées à la suite "
+"d'autres réarrangements."
+
+#. sect1/sect2/title
+#: xoper.sgml:185
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:188
+msgid ""
+"The <literal>RESTRICT</literal> clause, if provided, names a restriction "
+"selectivity estimation function for the operator. (Note that this is a "
+"function name, not an operator name.) <literal>RESTRICT</literal> clauses "
+"only make sense for binary operators that return <type>boolean</type>. The "
+"idea behind a restriction selectivity estimator is to guess what fraction of "
+"the rows in a table will satisfy a <literal>WHERE</literal>-clause condition "
+"of the form:"
+msgstr ""
+"La clause <literal>restrict</literal>, si elle est invoquée, nomme une "
+"fonction d'estimation de sélectivité de restriction pour cet opérateur (notez"
+" que c'est un nom de fonction, et non pas un nom d'opérateur). Les clauses "
+"<literal>restrict</literal> n'ont de sens que pour les opérateurs binaires "
+"qui renvoient un type <type>boolean</type>. un estimateur de sélectivité de "
+"restriction repose sur l'idée de prévoir quelle fraction des lignes dans une "
+"table satisfera une condition de clause <literal>where</literal> de la "
+"forme&nbsp;:"
+
+#. sect1/sect2/para
+#: xoper.sgml:197
+msgid ""
+"for the current operator and a particular constant value. This assists the "
+"optimizer by giving it some idea of how many rows will be eliminated by "
+"<literal>WHERE</literal> clauses that have this form. (What happens if the "
+"constant is on the left, you might be wondering? Well, that's one of the "
+"things that <literal>COMMUTATOR</literal> is for...)"
+msgstr ""
+"pour l'opérateur courant et une valeur constante particulière. Ceci aide "
+"l'optimiseur en lui donnant une idée du nombre de lignes qui sera éliminé par"
+" les clauses <literal>where</literal> qui ont cette forme (vous pouvez vous "
+"demander, qu'arrivera-t-il si la constante est à gauche&nbsp;? hé bien, c'est"
+" une des choses à laquelle sert le <literal>commutator</literal>...)."
+
+#. sect1/sect2/para
+#: xoper.sgml:206
+msgid ""
+"Writing new restriction selectivity estimation functions is far beyond the "
+"scope of this chapter, but fortunately you can usually just use one of the "
+"system's standard estimators for many of your own operators. These are the "
+"standard restriction estimators:"
+msgstr ""
+"L'écriture de nouvelles fonctions d'estimation de restriction de sélectivité "
+"est éloignée des objectifs de ce chapitre mais, heureusement, vous pouvez "
+"habituellement utiliser un des estimateurs standards du système pour beaucoup"
+" de vos propres opérateurs. Voici les estimateurs standards de "
+"restriction&nbsp;:"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:211
+msgid "<function>eqsel</function> for <literal>=</literal>"
+msgstr "<function>eqsel</function> pour <literal>=</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:212
+msgid "<function>neqsel</function> for <literal>&lt;&gt;</literal>"
+msgstr "<function>neqsel</function> pour <literal>&lt;&gt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:213
+msgid "<function>scalarltsel</function> for <literal>&lt;</literal>"
+msgstr "<function>scalarltsel</function> pour <literal>&lt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:214
+msgid "<function>scalarlesel</function> for <literal>&lt;=</literal>"
+msgstr "<function>scalarlesel</function> pour <literal>&lt;=</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:215
+msgid "<function>scalargtsel</function> for <literal>&gt;</literal>"
+msgstr "<function>scalargtsel</function> pour <literal>&gt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:216
+msgid "<function>scalargesel</function> for <literal>&gt;=</literal>"
+msgstr "<function>scalargesel</function> pour <literal>&gt;=</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:221
+msgid ""
+"You can frequently get away with using either <function>eqsel</function> or "
+"<function>neqsel</function> for operators that have very high or very low "
+"selectivity, even if they aren't really equality or inequality. For example, "
+"the approximate-equality geometric operators use <function>eqsel</function> "
+"on the assumption that they'll usually only match a small fraction of the "
+"entries in a table."
+msgstr ""
+"Vous pouvez fréquemment vous en sortir à bon compte en utilisant soit "
+"<function>eqsel</function> ou <function>neqsel</function> pour des opérateurs"
+" qui ont une très grande ou une très faible sélectivité, même s'ils ne sont "
+"pas réellement égalité ou inégalité. Par exemple, les opérateurs géométriques"
+" d'égalité approchée utilisent <function>eqsel</function> en supposant "
+"habituellement qu'ils ne correspondent qu'à une petite fraction des entrées "
+"dans une table."
+
+#. sect1/sect2/para
+#: xoper.sgml:229
+msgid ""
+"You can use <function>scalarltsel</function>, "
+"<function>scalarlesel</function>, <function>scalargtsel</function> and "
+"<function>scalargesel</function> for comparisons on data types that have some"
+" sensible means of being converted into numeric scalars for range "
+"comparisons. If possible, add the data type to those understood by the "
+"function <function>convert_to_scalar()</function> in "
+"<filename>src/backend/utils/adt/selfuncs.c</filename>. (Eventually, this "
+"function should be replaced by per-data-type functions identified through a "
+"column of the <classname>pg_type</classname> system catalog; but that hasn't "
+"happened yet.) If you do not do this, things will still work, but the "
+"optimizer's estimates won't be as good as they could be."
+msgstr ""
+"Vous pouvez utiliser <function>scalarltsel</function>, "
+"<function>scalarlesel</function>, <function>scalargtsel</function> et "
+"<function>scalargesel</function> pour des comparaisons de types de données "
+"qui possèdent un moyen de conversion en scalaires numériques pour les "
+"comparaisons de rang. Si possible, ajoutez le type de données à ceux acceptés"
+" par la fonction <function>convert_to_scalar()</function> dans "
+"<filename>src/backend/utils/adt/selfuncs.c</filename> (finalement, cette "
+"fonction devrait être remplacée par des fonctions pour chaque type de données"
+" identifié grâce à une colonne du catalogue système "
+"<classname>pg_type</classname>&nbsp;; mais cela n'a pas encore été fait). si "
+"vous ne faites pas ceci, les choses fonctionneront mais les estimations de "
+"l'optimiseur ne seront pas aussi bonnes qu'elles pourraient l'être."
+
+#. sect1/sect2/para
+#: xoper.sgml:242
+msgid ""
+"Another useful built-in selectivity estimation function is "
+"<function>matchingsel</function>, which will work for almost any binary "
+"operator, if standard MCV and/or histogram statistics are collected for the "
+"input data type(s). Its default estimate is set to twice the default estimate"
+" used in <function>eqsel</function>, making it most suitable for comparison "
+"operators that are somewhat less strict than equality. (Or you could call the"
+" underlying <function>generic_restriction_selectivity</function> function, "
+"providing a different default estimate.)"
+msgstr ""
+"Une autre fonction native d'estimation de sélectivité est "
+"<function>matchingsel</function>, qui fonctionnera pour pratiquement tous les"
+" opérateurs binaires, si les statistiques MCV ou histogramme sont calculées "
+"pour ce type de données en entrée. Son estimation par défaut est configurée à"
+" deux fois l'estimation par défaut utilisé dans <function>eqsel</function>, "
+"le rendant convenable pour les opérateurs de comparaison qui sont un peu "
+"moins strictque l'égalité. (Vous pouvez appeler la fonction sous-jacente "
+"<function>generic_restriction_selectivity</function> en fournissant une "
+"estimation par défaut différente.)"
+
+#. sect1/sect2/para
+#: xoper.sgml:254
+msgid ""
+"There are additional selectivity estimation functions designed for geometric "
+"operators in <filename>src/backend/utils/adt/geo_selfuncs.c</filename>: "
+"<function>areasel</function>, <function>positionsel</function>, and "
+"<function>contsel</function>. At this writing these are just stubs, but you "
+"might want to use them (or even better, improve them) anyway."
+msgstr ""
+"D'autres fonctions d'estimation de sélectivité conçues pour les opérateurs "
+"géométriques sont placées dans "
+"<filename>src/backend/utils/adt/geo_selfuncs.c</filename>&nbsp;: "
+"<function>areasel</function>, <function>positionsel</function> et "
+"<function>contsel</function>. lors de cette rédaction, ce sont seulement des "
+"fragments mais vous pouvez vouloir les utiliser (ou mieux les améliorer)."
+
+#. sect1/sect2/title
+#: xoper.sgml:262
+msgid "<literal>JOIN</literal>"
+msgstr "<literal>JOIN</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:265
+msgid ""
+"The <literal>JOIN</literal> clause, if provided, names a join selectivity "
+"estimation function for the operator. (Note that this is a function name, not"
+" an operator name.) <literal>JOIN</literal> clauses only make sense for "
+"binary operators that return <type>boolean</type>. The idea behind a join "
+"selectivity estimator is to guess what fraction of the rows in a pair of "
+"tables will satisfy a <literal>WHERE</literal>-clause condition of the form:"
+msgstr ""
+"La clause <literal>join</literal>, si elle est invoquée, nomme une fonction "
+"d'estimation de sélectivité de jointure pour l'opérateur (notez que c'est un "
+"nom de fonction, et non pas un nom d'opérateur). Les clauses "
+"<literal>join</literal> n'ont de sens que pour les opérateurs binaires qui "
+"renvoient un type <type>boolean</type>. un estimateur de sélectivité de "
+"jointure repose sur l'idée de prévoir quelle fraction des lignes dans une "
+"paire de tables satisfera une condition de clause <literal>where</literal> de"
+" la forme&nbsp;:"
+
+#. sect1/sect2/para
+#: xoper.sgml:274
+msgid ""
+"for the current operator. As with the <literal>RESTRICT</literal> clause, "
+"this helps the optimizer very substantially by letting it figure out which of"
+" several possible join sequences is likely to take the least work."
+msgstr ""
+"pour l'opérateur courant. Comme pour la clause <literal>restrict</literal>, "
+"ceci aide considérablement l'optimiseur en lui indiquant parmi plusieurs "
+"séquences de jointure possibles laquelle prendra vraisemblablement le moins "
+"de travail."
+
+#. sect1/sect2/para
+#: xoper.sgml:280
+msgid ""
+"As before, this chapter will make no attempt to explain how to write a join "
+"selectivity estimator function, but will just suggest that you use one of the"
+" standard estimators if one is applicable:"
+msgstr ""
+"Comme précédemment, ce chapitre n'essaiera pas d'expliquer comment écrire une"
+" fonction d'estimation de sélectivité de jointure mais suggérera simplement "
+"d'utiliser un des estimateurs standard s'il est applicable&nbsp;:"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:284
+msgid "<function>eqjoinsel</function> for <literal>=</literal>"
+msgstr "<function>eqjoinsel</function> pour <literal>=</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:285
+msgid "<function>neqjoinsel</function> for <literal>&lt;&gt;</literal>"
+msgstr "<function>neqjoinsel</function> pour <literal>&lt;&gt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:286
+msgid "<function>scalarltjoinsel</function> for <literal>&lt;</literal>"
+msgstr "<function>scalarltjoinsel</function> pour <literal>&lt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:287
+msgid "<function>scalarlejoinsel</function> for <literal>&lt;=</literal>"
+msgstr "<function>scalarlejoinsel</function> pour <literal>&lt;=</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:288
+msgid "<function>scalargtjoinsel</function> for <literal>&gt;</literal>"
+msgstr "<function>scalargtjoinsel</function> pour <literal>&gt;</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:289
+msgid "<function>scalargejoinsel</function> for <literal>&gt;=</literal>"
+msgstr "<function>scalargejoinsel</function> pour <literal>&gt;=</literal>"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:290
+msgid "<function>matchingjoinsel</function> for generic matching operators"
+msgstr "<function>matchingjoinsel</function> for generic matching operators"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:291
+msgid "<function>areajoinsel</function> for 2D area-based comparisons"
+msgstr ""
+"<function>areajoinsel</function> pour des comparaisons basées sur une aire 2D"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:292
+msgid "<function>positionjoinsel</function> for 2D position-based comparisons"
+msgstr ""
+"<function>positionjoinsel</function> pour des comparaisons basées sur des "
+"positions 2D"
+
+#. sect1/sect2/para/simplelist/member
+#: xoper.sgml:293
+msgid "<function>contjoinsel</function> for 2D containment-based comparisons"
+msgstr ""
+"<function>contjoinsel</function> pour des comparaisons basées sur un "
+"appartenance 2D"
+
+#. sect1/sect2/title
+#: xoper.sgml:299
+msgid "<literal>HASHES</literal>"
+msgstr "<literal>HASHES</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:302
+msgid ""
+"The <literal>HASHES</literal> clause, if present, tells the system that it is"
+" permissible to use the hash join method for a join based on this operator. "
+"<literal>HASHES</literal> only makes sense for a binary operator that returns"
+" <literal>boolean</literal>, and in practice the operator must represent "
+"equality for some data type or pair of data types."
+msgstr ""
+"La clause <literal>hashes</literal> indique au système qu'il est permis "
+"d'utiliser la méthode de jointure-découpage pour une jointure basée sur cet "
+"opérateur. <literal>hashes</literal> n'a de sens que pour un opérateur "
+"binaire qui renvoie un <literal>boolean</literal> et en pratique l'opérateur "
+"égalité doit représenter l'égalité pour certains types de données ou paire de"
+" type de données."
+
+#. sect1/sect2/para
+#: xoper.sgml:310
+msgid ""
+"The assumption underlying hash join is that the join operator can only return"
+" true for pairs of left and right values that hash to the same hash code. If "
+"two values get put in different hash buckets, the join will never compare "
+"them at all, implicitly assuming that the result of the join operator must be"
+" false. So it never makes sense to specify <literal>HASHES</literal> for "
+"operators that do not represent some form of equality. In most cases it is "
+"only practical to support hashing for operators that take the same data type "
+"on both sides. However, sometimes it is possible to design compatible hash "
+"functions for two or more data types; that is, functions that will generate "
+"the same hash codes for <quote>equal</quote> values, even though the values "
+"have different representations. For example, it's fairly simple to arrange "
+"this property when hashing integers of different widths."
+msgstr ""
+"La jointure-découpage repose sur l'hypothèse que l'opérateur de jointure peut"
+" seulement renvoyer la valeur vrai pour des paires de valeurs droite et "
+"gauche qui correspondent au même code de découpage. Si deux valeurs sont "
+"placées dans deux différents paquets (<quote>buckets</quote>), la jointure ne"
+" pourra jamais les comparer avec la supposition implicite que le résultat de "
+"l'opérateur de jointure doit être faux. Ainsi, il n'y a aucun sens à "
+"spécifier <literal>hashes</literal> pour des opérateurs qui ne représentent "
+"pas une certaine forme d'égalité. Dans la plupart des cas, il est seulement "
+"pratique de supporter le hachage pour les opérateurs qui prennent le même "
+"type de données sur chaque côté. Néanmoins, quelque fois, il est possible de "
+"concevoir des fonctions de hachage compatibles pour deux type de données, "
+"voire plus&nbsp;; c'est-à-dire pour les fonctions qui généreront les mêmes "
+"codes de hachage pour des valeurs égales même si elles ont des "
+"représentations différentes. Par exemple, il est assez simple d'arranger "
+"cette propriété lors du hachage d'entiers de largeurs différentes."
+
+#. sect1/sect2/para
+#: xoper.sgml:326
+msgid ""
+"To be marked <literal>HASHES</literal>, the join operator must appear in a "
+"hash index operator family. This is not enforced when you create the "
+"operator, since of course the referencing operator family couldn't exist yet."
+" But attempts to use the operator in hash joins will fail at run time if no "
+"such operator family exists. The system needs the operator family to find the"
+" data-type-specific hash function(s) for the operator's input data type(s). "
+"Of course, you must also create suitable hash functions before you can create"
+" the operator family."
+msgstr ""
+"Pour être marqué <literal>hashes</literal>, l'opérateur de jointure doit "
+"apparaître dans une famille d'opérateurs d'index de découpage. Ceci n'est pas"
+" rendu obligatoire quand vous créez l'opérateur, puisque évidemment la classe"
+" référençant l'opérateur peut ne pas encore exister. Mais les tentatives "
+"d'utilisation de l'opérateur dans les jointure-découpage échoueront à "
+"l'exécution si une telle famille d'opérateur n'existe pas. Le système a "
+"besoin de la famille d'opérateur pour définir la fonction de découpage "
+"spécifique au type de données d'entrée de l'opérateur. Bien sûr, vous devez "
+"également créer des fonctions de découpage appropriées avant de pouvoir créer"
+" la famille d'opérateur."
+
+#. sect1/sect2/para
+#: xoper.sgml:337
+msgid ""
+"Care should be exercised when preparing a hash function, because there are "
+"machine-dependent ways in which it might fail to do the right thing. For "
+"example, if your data type is a structure in which there might be "
+"uninteresting pad bits, you cannot simply pass the whole structure to "
+"<function>hash_any</function>. (Unless you write your other operators and "
+"functions to ensure that the unused bits are always zero, which is the "
+"recommended strategy.) Another example is that on machines that meet the "
+"<acronym>IEEE</acronym> floating-point standard, negative zero and positive "
+"zero are different values (different bit patterns) but they are defined to "
+"compare equal. If a float value might contain negative zero then extra steps "
+"are needed to ensure it generates the same hash value as positive zero."
+msgstr ""
+"On doit apporter une grande attention à la préparation des fonctions de "
+"découpage parce qu'il y a des processus dépendants de la machine qui peuvent "
+"ne pas faire les choses correctement. Par exemple, si votre type de données "
+"est une structure dans laquelle peuvent se trouver des bits de remplissage "
+"sans intérêt, vous ne pouvez pas simplement passer la structure complète à la"
+" fonction <function>hash_any</function> (à moins d'écrire vos autres "
+"opérateurs et fonctions de façon à s'assurer que les bits inutilisés sont "
+"toujours zéro, ce qui est la stratégie recommandée). Un autre exemple est "
+"fourni sur les machines qui respectent le standard de virgule-flottante "
+"<acronym>ieee</acronym>, le zéro négatif et le zéro positif sont des valeurs "
+"différentes (les motifs de bit sont différents) mais ils sont définis pour "
+"être égaux. Si une valeur flottante peut contenir un zéro négatif, alors une "
+"étape supplémentaire est nécessaire pour s'assurer qu'elle génère la même "
+"valeur de découpage qu'un zéro positif."
+
+#. sect1/sect2/para
+#: xoper.sgml:352
+msgid ""
+"A hash-joinable operator must have a commutator (itself if the two operand "
+"data types are the same, or a related equality operator if they are "
+"different) that appears in the same operator family. If this is not the case,"
+" planner errors might occur when the operator is used. Also, it is a good "
+"idea (but not strictly required) for a hash operator family that supports "
+"multiple data types to provide equality operators for every combination of "
+"the data types; this allows better optimization."
+msgstr ""
+"Un opérateur joignable par hachage doit avoir un commutateur (lui-même si les"
+" types de données des deux opérandes sont identiques, ou un opérateur "
+"d'égalité relatif dans le cas contraire) qui apparaît dans la même famille "
+"d'opérateur. Si ce n'est pas le cas, des erreurs du planificateur pourraient "
+"apparaître quand l'opérateur est utilisé. De plus, une bonne idée (mais pas "
+"obligatoire) est qu'une famille d'opérateur de hachage supporte les tupes de "
+"données multiples pour fournir des opérateurs d'égalité pour chaque "
+"combinaison des types de données&nbsp;; cela permet une meilleure "
+"optimisation."
+
+#. sect1/sect2/note/para
+#: xoper.sgml:364
+msgid ""
+"The function underlying a hash-joinable operator must be marked immutable or "
+"stable. If it is volatile, the system will never attempt to use the operator "
+"for a hash join."
+msgstr ""
+"La fonction sous-jacente à un opérateur de jointure-découpage doit être "
+"marquée immuable ou stable. Si elle est volatile, le système n'essaiera "
+"jamais d'utiliser l'opérateur pour une jointure hachage."
+
+#. sect1/sect2/note/para
+#: xoper.sgml:372
+msgid ""
+"If a hash-joinable operator has an underlying function that is marked strict,"
+" the function must also be complete: that is, it should return true or false,"
+" never null, for any two nonnull inputs. If this rule is not followed, hash-"
+"optimization of <literal>IN</literal> operations might generate wrong "
+"results. (Specifically, <literal>IN</literal> might return false where the "
+"correct answer according to the standard would be null; or it might yield an "
+"error complaining that it wasn't prepared for a null result.)"
+msgstr ""
+"Si un opérateur de jointure-hachage a une fonction sous-jacente marquée "
+"stricte, la fonction doit également être complète&nbsp;: cela signifie "
+"qu'elle doit renvoyer TRUE ou FALSE, jamais NULL, pour n'importe quelle "
+"double entrée non NULL. Si cette règle n'est pas respectée, l'optimisation de"
+" découpage des opérations <literal>in</literal> peut générer des résultats "
+"faux (spécifiquement, <literal>in</literal> devrait renvoyer false quand la "
+"réponse correcte devrait être NULL&nbsp;; ou bien il devrait renvoyer une "
+"erreur indiquant qu'il ne s'attendait pas à un résultat NULL)."
+
+#. sect1/sect2/title
+#: xoper.sgml:387
+msgid "<literal>MERGES</literal>"
+msgstr "<literal>MERGES</literal>"
+
+#. sect1/sect2/para
+#: xoper.sgml:390
+msgid ""
+"The <literal>MERGES</literal> clause, if present, tells the system that it is"
+" permissible to use the merge-join method for a join based on this operator. "
+"<literal>MERGES</literal> only makes sense for a binary operator that returns"
+" <literal>boolean</literal>, and in practice the operator must represent "
+"equality for some data type or pair of data types."
+msgstr ""
+"La clause <literal>merges</literal>, si elle est présente, indique au système"
+" qu'il est permis d'utiliser la méthode de jointure-union pour une jointure "
+"basée sur cet opérateur. <literal>merges</literal> n'a de sens que pour un "
+"opérateur binaire qui renvoie un <literal>boolean</literal> et, en pratique, "
+"cet opérateur doit représenter l'égalité pour des types de données ou des "
+"paires de types de données."
+
+#. sect1/sect2/para
+#: xoper.sgml:398
+msgid ""
+"Merge join is based on the idea of sorting the left- and right-hand tables "
+"into order and then scanning them in parallel. So, both data types must be "
+"capable of being fully ordered, and the join operator must be one that can "
+"only succeed for pairs of values that fall at the <quote>same place</quote> "
+"in the sort order. In practice this means that the join operator must behave "
+"like equality. But it is possible to merge-join two distinct data types so "
+"long as they are logically compatible. For example, the "
+"<type>smallint</type>-versus-<type>integer</type> equality operator is merge-"
+"joinable. We only need sorting operators that will bring both data types into"
+" a logically compatible sequence."
+msgstr ""
+"La jointure-union est fondée sur le principe d'ordonner les tables gauche et "
+"droite et ensuite de les comparer en parallèle. Ainsi, les deux types de "
+"données doivent être capable d'être pleinement ordonnées, et l'opérateur de "
+"jointure doit pouvoir réussir seulement pour des paires de valeurs tombant à "
+"la <quote>même place</quote> dans l'ordre de tri. En pratique, cela signifie "
+"que l'opérateur de jointure doit se comporter comme l'opérateur égalité. Mais"
+" il est possible de faire une jointure-union sur deux types de données "
+"distincts tant qu'ils sont logiquement compatibles. Par exemple, l'opérateur "
+"d'égalité <type>smallint</type>-contre-<type>integer</type> est susceptible "
+"d'opérer une jointure-union. Nous avons seulement besoin d'opérateurs de tri "
+"qui organisent les deux types de données en séquences logiquement "
+"comparables."
+
+#. sect1/sect2/para
+#: xoper.sgml:413
+msgid ""
+"To be marked <literal>MERGES</literal>, the join operator must appear as an "
+"equality member of a <literal>btree</literal> index operator family. This is "
+"not enforced when you create the operator, since of course the referencing "
+"operator family couldn't exist yet. But the operator will not actually be "
+"used for merge joins unless a matching operator family can be found. The "
+"<literal>MERGES</literal> flag thus acts as a hint to the planner that it's "
+"worth looking for a matching operator family."
+msgstr ""
+"Pour être marqué <literal>MERGES</literal>, l'opérateur de jointure doit "
+"apparaître en tant que membre d'égalité d'une famille opérateur d'index "
+"<literal>btree</literal>. Ceci n'est pas forcé quand vous créez l'opérateur "
+"puisque, bien sûr, la famille d'opérateur référente n'existe pas encore. Mais"
+" l'opérateur ne sera pas utilisé pour les jointures de fusion sauf si une "
+"famille d'opérateur correspondante est trouvée. L'option "
+"<literal>MERGES</literal> agit en fait comme une aide pour le planificateur "
+"lui indiquant qu'il est intéressant de chercher une famille d'opérateur "
+"correspondant."
+
+#. sect1/sect2/para
+#: xoper.sgml:424
+msgid ""
+"A merge-joinable operator must have a commutator (itself if the two operand "
+"data types are the same, or a related equality operator if they are "
+"different) that appears in the same operator family. If this is not the case,"
+" planner errors might occur when the operator is used. Also, it is a good "
+"idea (but not strictly required) for a <literal>btree</literal> operator "
+"family that supports multiple data types to provide equality operators for "
+"every combination of the data types; this allows better optimization."
+msgstr ""
+"Un opérateur joignable par fusion doit avoir un commutateur (lui-même si les "
+"types de données des deux opérateurs sont identiques, ou un opérateur "
+"d'égalité en relation dans le cas contraire) qui apparaît dans la même "
+"famille d'opérateur. Si ce n'est pas le cas, des erreurs du planificateur "
+"pourraient apparaître quand l'opérateur est utilisé. De plus, une bonne idée "
+"(mais pas obligatoire) est qu'une famille d'opérateur de hachage supporte les"
+" tupes de données multiples pour fournir des opérateurs d'égalité pour chaque"
+" combinaison des types de données&nbsp;; cela permet une meilleure "
+"optimisation."
+
+#. sect1/sect2/note/para
+#: xoper.sgml:436
+msgid ""
+"The function underlying a merge-joinable operator must be marked immutable or"
+" stable. If it is volatile, the system will never attempt to use the operator"
+" for a merge join."
+msgstr ""
+"La fonction sous-jacente à un opérateur de jointure-union doit être marquée "
+"immuable ou stable. Si elle est volatile, le système n'essaiera jamais "
+"d'utiliser l'opérateur pour une jointure union."

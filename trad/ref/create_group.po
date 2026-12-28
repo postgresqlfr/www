@@ -1,0 +1,67 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 9 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_group.sgml:8 ref/create_group.sgml:12
+msgid "CREATE GROUP"
+msgstr "CREATE GROUP"
+
+#. refentry/refmeta
+#: ref/create_group.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_group.sgml:18
+msgid "<refname>CREATE GROUP</refname>"
+msgstr "<refname>CREATE GROUP</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_group.sgml:19
+msgid "define a new database role"
+msgstr "Définir un nouveau rôle de base de données"
+
+#. refentry/refsect1/title
+#: ref/create_group.sgml:46
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_group.sgml:49
+msgid ""
+"<command>CREATE GROUP</command> is now an alias for <xref linkend=\"sql-"
+"createrole\"/>."
+msgstr ""
+"<command>CREATE GROUP</command> est désormais un alias de <xref "
+"linkend=\"sql-createrole\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_group.sgml:55
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_group.sgml:58
+msgid ""
+"There is no <command>CREATE GROUP</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>CREATE GROUP</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_group.sgml:64
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,117 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 12 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/load.sgml:8 ref/load.sgml:12
+msgid "LOAD"
+msgstr "LOAD"
+
+#. refentry/refmeta
+#: ref/load.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/load.sgml:18
+msgid "<refname>LOAD</refname>"
+msgstr "<refname>LOAD</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/load.sgml:19
+msgid "load a shared library file"
+msgstr "Charger une bibliothèque partagée"
+
+#. refentry/refsect1/title
+#: ref/load.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/load.sgml:32
+msgid ""
+"This command loads a shared library file into the "
+"<productname>PostgreSQL</productname> server's address space. If the file has"
+" been loaded already, the command does nothing. Shared library files that "
+"contain C functions are automatically loaded whenever one of their functions "
+"is called. Therefore, an explicit <command>LOAD</command> is usually only "
+"needed to load a library that modifies the server's behavior through "
+"<quote>hooks</quote> rather than providing a set of functions."
+msgstr ""
+"Cette commande charge une bibliothèque partagée dans l'espace d'adressage de "
+"<productname>PostgreSQL</productname>. Si le fichier a déjà été chargé, la "
+"commande ne fait rien. Les fichiers des bibliothèques partagées contenant des"
+" fonctions C sont automatiquement chargés à chaque fois qu'une de leur "
+"fonctions est appelée. Du coup, un appel explicite à <command>LOAD</command> "
+"est habituellement seulement nécessaire pour charger une bibliothèque qui "
+"modifie le comportement du serveur via des <quote>points d'accroche</quote> "
+"plutôt qu'en fournissant un ensemble de fonctions."
+
+#. refentry/refsect1/para
+#: ref/load.sgml:42
+msgid ""
+"The library file name is typically given as just a bare file name, which is "
+"sought in the server's library search path (set by <xref linkend=\"guc-"
+"dynamic-library-path\"/>). Alternatively it can be given as a full path name."
+" In either case the platform's standard shared library file name extension "
+"may be omitted. See <xref linkend=\"xfunc-c-dynload\"/> for more information "
+"on this topic."
+msgstr ""
+"Le nom du fichier de la bibliothèque est typiquement donné sous la forme d'un"
+" simple nom de fichier, qui est cherché dans le chemin de recherches des "
+"bibliothèques du serveur (configuré avec <xref linkend=\"guc-dynamic-library-"
+"path\"/>). Il peut aussi être donné sous la forme d'un nom complet. Quelque "
+"soit le cas, l'extension du nom de fichier pour les bibliothèques partagées "
+"de la plateforme peut être omise. Voir <xref linkend=\"xfunc-c-dynload\"/> "
+"pour plus d'informations sur ce sujet."
+
+#. refentry/refsect1/indexterm/primary
+#: ref/load.sgml:51
+msgid "<filename>$libdir/plugins</filename>"
+msgstr "<filename>$libdir/plugins</filename>"
+
+#. refentry/refsect1/para
+#: ref/load.sgml:55
+msgid ""
+"Non-superusers can only apply <command>LOAD</command> to library files "
+"located in <filename>$libdir/plugins/</filename> &mdash; the specified "
+"<replaceable class=\"parameter\">filename</replaceable> must begin with "
+"exactly that string. (It is the database administrator's responsibility to "
+"ensure that only <quote>safe</quote> libraries are installed there.)"
+msgstr ""
+"Les utilisateurs normaux peuvent seulement utiliser <command>LOAD</command> "
+"avec des bibliothèques situées dans <filename>$libdir/plugins/</filename> "
+"&mdash; le <replaceable class=\"parameter\">nom_fichier</replaceable> indiqué"
+" doit commencer avec cette chaîne exacte. (Il est de la responsabilité de "
+"l'administrateur de bases de données de s'assurer que seules des "
+"bibliothèques <quote>sûres</quote> y sont installées.)"
+
+#. refentry/refsect1/title
+#: ref/load.sgml:65
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/load.sgml:68
+msgid ""
+"<command>LOAD</command> is a <productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>LOAD</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/load.sgml:75
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,252 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/cluster.sgml:36
+msgid ""
+"The <command>CLUSTER</command> command is equivalent to <xref linkend=\"sql-"
+"repack\"/> with a <literal>USING INDEX</literal> clause. See there for more "
+"details."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/cluster.sgml:131
+#, fuzzy
+#| msgid ""
+#| "Cluster the table <literal>employees</literal> on the basis of its index "
+#| "<literal>employees_ind</literal>:"
+msgid ""
+"Cluster the table <structname>employees</structname> on the basis of its "
+"index <literal>employees_ind</literal>:"
+msgstr ""
+"Réorganiser la table <literal>employes</literal> sur la base de son index "
+"<literal>employes_ind</literal>&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 28 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/cluster.sgml:8 ref/cluster.sgml:12
+msgid "CLUSTER"
+msgstr "CLUSTER"
+
+#. refentry/refmeta
+#: ref/cluster.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/cluster.sgml:18
+msgid "<refname>CLUSTER</refname>"
+msgstr "<refname>CLUSTER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/cluster.sgml:19
+msgid "cluster a table according to an index"
+msgstr "Réorganiser une table en fonction d'un index"
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:43
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/cluster.sgml:47
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/cluster.sgml:50
+msgid "The name (possibly schema-qualified) of a table."
+msgstr "Le nom d'une table (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/cluster.sgml:56
+msgid "<replaceable class=\"parameter\">index_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nomindex</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/cluster.sgml:59
+msgid "The name of an index."
+msgstr "Le nom d'un index."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/cluster.sgml:65
+msgid "<literal>VERBOSE</literal>"
+msgstr "<literal>VERBOSE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/cluster.sgml:68
+msgid ""
+"Prints a progress report as each table is clustered at "
+"<literal>INFO</literal> level."
+msgstr ""
+"Affiche la progression pour chaque table traitée au niveau "
+"<literal>INFO</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/cluster.sgml:75
+msgid "<replaceable class=\"parameter\">boolean</replaceable>"
+msgstr "<replaceable class=\"parameter\">booléen</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/cluster.sgml:78
+msgid ""
+"Specifies whether the selected option should be turned on or off. You can "
+"write <literal>TRUE</literal>, <literal>ON</literal>, or <literal>1</literal>"
+" to enable the option, and <literal>FALSE</literal>, <literal>OFF</literal>, "
+"or <literal>0</literal> to disable it. The <replaceable "
+"class=\"parameter\">boolean</replaceable> value can also be omitted, in which"
+" case <literal>TRUE</literal> is assumed."
+msgstr ""
+"Indique si l'option sélectionnée doit être activée ou désactivée. Vous pouvez"
+" écrire <literal>TRUE</literal>, <literal>ON</literal> ou "
+"<literal>1</literal> pour activer l'option, et <literal>FALSE</literal>, "
+"<literal>OFF</literal> ou <literal>0</literal> pour la désactiver. La valeur "
+"<replaceable class=\"parameter\">booléen</replaceable> peut aussi être omise,"
+" auquel cas <literal>TRUE</literal> est supposé."
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:91
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:94
+msgid ""
+"To cluster a table, one must have the <literal>MAINTAIN</literal> privilege "
+"on the table."
+msgstr ""
+"Pour réorganiser une table, l'utilisateur doit avoir le droit "
+"<literal>MAINTAIN</literal> sur cette table."
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:99
+msgid ""
+"While <command>CLUSTER</command> is running, the <xref linkend=\"guc-search-"
+"path\"/> is temporarily changed to <literal>pg_catalog, pg_temp</literal>."
+msgstr ""
+"Lors de l'exécution de <command>CLUSTER</command>, le paramètre <xref "
+"linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog, pg_temp</literal>."
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:105
+msgid ""
+"Because <command>CLUSTER</command> remembers which indexes are clustered, one"
+" can cluster the tables one wants clustered manually the first time, then set"
+" up a periodic maintenance script that executes <command>CLUSTER</command> "
+"without any parameters, so that the desired tables are periodically "
+"reclustered."
+msgstr ""
+"Comme <command>CLUSTER</command> se rappelle les index utilisés pour cette "
+"opération, un utilisateur peut exécuter manuellement des commandes "
+"<command>CLUSTER</command> une première fois, puis configurer un script de "
+"maintenance périodique qui n'exécutera qu'un <command>CLUSTER</command> sans "
+"paramètres, pour que les tables soient fréquemment triées physiquement."
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:113
+msgid ""
+"Each backend running <command>CLUSTER</command> will report its progress in "
+"the <structname>pg_stat_progress_cluster</structname> view. See <xref "
+"linkend=\"cluster-progress-reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant <command>CLUSTER</command> indiquera sa "
+"progression dans la vue <structname>pg_stat_progress_cluster</structname>. "
+"Voir <xref linkend=\"cluster-progress-reporting\"/> pour les détails."
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:119
+msgid ""
+"Clustering a partitioned table clusters each of its partitions using the "
+"partition of the specified partitioned index. When clustering a partitioned "
+"table, the index may not be omitted. <command>CLUSTER</command> on a "
+"partitioned table cannot be executed inside a transaction block."
+msgstr ""
+"Exécuter la commande <command>CLUSTER</command> sur une table partitionnée va"
+" exécuter <command>CLUSTER</command> sur chacune de ses partitions en "
+"utilisant la partition de l'index partitionné indiqué. Dans ce cas, l'index "
+"ne peut pas être omis. <command>CLUSTER</command> sur une table partitionnée "
+"ne peut pas être exécutée dans un bloc de transaction."
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:128
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:139
+msgid ""
+"Cluster the <structname>employees</structname> table using the same index "
+"that was used before:"
+msgstr ""
+"Réorganiser la relation <structname>employes</structname> en utilisant le "
+"même index que précédemment&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:147
+msgid "Cluster all tables in the database that have previously been clustered:"
+msgstr ""
+"Réorganiser toutes les tables de la base de données qui ont déjà été "
+"préalablement réorganisées&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:154
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:157
+msgid "There is no <command>CLUSTER</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>CLUSTER</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:161
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> 17"
+" and is still supported:"
+msgstr ""
+"La syntaxe suivante était utilisée avant la version 17 de "
+"<productname>PostgreSQL</productname> et est toujours acceptée&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/cluster.sgml:169
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> "
+"8.3 and is still supported:"
+msgstr ""
+"La syntaxe suivante était utilisée avant la version 8.3 de "
+"<productname>PostgreSQL</productname> et est toujours acceptée&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/cluster.sgml:178
+msgid "See Also"
+msgstr "Voir aussi"

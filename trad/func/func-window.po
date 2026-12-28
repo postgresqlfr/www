@@ -1,0 +1,498 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:219
+msgid ""
+"<function>nth_value</function> ( <parameter>value</parameter> "
+"<type>anyelement</type>, <parameter>n</parameter> <type>integer</type> ) "
+"<optional> <parameter>null treatment</parameter> </optional> "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+
+#. sect1/para
+#: func/func-window.sgml:269
+msgid "The <literal>null treatment</literal> option must be one of:"
+msgstr ""
+
+#. sect1/para
+#: func/func-window.sgml:274
+msgid ""
+"If unspecified, the default is <literal>RESPECT NULLS</literal> which "
+"includes NULL values in any result calculation. <literal>IGNORE "
+"NULLS</literal> ignores NULL values. This option is only allowed for the "
+"following functions: <function>lag</function>, <function>lead</function>, "
+"<function>first_value</function>, <function>last_value</function>, "
+"<function>nth_value</function>."
+msgstr ""
+
+#. sect1/note/para
+#: func/func-window.sgml:283
+msgid ""
+"The SQL standard defines a <literal>FROM FIRST</literal> or <literal>FROM "
+"LAST</literal> option for <function>nth_value</function>. This is not "
+"implemented in <productname>PostgreSQL</productname>: only the default "
+"<literal>FROM FIRST</literal> behavior is supported. (You can achieve the "
+"result of <literal>FROM LAST</literal> by reversing the <literal>ORDER "
+"BY</literal> ordering.)"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 4 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:141
+#, fuzzy
+#| msgid ""
+#| "<function>lag</function> ( <parameter>value</parameter> "
+#| "<type>anycompatible</type> <optional>, <parameter>offset</parameter> "
+#| "<type>integer</type> <optional>, <parameter>default</parameter> "
+#| "<type>anycompatible</type> </optional></optional> ) "
+#| "<returnvalue>anycompatible</returnvalue>"
+msgid ""
+"<function>lag</function> ( <parameter>value</parameter> "
+"<type>anycompatible</type> <optional>, <parameter>offset</parameter> "
+"<type>integer</type> <optional>, <parameter>default</parameter> "
+"<type>anycompatible</type> </optional></optional> ) <optional> "
+"<parameter>null treatment</parameter> </optional> "
+"<returnvalue>anycompatible</returnvalue>"
+msgstr ""
+"<function>ntile</function> ( <parameter>num_buckets</parameter> "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:166
+#, fuzzy
+#| msgid ""
+#| "<function>lead</function> ( <parameter>value</parameter> "
+#| "<type>anycompatible</type> <optional>, <parameter>offset</parameter> "
+#| "<type>integer</type> <optional>, <parameter>default</parameter> "
+#| "<type>anycompatible</type> </optional></optional> ) "
+#| "<returnvalue>anycompatible</returnvalue>"
+msgid ""
+"<function>lead</function> ( <parameter>value</parameter> "
+"<type>anycompatible</type> <optional>, <parameter>offset</parameter> "
+"<type>integer</type> <optional>, <parameter>default</parameter> "
+"<type>anycompatible</type> </optional></optional> ) <optional> "
+"<parameter>null treatment</parameter> </optional> "
+"<returnvalue>anycompatible</returnvalue>"
+msgstr ""
+"<function>lag</function> ( <parameter>value</parameter> "
+"<type>anycompatible</type> <optional>, <parameter>offset</parameter> "
+"<type>integer</type> <optional>, <parameter>default</parameter> "
+"<type>anycompatible</type> </optional></optional> ) "
+"<returnvalue>anycompatible</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:191
+#, fuzzy
+#| msgid ""
+#| "<function>nth_value</function> ( <parameter>value</parameter> "
+#| "<type>anyelement</type>, <parameter>n</parameter> <type>integer</type> ) "
+#| "<returnvalue>anyelement</returnvalue>"
+msgid ""
+"<function>first_value</function> ( <parameter>value</parameter> "
+"<type>anyelement</type> ) <optional> <parameter>null treatment</parameter> "
+"</optional> <returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>last_value</function> ( <parameter>value</parameter> "
+"<type>anyelement</type> ) <returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:205
+#, fuzzy
+#| msgid ""
+#| "<function>nth_value</function> ( <parameter>value</parameter> "
+#| "<type>anyelement</type>, <parameter>n</parameter> <type>integer</type> ) "
+#| "<returnvalue>anyelement</returnvalue>"
+msgid ""
+"<function>last_value</function> ( <parameter>value</parameter> "
+"<type>anyelement</type> ) <optional> <parameter>null treatment</parameter> "
+"</optional> <returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>last_value</function> ( <parameter>value</parameter> "
+"<type>anyelement</type> ) <returnvalue>anyelement</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 40 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-window.sgml:2
+msgid "Window Functions"
+msgstr "Fonctions de fenêtrage"
+
+#. sect1/indexterm/primary
+#: func/func-window.sgml:5
+msgid "window function"
+msgstr "fonction de fenêtrage"
+
+#. sect1/indexterm/secondary
+#: func/func-window.sgml:6
+msgid "built-in"
+msgstr "native"
+
+#. sect1/para
+#: func/func-window.sgml:10
+msgid ""
+"<firstterm>Window functions</firstterm> provide the ability to perform "
+"calculations across sets of rows that are related to the current query row. "
+"See <xref linkend=\"tutorial-window\"/> for an introduction to this feature, "
+"and <xref linkend=\"syntax-window-functions\"/> for syntax details."
+msgstr ""
+"Les <firstterm>fonctions de fenêtrage</firstterm> fournissent des moyens pour"
+" réaliser des calculs sur des ensembles de lignes relatives à la ligne "
+"actuelle de la requête. Voir <xref linkend=\"tutorial-window\"/> pour une "
+"introduction à cette fonctionnalité, et <xref linkend=\"syntax-window-"
+"functions\"/> pour les détails sur la syntaxe."
+
+#. sect1/para
+#: func/func-window.sgml:18
+msgid ""
+"The built-in window functions are listed in <xref linkend=\"functions-window-"
+"table\"/>. Note that these functions <emphasis>must</emphasis> be invoked "
+"using window function syntax, i.e., an <literal>OVER</literal> clause is "
+"required."
+msgstr ""
+"Les fonctions de fenêtrage natives sont montrées dans <xref "
+"linkend=\"functions-window-table\"/>. Notez que ces fonctions "
+"<emphasis>doivent</emphasis> être appelées en utilisant la syntaxe des "
+"fonctions de fénêtrage, c'est-à-dire en utilisant une clause "
+"<literal>OVER</literal>."
+
+#. sect1/para
+#: func/func-window.sgml:25
+msgid ""
+"In addition to these functions, any built-in or user-defined ordinary "
+"aggregate (i.e., not ordered-set or hypothetical-set aggregates) can be used "
+"as a window function; see <xref linkend=\"functions-aggregate\"/> for a list "
+"of the built-in aggregates. Aggregate functions act as window functions only "
+"when an <literal>OVER</literal> clause follows the call; otherwise they act "
+"as plain aggregates and return a single row for the entire set."
+msgstr ""
+"En plus de ces fonctions, toute fonction d'agrégat standard native ou définie"
+" par un utilisateur (donc pas les agrégats à ensemble ordonné ou à ensemble "
+"hypothétique) peut être utilisée comme une fonction de fenêtrage&nbsp;; voir "
+"<xref linkend=\"functions-aggregate\"/> pour une liste des agrégats natifs. "
+"Les fonctions d'agrégat agissent comme des fonctions de fenêtrage quand une "
+"clause <literal>OVER</literal> est utilisée pour l'appel&nbsp;; sinon elles "
+"agissent comme des agrégats standards et renvoient une seule ligne pour un "
+"ensemble complet."
+
+#. sect1/table/title
+#: func/func-window.sgml:35
+msgid "General-Purpose Window Functions"
+msgstr "Fonctions de fenêtrage à usage général"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-window.sgml:40
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-window.sgml:43
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:52
+msgid "row_number"
+msgstr "row_number"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:54
+msgid "<function>row_number</function> () <returnvalue>bigint</returnvalue>"
+msgstr "<function>row_number</function> () <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:58
+msgid ""
+"Returns the number of the current row within its partition, counting from 1."
+msgstr ""
+"Renvoie le nombre de la ligne courante dans sa partition, en commençant à 1."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:66
+msgid "rank"
+msgstr "rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:68
+msgid "<function>rank</function> () <returnvalue>bigint</returnvalue>"
+msgstr ""
+"<function>pg_get_partition_constraintdef</function> ( "
+"<parameter>table</parameter> <type>oid</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:72
+msgid ""
+"Returns the rank of the current row, with gaps; that is, the "
+"<function>row_number</function> of the first row in its peer group."
+msgstr ""
+"Reconstruit la définition d'une contrainte de partition. (C'est une "
+"reconstruction décompilée, pas le texte original de la commande.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:81
+msgid "dense_rank"
+msgstr "dense_rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:83
+msgid "<function>dense_rank</function> () <returnvalue>bigint</returnvalue>"
+msgstr "<function>rank</function> () <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:87
+msgid ""
+"Returns the rank of the current row, without gaps; this function effectively "
+"counts peer groups."
+msgstr ""
+"Renvoie le range de la ligne courante, avec des trous&nbsp;; c'est-à-dire le "
+"<function>row_number</function> de la première ligne dans son groupe."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:95
+msgid "percent_rank"
+msgstr "percent_rank"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:97
+msgid ""
+"<function>percent_rank</function> () <returnvalue>double "
+"precision</returnvalue>"
+msgstr "<function>dense_rank</function> () <returnvalue>bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:101
+msgid ""
+"Returns the relative rank of the current row, that is "
+"(<function>rank</function> - 1) / (total partition rows - 1). The value thus "
+"ranges from 0 to 1 inclusive."
+msgstr ""
+"Renvoie le range de la ligne courante, sans trous&nbsp;; cette fonction "
+"compte réellement les groupes."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:110
+msgid "cume_dist"
+msgstr "cume_dist"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:112
+msgid ""
+"<function>cume_dist</function> () <returnvalue>double precision</returnvalue>"
+msgstr ""
+"<function>percent_rank</function> () <returnvalue>double "
+"precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:116
+msgid ""
+"Returns the cumulative distribution, that is (number of partition rows "
+"preceding or peers with current row) / (total partition rows). The value thus"
+" ranges from 1/<parameter>N</parameter> to 1."
+msgstr ""
+"Renvoie le rang relatif de la ligne courante, c'est-à-dire "
+"(<function>rank</function> - 1) / (total de lignes dans la partition - 1). La"
+" valeur est donc comprise entre 0 et 1, les deux inclus."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:125
+msgid "ntile"
+msgstr "cume_dist"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:127
+msgid ""
+"<function>ntile</function> ( <parameter>num_buckets</parameter> "
+"<type>integer</type> ) <returnvalue>integer</returnvalue>"
+msgstr ""
+"<function>cume_dist</function> () <returnvalue>double precision</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:131
+msgid ""
+"Returns an integer ranging from 1 to the argument value, dividing the "
+"partition as equally as possible."
+msgstr ""
+"Renvoie la distribution cumulative, c'est-à-dire (nombre de lignes dans la "
+"partition précédente ou nombre de groupes à partir de la ligne courante) / "
+"(total de lignes dans la partition). La valeur est donc comprise entre "
+"1/<parameter>N</parameter> et 1."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:139
+msgid "lag"
+msgstr "ntile"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:147
+msgid ""
+"Returns <parameter>value</parameter> evaluated at the row that is "
+"<parameter>offset</parameter> rows before the current row within the "
+"partition; if there is no such row, instead returns "
+"<parameter>default</parameter> (which must be of a type compatible with "
+"<parameter>value</parameter>). Both <parameter>offset</parameter> and "
+"<parameter>default</parameter> are evaluated with respect to the current row."
+" If omitted, <parameter>offset</parameter> defaults to 1 and "
+"<parameter>default</parameter> to <literal>NULL</literal>."
+msgstr ""
+"Renvoie un entier entre 1 et la valeur argument, divisant la partition aussi "
+"également que possible."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:164
+msgid "lead"
+msgstr "lag"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:172
+msgid ""
+"Returns <parameter>value</parameter> evaluated at the row that is "
+"<parameter>offset</parameter> rows after the current row within the "
+"partition; if there is no such row, instead returns "
+"<parameter>default</parameter> (which must be of a type compatible with "
+"<parameter>value</parameter>). Both <parameter>offset</parameter> and "
+"<parameter>default</parameter> are evaluated with respect to the current row."
+" If omitted, <parameter>offset</parameter> defaults to 1 and "
+"<parameter>default</parameter> to <literal>NULL</literal>."
+msgstr ""
+"Renvoie <parameter>value</parameter> évaluée à la ligne qui se trouve à "
+"<parameter>offset</parameter> lignes avant la ligne actuelle dans la "
+"partition&nbsp;; si une telle ligne n'existe pas, renvoie "
+"<parameter>default</parameter> à la place (qui doit être d'un type compatible"
+" avec <parameter>value</parameter>). <parameter>offset</parameter> et "
+"<parameter>default</parameter> sont évalués suivant la ligne actuelle. Par "
+"défaut, <parameter>offset</parameter> vaut 1 et "
+"<parameter>default</parameter> vaut <literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:189
+msgid "first_value"
+msgstr "lead"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:195
+msgid ""
+"Returns <parameter>value</parameter> evaluated at the row that is the first "
+"row of the window frame."
+msgstr ""
+"Renvoie <parameter>value</parameter> évaluée à la ligne qui se trouve à "
+"<parameter>offset</parameter> lignes après la ligne actuelle dans la "
+"partition&nbsp;; si une telle ligne n'existe pas, renvoie "
+"<parameter>default</parameter> à la place (qui doit être d'un type compatible"
+" que <parameter>value</parameter>). <parameter>offset</parameter> et "
+"<parameter>default</parameter> sont évalués suivant la ligne actuelle. Par "
+"défaut, <parameter>offset</parameter> vaut 1 et "
+"<parameter>default</parameter> vaut <literal>NULL</literal>."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:203
+msgid "last_value"
+msgstr "first_value"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:209
+msgid ""
+"Returns <parameter>value</parameter> evaluated at the row that is the last "
+"row of the window frame."
+msgstr ""
+"Renvoie <parameter>value</parameter> évaluée à la première ligne de la "
+"fenêtre."
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-window.sgml:217
+msgid "nth_value"
+msgstr "last_value"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-window.sgml:223
+msgid ""
+"Returns <parameter>value</parameter> evaluated at the row that is the "
+"<parameter>n</parameter>'th row of the window frame (counting from 1); "
+"returns <literal>NULL</literal> if there is no such row."
+msgstr ""
+"Renvoie <parameter>value</parameter> évaluée à la dernière ligne de la "
+"fenêtre."
+
+#. sect1/para
+#: func/func-window.sgml:234
+msgid ""
+"All of the functions listed in <xref linkend=\"functions-window-table\"/> "
+"depend on the sort ordering specified by the <literal>ORDER BY</literal> "
+"clause of the associated window definition. Rows that are not distinct when "
+"considering only the <literal>ORDER BY</literal> columns are said to be "
+"<firstterm>peers</firstterm>. The four ranking functions (including "
+"<function>cume_dist</function>) are defined so that they give the same answer"
+" for all rows of a peer group."
+msgstr ""
+"Toutes les fonctions listées dans <xref linkend=\"functions-window-table\"/> "
+"dépendent de l'ordre de tri indiqué par la clause <literal>ORDER BY</literal>"
+" sur la définition de la fenêtre associée. Les lignes qui ne sont pas "
+"distinctes lors de la seule considération des colonnes <literal>ORDER "
+"BY</literal> sont des <firstterm>peers</firstterm>. Les quatre fonctions de "
+"rang (y compris <function>cume_dist</function>) sont définies pour qu'elles "
+"donnent la même réponse pour toutes les lignes d'un groupe peer."
+
+#. sect1/para
+#: func/func-window.sgml:244
+msgid ""
+"Note that <function>first_value</function>, <function>last_value</function>, "
+"and <function>nth_value</function> consider only the rows within the "
+"<quote>window frame</quote>, which by default contains the rows from the "
+"start of the partition through the last peer of the current row. This is "
+"likely to give unhelpful results for <function>last_value</function> and "
+"sometimes also <function>nth_value</function>. You can redefine the frame by "
+"adding a suitable frame specification (<literal>RANGE</literal>, "
+"<literal>ROWS</literal> or <literal>GROUPS</literal>) to the "
+"<literal>OVER</literal> clause. See <xref linkend=\"syntax-window-"
+"functions\"/> for more information about frame specifications."
+msgstr ""
+"Notez que les fonctions <function>first_value</function>, "
+"<function>last_value</function> et <function>nth_value</function> ne prennent"
+" en compte que les lignes à l'intérieur d'une <quote>fenêtre</quote>, qui, "
+"par défaut, contient les lignes du début de la partition jusqu'au dernier "
+"peer de la ligne actuelle. Ceci risque de donner des résultats sans intérêt "
+"pour <function>last_value</function> et quelques fois aussi pour "
+"<function>nth_value</function>. Vous pouvez redéfinir la fenêtre en ajoutant "
+"une spécification convenable (<literal>RANGE</literal>, "
+"<literal>ROWS</literal> ou <literal>GROUPS</literal>) à la clause "
+"<literal>OVER</literal>. Voir <xref linkend=\"syntax-window-functions\"/> "
+"pour plus d'informations."
+
+#. sect1/para
+#: func/func-window.sgml:258
+msgid ""
+"When an aggregate function is used as a window function, it aggregates over "
+"the rows within the current row's window frame. An aggregate used with "
+"<literal>ORDER BY</literal> and the default window frame definition produces "
+"a <quote>running sum</quote> type of behavior, which may or may not be what's"
+" wanted. To obtain aggregation over the whole partition, omit <literal>ORDER "
+"BY</literal> or use <literal>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED "
+"FOLLOWING</literal>. Other frame specifications can be used to obtain other "
+"effects."
+msgstr ""
+"Quand une fonction d'agrégat est utilisée comme fonction de fenêtrage, elle "
+"agrège les lignes dans la fenêtre de la ligne courante. Un agrégat utilisé "
+"avec <literal>ORDER BY</literal> et la définition par défaut de la fenêtre "
+"produit un type de comportement du style <quote>somme mouvante</quote>, qui "
+"pourrait être ou pas ce qui est souhaité. Pour obtenir l'agrégat sur la "
+"partition complète, n'utilisez pas <literal>ORDER BY</literal> ou utilisez "
+"<literal>ROWS BETWEEN UNBOUNDED PRECEDING AND UNBOUNDED FOLLOWING</literal>. "
+"Les autres spécifications de fenêtre peuvent être utilisées pour obtenir "
+"d'autres effets."

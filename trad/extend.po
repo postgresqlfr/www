@@ -1,0 +1,3156 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: extend.sgml:1264
+msgid ""
+"Advice about writing functions securely is provided in <xref "
+"linkend=\"extend-extensions-security-funcs\"/> below, and advice about "
+"writing installation scripts securely is provided in <xref linkend=\"extend-"
+"extensions-security-scripts\"/>."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 262 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: extend.sgml:4
+msgid "Extending <acronym>SQL</acronym>"
+msgstr "Étendre <acronym>SQL</acronym>"
+
+#. chapter/indexterm/primary
+#: extend.sgml:7
+msgid "extending SQL"
+msgstr "Extension de SQL"
+
+#. chapter/para
+#: extend.sgml:11
+msgid ""
+"In the sections that follow, we will discuss how you can extend the "
+"<productname>PostgreSQL</productname> <acronym>SQL</acronym> query language "
+"by adding:"
+msgstr ""
+"Les sections qui suivent présentent les possibilités d'étendre le langage SQL"
+" de requêtage de <productname>PostgreSQL</productname> par l'ajout&nbsp;:"
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:18
+msgid "functions (starting in <xref linkend=\"xfunc\"/>)"
+msgstr "de fonctions (<xref linkend=\"xfunc\"/>)&nbsp;;"
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:23
+msgid "aggregates (starting in <xref linkend=\"xaggr\"/>)"
+msgstr "d'agrégats (<xref linkend=\"xaggr\"/>)&nbsp;;"
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:28
+msgid "data types (starting in <xref linkend=\"xtypes\"/>)"
+msgstr "de types de données (<xref linkend=\"xtypes\"/>)&nbsp;;"
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:33
+msgid "operators (starting in <xref linkend=\"xoper\"/>)"
+msgstr "d'opérateurs (<xref linkend=\"xoper\"/>)&nbsp;;"
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:38
+msgid "operator classes for indexes (starting in <xref linkend=\"xindex\"/>)"
+msgstr "de classes d'opérateurs pour les index (<xref linkend=\"xindex\"/>)."
+
+#. chapter/para/itemizedlist/listitem/para
+#: extend.sgml:43
+msgid ""
+"packages of related objects (starting in <xref linkend=\"extend-"
+"extensions\"/>)"
+msgstr ""
+"d'extensions permettant de créer un paquetage d'objets qui disposent d'un "
+"point commun (voir <xref linkend=\"extend-extensions\"/>)"
+
+#. chapter/sect1/title
+#: extend.sgml:50
+msgid "How Extensibility Works"
+msgstr "L'extensibilité"
+
+#. chapter/sect1/para
+#: extend.sgml:53
+msgid ""
+"<productname>PostgreSQL</productname> is extensible because its operation is "
+"catalog-driven. If you are familiar with standard relational database "
+"systems, you know that they store information about databases, tables, "
+"columns, etc., in what are commonly known as system catalogs. (Some systems "
+"call this the data dictionary.) The catalogs appear to the user as tables "
+"like any other, but the <acronym>DBMS</acronym> stores its internal "
+"bookkeeping in them. One key difference between "
+"<productname>PostgreSQL</productname> and standard relational database "
+"systems is that <productname>PostgreSQL</productname> stores much more "
+"information in its catalogs: not only information about tables and columns, "
+"but also information about data types, functions, access methods, and so on. "
+"These tables can be modified by the user, and since "
+"<productname>PostgreSQL</productname> bases its operation on these tables, "
+"this means that <productname>PostgreSQL</productname> can be extended by "
+"users. By comparison, conventional database systems can only be extended by "
+"changing hardcoded procedures in the source code or by loading modules "
+"specially written by the <acronym>DBMS</acronym> vendor."
+msgstr ""
+"Ces tables peuvent être modifiées par l'utilisateur. Qui plus est, puisque "
+"<productname>PostgreSQL</productname> fonde ses opérations sur ces tables, il"
+" peut être étendu par les utilisateurs. En comparaison, les systèmes de bases"
+" de données conventionnels ne peuvent être étendus qu'en modifiant les "
+"procédures dans le code source ou en installant des modules spécifiquement "
+"écrits par le vendeur du <acronym>SGBD</acronym>."
+
+#. chapter/sect1/para
+#: extend.sgml:75
+msgid ""
+"The <productname>PostgreSQL</productname> server can moreover incorporate "
+"user-written code into itself through dynamic loading. That is, the user can "
+"specify an object code file (e.g., a shared library) that implements a new "
+"type or function, and <productname>PostgreSQL</productname> will load it as "
+"required. Code written in <acronym>SQL</acronym> is even more trivial to add "
+"to the server. This ability to modify its operation <quote>on the fly</quote>"
+" makes <productname>PostgreSQL</productname> uniquely suited for rapid "
+"prototyping of new applications and storage structures."
+msgstr ""
+"De plus, le serveur <productname>PostgreSQL</productname> peut incorporer du "
+"code utilisateur par chargement dynamique. C'est-à-dire que l'utilisateur "
+"peut indiquer un fichier de code objet (par exemple une bibliothèque "
+"partagée) qui code un nouveau type ou une nouvelle fonction et "
+"<productname>PostgreSQL</productname> le charge au besoin. Il est encore plus"
+" facile d'ajouter au serveur du code écrit en <acronym>SQL</acronym>. La "
+"possibilité de modifier son fonctionnement <quote>à la volée</quote> fait de "
+"<productname>PostgreSQL</productname> un outil unique pour le prototypage "
+"rapide de nouvelles applications et de structures de stockage."
+
+#. chapter/sect1/title
+#: extend.sgml:89
+msgid "The <productname>PostgreSQL</productname> Type System"
+msgstr "Le système des types de <productname>PostgreSQL</productname>"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:92
+msgid "base type"
+msgstr "type de base"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:96 extend.sgml:105 extend.sgml:114 extend.sgml:222
+msgid "data type"
+msgstr "Types de données"
+
+#. chapter/sect1/indexterm/secondary
+#: extend.sgml:97
+msgid "base"
+msgstr "base"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:101
+msgid "composite type"
+msgstr "type composé"
+
+#. chapter/sect1/indexterm/secondary
+#: extend.sgml:106
+msgid "composite"
+msgstr "composé"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:110
+msgid "container type"
+msgstr "type conteneur"
+
+#. chapter/sect1/indexterm/secondary
+#: extend.sgml:115
+msgid "container"
+msgstr "conteneur"
+
+#. chapter/sect1/para
+#: extend.sgml:119
+msgid ""
+"<productname>PostgreSQL</productname> data types can be divided into base "
+"types, container types, domains, and pseudo-types."
+msgstr ""
+"Les types de données de <productname>PostgreSQL</productname> sont répartis "
+"en types de base, types conteneurs, domaines et pseudo-types."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:124
+msgid "Base Types"
+msgstr "Les types de base"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:127
+msgid ""
+"Base types are those, like <type>integer</type>, that are implemented below "
+"the level of the <acronym>SQL</acronym> language (typically in a low-level "
+"language such as C). They generally correspond to what are often known as "
+"abstract data types. <productname>PostgreSQL</productname> can only operate "
+"on such types through functions provided by the user and only understands the"
+" behavior of such types to the extent that the user describes them. The "
+"built-in base types are described in <xref linkend=\"datatype\"/>."
+msgstr ""
+"Les types de base sont ceux qui, comme <type>integer</type>, sont implantés "
+"sous le niveau du langage <acronym>SQL</acronym> (typiquement dans un langage"
+" de bas niveau comme le C). Ils correspondent généralement à ce que l'on "
+"appelle les types de données abstraits. <productname>PostgreSQL</productname>"
+" ne peut opérer sur de tels types qu'au moyen de fonctions utilisateur et "
+"n'en comprend le fonctionnement que dans la limite de la description qu'en a "
+"fait l'utilisateur. Les types de base internes sont décrits dans <xref "
+"linkend=\"datatype\"/>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:139
+msgid ""
+"Enumerated (enum) types can be considered as a subcategory of base types. The"
+" main difference is that they can be created using just "
+"<acronym>SQL</acronym> commands, without any low-level programming. Refer to "
+"<xref linkend=\"datatype-enum\"/> for more information."
+msgstr ""
+"Les types énumérés (enum) peuvent être considérés comme une sous-catégorie "
+"des types de base. La différence principale est qu'ils peuvent être créés en "
+"utilisant juste les commandes <acronym>SQL</acronym>, sans programmation de "
+"bas niveau. Référez-vous à <xref linkend=\"datatype-enum\"/> pour plus "
+"d'informations."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:147
+msgid "Container Types"
+msgstr "Les types conteneurs"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:150
+msgid ""
+"<productname>PostgreSQL</productname> has three kinds of "
+"<quote>container</quote> types, which are types that contain multiple values "
+"of other types. These are arrays, composites, and ranges."
+msgstr ""
+"<productname>PostgreSQL</productname> a trois genres de types "
+"<quote>conteneurs</quote>, qui sont des types contenant plusieurs valeurs "
+"d'autres types. Ce sont des tableaux, des valeurs composites et des "
+"intervalles."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:156
+msgid ""
+"Arrays can hold multiple values that are all of the same type. An array type "
+"is automatically created for each base type, composite type, range type, and "
+"domain type. But there are no arrays of arrays. So far as the type system is "
+"concerned, multi-dimensional arrays are the same as one-dimensional arrays. "
+"Refer to <xref linkend=\"arrays\"/> for more information."
+msgstr ""
+"Les tableaux peuvent contenir plusieurs valeurs qui sont toutes du même type."
+" Un type tableau est automatiquement créé pour chaque type de base, type "
+"composite, type intervalle et type domaine. Par contre, il n'y a pas de "
+"tableaux de tableaux. Pour ce qui concerne le système de typage, les tableaux"
+" multi-dimensionnels sont identiques aux tableaux uni-dimensionnels. Référez-"
+"vous à <xref linkend=\"arrays\"/> pour plus d'informations."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:165
+msgid ""
+"Composite types, or row types, are created whenever the user creates a table."
+" It is also possible to use <xref linkend=\"sql-createtype\"/> to define a "
+"<quote>stand-alone</quote> composite type with no associated table. A "
+"composite type is simply a list of types with associated field names. A value"
+" of a composite type is a row or record of field values. Refer to <xref "
+"linkend=\"rowtypes\"/> for more information."
+msgstr ""
+"Les types composites, ou types lignes, sont créés chaque fois qu'un "
+"utilisateur crée une table. Il est également possible de définir un type "
+"composite autonome sans table associée. Un type composite n'est qu'une simple"
+" liste de types de base avec des noms de champs associés. Une valeur de type "
+"composite est une ligne ou un enregistrement de valeurs de champ. La <xref "
+"linkend=\"rowtypes\"/> fournit de plus amples informations sur ces types."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:176
+msgid ""
+"A range type can hold two values of the same type, which are the lower and "
+"upper bounds of the range. Range types are user-created, although a few "
+"built-in ones exist. Refer to <xref linkend=\"rangetypes\"/> for more "
+"information."
+msgstr ""
+"Un type intervalle (<foreignphrase>range</foreignphrase>) peut contenir deux "
+"valeurs de même type, qui sont les bornes inférieure et supérieure de "
+"l'intervalle. Les types intervalle sont créés par les utilisateurs, bien que "
+"quelques-uns soient intégrés. Référez-vous à <xref linkend=\"rangetypes\"/> "
+"pour plus d'informations."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:184
+msgid "Domains"
+msgstr "Les domaines"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:187
+msgid ""
+"A domain is based on a particular underlying type and for many purposes is "
+"interchangeable with its underlying type. However, a domain can have "
+"constraints that restrict its valid values to a subset of what the underlying"
+" type would allow. Domains are created using the <acronym>SQL</acronym> "
+"command <xref linkend=\"sql-createdomain\"/>. Refer to <xref "
+"linkend=\"domains\"/> for more information."
+msgstr ""
+"Un domaine est basé sur un type sous-jacent donné particulier, et est "
+"interchangeable avec ce type dans beaucoup d'utilisations. Cependant, un "
+"domaine peut avoir des contraintes restreignant ses valeurs à un sous-"
+"ensemble de ce que permet le type sous-jacent. Les domaines sont créés avec "
+"la fonction <acronym>SQL</acronym> <xref linkend=\"sql-createdomain\"/>. "
+"Référez-vous à <xref linkend=\"domains\"/> pour plus d'informations."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:197
+msgid "Pseudo-Types"
+msgstr "Pseudo-Types"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:200
+msgid ""
+"There are a few <quote>pseudo-types</quote> for special purposes. Pseudo-"
+"types cannot appear as columns of tables or components of container types, "
+"but they can be used to declare the argument and result types of functions. "
+"This provides a mechanism within the type system to identify special classes "
+"of functions. <xref linkend=\"datatype-pseudotypes-table\"/> lists the "
+"existing pseudo-types."
+msgstr ""
+"Il existe quelques <quote>pseudo-types</quote> pour des besoins particuliers."
+" Les pseudo-types ne peuvent pas apparaître comme champs de table ou comme "
+"composants de types conteneurs, mais ils peuvent être utilisés pour déclarer "
+"les types des arguments et des résultats de fonctions. Dans le système de "
+"typage, ils fournissent un mécanisme d'identification des classes spéciales "
+"de fonctions. La <xref linkend=\"datatype-pseudotypes-table\"/> donne la "
+"liste des pseudo-types qui existent."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:211 extend.sgml:243
+msgid "Polymorphic Types"
+msgstr "Types et fonctions polymorphes"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: extend.sgml:214
+msgid "polymorphic type"
+msgstr "type polymorphe"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: extend.sgml:218
+msgid "polymorphic function"
+msgstr "fonction polymorphe"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: extend.sgml:223 extend.sgml:228
+msgid "polymorphic"
+msgstr "polymorphe"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: extend.sgml:227
+msgid "function"
+msgstr "fonction"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:232
+msgid ""
+"Some pseudo-types of special interest are the <firstterm>polymorphic "
+"types</firstterm>, which are used to declare <firstterm>polymorphic "
+"functions</firstterm>. This powerful feature allows a single function "
+"definition to operate on many different data types, with the specific data "
+"type(s) being determined by the data types actually passed to it in a "
+"particular call. The polymorphic types are shown in <xref linkend=\"extend-"
+"types-polymorphic-table\"/>. Some examples of their use appear in <xref "
+"linkend=\"xfunc-sql-polymorphic-functions\"/>."
+msgstr ""
+"Les pseudo-types ayant un intérêt particulier sont les <firstterm>types "
+"polymorphiques</firstterm>, utilisés pour déclarer des <firstterm>fonctions "
+"polymorphiques</firstterm>. Cette puissante fonctionnalité permet à une "
+"définition unique de fonction d'opérer sur différents types de données, le "
+"type de données étant déterminé par le type passé lors d'un appel donné. Les "
+"types polymorphiques sont indiqués dans <xref linkend=\"extend-types-"
+"polymorphic-table\"/>. Quelques exemples de leurs usages apparaissent dans "
+"<xref linkend=\"xfunc-sql-polymorphic-functions\"/>."
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: extend.sgml:250
+msgid "Name"
+msgstr "Nom"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: extend.sgml:251
+msgid "Family"
+msgstr "Famille"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: extend.sgml:252
+msgid "Description"
+msgstr "Description"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:258
+msgid "<type>anyelement</type>"
+msgstr "<type>anyelement</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:259 extend.sgml:265 extend.sgml:271 extend.sgml:277
+#: extend.sgml:285 extend.sgml:293
+msgid "Simple"
+msgstr "Simple"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:260
+msgid "Indicates that a function accepts any data type"
+msgstr "Indique qu'une fonction accepte n'importe quel type de données"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:264
+msgid "<type>anyarray</type>"
+msgstr "<type>anyarray</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:266
+msgid "Indicates that a function accepts any array data type"
+msgstr ""
+"Indique qu'une fonction accepte n'importe quel type de données tableau."
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:270
+msgid "<type>anynonarray</type>"
+msgstr "<type>anynonarray</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:272
+msgid "Indicates that a function accepts any non-array data type"
+msgstr ""
+"Indique qu'une fonction accepte n'importe quel type de données qui n'est pas "
+"un tableau"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:276
+msgid "<type>anyenum</type>"
+msgstr "<type>anyenum</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:278
+msgid ""
+"Indicates that a function accepts any enum data type (see <xref "
+"linkend=\"datatype-enum\"/>)"
+msgstr ""
+"Indique que cette fonction accepte n'importe quel type de données enum (voir "
+"<xref linkend=\"datatype-enum\"/>)"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:284
+msgid "<type>anyrange</type>"
+msgstr "<type>anyrange</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:286
+msgid ""
+"Indicates that a function accepts any range data type (see <xref "
+"linkend=\"rangetypes\"/>)"
+msgstr ""
+"Indique que cette fonction accepte n'importe quel type interval (voir <xref "
+"linkend=\"rangetypes\"/>)"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:292
+msgid "<type>anymultirange</type>"
+msgstr "<type>anymultirange</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:294
+msgid ""
+"Indicates that a function accepts any multirange data type (see <xref "
+"linkend=\"rangetypes\"/>)"
+msgstr ""
+"Indique qu'une fonction accepte tout type de données multirange (voir <xref "
+"linkend=\"rangetypes\"/>)"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:300
+msgid "<type>anycompatible</type>"
+msgstr "<type>anycompatible</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:301 extend.sgml:309 extend.sgml:317 extend.sgml:325
+#: extend.sgml:333
+msgid "Common"
+msgstr "Common"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:302
+msgid ""
+"Indicates that a function accepts any data type, with automatic promotion of "
+"multiple arguments to a common data type"
+msgstr ""
+"Indique que la fonction accepte n'importe quel type de données, avec "
+"promotion automatique d'arguments multiples en un type de données commun."
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:308
+msgid "<type>anycompatiblearray</type>"
+msgstr "<type>anycompatiblearray</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:310
+msgid ""
+"Indicates that a function accepts any array data type, with automatic "
+"promotion of multiple arguments to a common data type"
+msgstr ""
+"Indique que la fonction accepte n'importe quel type de données tableau, avec "
+"promotion automatique d'arguments multiples en un type de données commun."
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:316
+msgid "<type>anycompatiblenonarray</type>"
+msgstr "<type>anycompatiblenonarray</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:318
+msgid ""
+"Indicates that a function accepts any non-array data type, with automatic "
+"promotion of multiple arguments to a common data type"
+msgstr ""
+"Indique que la fonction accepte n'importe quel type de données qui n'est pas "
+"un tableau, avec promotion automatique d'arguments multiples en un type de "
+"données commun."
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:324
+msgid "<type>anycompatiblerange</type>"
+msgstr "<type>anycompatiblerange</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:326
+msgid ""
+"Indicates that a function accepts any range data type, with automatic "
+"promotion of multiple arguments to a common data type"
+msgstr ""
+"Indique que la fonction accepte n'importe quel type de données interval, avec"
+" promotion automatique d'arguments multiples en un type de données commun."
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:332
+msgid "<type>anycompatiblemultirange</type>"
+msgstr "<type>anycompatiblemultirange</type>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: extend.sgml:334
+msgid ""
+"Indicates that a function accepts any multirange data type, with automatic "
+"promotion of multiple arguments to a common data type"
+msgstr ""
+"Indique qu'une fonction accepte tout type de données multirange, avec une "
+"promotion automatique de plusieurs arguments vers un type de données commun"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:343
+msgid ""
+"Polymorphic arguments and results are tied to each other and are resolved to "
+"specific data types when a query calling a polymorphic function is parsed. "
+"When there is more than one polymorphic argument, the actual data types of "
+"the input values must match up as described below. If the function's result "
+"type is polymorphic, or it has output parameters of polymorphic types, the "
+"types of those results are deduced from the actual types of the polymorphic "
+"inputs as described below."
+msgstr ""
+"Les arguments et résultats polymorphes sont liés entre eux et sont résolus "
+"dans un type de données spécifique quand une requête faisant appel à une "
+"fonction polymorphe est analysée. Quand il y a plus d'un argument "
+"polymorphique, les types de données courants doivent correspondre comme "
+"décrit ci-dessous. Si le type de résultat de la fonction est polymorphique, "
+"or que ses arguments de sortie sont de types polymorphiques, alors les types "
+"de ces résultats sont déduits par les types polymorphiques en entrée présents"
+" comme décrit ci-dessous."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:353
+msgid ""
+"For the <quote>simple</quote> family of polymorphic types, the matching and "
+"deduction rules work like this:"
+msgstr ""
+"Pour les types polymorphiques de famille <quote>simple</quote>, la "
+"correspondance et les règles de déduction fonctionnent ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:358
+msgid ""
+"Each position (either argument or return value) declared as "
+"<type>anyelement</type> is allowed to have any specific actual data type, but"
+" in any given call they must all be the <emphasis>same</emphasis> actual "
+"type. Each position declared as <type>anyarray</type> can have any array data"
+" type, but similarly they must all be the same type. And similarly, positions"
+" declared as <type>anyrange</type> must all be the same range type. Likewise "
+"for <type>anymultirange</type>."
+msgstr ""
+"Chaque occurrence (argument ou valeur de retour) déclarée comme "
+"<type>anyelement</type> peut prendre n'importe quel type réel de données "
+"mais, lors d'un appel de fonction donné, elles doivent toutes avoir le "
+"<emphasis>même</emphasis> type réel. Chaque occurrence déclarée comme "
+"<type>anyarray</type> peut prendre n'importe quel type de données tableau. De"
+" façon similaire, les occurrences déclarées en tant que <type>anyrange</type>"
+" doivent toutes être du même type. <type>anymultirange</type>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:369
+msgid ""
+"Furthermore, if there are positions declared <type>anyarray</type> and others"
+" declared <type>anyelement</type>, the actual array type in the "
+"<type>anyarray</type> positions must be an array whose elements are the same "
+"type appearing in the <type>anyelement</type> positions. "
+"<type>anynonarray</type> is treated exactly the same as "
+"<type>anyelement</type>, but adds the additional constraint that the actual "
+"type must not be an array type. <type>anyenum</type> is treated exactly the "
+"same as <type>anyelement</type>, but adds the additional constraint that the "
+"actual type must be an enum type."
+msgstr ""
+"De la même façon, si des occurrences sont déclarées comme "
+"<type>anyarray</type> et d'autres comme <type>anyelement</type> ou "
+"<type>anyarray</type>, le type réel de tableau des occurrences "
+"<type>anyarray</type> doit être un tableau dont les éléments sont du même "
+"type que ceux apparaissant dans les occurrences de type "
+"<type>anyelement</type>. <type>anynonarray</type> est traité de la même façon"
+" que <type>anyelement</type> mais ajoute une contrainte supplémentaire. Le "
+"type réel ne doit pas être un tableau. <type>anyenum</type> est traité de la "
+"même façon que <type>anyelement</type> mais ajoute une contrainte "
+"supplémentaire. Le type doit être un type enuméré."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:383
+msgid ""
+"Similarly, if there are positions declared <type>anyrange</type> and others "
+"declared <type>anyelement</type> or <type>anyarray</type>, the actual range "
+"type in the <type>anyrange</type> positions must be a range whose subtype is "
+"the same type appearing in the <type>anyelement</type> positions and the same"
+" as the element type of the <type>anyarray</type> positions. If there are "
+"positions declared <type>anymultirange</type>, their actual multirange type "
+"must contain ranges matching parameters declared <type>anyrange</type> and "
+"base elements matching parameters declared <type>anyelement</type> and "
+"<type>anyarray</type>."
+msgstr ""
+"De façon similaire, S'il existe des positions déclarées <type>anyrange</type>"
+" et d'autres déclarées <type>anyelement</type> ou <type>anyarray</type>, le "
+"type intervalle réel dans les positions <type>anyrange</type> doit être un "
+"intervalle dont le sous-type est le même type apparaissant dans les positions"
+" <type>anyelement</type> et le même que le type élément des positions "
+"<type>anyarray</type>. S'il existe des positions déclarées "
+"<type>anymultirange</type>, leur type multirange réel doit contenir des "
+"intervalles correspondant aux paramètres déclarés <type>anyrange</type> et "
+"des éléments de base correspondant aux paramètres déclarés "
+"<type>anyelement</type> et <type>anyarray</type>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:396
+msgid ""
+"Thus, when more than one argument position is declared with a polymorphic "
+"type, the net effect is that only certain combinations of actual argument "
+"types are allowed. For example, a function declared as "
+"<literal>equal(anyelement, anyelement)</literal> will take any two input "
+"values, so long as they are of the same data type."
+msgstr ""
+"Ainsi, quand plusieurs occurrences d'argument sont déclarées avec un type "
+"polymorphe, seules certaines combinaisons de types réels d'argument sont "
+"autorisées. Par exemple, une fonction déclarée comme <literal>foo(anyelement,"
+" anyelement)</literal> peut prendre comme arguments n'importe quelles valeurs"
+" à condition qu'elles soient du même type de données."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:404
+msgid ""
+"When the return value of a function is declared as a polymorphic type, there "
+"must be at least one argument position that is also polymorphic, and the "
+"actual data type(s) supplied for the polymorphic arguments determine the "
+"actual result type for that call. For example, if there were not already an "
+"array subscripting mechanism, one could define a function that implements "
+"subscripting as <literal>subscript(anyarray, integer) returns "
+"anyelement</literal>. This declaration constrains the actual first argument "
+"to be an array type, and allows the parser to infer the correct result type "
+"from the actual first argument's type. Another example is that a function "
+"declared as <literal>f(anyarray) returns anyenum</literal> will only accept "
+"arrays of enum types."
+msgstr ""
+"Quand la valeur renvoyée par une fonction est déclarée de type polymorphe, il"
+" doit exister au moins une occurrence d'argument également polymorphe, et le "
+"type réel de donnée passé comme argument détermine le(s) type(s) réel(s) du "
+"résultat renvoyé lors de cet appel à la fonction. Par exemple, s'il n'existe "
+"pas déjà un mécanisme d'indexation d'éléments de tableau, on peut définir une"
+" fonction qui code ce mécanisme&nbsp;: <literal>indice(anyarray, integer) "
+"returns anyelement</literal>. La déclaration de fonction contraint le premier"
+" argument réel à être de type tableau et permet à l'analyseur d'inférer le "
+"type correct de résultat à partir du type réel du premier argument. Une "
+"fonction déclarée de cette façon <literal>f(anyarray) returns "
+"anyenum</literal> n'accepte que des tableaux contenant des valeurs de type "
+"enum."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:419
+msgid ""
+"In most cases, the parser can infer the actual data type for a polymorphic "
+"result type from arguments that are of a different polymorphic type in the "
+"same family; for example <type>anyarray</type> can be deduced from "
+"<type>anyelement</type> or vice versa. An exception is that a polymorphic "
+"result of type <type>anyrange</type> requires an argument of type "
+"<type>anyrange</type>; it cannot be deduced from <type>anyarray</type> or "
+"<type>anyelement</type> arguments. This is because there could be multiple "
+"range types with the same subtype."
+msgstr ""
+"Dans la plupart des cas, l'analyseur peut inférer que le type de données réel"
+" pour un type résultat polymorphique pour des arguments qui sont d'un type "
+"polymorphique différent dans la même famille&nbsp; par exemple "
+"<type>anyarray</type> peut être déduit à partir de <type>anyelement</type> et"
+" vice versa. Une exception est qu'un résultat polymorphique de type "
+"<type>anyrange</type> nécessite un argument de type "
+"<type>anyrange</type>&nbsp;; il ne peut pas être déduit d'arguments "
+"<type>anyarray</type> ou <type>anyelement</type>. Ceci est dû au fait qu'il "
+"pourrait y avoir plusieurs types d'intervalles avec le même sous-type."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:431
+msgid ""
+"Note that <type>anynonarray</type> and <type>anyenum</type> do not represent "
+"separate type variables; they are the same type as <type>anyelement</type>, "
+"just with an additional constraint. For example, declaring a function as "
+"<literal>f(anyelement, anyenum)</literal> is equivalent to declaring it as "
+"<literal>f(anyenum, anyenum)</literal>: both actual arguments have to be the "
+"same enum type."
+msgstr ""
+"<type>anynonarray</type> et <type>anyenum</type> ne représentent pas des "
+"variables de type séparé&nbsp;; elles sont du même type que "
+"<type>anyelement</type>, mais avec une contrainte supplémentaire. Par "
+"exemple, déclarer une fonction <literal>f(anyelement, anyenum)</literal> est "
+"équivalent à la déclarer <literal>f(anyenum, anyenum)</literal>&nbsp;: les "
+"deux arguments réels doivent être du même type enum."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:440
+msgid ""
+"For the <quote>common</quote> family of polymorphic types, the matching and "
+"deduction rules work approximately the same as for the <quote>simple</quote> "
+"family, with one major difference: the actual types of the arguments need not"
+" be identical, so long as they can be implicitly cast to a single common "
+"type. The common type is selected following the same rules as for "
+"<literal>UNION</literal> and related constructs (see <xref "
+"linkend=\"typeconv-union-case\"/>). Selection of the common type considers "
+"the actual types of <type>anycompatible</type> and "
+"<type>anycompatiblenonarray</type> inputs, the array element types of "
+"<type>anycompatiblearray</type> inputs, the range subtypes of "
+"<type>anycompatiblerange</type> inputs, and the multirange subtypes of "
+"<type>anycompatiblemultirange</type> inputs. If "
+"<type>anycompatiblenonarray</type> is present then the common type is "
+"required to be a non-array type. Once a common type is identified, arguments "
+"in <type>anycompatible</type> and <type>anycompatiblenonarray</type> "
+"positions are automatically cast to that type, and arguments in "
+"<type>anycompatiblearray</type> positions are automatically cast to the array"
+" type for that type."
+msgstr ""
+"Pour la famille de types polymorphiques <quote>common</quote>, la "
+"correspondance et les règles de déduction fonctionnent presque pareilles que "
+"pour la famille <quote>simple</quote>, avec une différence majeure&nbsp;: les"
+" types courants des arguments n'ont pas besoin d'être identiques, aussi "
+"longtemps qu'ils peuvent être implicitement convertis en un type commun "
+"simple. Le type commun est sélectionné en suivant la même règle que pour "
+"<literal>UNION</literal> et les constructions liées (voir <xref "
+"linkend=\"typeconv-union-case\"/>). La sélection du type commun considère les"
+" types présents <type>anycompatible</type> et "
+"<type>anycompatiblenonarray</type> en entrée, les éléments de type tableau "
+"<type>anycompatiblearray</type> en entrée, et les sous-types "
+"<type>anycompatiblerange</type> et <type>anycompatiblemultirange</type> en "
+"entrée. Si <type>anycompatiblenonarray</type> est présent, alors le type "
+"commun doit être un type qui n'est pas un tableau. Une fois le type commun "
+"identifié, les arguments en position <type>anycompatible</type> et "
+"<type>anycompatiblenonarray</type> sont automatiquement convertis en ce type,"
+" et les arguments en position <type>anycompatiblearray</type> sont "
+"automatiquement convertis en type tableau pour ce type."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:461
+msgid ""
+"Since there is no way to select a range type knowing only its subtype, use of"
+" <type>anycompatiblerange</type> and/or <type>anycompatiblemultirange</type> "
+"requires that all arguments declared with that type have the same actual "
+"range and/or multirange type, and that that type's subtype agree with the "
+"selected common type, so that no casting of the range values is required. As "
+"with <type>anyrange</type> and <type>anymultirange</type>, use of "
+"<type>anycompatiblerange</type> and <type>anymultirange</type> as a function "
+"result type requires that there be an <type>anycompatiblerange</type> or "
+"<type>anycompatiblemultirange</type> argument."
+msgstr ""
+"Du fait qu'il n'y a pas de moyen de sélectionner le type interval à partir "
+"uniquement de son sous-type, l'usage de <type>anycompatiblerange</type> et/ou"
+" <type>anycompatiblemultirange</type> requiert que tous les arguments "
+"déclarés avec ce type aient le même type range et/ou multirange, et que le "
+"type du sous-type est en accord avec le type commun sélectionné, pour qu'il "
+"n'y ait pas de conversion nécessaire de la valeur de l'intervalle. Comme avec"
+" <type>anyrange</type> et <type>anymultirange</type>, l'usage de "
+"<type>anycompatiblerange</type> et <type>anymultirange</type> en tant que "
+"type de résultat de fonction demande qu'il y ait un argument "
+"<type>anycompatiblerange</type> ou <type>anycompatiblemultirange</type>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:474
+msgid ""
+"Notice that there is no <type>anycompatibleenum</type> type. Such a type "
+"would not be very useful, since there normally are not any implicit casts to "
+"enum types, meaning that there would be no way to resolve a common type for "
+"dissimilar enum inputs."
+msgstr ""
+"Notez qu'il n'y a aucun type <type>anycompatibleenum</type>. Un tel type ne "
+"serait pas très utile, du fait qu'il n'y a normalement aucune conversion "
+"implicite de types enum, signifiant ainsi qu'il n'y aura aucune façon de "
+"résoudre un type commun pour des entrées enum différentes."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:481
+msgid ""
+"The <quote>simple</quote> and <quote>common</quote> polymorphic families "
+"represent two independent sets of type variables. Consider for example"
+msgstr ""
+"Les familles polymorphiques <quote>simple</quote> et <quote>common</quote> "
+"représentent deux ensembles de types de variable indépendants. Considérez par"
+" exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:489
+msgid ""
+"In an actual call of this function, the first two inputs must have exactly "
+"the same type. The last two inputs must be promotable to a common type, but "
+"this type need not have anything to do with the type of the first two inputs."
+" The result will have the common type of the last two inputs."
+msgstr ""
+"Dans un appel de cette fonction, les deux premières entrées doivent avoir le "
+"même type exact. Les deux dernières entrées doivent être convertibles en un "
+"type commun, mais ce type nécessite d'être complétement différent du type des"
+" deux premières entrées. Le résultat aura le type commun des deux dernières "
+"entrées."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:497
+msgid ""
+"A variadic function (one taking a variable number of arguments, as in <xref "
+"linkend=\"xfunc-sql-variadic-functions\"/>) can be polymorphic: this is "
+"accomplished by declaring its last parameter as <literal>VARIADIC</literal> "
+"<type>anyarray</type> or <literal>VARIADIC</literal> "
+"<type>anycompatiblearray</type>. For purposes of argument matching and "
+"determining the actual result type, such a function behaves the same as if "
+"you had written the appropriate number of <type>anynonarray</type> or "
+"<type>anycompatiblenonarray</type> parameters."
+msgstr ""
+"Une fonction variadic (c'est-à-dire une fonction acceptant un nombre variable"
+" d'arguments, comme dans <xref linkend=\"xfunc-sql-variadic-functions\"/>) "
+"peut être polymorphique&nbsp;: cela se fait en déclarant son dernier "
+"paramètre <literal>VARIADIC</literal> <type>anyarray</type> ou "
+"<literal>VARIADIC</literal> <type>anycompatiblearray</type>. Pour s'assurer "
+"de la correspondance des arguments et déterminer le type de la valeur en "
+"retour, ce type de fonction se comporte de la même façon que si vous aviez "
+"écrit le nombre approprié de paramètres <type>anynonarray</type> ou "
+"<type>anycompatiblenonarray</type>."
+
+#. chapter/sect1/title
+#: extend.sgml:519
+msgid "Packaging Related Objects into an Extension"
+msgstr "Empaqueter des objets dans une extension"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:522
+msgid "extension"
+msgstr "extension"
+
+#. chapter/sect1/para
+#: extend.sgml:526
+msgid ""
+"A useful extension to <productname>PostgreSQL</productname> typically "
+"includes multiple SQL objects; for example, a new data type will require new "
+"functions, new operators, and probably new index operator classes. It is "
+"helpful to collect all these objects into a single package to simplify "
+"database management. <productname>PostgreSQL</productname> calls such a "
+"package an <firstterm>extension</firstterm>. To define an extension, you need"
+" at least a <firstterm>script file</firstterm> that contains the "
+"<acronym>SQL</acronym> commands to create the extension's objects, and a "
+"<firstterm>control file</firstterm> that specifies a few basic properties of "
+"the extension itself. If the extension includes C code, there will typically "
+"also be a shared library file into which the C code has been built. Once you "
+"have these files, a simple <link linkend=\"sql-"
+"createextension\"><command>CREATE EXTENSION</command></link> command loads "
+"the objects into your database."
+msgstr ""
+"Une extension à <productname>PostgreSQL</productname> utile contient "
+"généralement plusieurs objets SQL. Par exemple, un nouveau type de données va"
+" nécessiter de nouvelles fonctions, de nouveaux opérateurs et probablement de"
+" nouvelles méthodes d'indexation. Il peut être utile de les grouper en un "
+"unique paquetage pour simplifier la gestion des bases de données. Avec "
+"<productname>PostgreSQL</productname>, ces paquetages sont appelés "
+"<firstterm>extension</firstterm>. Pour créer une extension, vous avez besoin "
+"au minimum d'un <firstterm>fichier de script</firstterm> qui contient les "
+"commandes <acronym>SQL</acronym> permettant de créer ses objets, et un "
+"<firstterm>fichier de contrôle</firstterm> qui rapporte quelques propriétés "
+"de base de cette extension. Si cette extension inclut du code C, elle sera "
+"aussi généralement accompagnée d'une bibliothèque dans lequel le code C aura "
+"été compilé. Une fois ces fichiers en votre possession, un simple appel à la "
+"commande <link linkend=\"sql-createextension\"><command>CREATE "
+"EXTENSION</command></link> vous permettra de charger ses objets dans la base "
+"de données."
+
+#. chapter/sect1/para
+#: extend.sgml:543
+msgid ""
+"The main advantage of using an extension, rather than just running the "
+"<acronym>SQL</acronym> script to load a bunch of <quote>loose</quote> objects"
+" into your database, is that <productname>PostgreSQL</productname> will then "
+"understand that the objects of the extension go together. You can drop all "
+"the objects with a single <link linkend=\"sql-dropextension\"><command>DROP "
+"EXTENSION</command></link> command (no need to maintain a separate "
+"<quote>uninstall</quote> script). Even more useful, "
+"<application>pg_dump</application> knows that it should not dump the "
+"individual member objects of the extension &mdash; it will just include a "
+"<command>CREATE EXTENSION</command> command in dumps, instead. This vastly "
+"simplifies migration to a new version of the extension that might contain "
+"more or different objects than the old version. Note however that you must "
+"have the extension's control, script, and other files available when loading "
+"such a dump into a new database."
+msgstr ""
+"Le principal avantage des extensions n'est toutefois pas de pouvoir de "
+"charger une grande quantité d'objets dans votre base de donnée. Les "
+"extensions permettent en effet surtout à "
+"<productname>PostgreSQL</productname> de comprendre que ces objets sont liés "
+"par cette extension. Vous pouvez par exemple supprimer tous ces objets avec "
+"une simple commande <link linkend=\"sql-dropextension\"><command>DROP "
+"EXTENSION</command></link>. Il n'est ainsi pas nécessaire de maintenir un "
+"script de <quote>désinstallation</quote>. Plus utile encore, l'outil "
+"<application>pg_dump</application> saura reconnaître les objets appartenant à"
+" une extension et, plutôt que de les extraire individuellement, ajoutera "
+"simplement une commande <command>CREATE EXTENSION</command> à la sauvegarde. "
+"Ce mécanisme simplifie aussi la migration à une nouvelle version de "
+"l'extension qui peut contenir de nouveaux objets ou des objets différents de "
+"la version d'origine. Notez bien toutefois qu'il est nécessaire de disposer "
+"des fichiers de contrôles, de script, et autres pour permettre la "
+"restauration d'une telle sauvegarde dans une nouvelle base de donnée."
+
+#. chapter/sect1/para
+#: extend.sgml:559
+msgid ""
+"<productname>PostgreSQL</productname> will not let you drop an individual "
+"object contained in an extension, except by dropping the whole extension. "
+"Also, while you can change the definition of an extension member object (for "
+"example, via <command>CREATE OR REPLACE FUNCTION</command> for a function), "
+"bear in mind that the modified definition will not be dumped by "
+"<application>pg_dump</application>. Such a change is usually only sensible if"
+" you concurrently make the same change in the extension's script file. (But "
+"there are special provisions for tables containing configuration data; see "
+"<xref linkend=\"extend-extensions-config-tables\"/>.) In production "
+"situations, it's generally better to create an extension update script to "
+"perform changes to extension member objects."
+msgstr ""
+"<productname>PostgreSQL</productname> ne vous laissera pas supprimer de "
+"manière individuelle les objets d'une extension sans supprimer l'extension "
+"tout entière. Aussi, bien que vous ayez la possibilité de modifier la "
+"définition d'un objet inclus dans une extension (par exemple via la commande "
+"<command>CREATE OR REPLACE FUNCTION</command> dans le cas d'une fonction), il"
+" faut garder en tête que cette modification ne sera pas sauvegardée par "
+"l'outil <application>pg_dump</application>. Une telle modification n'est en "
+"pratique raisonnable que si vous modifiez parallèlement le fichier de script "
+"de l'extension. Il existe toutefois des cas particuliers comme celui des "
+"tables qui contiennent des données de configuration (voir <xref "
+"linkend=\"extend-extensions-config-tables\"/>.) Dans les situations de "
+"production, il est généralement préférable de créer un script de mise à jour "
+"de l'extension pour réaliser les modifications sur les objets membres de "
+"l'extension."
+
+#. chapter/sect1/para
+#: extend.sgml:573
+msgid ""
+"The extension script may set privileges on objects that are part of the "
+"extension, using <command>GRANT</command> and <command>REVOKE</command> "
+"statements. The final set of privileges for each object (if any are set) will"
+" be stored in the <link linkend=\"catalog-pg-init-"
+"privs\"><structname>pg_init_privs</structname></link> system catalog. When "
+"<application>pg_dump</application> is used, the <command>CREATE "
+"EXTENSION</command> command will be included in the dump, followed by the set"
+" of <command>GRANT</command> and <command>REVOKE</command> statements "
+"necessary to set the privileges on the objects to what they were at the time "
+"the dump was taken."
+msgstr ""
+"Le script de l'extension peut mettre en place des droits sur les objets qui "
+"font partie de l'extension via les instructions <command>GRANT</command> et "
+"<command>REVOKE</command>. La configuration finale des droits pour chaque "
+"objet (si des droits sont à configurer) sera enregistrée dans le catalogue "
+"système <link linkend=\"catalog-pg-init-"
+"privs\"><structname>pg_init_privs</structname></link>. Quand "
+"<application>pg_dump</application> est utilisé, la commande <command>CREATE "
+"EXTENSION</command> sera inclue dans la sauvegarde, suivi de la mise en place"
+" des instructions <command>GRANT</command> et <command>REVOKE</command> pour "
+"configurer les droits sur les objets, tels qu'ils étaient au moment où la "
+"sauvegarde a été faite."
+
+#. chapter/sect1/para
+#: extend.sgml:586
+msgid ""
+"<productname>PostgreSQL</productname> does not currently support extension "
+"scripts issuing <command>CREATE POLICY</command> or <command>SECURITY "
+"LABEL</command> statements. These are expected to be set after the extension "
+"has been created. All RLS policies and security labels on extension objects "
+"will be included in dumps created by <application>pg_dump</application>."
+msgstr ""
+"<productname>PostgreSQL</productname> ne supporte pas l'exécution "
+"d'instructions <command>CREATE POLICY</command> et <command>SECURITY "
+"LABEL</command> par le script. Elles doivent être exécutées après la création"
+" de l'extension. Toutes les politiques RLS et les labels de sécurité placés "
+"sur les objets d'une extension seront inclus dans les sauvegardes créées par "
+"<application>pg_dump</application>."
+
+#. chapter/sect1/para
+#: extend.sgml:594
+msgid ""
+"The extension mechanism also has provisions for packaging modification "
+"scripts that adjust the definitions of the SQL objects contained in an "
+"extension. For example, if version 1.1 of an extension adds one function and "
+"changes the body of another function compared to 1.0, the extension author "
+"can provide an <firstterm>update script</firstterm> that makes just those two"
+" changes. The <command>ALTER EXTENSION UPDATE</command> command can then be "
+"used to apply these changes and track which version of the extension is "
+"actually installed in a given database."
+msgstr ""
+"Il existe aussi un mécanisme permettant de créer des scripts de mise à jour "
+"de la définition des objets <acronym>SQL</acronym> contenus dans une "
+"extension. Par exemple, si la version 1.1 d'une extension ajoute une fonction"
+" et change le corps d'une autre vis-à-vis de la version 1.0 d'origine, "
+"l'auteur de l'extension peut fournir un <firstterm>script de mise à "
+"jour</firstterm> qui effectue uniquement ces deux modifications. La commande "
+"<command> ALTER EXTENSION UPDATE</command> peut alors être utilisée pour "
+"appliquer ces changements et vérifier quelle version de l'extension est "
+"actuellement installée sur une base de donnée spécifiée."
+
+#. chapter/sect1/para
+#: extend.sgml:605
+msgid ""
+"The kinds of SQL objects that can be members of an extension are shown in the"
+" description of <link linkend=\"sql-alterextension\"><command>ALTER "
+"EXTENSION</command></link>. Notably, objects that are database-cluster-wide, "
+"such as databases, roles, and tablespaces, cannot be extension members since "
+"an extension is only known within one database. (Although an extension script"
+" is not prohibited from creating such objects, if it does so they will not be"
+" tracked as part of the extension.) Also notice that while a table can be a "
+"member of an extension, its subsidiary objects such as indexes are not "
+"directly considered members of the extension. Another important point is that"
+" schemas can belong to extensions, but not vice versa: an extension as such "
+"has an unqualified name and does not exist <quote>within</quote> any schema. "
+"The extension's member objects, however, will belong to schemas whenever "
+"appropriate for their object types. It may or may not be appropriate for an "
+"extension to own the schema(s) its member objects are within."
+msgstr ""
+"Les catégories d'objets <acronym>SQL</acronym> qui peuvent être inclus dans "
+"une extension sont spécifiées dans la description de la commande <link "
+"linkend=\"sql-alterextension\"><command>ALTER EXTENSION</command></link>. "
+"D'une manière générale, les objets qui sont communs à l'ensemble de la base "
+"ou du cluster, comme les bases de données, les rôles, les tablespaces ne "
+"peuvent être inclus dans une extension car une extension n'est référencée "
+"qu'à l'intérieur d'une base de donnée. À noter que rien n'empêche la création"
+" de fichier de script qui crée de tels objets, mais qu'ils ne seront alors "
+"pas considérés après leur création comme faisant partie de l'extension. À "
+"savoir en outre que bien que les tables puissent être incluses dans une "
+"extension, les objets annexes tels que les index ne sont pas automatiquement "
+"inclus dans l'extension et devront être explicitement mentionnés dans les "
+"fichiers de script."
+
+#. chapter/sect1/para
+#: extend.sgml:623
+msgid ""
+"If an extension's script creates any temporary objects (such as temp tables),"
+" those objects are treated as extension members for the remainder of the "
+"current session, but are automatically dropped at session end, as any "
+"temporary object would be. This is an exception to the rule that extension "
+"member objects cannot be dropped without dropping the whole extension."
+msgstr ""
+"Si un script d'extension créé n'importe quel objet temporaire (comme des "
+"tables temporaires), ces objets seront traités comme des membres de "
+"l'extension pour le reste de la session courante, mais seront automatiquement"
+" supprimés à la fin de la session, tout comme n'importe quel objet temporaire"
+" le serait également. C'est une exception à la règle que les objets membres "
+"d'une extension ne peuvent pas être supprimés sans supprimer l'intégralité de"
+" l'extension."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:632
+msgid "Extension Files"
+msgstr "Fichiers des extensions"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: extend.sgml:635
+msgid "control file"
+msgstr "Fichier de contrôle"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:639
+msgid ""
+"The <command>CREATE EXTENSION</command> command relies on a control file for "
+"each extension, which must be named the same as the extension with a suffix "
+"of <literal>.control</literal>, and must be placed in the installation's "
+"<literal>SHAREDIR/extension</literal> directory. There must also be at least "
+"one <acronym>SQL</acronym> script file, which follows the naming pattern "
+"<literal><replaceable>extension</replaceable>--<replaceable>version</replaceable>.sql</literal>"
+" (for example, <literal>foo--1.0.sql</literal> for version "
+"<literal>1.0</literal> of extension <literal>foo</literal>). By default, the "
+"script file(s) are also placed in the <literal>SHAREDIR/extension</literal> "
+"directory; but the control file can specify a different directory for the "
+"script file(s)."
+msgstr ""
+"La commande <command>CREATE EXTENSION</command> repose sur un fichier de "
+"contrôle associé à chaque extension. Ce fichier doit avoir le même nom que "
+"l'extension suivi du suffixe <literal>.control</literal>, et doit être placé "
+"dans le sous-répertoire <literal>SHAREDIR/extension</literal> du répertoire "
+"d'installation. Il doit être accompagné d'au moins un fichier de script "
+"<acronym>SQL</acronym> dont le nom doit répondre à la syntaxe "
+"<literal><replaceable>extension</replaceable>--<replaceable>version</replaceable>.sql</literal>"
+" (par exemple, <literal>foo--1.0.sql</literal> pour la version "
+"<literal>1.0</literal> de l'extension <literal>foo</literal>). Par défaut, "
+"les fichiers de script sont eux-aussi situés dans le répertoire "
+"<literal>SHAREDIR/extension</literal>. Le fichier de contrôle peut toutefois "
+"spécifier un répertoire différent pour chaque fichier de script."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:653
+msgid ""
+"Additional locations for extension control files can be configured using the "
+"parameter <xref linkend=\"guc-extension-control-path\"/>."
+msgstr ""
+"Des emplacements supplémentaires pour les fichiers de contrôle d'extension "
+"peuvent être configurés à l'aide du paramètre <xref linkend=\"guc-extension-"
+"control-path\"/>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:658
+msgid ""
+"The file format for an extension control file is the same as for the "
+"<filename>postgresql.conf</filename> file, namely a list of "
+"<replaceable>parameter_name</replaceable> <literal>=</literal> "
+"<replaceable>value</replaceable> assignments, one per line. Blank lines and "
+"comments introduced by <literal>#</literal> are allowed. Be sure to quote any"
+" value that is not a single word or number."
+msgstr ""
+"Le format du fichier de contrôle d'une extension est le même que pour le "
+"fichier <filename>postgresql.conf</filename>, à savoir une liste "
+"d'affectation <replaceable>nom_paramètre</replaceable> <literal>=</literal> "
+"<replaceable>valeur</replaceable> avec un maximum d'une affectation par "
+"ligne. Les lignes vides et les commentaires introduits par "
+"<literal>#</literal> sont eux-aussi autorisés. Prenez garde à placer entre "
+"guillemets les valeurs qui ne sont ni des nombres ni des mots isolés."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:667
+msgid "A control file can set the following parameters:"
+msgstr "Un fichier de contrôle peut définir les paramètres suivants&nbsp;:"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:672
+msgid "<varname>directory</varname> (<type>string</type>)"
+msgstr "<varname>directory</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:675
+msgid ""
+"The directory containing the extension's <acronym>SQL</acronym> script "
+"file(s). Unless an absolute path is given, the name is relative to the parent"
+" of the <filename>extension</filename> directory where the primary control "
+"file was found, that is, the installation's <literal>SHAREDIR</literal> "
+"directory, or the corresponding <xref linkend=\"guc-extension-control-"
+"path\"/> element. The default behavior is equivalent to specifying "
+"<literal>directory = 'extension'</literal>."
+msgstr ""
+"Le répertoire qui inclut les scripts <acronym>SQL</acronym> de l'extension. "
+"Si un chemin relatif est spécifié, le nom est relatif au répertoire où le "
+"fichier de contrôle a été trouvé. Par défaut, les scripts sont recherchés "
+"dans le même répertoire que celui où le fichier de contrôle a été trouvé."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:688
+msgid "<varname>default_version</varname> (<type>string</type>)"
+msgstr "<varname>default_version</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:691
+msgid ""
+"The default version of the extension (the one that will be installed if no "
+"version is specified in <command>CREATE EXTENSION</command>). Although this "
+"can be omitted, that will result in <command>CREATE EXTENSION</command> "
+"failing if no <literal>VERSION</literal> option appears, so you generally "
+"don't want to do that."
+msgstr ""
+"La version par défaut de l'extension, qui sera installée si aucune version "
+"n'est spécifiée avec la commande <command>CREATE EXTENSION</command>. Ainsi, "
+"bien que ce paramètre puisse ne pas être précisé, il reste recommandé de le "
+"définir pour éviter que la commande <command>CREATE EXTENSION</command> ne "
+"provoque une erreur en l'absence de l'option <literal>VERSION</literal>."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:701
+msgid "<varname>comment</varname> (<type>string</type>)"
+msgstr "<varname>comment</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:704
+msgid ""
+"A comment (any string) about the extension. The comment is applied when "
+"initially creating an extension, but not during extension updates (since that"
+" might override user-added comments). Alternatively, the extension's comment "
+"can be set by writing a <xref linkend=\"sql-comment\"/> command in the script"
+" file."
+msgstr ""
+"Un commentaire de type chaîne de caractère au sujet de l'extension. Le "
+"commentaire est appliqué à la création de l'extension, mais pas pendant les "
+"mises à jour de cette extension (car cela pourrait écraser des commentaires "
+"ajoutés par l'utilisateur). Une alternative consiste à utiliser la commande "
+"<xref linkend=\"sql-comment\"/> dans le script de l'extension."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:714
+msgid "<varname>encoding</varname> (<type>string</type>)"
+msgstr "<varname>encoding</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:717
+msgid ""
+"The character set encoding used by the script file(s). This should be "
+"specified if the script files contain any non-ASCII characters. Otherwise the"
+" files will be assumed to be in the database encoding."
+msgstr ""
+"L'encodage des caractères utilisé par les fichiers de script. Ce paramètre "
+"doit être spécifié si les fichiers de script contiennent des caractères non "
+"ASCII. Le comportement par défaut en l'absence de ce paramètre consiste à "
+"utiliser l'encodage de la base de donnée."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:725
+msgid "<varname>module_pathname</varname> (<type>string</type>)"
+msgstr "<varname>module_pathname</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:728
+msgid ""
+"The value of this parameter will be substituted for each occurrence of "
+"<literal>MODULE_PATHNAME</literal> in the script file(s). If it is not set, "
+"no substitution is made. Typically, this is set to just "
+"<literal><replaceable>shared_library_name</replaceable></literal> and then "
+"<literal>MODULE_PATHNAME</literal> is used in <command>CREATE "
+"FUNCTION</command> commands for C-language functions, so that the script "
+"files do not need to hard-wire the name of the shared library."
+msgstr ""
+"La valeur de ce paramètre sera utilisée pour toute référence à "
+"<literal>MODULE_PATHNAME</literal> dans les fichiers de script. Si ce "
+"paramètre n'est pas défini, la substitution ne sera pas effectuée. La valeur "
+"<literal><replaceable>nom_de_bibliothèque</replaceable></literal> lui est "
+"usuellement attribuée et dans ce cas, <literal>MODULE_PATHNAME</literal> est "
+"utilisé dans la commande <command>CREATE FUNCTION</command> concernant les "
+"fonctions en langage C, de manière à ne pas mentionner <quote>en dur</quote> "
+"le nom de la bibliothèque partagée."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:740
+msgid "<varname>requires</varname> (<type>string</type>)"
+msgstr "<varname>requires</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:743
+msgid ""
+"A list of names of extensions that this extension depends on, for example "
+"<literal>requires = 'foo, bar'</literal>. Those extensions must be installed "
+"before this one can be installed."
+msgstr ""
+"Une liste de noms d'extension dont dépend cette extension, comme par exemple "
+"<literal>requires = 'foo, bar'</literal>. Ces extensions doivent être "
+"installées avant que l'extension puisse être installée."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:751
+msgid "<varname>no_relocate</varname> (<type>string</type>)"
+msgstr "<varname>no_relocate</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:754
+msgid ""
+"A list of names of extensions that this extension depends on that should be "
+"barred from changing their schemas via <command>ALTER EXTENSION ... SET "
+"SCHEMA</command>. This is needed if this extension's script references the "
+"name of a required extension's schema (using the "
+"<literal>@extschema:<replaceable>name</replaceable>@</literal> syntax) in a "
+"way that cannot track renames."
+msgstr ""
+"Une liste de noms d'extensions dont dépend cette extension et qui doivent "
+"être empêchées de changer de schéma via <command>ALTER EXTENSION ... SET "
+"SCHEMA</command>. Ceci est nécessaire si le script de l'extension fait "
+"référence au nom du schéma d'une extension requise (en utilisant la syntaxe "
+"<literal>@extschema:<replaceable>nom</replaceable>@</literal>) d'une façon "
+"qui ne permet de tracer les renommages."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:766
+msgid "<varname>superuser</varname> (<type>boolean</type>)"
+msgstr "<varname>superuser</varname> (<type>boolean</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:769
+msgid ""
+"If this parameter is <literal>true</literal> (which is the default), only "
+"superusers can create the extension or update it to a new version (but see "
+"also <varname>trusted</varname>, below). If it is set to "
+"<literal>false</literal>, just the privileges required to execute the "
+"commands in the installation or update script are required. This should "
+"normally be set to <literal>true</literal> if any of the script commands "
+"require superuser privileges. (Such commands would fail anyway, but it's more"
+" user-friendly to give the error up front.)"
+msgstr ""
+"Si ce paramètre est à <literal>true</literal> (il s'agit de la valeur par "
+"défaut), seuls les superutilisateurs pourront créer cet extension ou la "
+"mettre à jour. Si ce paramètre est à <literal>false</literal>, seuls les "
+"droits nécessaires seront requis pour installer ou mettre à jour l'extension."
+" Ce paramètre devrait normalement être mis à <literal>true</literal> si au "
+"moins une commandes du script nécessite les privilèges superuser. (Ces "
+"commandes échoueront en tous cas, mais il est plus convivial de fournir une "
+"erreur en amont.)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:783
+msgid "<varname>trusted</varname> (<type>boolean</type>)"
+msgstr "<varname>trusted</varname> (<type>boolean</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:786
+msgid ""
+"This parameter, if set to <literal>true</literal> (which is not the default),"
+" allows some non-superusers to install an extension that has "
+"<varname>superuser</varname> set to <literal>true</literal>. Specifically, "
+"installation will be permitted for anyone who has <literal>CREATE</literal> "
+"privilege on the current database. When the user executing <command>CREATE "
+"EXTENSION</command> is not a superuser but is allowed to install by virtue of"
+" this parameter, then the installation or update script is run as the "
+"bootstrap superuser, not as the calling user. This parameter is irrelevant if"
+" <varname>superuser</varname> is <literal>false</literal>. Generally, this "
+"should not be set true for extensions that could allow access to otherwise-"
+"superuser-only abilities, such as file system access. Also, marking an "
+"extension trusted requires significant extra effort to write the extension's "
+"installation and update script(s) securely; see <xref linkend=\"extend-"
+"extensions-security\"/>."
+msgstr ""
+"Ce paramètre, si mis à <literal>true</literal> (qui n'est pas le défaut), "
+"permet à des utilisateurs standards, sans attribut "
+"<literal>SUPERUSER</literal>, d'installer une extension qui a "
+"<varname>superuser</varname> affecté à <literal>true</literal>. Plus "
+"précisemment, l'installation sera permise pour toute personne qui a le droit "
+"<literal>CREATE</literal> sur la base courante. Si l'utilisateur qui exécute "
+"<command>CREATE EXTENSION</command> n'est pas superutilisateur mais est "
+"autorisé à installer de part ce paramètre, alors le script d'installation ou "
+"de mise à jour est exécuté comme bootstrap superutilisateur, et non pas comme"
+" l'utilisateur appelant. Ce paramètre n'as pas d'effet si "
+"<varname>superuser</varname> est <literal>false</literal>. En général, le "
+"paramètre ne doit pas être mis à <literal>true</literal> pour les extensions "
+"qui peuvent autoriser des accès aux capacités réservées aux "
+"superutilisateurs, telles que les accès au système de fichiers."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:808
+msgid "<varname>relocatable</varname> (<type>boolean</type>)"
+msgstr "<varname>relocatable</varname> (<type>boolean</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:811
+msgid ""
+"An extension is <firstterm>relocatable</firstterm> if it is possible to move "
+"its contained objects into a different schema after initial creation of the "
+"extension. The default is <literal>false</literal>, i.e., the extension is "
+"not relocatable. See <xref linkend=\"extend-extensions-relocation\"/> for "
+"more information."
+msgstr ""
+"Une extension est dite <quote>déplaçable</quote> "
+"(<firstterm>relocatable</firstterm>) s'il est possible de déplacer les objets"
+" qu'elle contient dans un schéma différent de celui attribué initialement par"
+" l'extension. La valeur par défaut est à <literal>false</literal>, ce qui "
+"signifie que l'extension n'est pas déplaçable. Voir <xref linkend=\"extend-"
+"extensions-relocation\"/> pour des informations complémentaires."
+
+#. chapter/sect1/sect2/variablelist/varlistentry/term
+#: extend.sgml:821
+msgid "<varname>schema</varname> (<type>string</type>)"
+msgstr "<varname>schema</varname> (<type>string</type>)"
+
+#. chapter/sect1/sect2/variablelist/varlistentry/listitem/para
+#: extend.sgml:824
+msgid ""
+"This parameter can only be set for non-relocatable extensions. It forces the "
+"extension to be loaded into exactly the named schema and not any other. The "
+"<varname>schema</varname> parameter is consulted only when initially creating"
+" an extension, not during extension updates. See <xref linkend=\"extend-"
+"extensions-relocation\"/> for more information."
+msgstr ""
+"Ce paramètre ne peut être spécifié que pour les extensions non déplaçables. "
+"Il permet de forcer l'extension à charger ses objets dans le schéma spécifié "
+"et aucun autre. Le paramètre <varname>schema</varname> est uniquement "
+"consulté lors de la création initiale de l'extension, pas pendant ses mises à"
+" jour. Voir <xref linkend=\"extend-extensions-relocation\"/> pour plus "
+"d'informations."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:836
+msgid ""
+"In addition to the primary control file "
+"<literal><replaceable>extension</replaceable>.control</literal>, an extension"
+" can have secondary control files named in the style "
+"<literal><replaceable>extension</replaceable>--<replaceable>version</replaceable>.control</literal>."
+" If supplied, these must be located in the script file directory. Secondary "
+"control files follow the same format as the primary control file. Any "
+"parameters set in a secondary control file override the primary control file "
+"when installing or updating to that version of the extension. However, the "
+"parameters <varname>directory</varname> and "
+"<varname>default_version</varname> cannot be set in a secondary control file."
+msgstr ""
+"En complément au fichier de contrôle "
+"<literal><replaceable>extension</replaceable>.control</literal>, une "
+"extension peut disposer de fichiers de contrôle secondaires pour chaque "
+"version dont le nommage correspond à "
+"<literal><replaceable>extension</replaceable>--<replaceable>version</replaceable>.control</literal>."
+" Ces fichiers doivent se trouver dans le répertoire des fichiers de script de"
+" l'extension. Les fichiers de contrôle secondaires suivent le même format que"
+" le fichier de contrôle principal. Tout paramètre spécifié dans un fichier de"
+" contrôle secondaire surcharge la valeur spécifiée dans le fichier de "
+"contrôle principal concernant les installations ou mises à jour à la version "
+"considérée. Cependant, il n'est pas possible de spécifier les paramètres "
+"<varname>directory</varname> et <varname>default_version</varname> dans un "
+"fichier de contrôle secondaire."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:849
+msgid ""
+"An extension's <acronym>SQL</acronym> script files can contain any SQL "
+"commands, except for transaction control commands (<command>BEGIN</command>, "
+"<command>COMMIT</command>, etc.) and commands that cannot be executed inside "
+"a transaction block (such as <command>VACUUM</command>). This is because the "
+"script files are implicitly executed within a transaction block."
+msgstr ""
+"Un fichier de script <acronym>SQL</acronym> d'une extension peut contenir "
+"toute commande SQL, à l'exception des commandes de contrôle de transaction "
+"(<command>BEGIN</command>, <command>COMMIT</command>, etc), et des commandes "
+"qui ne peuvent être exécutées au sein d'un bloc transactionnel (comme la "
+"commande <command>VACUUM</command>). Cette contrainte est liée au fait que "
+"les fichiers de script sont implicitement exécutés dans une transaction."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:857
+msgid ""
+"An extension's <acronym>SQL</acronym> script files can also contain lines "
+"beginning with <literal>\\echo</literal>, which will be ignored (treated as "
+"comments) by the extension mechanism. This provision is commonly used to "
+"throw an error if the script file is fed to <application>psql</application> "
+"rather than being loaded via <command>CREATE EXTENSION</command> (see example"
+" script in <xref linkend=\"extend-extensions-example\"/>). Without that, "
+"users might accidentally load the extension's contents as "
+"<quote>loose</quote> objects rather than as an extension, a state of affairs "
+"that's a bit tedious to recover from."
+msgstr ""
+"Les scripts <acronym>SQL</acronym> d'une extension peuvent aussi contenir des"
+" lignes commençant par <literal>\\echo</literal>, qui seront ignorées "
+"(traitées comme des commentaires) par le mécanisme d'extension. Ceci est "
+"souvent utilisé pour renvoyer une erreur si le script est passé à "
+"<application>psql</application> plutôt qu'exécuter par <command>CREATE "
+"EXTENSION</command> (voir un script d'exemple dans <xref linkend=\"extend-"
+"extensions-example\"/>). Sans cela, les utilisateurs pourraient charger "
+"accidentellement le contenu de l'extension sous la forme d'objets "
+"<quote>autonomes</quote> plutôt que faisant partie d'une extension, ce qui "
+"est assez pénible à corriger."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:869
+msgid ""
+"If the extension script contains the string <literal>@extowner@</literal>, "
+"that string is replaced with the (suitably quoted) name of the user calling "
+"<command>CREATE EXTENSION</command> or <command>ALTER EXTENSION</command>. "
+"Typically this feature is used by extensions that are marked trusted to "
+"assign ownership of selected objects to the calling user rather than the "
+"bootstrap superuser. (One should be careful about doing so, however. For "
+"example, assigning ownership of a C-language function to a non-superuser "
+"would create a privilege escalation path for that user.)"
+msgstr ""
+"Si le script d'extension contient la chaine <literal>@extowner@</literal>, "
+"celle-ci est remplacé avec le nom (encadré de double apostrophe si "
+"nécessaire) de l'utilisateur exécutant <command>CREATE EXTENSION</command> ou"
+" <command>ALTER EXTENSION</command>. Habituellement, cette fonctionnalité est"
+" employée par les extensions notées de confiance pour affecter "
+"l'appropriation des objets sélectionnés par l'utilisateur exécutant plutôt "
+"que par le bootstrap superuser. (Il faut cependant être prudent avec cela. "
+"Par exemple, affecter à une fonction en langage C un propriétaire non "
+"superutilisateur ouvre une voie pour une escalade de privilèges à cet "
+"utilisateur.)"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:881
+msgid ""
+"While the script files can contain any characters allowed by the specified "
+"encoding, control files should contain only plain ASCII, because there is no "
+"way for <productname>PostgreSQL</productname> to know what encoding a control"
+" file is in. In practice this is only an issue if you want to use non-ASCII "
+"characters in the extension's comment. Recommended practice in that case is "
+"to not use the control file <varname>comment</varname> parameter, but instead"
+" use <command>COMMENT ON EXTENSION</command> within a script file to set the "
+"comment."
+msgstr ""
+"Bien que les fichiers de script puissent contenir n'importe quel caractère "
+"autorisé par l'encodage spécifié, les fichiers de contrôle ne peuvent "
+"contenir que des caractères ASCII non formatés. En effet, "
+"<productname>PostgreSQL</productname> ne peut pas déterminer l'encodage "
+"utilisé par les fichiers de contrôle. Dans la pratique, cela ne pose problème"
+" que dans le cas où vous voudriez utiliser des caractères non ASCII dans le "
+"commentaire de l'extension. Dans ce cas de figure, il est recommandé de ne "
+"pas utiliser le paramètre <varname>comment</varname> du fichier de contrôle "
+"pour définir ce commentaire, mais plutôt la commande <command>COMMENT ON "
+"EXTENSION</command> dans un fichier de script."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:894
+msgid "Extension Relocatability"
+msgstr "Possibilités concernant le déplacement des extensions"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:897
+msgid ""
+"Users often wish to load the objects contained in an extension into a "
+"different schema than the extension's author had in mind. There are three "
+"supported levels of relocatability:"
+msgstr ""
+"Les utilisateurs souhaitent souvent charger les objets d'une extension dans "
+"un schéma différent de celui imposé par l'auteur. Trois niveaux de "
+"déplacement sont supportés&nbsp;:"
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: extend.sgml:905
+msgid ""
+"A fully relocatable extension can be moved into another schema at any time, "
+"even after it's been loaded into a database. This is done with the "
+"<command>ALTER EXTENSION SET SCHEMA</command> command, which automatically "
+"renames all the member objects into the new schema. Normally, this is only "
+"possible if the extension contains no internal assumptions about what schema "
+"any of its objects are in. Also, the extension's objects must all be in one "
+"schema to begin with (ignoring objects that do not belong to any schema, such"
+" as procedural languages). Mark a fully relocatable extension by setting "
+"<literal>relocatable = true</literal> in its control file."
+msgstr ""
+"Une extension supportant complétement le déplacement peut être déplacé dans "
+"un autre schéma à tout moment, y compris après son chargement dans une base "
+"de donnée. Initialement, tous les objets de l'extension installée "
+"appartiennent à un premier schéma (excepté les objets qui n'appartiennent à "
+"aucun schéma comme les langages procéduraux). L'opération de déplacement peut"
+" alors être réalisée avec la commande <command>ALTER EXTENSION SET "
+"SCHEMA</command>, qui renomme automatiquement tous les objets de l'extension "
+"pour être intégrés dans le nouveau schéma. Le déplacement ne sera toutefois "
+"fonctionnel que si l'extension ne contient aucune référence de l'appartenance"
+" d'un de ses objets à un schéma. Dans ce cadre, il est alors possible de "
+"spécifier qu'une extension supporte complétement le déplacement en "
+"initialisant <literal>relocatable = true</literal> dans son fichier de "
+"contrôle."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: extend.sgml:921
+msgid ""
+"An extension might be relocatable during installation but not afterwards. "
+"This is typically the case if the extension's script file needs to reference "
+"the target schema explicitly, for example in setting "
+"<literal>search_path</literal> properties for SQL functions. For such an "
+"extension, set <literal>relocatable = false</literal> in its control file, "
+"and use <literal>@extschema@</literal> to refer to the target schema in the "
+"script file. All occurrences of this string will be replaced by the actual "
+"target schema's name (double-quoted if necessary) before the script is "
+"executed. The user can set the target schema using the "
+"<literal>SCHEMA</literal> option of <command>CREATE EXTENSION</command>."
+msgstr ""
+"Une extension peut être déplaçable durant l'installation et ne plus l'être "
+"par la suite. Un exemple courant est celui du fichier de script de "
+"l'extension qui doit référencer un schéma cible de manière explicite pour des"
+" fonctions SQL, par exemple en définissant la propriété "
+"<literal>search_path</literal>. Pour de telles extensions, il faut définir "
+"<literal>relocatable = false</literal> dans son fichier de contrôle, et "
+"utiliser <literal>@extschema@</literal> pour référencer le schéma cible dans "
+"le fichier de script. Toutes les occurrences de cette chaîne dans le fichier "
+"de script seront remplacées par le nom du schéma choisi (entre guillemets "
+"doubles si nécessaire) avant son exécution. Le nom du schéma choisi peut être"
+" fixé par l'option <literal>SCHEMA</literal> de la commande <command>CREATE "
+"EXTENSION</command>."
+
+#. chapter/sect1/sect2/itemizedlist/listitem/para
+#: extend.sgml:937
+msgid ""
+"If the extension does not support relocation at all, set <literal>relocatable"
+" = false</literal> in its control file, and also set "
+"<literal>schema</literal> to the name of the intended target schema. This "
+"will prevent use of the <literal>SCHEMA</literal> option of <command>CREATE "
+"EXTENSION</command>, unless it specifies the same schema named in the control"
+" file. This choice is typically necessary if the extension contains internal "
+"assumptions about its schema name that can't be replaced by uses of "
+"<literal>@extschema@</literal>. The <literal>@extschema@</literal> "
+"substitution mechanism is available in this case too, although it is of "
+"limited use since the schema name is determined by the control file."
+msgstr ""
+"Si l'extension ne permet pas du tout le déplacement, il faut définir "
+"<literal>relocatable = false</literal> dans le fichier de contrôle, mais "
+"aussi définir <literal>schema</literal> comme étant le nom du schéma cible. "
+"Cette précaution permettra d'empêcher l'usage de l'option "
+"<literal>SCHEMA</literal> de la commande <command>CREATE EXTENSION</command>,"
+" à moins que cette option ne référence la même valeur que celle spécifiée "
+"dans le fichier de contrôle. Ce choix est à priori nécessaire si l'extension "
+"contient des références à son nom de schéma qui ne peuvent être remplacés par"
+" <literal>@extschema@</literal>. À noter que même si son usage reste "
+"relativement limité dans ce cas de figure puisque le nom du schéma est alors "
+"fixé dans le fichier de contrôle, le mécanisme de substitution de "
+"<literal>@extschema@</literal> reste toujours opérationnel."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:952
+msgid ""
+"In all cases, the script file will be executed with <xref linkend=\"guc-"
+"search-path\"/> initially set to point to the target schema; that is, "
+"<command>CREATE EXTENSION</command> does the equivalent of this:"
+msgstr ""
+"Dans tous les cas, le fichier de script sera exécuté avec comme valeur de "
+"<xref linkend=\"guc-search-path\"/> le schéma cible. Cela signifie que la "
+"commande <command>CREATE EXTENSION</command> réalisera l'équivalent de la "
+"commande suivante&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:959
+msgid ""
+"This allows the objects created by the script file to go into the target "
+"schema. The script file can change <varname>search_path</varname> if it "
+"wishes, but that is generally undesirable. <varname>search_path</varname> is "
+"restored to its previous setting upon completion of <command>CREATE "
+"EXTENSION</command>."
+msgstr ""
+"Cela permettra aux objets du fichier de script d'être créés dans le schéma "
+"cible. Le fichier de script peut toutefois modifier la valeur de "
+"<varname>search_path</varname> si nécessaire, mais cela n'est généralement "
+"pas le comportement souhaité. La variable <varname>search_path</varname> "
+"retrouvera sa valeur initiale à la fin de l'exécution de la commande "
+"<command>CREATE EXTENSION</command>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:966
+msgid ""
+"The target schema is determined by the <varname>schema</varname> parameter in"
+" the control file if that is given, otherwise by the "
+"<literal>SCHEMA</literal> option of <command>CREATE EXTENSION</command> if "
+"that is given, otherwise the current default object creation schema (the "
+"first one in the caller's <varname>search_path</varname>). When the control "
+"file <varname>schema</varname> parameter is used, the target schema will be "
+"created if it doesn't already exist, but in the other two cases it must "
+"already exist."
+msgstr ""
+"Le schéma cible est déterminé par le paramètre <varname>schema</varname> dans"
+" le fichier de contrôle s'il est précisé, sinon par l'option "
+"<literal>SCHEMA</literal> de la commande <command>CREATE EXTENSION</command> "
+"si elle est spécifiée, sinon par le schéma de création par défaut actuel (le "
+"premier rencontré en suivant le chemin de recherche "
+"<varname>search_path</varname> de l'appelant). Quand le paramètre "
+"<varname>schema</varname> du fichier de contrôle est utilisé, le schéma cible"
+" sera créé s'il n'existe pas encore. Dans les autres cas, il devra exister au"
+" préalable."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:976
+msgid ""
+"If any prerequisite extensions are listed in <varname>requires</varname> in "
+"the control file, their target schemas are added to the initial setting of "
+"<varname>search_path</varname>, following the new extension's target schema. "
+"This allows their objects to be visible to the new extension's script file."
+msgstr ""
+"Si des extensions requises sont définies par <varname>requires</varname> dans"
+" le fichier de contrôle, leur schéma cible est ajouté à la valeur initiale de"
+" <varname>search_path</varname>, d'après le schéma cible de la nouvelle "
+"extension. Cela permet à leurs objets d'être visibles dans le fichier de "
+"script de l'extension installée."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:984
+msgid ""
+"For security, <literal>pg_temp</literal> is automatically appended to the end"
+" of <varname>search_path</varname> in all cases."
+msgstr ""
+"Pour des raisons de sécurité, <literal>pg_temp</literal> est ajouté "
+"automatiquement à la fin de <varname>search_path</varname> dans tous les cas."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:989
+msgid ""
+"Although a non-relocatable extension can contain objects spread across "
+"multiple schemas, it is usually desirable to place all the objects meant for "
+"external use into a single schema, which is considered the extension's target"
+" schema. Such an arrangement works conveniently with the default setting of "
+"<varname>search_path</varname> during creation of dependent extensions."
+msgstr ""
+"Une extension peut contenir des objets répartis dans plusieurs schémas. Il "
+"est alors conseillé de regrouper dans un unique schéma l'ensemble des objets "
+"destinés à un usage externe à l'extension, qui sera alors le schéma cible de "
+"l'extension. Une telle organisation est compatible avec la définition par "
+"défaut de <varname>search_path</varname> pour la création d'extensions qui en"
+" seront dépendantes."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:998
+msgid ""
+"If an extension references objects belonging to another extension, it is "
+"recommended to schema-qualify those references. To do that, write "
+"<literal>@extschema:<replaceable>name</replaceable>@</literal> in the "
+"extension's script file, where <replaceable>name</replaceable> is the name of"
+" the other extension (which must be listed in this extension's "
+"<literal>requires</literal> list). This string will be replaced by the name "
+"(double-quoted if necessary) of that extension's target schema. Although this"
+" notation avoids the need to make hard-wired assumptions about schema names "
+"in the extension's script file, its use may embed the other extension's "
+"schema name into the installed objects of this extension. (Typically, that "
+"happens when <literal>@extschema:<replaceable>name</replaceable>@</literal> "
+"is used inside a string literal, such as a function body or a "
+"<varname>search_path</varname> setting. In other cases, the object reference "
+"is reduced to an OID during parsing and does not require subsequent lookups.)"
+" If the other extension's schema name is so embedded, you should prevent the "
+"other extension from being relocated after yours is installed, by adding the "
+"name of the other extension to this one's <literal>no_relocate</literal> "
+"list."
+msgstr ""
+"Si une extension référence des objets appartenant à une autre extension, il "
+"est recommandé de qualifier ces références avec le nom du schéma. Pour faire "
+"cela, écrivez <literal>@extschema:<replaceable>nom</replaceable>@</literal> "
+"dans le script de l'extension, où <replaceable>nom</replaceable> est le nom "
+"de l'autre extension (qui doit être listé dans la liste "
+"<literal>requires</literal> de cette extension). Cette chaîne sera remplacée "
+"par le nom (avec guillemets doubles si nécessaire) du schéma cible de cette "
+"extension. Bien que cette notation évite le besoin de coder en dur le nom "
+"supposé des schémas dans le script de l'extension, son utilisation peut "
+"intégrer le nom du schéma de l'autre extension dans les objets installés de "
+"cette extension. (Typiquement, ceci survient quand "
+"<literal>@extschema:<replaceable>name</replaceable>@</literal> est utilisé "
+"dans une chaîne constante, telle que le corps d'une fonction ou dans le "
+"paramétrage du <varname>search_path</varname>. Dans d'autres cas, la "
+"référence de l'objet est réduite à son OID lors de l'analyse, et ne requiert "
+"pas de recherche ultérieure.) Si le nom du schéma de l'autre extension est "
+"très embarquée, vous devez empêcher l'autre extension d'être changée de "
+"schéma après que la votre ne soit installée, en ajoutant le nom de l'autre "
+"extension dans votre liste <literal>no_relocate</literal>."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:1022
+msgid "Extension Configuration Tables"
+msgstr "Tables de configuration des extensions"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1025
+msgid ""
+"Some extensions include configuration tables, which contain data that might "
+"be added or changed by the user after installation of the extension. "
+"Ordinarily, if a table is part of an extension, neither the table's "
+"definition nor its content will be dumped by "
+"<application>pg_dump</application>. But that behavior is undesirable for a "
+"configuration table; any data changes made by the user need to be included in"
+" dumps, or the extension will behave differently after a dump and restore."
+msgstr ""
+"Certaines extensions incluent des tables de configuration, contenant des "
+"données qui peuvent être ajoutées ou changées par l'utilisateur après "
+"l'installation de l'extension. Normalement, si la table fait partie de "
+"l'extension, ni la définition de la table, ni son contenu ne sera sauvegardé "
+"par <application>pg_dump</application>. Mais ce comportement n'est pas celui "
+"attendu pour une table de configuration. Les données modifiées par un "
+"utilisateur nécessitent d'être sauvegardées, ou l'extension aura un "
+"comportement différent après rechargement."
+
+#. chapter/sect1/sect2/indexterm/primary
+#: extend.sgml:1036
+msgid "pg_extension_config_dump"
+msgstr "pg_extension_config_dump"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1040
+msgid ""
+"To solve this problem, an extension's script file can mark a table or a "
+"sequence it has created as a configuration relation, which will cause "
+"<application>pg_dump</application> to include the table's or the sequence's "
+"contents (not its definition) in dumps. To do that, call the function "
+"<function>pg_extension_config_dump(regclass, text)</function> after creating "
+"the table or the sequence, for example"
+msgstr ""
+"Pour résoudre ce problème, un fichier de script d'extension peut marquer une "
+"table ou une séquence comme étant une relation de configuration, ce qui "
+"indiquera à <application>pg_dump</application> d'inclure le contenu de la "
+"table ou de la séquence (et non sa définition) dans la sauvegarde. Pour cela,"
+" il s'agit d'appeler la fonction <function>pg_extension_config_dump(regclass,"
+" text)</function> après avoir créé la table ou la séquence, par exemple"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1053
+msgid ""
+"Any number of tables or sequences can be marked this way. Sequences "
+"associated with <type>serial</type> or <type>bigserial</type> columns can be "
+"marked as well."
+msgstr ""
+"Cette fonction permet de marquer autant de tables ou de séquences que "
+"nécessaire. Les séquences associées avec des colonnes de type "
+"<type>serial</type> ou <type>bigserial</type> peuvent être marquées ainsi."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1059
+msgid ""
+"When the second argument of <function>pg_extension_config_dump</function> is "
+"an empty string, the entire contents of the table are dumped by "
+"<application>pg_dump</application>. This is usually only correct if the table"
+" is initially empty as created by the extension script. If there is a mixture"
+" of initial data and user-provided data in the table, the second argument of "
+"<function>pg_extension_config_dump</function> provides a "
+"<literal>WHERE</literal> condition that selects the data to be dumped. For "
+"example, you might do"
+msgstr ""
+"Si le second argument de <function>pg_extension_config_dump</function> est "
+"une chaîne vide, le contenu entier de la table sera sauvegardé par "
+"l'application <application>pg_dump</application>. Cela n'est correct que si "
+"la table était initialement vide après l'installation du script. Si un "
+"mélange de données initiales et de données ajoutées par l'utilisateur est "
+"présent dans la table, le second argument de "
+"<function>pg_extension_config_dump</function> permet de spécifier une "
+"condition <literal>WHERE</literal> qui sélectionne les données à sauvegarder."
+" Par exemple, vous pourriez faire"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1072
+msgid ""
+"and then make sure that <structfield>standard_entry</structfield> is true "
+"only in the rows created by the extension's script."
+msgstr ""
+"et vous assurer que la valeur de <structfield>standard_entry</structfield> "
+"soit true uniquement lorsque les lignes ont été créées par le script de "
+"l'extension."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1077
+msgid ""
+"For sequences, the second argument of "
+"<function>pg_extension_config_dump</function> has no effect."
+msgstr ""
+"Pour les séquences, le deuxième argument de "
+"<function>pg_extension_config_dump</function> n'a pas d'effet."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1082
+msgid ""
+"More complicated situations, such as initially-provided rows that might be "
+"modified by users, can be handled by creating triggers on the configuration "
+"table to ensure that modified rows are marked correctly."
+msgstr ""
+"Des situations plus compliquées, comme des données initiales qui peuvent être"
+" modifiées par l'utilisateur, peuvent être prises en charge en créant des "
+"triggers sur la table de configuration pour s'assurer que les lignes ont été "
+"marquées correctement."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1088
+msgid ""
+"You can alter the filter condition associated with a configuration table by "
+"calling <function>pg_extension_config_dump</function> again. (This would "
+"typically be useful in an extension update script.) The only way to mark a "
+"table as no longer a configuration table is to dissociate it from the "
+"extension with <command>ALTER EXTENSION ... DROP TABLE</command>."
+msgstr ""
+"Vous pouvez modifier la condition du filtre associé avec une table de "
+"configuration en appelant de nouveau "
+"<function>pg_extension_config_dump</function>. (Ceci serait typiquement utile"
+" dans un script de mise à jour d'extension.) La seule façon de marquer une "
+"table est de la dissocier de l'extension avec la commande <command>ALTER "
+"EXTENSION ... DROP TABLE</command>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1096
+msgid ""
+"Note that foreign key relationships between these tables will dictate the "
+"order in which the tables are dumped out by pg_dump. Specifically, pg_dump "
+"will attempt to dump the referenced-by table before the referencing table. As"
+" the foreign key relationships are set up at CREATE EXTENSION time (prior to "
+"data being loaded into the tables) circular dependencies are not supported. "
+"When circular dependencies exist, the data will still be dumped out but the "
+"dump will not be able to be restored directly and user intervention will be "
+"required."
+msgstr ""
+"Notez que les relations de clés étrangères entre ces tables dicteront l'ordre"
+" dans lequel les tables seront sauvegardées par pg_dump. Plus spécifiquement,"
+" pg_dump tentera de sauvegarder en premier la table référencé, puis la table "
+"référante. Comme les relations de clés étrangères sont configurées lors du "
+"CREATE EXTENSION (avant que les données ne soient chargées dans les tables), "
+"les dépendances circulaires ne sont pas gérées. Quand des dépendances "
+"circulaires existent, les données seront toujours sauvegardées mais ne seront"
+" pas restaurables directement. Une intervention de l'utilisateur sera "
+"nécessaire."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1107
+msgid ""
+"Sequences associated with <type>serial</type> or <type>bigserial</type> "
+"columns need to be directly marked to dump their state. Marking their parent "
+"relation is not enough for this purpose."
+msgstr ""
+"Les séquences associées avec des colonnes de type <type>serial</type> ou "
+"<type>bigserial</type> doivent être directement marquées pour sauvegarder "
+"leur état. Marquer la relation parent n'est pas suffisant pour ça."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:1114
+msgid "Extension Updates"
+msgstr "Mise à jour d'extension"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1117
+msgid ""
+"One advantage of the extension mechanism is that it provides convenient ways "
+"to manage updates to the SQL commands that define an extension's objects. "
+"This is done by associating a version name or number with each released "
+"version of the extension's installation script. In addition, if you want "
+"users to be able to update their databases dynamically from one version to "
+"the next, you should provide <firstterm>update scripts</firstterm> that make "
+"the necessary changes to go from one version to the next. Update scripts have"
+" names following the pattern "
+"<literal><replaceable>extension</replaceable>--<replaceable>old_version</replaceable>--<replaceable>target_version</replaceable>.sql</literal>"
+" (for example, <literal>foo--1.0--1.1.sql</literal> contains the commands to "
+"modify version <literal>1.0</literal> of extension <literal>foo</literal> "
+"into version <literal>1.1</literal>)."
+msgstr ""
+"Un des avantages du mécanisme d'extension est de proposer un moyen simple de "
+"gérer la mise à jour des commandes SQL qui définissent les objets de "
+"l'extension. Cela est rendu possible par l'association d'un nom ou d'un "
+"numéro de version à chaque nouvelle version du script d'installation de "
+"l'extension. En complément, si vous voulez qu'un utilisateur soit capable de "
+"mettre à jour sa base de données dynamiquement d'une version à une autre, "
+"vous pouvez fournir <firstterm>des scripts de mise à jour</firstterm> qui "
+"feront les modifications nécessaires. Les scripts de mise à jour ont un nom "
+"qui correspond au format "
+"<literal><replaceable>extension</replaceable>--<replaceable>ancienne_version</replaceable>--<replaceable>nouvelle_version</replaceable>.sql</literal>"
+" (par exemple, <literal>foo--1.0--1.1.sql</literal> contient les commandes "
+"pour modifier la version <literal>1.0</literal> de l'extension "
+"<literal>foo</literal> en la version <literal>1.1</literal>)."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1132
+msgid ""
+"Given that a suitable update script is available, the command <command>ALTER "
+"EXTENSION UPDATE</command> will update an installed extension to the "
+"specified new version. The update script is run in the same environment that "
+"<command>CREATE EXTENSION</command> provides for installation scripts: in "
+"particular, <varname>search_path</varname> is set up in the same way, and any"
+" new objects created by the script are automatically added to the extension. "
+"Also, if the script chooses to drop extension member objects, they are "
+"automatically dissociated from the extension."
+msgstr ""
+"En admettant qu'un tel script de mise à jour soit disponible, la commande "
+"<command>ALTER EXTENSION UPDATE</command> mettra à jour une extension "
+"installée vers la nouvelle version spécifiée. Le script de mise à jour est "
+"exécuté dans le même environnement que celui que la commande <command>CREATE "
+"EXTENSION</command> fournit pour l'installation de scripts&nbsp;: en "
+"particulier, la variable <varname>search_path</varname> est définie de la "
+"même façon et tout nouvel objet créé par le script est automatiquement ajouté"
+" à l'extension. De plus, si le script choisit de supprimer des objets membres"
+" de l'extension, ils sont automatiquement dissociés de l'extension."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1143
+msgid ""
+"If an extension has secondary control files, the control parameters that are "
+"used for an update script are those associated with the script's target (new)"
+" version."
+msgstr ""
+"Si une extension a un fichier de contrôle secondaire, les paramètres de "
+"contrôle qui sont utilisés par un script de mise à jour sont ceux définis par"
+" le script de la version cible."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1149
+msgid ""
+"<command>ALTER EXTENSION</command> is able to execute sequences of update "
+"script files to achieve a requested update. For example, if only <literal>foo"
+"--1.0--1.1.sql</literal> and <literal>foo--1.1--2.0.sql</literal> are "
+"available, <command>ALTER EXTENSION</command> will apply them in sequence if "
+"an update to version <literal>2.0</literal> is requested when "
+"<literal>1.0</literal> is currently installed."
+msgstr ""
+"La commande <command>ALTER EXTENSION</command> peut exécuter des mises à jour"
+" en séquence pour réussir une mise à jour. Par exemple, si seuls les fichiers"
+" <literal>foo--1.0--1.1.sql</literal> et <literal>foo--1.1--2.0.sql</literal>"
+" sont disponibles, la commande <command>ALTER EXTENSION</command> les "
+"exécutera séquentiellement si une mise à jour vers la version "
+"<literal>2.0</literal> est demandée alors que la version "
+"<literal>1.0</literal> est installée."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1158
+msgid ""
+"<productname>PostgreSQL</productname> doesn't assume anything about the "
+"properties of version names: for example, it does not know whether "
+"<literal>1.1</literal> follows <literal>1.0</literal>. It just matches up the"
+" available version names and follows the path that requires applying the "
+"fewest update scripts. (A version name can actually be any string that "
+"doesn't contain <literal>--</literal> or leading or trailing "
+"<literal>-</literal>.)"
+msgstr ""
+"<productname>PostgreSQL</productname> ne suppose rien au sujet des noms de "
+"version. Par exemple, il ne sait pas si <literal>1.1</literal> suit "
+"<literal>1.0</literal>. Il effectue juste une correspondance entre les noms "
+"de version et suit un chemin qui nécessite d'appliquer le moins de fichier de"
+" script possible. Un nom de version peut en réalité être toute chaîne qui ne "
+"contiendrait pas <literal>--</literal> ou qui ne commencerait ou ne finirait "
+"pas par <literal>-</literal>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1167
+msgid ""
+"Sometimes it is useful to provide <quote>downgrade</quote> scripts, for "
+"example <literal>foo--1.1--1.0.sql</literal> to allow reverting the changes "
+"associated with version <literal>1.1</literal>. If you do that, be careful of"
+" the possibility that a downgrade script might unexpectedly get applied "
+"because it yields a shorter path. The risky case is where there is a "
+"<quote>fast path</quote> update script that jumps ahead several versions as "
+"well as a downgrade script to the fast path's start point. It might take "
+"fewer steps to apply the downgrade and then the fast path than to move ahead "
+"one version at a time. If the downgrade script drops any irreplaceable "
+"objects, this will yield undesirable results."
+msgstr ""
+"Il peut parfois être utile de fournir des scripts de retour en arrière, comme"
+" par exemple <literal>foo--1.1--1.0.sql</literal> pour autoriser d'inverser "
+"les modifications effectuées par la mise à jour en version "
+"<literal>1.1</literal>. Si vous procédez ainsi, ayez conscience de la "
+"possibilité laissée à <productname>PostgreSQL</productname> d'exécuter un tel"
+" script de retour en arrière s'il permet d'atteindre la version cible d'une "
+"mise à jour en un nombre réduit d'étapes. La cause du risque se trouve dans "
+"les scripts de mise à jour optimisés permettant de passer plusieurs versions "
+"en un seul script. La longueur du chemin commençant par un retour en arrière "
+"suivi d'un script optimisé pourrait être inférieure à la longueur du chemin "
+"qui monterait de version une par une. Si le script de retour en arrière "
+"supprime un objet irremplaçable, les conséquences pourraient en être "
+"facheuses."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1180
+msgid "To check for unexpected update paths, use this command:"
+msgstr ""
+"Pour vérifier que vous ne serez pas confronté à des chemins de mise à jour "
+"inattendus, utilisez cette commande&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1184
+msgid ""
+"This shows each pair of distinct known version names for the specified "
+"extension, together with the update path sequence that would be taken to get "
+"from the source version to the target version, or <literal>NULL</literal> if "
+"there is no available update path. The path is shown in textual form with "
+"<literal>--</literal> separators. You can use "
+"<literal>regexp_split_to_array(path,'--')</literal> if you prefer an array "
+"format."
+msgstr ""
+"Cette commande permet d'afficher chaque paire de noms de version connues pour"
+" l'extension spécifiée, ainsi que le chemin de mise à jour qui serait suivi "
+"depuis la version de départ jusque la version cible, ou la valeur "
+"<literal>NULL</literal> si aucun chemin valable n'est disponible. Le chemin "
+"est affiché sous une forme textuelle avec des séparateurs "
+"<literal>--</literal>. Vous pouvez utiliser "
+"<literal>regexp_split_to_array(path,'--')</literal> si vous préférez le "
+"format tableau."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:1195
+msgid "Installing Extensions Using Update Scripts"
+msgstr "Installer des extensions en utilisant des scripts de mise à jour"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1198
+msgid ""
+"An extension that has been around for awhile will probably exist in several "
+"versions, for which the author will need to write update scripts. For "
+"example, if you have released a <literal>foo</literal> extension in versions "
+"<literal>1.0</literal>, <literal>1.1</literal>, and <literal>1.2</literal>, "
+"there should be update scripts <filename>foo--1.0--1.1.sql</filename> and "
+"<filename>foo--1.1--1.2.sql</filename>. Before "
+"<productname>PostgreSQL</productname> 10, it was necessary to also create new"
+" script files <filename>foo--1.1.sql</filename> and <filename>foo--"
+"1.2.sql</filename> that directly build the newer extension versions, or else "
+"the newer versions could not be installed directly, only by installing "
+"<literal>1.0</literal> and then updating. That was tedious and duplicative, "
+"but now it's unnecessary, because <command>CREATE EXTENSION</command> can "
+"follow update chains automatically. For example, if only the script files "
+"<filename>foo--1.0.sql</filename>, <filename>foo--1.0--1.1.sql</filename>, "
+"and <filename>foo--1.1--1.2.sql</filename> are available then a request to "
+"install version <literal>1.2</literal> is honored by running those three "
+"scripts in sequence. The processing is the same as if you'd first installed "
+"<literal>1.0</literal> and then updated to <literal>1.2</literal>. (As with "
+"<command>ALTER EXTENSION UPDATE</command>, if multiple pathways are available"
+" then the shortest is preferred.) Arranging an extension's script files in "
+"this style can reduce the amount of maintenance effort needed to produce "
+"small updates."
+msgstr ""
+"Une extension qui a existé un certain temps existera probabement dans "
+"plusieurs version, pour lesquelles l'auteur devra écrire des scripts de mise "
+"à jour. Par exemple, si vous avez sorti une extension <literal>foo</literal> "
+"dans les versions <literal>1.0</literal>, <literal>1.1</literal>, et "
+"<literal>1.2</literal>, il devrait exister les scripts de mise à jour "
+"<filename>foo--1.0--1.1.sql</filename> et <filename>foo--1.1--"
+"1.2.sql</filename>. Avant <productname>PostgreSQL</productname> 10, il était "
+"nécessaire de créer également de nouveaux fichiers de scripts <filename>foo--"
+"1.1.sql</filename> et <filename>foo--1.2.sql</filename> qui construisent "
+"directement les nouvelles versions de l'extension, ou sinon les nouvelles "
+"version ne pourraient pas être installées directement, mais uniquement en "
+"installant <literal>1.0</literal> puis en effectuant les mises à jour. "
+"C'était fastidieux et source de doublons, mais c'est maintenant inutile car "
+"<command>CREATE EXTENSION</command> peut suivre les chaînes de mise à jour "
+"automatiquement. Par exemple, si seuls les fichiers de script <filename>foo--"
+"1.0.sql</filename>, <filename>foo--1.0--1.1.sql</filename>, et <filename>foo"
+"--1.1--1.2.sql</filename> sont disponibles, alors une demande d'installation "
+"de la version <literal>1.2</literal> pourra être effectuée en lançant ces "
+"trois scripts les uns à la suite des autres. Le traitement est le même que si"
+" vous aviez d'abord installé <literal>1.0</literal> puis mis à jour vers "
+"<literal>1.2</literal>. (Comme pour <command>ALTER EXTENSION "
+"UPDATE</command>, si de multiples chemins sont disponibles alors le plus "
+"court sera choisi.) Arranger les fichiers de script d'une extension de cette "
+"façon peut réduire la quantité nécessaire d'effort de maintenance à fournir "
+"pour produires de petites mises à jour."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1224
+msgid ""
+"If you use secondary (version-specific) control files with an extension "
+"maintained in this style, keep in mind that each version needs a control file"
+" even if it has no stand-alone installation script, as that control file will"
+" determine how the implicit update to that version is performed. For example,"
+" if <filename>foo--1.0.control</filename> specifies <literal>requires = "
+"'bar'</literal> but <literal>foo</literal>'s other control files do not, the "
+"extension's dependency on <literal>bar</literal> will be dropped when "
+"updating from <literal>1.0</literal> to another version."
+msgstr ""
+"Si vous utilisez des fichiers de contrôle secondaires (spécifique à la "
+"version) avec une extension maintenant de cette façon, gardez à l'esprit que "
+"chaque version nécessite un fichier de contrôle même s'il n'y a pas de script"
+" d'installation spécifique pour cette version, car ce fichier de contrôle "
+"déterminera comment une mise à jour implicite vers cette version est "
+"effectuée. Par exemple, si <filename>foo--1.0.control</filename> spécifie "
+"<literal>requires = 'bar'</literal> mais que l'autre fichier de contrôle de "
+"<literal>foo</literal> ne le spécifie pas, la dépendance sur l'extension "
+"<literal>bar</literal> sera supprimée lors de la mise à jour de "
+"<literal>1.0</literal> vers une autre version."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:1236
+msgid "Security Considerations for Extensions"
+msgstr "Considérations de sécurité pour les extensions"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1239
+msgid ""
+"Widely-distributed extensions should assume little about the database they "
+"occupy. Therefore, it's appropriate to write functions provided by an "
+"extension in a secure style that cannot be compromised by search-path-based "
+"attacks."
+msgstr ""
+"Les extensions largement distribuées devraient assumer peu sur la base "
+"qu'elles occupent. De ce fait, il est adéquat d'écrire des fonctions fournies"
+" par une extension dans un style sécurisé qui ne peut pas être compromis par "
+"des attaques basées sur le search_path."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1246
+msgid ""
+"An extension that has the <varname>superuser</varname> property set to true "
+"must also consider security hazards for the actions taken within its "
+"installation and update scripts. It is not terribly difficult for a malicious"
+" user to create trojan-horse objects that will compromise later execution of "
+"a carelessly-written extension script, allowing that user to acquire "
+"superuser privileges."
+msgstr ""
+"Une extension qui dispose de la propriété <varname>superuser</varname> "
+"configurée à true doit aussi considérer les risques de sécurité pour les "
+"actions effectuées par ses scripts d'installation et de mise à jour. Il n'est"
+" pas particulièrement compliqué pour un utilisateur mal intentionné de créer "
+"des objets chevaux de Troie qui compromettront une exécution ultérieure d'un "
+"script d'extension mal écrit, permettant à son utilisateur de gagner les "
+"droits d'un superutilisateur."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1255
+msgid ""
+"If an extension is marked <varname>trusted</varname>, then its installation "
+"schema can be selected by the installing user, who might intentionally use an"
+" insecure schema in hopes of gaining superuser privileges. Therefore, a "
+"trusted extension is extremely exposed from a security standpoint, and all "
+"its script commands must be carefully examined to ensure that no compromise "
+"is possible."
+msgstr ""
+"Des conseils sur l'écriture de fonctions sécurisées sont donnés dans <xref "
+"linkend=\"extend-extensions-security-funcs\"/> ci-dessous, et d'autres "
+"conseils, sur l'écriture de scripts d'installation sécurisés, sont donnés "
+"dans <xref linkend=\"extend-extensions-security-scripts\"/>."
+
+#. chapter/sect1/sect2/sect3/title
+#: extend.sgml:1271
+msgid "Security Considerations for Extension Functions"
+msgstr "Considérations de sécurité pour les fonctions d'extensions"
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1274
+msgid ""
+"SQL-language and PL-language functions provided by extensions are at risk of "
+"search-path-based attacks when they are executed, since parsing of these "
+"functions occurs at execution time not creation time."
+msgstr ""
+"Les fonctions en langage SQL et PL fournies par les extensions peuvent être "
+"l'objet d'attaques basées sur le search_path quand elles sont exécutées car "
+"l'analyse de ces fonctions survient lors de leur exécution et non pas lors de"
+" leur création."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1280
+msgid ""
+"The <link linkend=\"sql-createfunction-security\"><command>CREATE "
+"FUNCTION</command></link> reference page contains advice about writing "
+"<literal>SECURITY DEFINER</literal> functions safely. It's good practice to "
+"apply those techniques for any function provided by an extension, since the "
+"function might be called by a high-privilege user."
+msgstr ""
+"La page de référence de <link linkend=\"sql-createfunction-"
+"security\"><command>CREATE FUNCTION</command></link> contient des conseils "
+"sur la bonne écriture de fonctions <literal>SECURITY DEFINER</literal>. Il "
+"est conseillé d'appliquer ces techniques pour toute fonction fournie par une "
+"extension car la fonction pourrait être appelée par un utilisateur avec des "
+"droits importants."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1298
+msgid ""
+"If you cannot set the <varname>search_path</varname> to contain only secure "
+"schemas, assume that each unqualified name could resolve to an object that a "
+"malicious user has defined. Beware of constructs that depend on "
+"<varname>search_path</varname> implicitly; for example, <token>IN</token> and"
+" <literal>CASE <replaceable>expression</replaceable> WHEN</literal> always "
+"select an operator using the search path. In their place, use "
+"<literal>OPERATOR(<replaceable>schema</replaceable>.=) ANY</literal> and "
+"<literal>CASE WHEN <replaceable>expression</replaceable></literal>."
+msgstr ""
+"Si vous ne pouvez pas configurer le <varname>search_path</varname> pour "
+"contenir seulement les schémas sécurisés, supposez que chaque nom non "
+"qualifié pourrait désigner un objet défini par un utilisateur mal "
+"intentionné. Faites attention aux requêtes qui pourraient dépendre "
+"implicitement d'un <varname>search_path</varname>&nbsp;; par exemple, "
+"<token>IN</token> et <literal>CASE <replaceable>expression</replaceable> "
+"WHEN</literal> sélectionnent toujours un opérateur utilisant le chemin de "
+"recherche. À la place, utilisez "
+"<literal>OPERATOR(<replaceable>schema</replaceable>.=) ANY</literal> et "
+"<literal>CASE WHEN <replaceable>expression</replaceable></literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1310
+msgid ""
+"A general-purpose extension usually should not assume that it's been "
+"installed into a secure schema, which means that even schema-qualified "
+"references to its own objects are not entirely risk-free. For example, if the"
+" extension has defined a function <literal>myschema.myfunc(bigint)</literal> "
+"then a call such as <literal>myschema.myfunc(42)</literal> could be captured "
+"by a hostile function <literal>myschema.myfunc(integer)</literal>. Be careful"
+" that the data types of function and operator parameters exactly match the "
+"declared argument types, using explicit casts where necessary."
+msgstr ""
+"Une extension standard ne devrait généralement pas supposer qu'elle a été "
+"installée dans un schéma sécurisé, ce qui signifie que même les références à "
+"ses propres objets en qualifiant leur nom de celui du schéma ne sont pas "
+"entièrement sans risque. Par exemple, si l'extension a défini une fonction "
+"<literal>monschema.mafonction(bigint)</literal>, alors un appel tel que "
+"<literal>monschema.mafonction(42)</literal> pourrait être capturée par une "
+"fonction hostile <literal>monschema.mafonction(integer)</literal>. Faites "
+"attention que les types de données de la fonction et les paramètres de "
+"l'opérateur correspondent exactement aux types d'argument déclarés, en "
+"utilisant des conversions explicites si nécessaire."
+
+#. chapter/sect1/sect2/sect3/title
+#: extend.sgml:1323
+msgid "Security Considerations for Extension Scripts"
+msgstr "Considérations de sécurité pour les scripts d'extension"
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1326
+msgid ""
+"An extension installation or update script should be written to guard against"
+" search-path-based attacks occurring when the script executes. If an object "
+"reference in the script can be made to resolve to some other object than the "
+"script author intended, then a compromise might occur immediately, or later "
+"when the mis-defined extension object is used."
+msgstr ""
+"Un script d'installation ou de mise à jour d'extension devrait être écrit "
+"pour se garder contre les attaques se basant sur le schéma, survenant lors de"
+" l'exécution du script. Si la référence d'un objet dans le script peut se "
+"faire en résolvant un autre objet que celui voulu par l'auteur de script, une"
+" compromission peut survenir immédiatement ou ultérieurement quand l'object "
+"mal défini est utilisé."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1335
+msgid ""
+"DDL commands such as <command>CREATE FUNCTION</command> and <command>CREATE "
+"OPERATOR CLASS</command> are generally secure, but beware of any command "
+"having a general-purpose expression as a component. For example, "
+"<command>CREATE VIEW</command> needs to be vetted, as does a "
+"<literal>DEFAULT</literal> expression in <command>CREATE FUNCTION</command>."
+msgstr ""
+"Les commandes DDL telles que <command>CREATE FUNCTION</command> et "
+"<command>CREATE OPERATOR CLASS</command> sont généralement sécurisées, mais "
+"il convient de faire attention à toute commande ayant une expression standard"
+" comme composant. Par exemple, <command>CREATE VIEW</command> nécessite "
+"d'être validé, comme une expression <literal>DEFAULT</literal> dans "
+"<command>CREATE FUNCTION</command>."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1344
+msgid ""
+"Sometimes an extension script might need to execute general-purpose SQL, for "
+"example to make catalog adjustments that aren't possible via DDL. Be careful "
+"to execute such commands with a secure <varname>search_path</varname>; do "
+"<emphasis>not</emphasis> trust the path provided by <command>CREATE/ALTER "
+"EXTENSION</command> to be secure. Best practice is to temporarily set "
+"<varname>search_path</varname> to <literal>pg_catalog, pg_temp</literal> and "
+"insert references to the extension's installation schema explicitly where "
+"needed. (This practice might also be helpful for creating views.) Examples "
+"can be found in the <filename>contrib</filename> modules in the "
+"<productname>PostgreSQL</productname> source code distribution."
+msgstr ""
+"Quelque fois, un script d'extension peut avoir besoin d'exécuter un SQL, par "
+"exemple pour réaliser des ajustements sur le catalogue qui ne seraient pas "
+"possibles via une DDL. Faites bien attention d'exécuter de telles commandes "
+"avec un <varname>search_path</varname> sécurisé&nbsp;; ne faites "
+"<emphasis>pas</emphasis> confiance au chemin fourni par <command>CREATE/ALTER"
+" EXTENSION</command> comme étant sécurisé. Une meilleure approche est de "
+"configurer temporairement <varname>search_path</varname> à "
+"<literal>pg_catalog, pg_temp</literal> et d'insérer explicitement des "
+"références au schéma d'installation de l'expression si nécessaire. (Cette "
+"pratique peut être utile pour créer des vues.) Des exemples sont disponibles "
+"dans les modules <filename>contrib</filename> de la distribution des sources "
+"de <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/sect2/sect3/para
+#: extend.sgml:1359
+msgid ""
+"Secure cross-extension references typically require schema-qualification of "
+"the names of the other extension's objects, using the "
+"<literal>@extschema:<replaceable>name</replaceable>@</literal> syntax, in "
+"addition to careful matching of argument types for functions and operators."
+msgstr ""
+"Les références inter-extensions sécurisées nécessitent généralement une "
+"qualification de schéma des noms des objets de l'autre extension, à l'aide de"
+" la syntaxe <literal>@extschema:<replaceable>name</replaceable>@</literal> , "
+"en plus d'une correspondance rigoureuse des types d'arguments pour les "
+"fonctions et les opérateurs."
+
+#. chapter/sect1/sect2/title
+#: extend.sgml:1369
+msgid "Extension Example"
+msgstr "Exemples d'extensions"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1372
+msgid ""
+"Here is a complete example of an <acronym>SQL</acronym>-only extension, a "
+"two-element composite type that can store any type of value in its slots, "
+"which are named <quote>k</quote> and <quote>v</quote>. Non-text values are "
+"automatically coerced to text for storage."
+msgstr ""
+"Ci-après, un exemple complet d'une extension écrite uniquement en "
+"<acronym>SQL</acronym>, un type composite de deux éléments qui peut stocker "
+"n'importe quelle valeur dans chaque emplacement, qui sont nommés "
+"<quote>k</quote> et <quote>v</quote>. Les valeurs non textuelles sont "
+"automatiquement changées en texte avant stockage."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1379
+msgid "The script file <filename>pair--1.0.sql</filename> looks like this:"
+msgstr ""
+"Le fichier de script <filename>pair--1.0.sql</filename> ressemble à ceci:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1407
+msgid "The control file <filename>pair.control</filename> looks like this:"
+msgstr ""
+"Le fichier de contrôle <filename>pair.control</filename> ressemble à ceci:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1419
+msgid ""
+"While you hardly need a makefile to install these two files into the correct "
+"directory, you could use a <filename>Makefile</filename> containing this:"
+msgstr ""
+"Si vous avez besoin d'un fichier d'installation pour installer ces deux "
+"fichiers dans le bon répertoire, vous pouvez utiliser le fichier "
+"<filename>Makefile</filename> qui suit&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1431
+msgid ""
+"This makefile relies on <acronym>PGXS</acronym>, which is described in <xref "
+"linkend=\"extend-pgxs\"/>. The command <literal>make install</literal> will "
+"install the control and script files into the correct directory as reported "
+"by <application>pg_config</application>."
+msgstr ""
+"Ce fichier d'installation s'appuye sur <acronym>PGXS</acronym>, qui est "
+"décrit dans <xref linkend=\"extend-pgxs\"/>. La commande <literal>make "
+"install</literal> va installer les fichiers de contrôle et de script dans le "
+"répertoire adéquat tel qu'indiqué par <application>pg_config</application>."
+
+#. chapter/sect1/sect2/para
+#: extend.sgml:1438
+msgid ""
+"Once the files are installed, use the <command>CREATE EXTENSION</command> "
+"command to load the objects into any particular database."
+msgstr ""
+"Une fois les fichiers installés, utilisez la commande <command>CREATE "
+"EXTENSION</command> pour charger les objets dans une base de donnée."
+
+#. chapter/sect1/title
+#: extend.sgml:1446
+msgid "Extension Building Infrastructure"
+msgstr "Outils de construction d'extension"
+
+#. chapter/sect1/indexterm/primary
+#: extend.sgml:1449
+msgid "pgxs"
+msgstr "pgxs"
+
+#. chapter/sect1/para
+#: extend.sgml:1453
+msgid ""
+"If you are thinking about distributing your "
+"<productname>PostgreSQL</productname> extension modules, setting up a "
+"portable build system for them can be fairly difficult. Therefore the "
+"<productname>PostgreSQL</productname> installation provides a build "
+"infrastructure for extensions, called <acronym>PGXS</acronym>, so that simple"
+" extension modules can be built simply against an already installed server. "
+"<acronym>PGXS</acronym> is mainly intended for extensions that include C "
+"code, although it can be used for pure-SQL extensions too. Note that "
+"<acronym>PGXS</acronym> is not intended to be a universal build system "
+"framework that can be used to build any software interfacing to "
+"<productname>PostgreSQL</productname>; it simply automates common build rules"
+" for simple server extension modules. For more complicated packages, you "
+"might need to write your own build system."
+msgstr ""
+"Si vous comptez distribuer vos propres modules d'extension "
+"<productname>PostgreSQL</productname>, la mise en œuvre d'un système de "
+"construction multiplateforme sera réellement difficile. Cependant, "
+"<productname>PostgreSQL</productname> met à disposition des outils pour "
+"construire des extensions, appelés <acronym>PGXS</acronym>, permettant à de "
+"simples extensions d'être construites sur un serveur déjà installé. "
+"<acronym>PGXS</acronym> est principalement destiné aux extensions qui "
+"incluent du code C, bien qu'il puisse être utilisé aussi pour des extensions "
+"composées exclusivement de code SQL. <acronym>PGXS</acronym> n'a pas "
+"toutefois été conçu pour être un framework de construction universel qui "
+"pourrait construire tout logiciel s'interfaçant avec "
+"<productname>PostgreSQL</productname>. Il automatise simplement des règles de"
+" construction communes pour des extensions simples. Pour des paquetages plus "
+"complexes, vous aurez toujours besoin d'écrire vos propres systèmes de "
+"construction."
+
+#. chapter/sect1/para
+#: extend.sgml:1470
+msgid ""
+"To use the <acronym>PGXS</acronym> infrastructure for your extension, you "
+"must write a simple makefile. In the makefile, you need to set some variables"
+" and include the global <acronym>PGXS</acronym> makefile. Here is an example "
+"that builds an extension module named <literal>isbn_issn</literal>, "
+"consisting of a shared library containing some C code, an extension control "
+"file, an SQL script, an include file (only needed if other modules might need"
+" to access the extension functions without going via SQL), and a "
+"documentation text file:"
+msgstr ""
+"Pour utiliser le système <acronym>PGXS</acronym> pour votre extension, vous "
+"devez écrire un simple makefile. Dans ce makefile, vous devez définir "
+"plusieurs variables et inclure le makefile de <acronym>PGXS</acronym>. Voici "
+"un exemple qui construit une extension nommée <literal>isbn_issn</literal>, "
+"qui consiste en une bibliothèque qui contient du code C, un fichier de "
+"contrôle d'extension, un script SQL, un fichier d'en-tête (seulement "
+"nécessaire si les autres modules pourraient avoir besoin d'accéder aux "
+"fonctions de l'extension sans passer par le SQL) et une documentation "
+"texte&nbsp;:"
+
+#. chapter/sect1/para
+#: extend.sgml:1490
+msgid ""
+"The last three lines should always be the same. Earlier in the file, you "
+"assign variables or add custom <application>make</application> rules."
+msgstr ""
+"Les trois dernières lignes devraient toujours être les mêmes. En début de "
+"fichier, vous pouvez assigner des variables ou ajouter des règles "
+"<application>make</application> personnalisées."
+
+#. chapter/sect1/para
+#: extend.sgml:1496
+msgid "Set one of these three variables to specify what is built:"
+msgstr ""
+"Définissez une de ces trois variables pour spécifier ce qui est "
+"construit&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1500
+msgid "<varname>MODULES</varname>"
+msgstr "<varname>MODULES</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1503
+msgid ""
+"list of shared-library objects to be built from source files with same stem "
+"(do not include library suffixes in this list)"
+msgstr ""
+"liste des bibliothèques à construire depuis les fichiers sources communs (ne "
+"pas inclure les suffixes de bibliothèques dans la liste)"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1510
+msgid "<varname>MODULE_big</varname>"
+msgstr "<varname>MODULE_big</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1513
+msgid ""
+"a shared library to build from multiple source files (list object files in "
+"<varname>OBJS</varname>)"
+msgstr ""
+"Une bibliothèque à construire depuis plusieurs fichiers source (listez les "
+"fichiers objets dans la variable <varname>OBJS</varname>)."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1520
+msgid "<varname>PROGRAM</varname>"
+msgstr "<varname>PROGRAM</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1523
+msgid ""
+"an executable program to build (list object files in <varname>OBJS</varname>)"
+msgstr ""
+"Un programme exécutable à construire (listez les fichiers objet dans la "
+"variable <varname>OBJS</varname>)."
+
+#. chapter/sect1/para
+#: extend.sgml:1530
+msgid "The following variables can also be set:"
+msgstr "Les variables suivantes peuvent aussi être définies&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1534
+msgid "<varname>EXTENSION</varname>"
+msgstr "<varname>EXTENSION</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1537
+msgid ""
+"extension name(s); for each name you must provide an "
+"<literal><replaceable>extension</replaceable>.control</literal> file, which "
+"will be installed into "
+"<literal><replaceable>prefix</replaceable>/share/extension</literal>"
+msgstr ""
+"Nom(s) de l'extension&nbsp;; pour chaque nom, vous devez fournir un fichier "
+"<literal><replaceable>extension</replaceable>.control</literal>, qui sera "
+"installé dans le répertoire "
+"<literal><replaceable>prefix</replaceable>/share/extension</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1546
+msgid "<varname>MODULEDIR</varname>"
+msgstr "<varname>MODULEDIR</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1549
+msgid ""
+"subdirectory of <literal><replaceable>prefix</replaceable>/share</literal> "
+"into which DATA and DOCS files should be installed (if not set, default is "
+"<literal>extension</literal> if <varname>EXTENSION</varname> is set, or "
+"<literal>contrib</literal> if not)"
+msgstr ""
+"Sous-répertoire de <literal><replaceable>prefix</replaceable>/share</literal>"
+" dans lequel les fichiers DATA et DOCS seront installés (s'il n'est pas "
+"défini, la valeur par défaut est <literal>extension</literal> si "
+"<varname>EXTENSION</varname> est défini et <literal>contrib</literal> dans le"
+" cas contraire)"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1559
+msgid "<varname>DATA</varname>"
+msgstr "<varname>DATA</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1562
+msgid ""
+"random files to install into "
+"<literal><replaceable>prefix</replaceable>/share/$MODULEDIR</literal>"
+msgstr ""
+"Fichiers divers à installer dans "
+"<literal><replaceable>prefix</replaceable>/share/$MODULEDIR</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1568
+msgid "<varname>DATA_built</varname>"
+msgstr "<varname>DATA_built</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1571
+msgid ""
+"random files to install into "
+"<literal><replaceable>prefix</replaceable>/share/$MODULEDIR</literal>, which "
+"need to be built first"
+msgstr ""
+"Fichiers divers à installer dans "
+"<literal><replaceable>prefix</replaceable>/share/$MODULEDIR</literal>, qui "
+"nécessitent d'être construit au préalable"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1579
+msgid "<varname>DATA_TSEARCH</varname>"
+msgstr "<varname>DATA_TSEARCH</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1582
+msgid ""
+"random files to install under "
+"<literal><replaceable>prefix</replaceable>/share/tsearch_data</literal>"
+msgstr ""
+"Fichiers divers à installer dans "
+"<literal><replaceable>prefix</replaceable>/share/tsearch_data</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1589
+msgid "<varname>DOCS</varname>"
+msgstr "<varname>DOCS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1592
+msgid ""
+"random files to install under "
+"<literal><replaceable>prefix</replaceable>/doc/$MODULEDIR</literal>"
+msgstr ""
+"Fichiers divers à installer dans "
+"<literal><replaceable>prefix</replaceable>/doc/$MODULEDIR</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1599
+msgid "<varname>HEADERS</varname>"
+msgstr "<varname>HEADERS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1600
+msgid "<varname>HEADERS_built</varname>"
+msgstr "<varname>HEADERS_built</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1603
+msgid ""
+"Files to (optionally build and) install under "
+"<literal><replaceable>prefix</replaceable>/include/server/$MODULEDIR/$MODULE_big</literal>."
+msgstr ""
+"Fichiers pour (en option construire et) installer sous "
+"<literal><replaceable>prefix</replaceable>/include/server/$MODULEDIR/$MODULE_big</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1607
+msgid ""
+"Unlike <literal>DATA_built</literal>, files in "
+"<literal>HEADERS_built</literal> are not removed by the "
+"<literal>clean</literal> target; if you want them removed, also add them to "
+"<literal>EXTRA_CLEAN</literal> or add your own rules to do it."
+msgstr ""
+"Contrairement à <literal>DATA_built</literal>, les fichiers dans "
+"<literal>HEADERS_built</literal> ne sont pas supprimés par la cible "
+"<literal>clean</literal>&nbsp;; si vous voulez les supprimer, ajoutez les "
+"aussi à <literal>EXTRA_CLEAN</literal> ou ajoutez vos propres règles pour le "
+"faire."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1615
+msgid "<varname>HEADERS_$MODULE</varname>"
+msgstr "<varname>HEADERS_$MODULE</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1616
+msgid "<varname>HEADERS_built_$MODULE</varname>"
+msgstr "<varname>HEADERS_built_$MODULE</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1619
+msgid ""
+"Files to install (after building if specified) under "
+"<literal><replaceable>prefix</replaceable>/include/server/$MODULEDIR/$MODULE</literal>,"
+" where <literal>$MODULE</literal> must be a module name used in "
+"<literal>MODULES</literal> or <literal>MODULE_big</literal>."
+msgstr ""
+"fichiers à installer (après la construction si indiqué) sous "
+"<literal><replaceable>prefix</replaceable>/include/server/$MODULEDIR/$MODULE</literal>,"
+" où <literal>$MODULE</literal> doit être un nom de module utilisé dans "
+"<literal>MODULES</literal> ou <literal>MODULE_big</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1625
+msgid ""
+"Unlike <literal>DATA_built</literal>, files in "
+"<literal>HEADERS_built_$MODULE</literal> are not removed by the "
+"<literal>clean</literal> target; if you want them removed, also add them to "
+"<literal>EXTRA_CLEAN</literal> or add your own rules to do it."
+msgstr ""
+"Contrairement à <literal>DATA_built</literal>, les fichiers dans "
+"<literal>HEADERS_built_$MODULE</literal> ne sont pas supprimées par la cible "
+"<literal>clean</literal>&nbsp;; si vous voulez les supprimer, ajoutez les "
+"aussi à <literal>EXTRA_CLEAN</literal> ou ajoutez vos propres règles pour le "
+"faire."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1630
+msgid ""
+"It is legal to use both variables for the same module, or any combination, "
+"unless you have two module names in the <literal>MODULES</literal> list that "
+"differ only by the presence of a prefix <literal>built_</literal>, which "
+"would cause ambiguity. In that (hopefully unlikely) case, you should use only"
+" the <literal>HEADERS_built_$MODULE</literal> variables."
+msgstr ""
+"Il est autorisé d'utiliser les deux variables pour le même module ou toute "
+"combinaison, sauf si vous avez deux noms de module dans la liste "
+"<literal>MODULES</literal> qui diffèrent seulement par la présence d'un "
+"préfixe <literal>built_</literal>, qui causerait une ambiguité. Dans ce cas "
+"(peu) probable, vous devez utiliser seulement les variables "
+"<literal>HEADERS_built_$MODULE</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1641
+msgid "<varname>SCRIPTS</varname>"
+msgstr "<varname>SCRIPTS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1644
+msgid ""
+"script files (not binaries) to install into "
+"<literal><replaceable>prefix</replaceable>/bin</literal>"
+msgstr ""
+"Fichiers de scripts (non binaires) à installer dans "
+"<literal><replaceable>prefix</replaceable>/bin</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1651
+msgid "<varname>SCRIPTS_built</varname>"
+msgstr "<varname>SCRIPTS_built</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1654
+msgid ""
+"script files (not binaries) to install into "
+"<literal><replaceable>prefix</replaceable>/bin</literal>, which need to be "
+"built first"
+msgstr ""
+"Fichiers de script (non binaires) à installer dans "
+"<literal><replaceable>prefix</replaceable>/bin</literal>, qui nécessitent "
+"d'être construit au préalable."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1662
+msgid "<varname>REGRESS</varname>"
+msgstr "<varname>REGRESS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1665
+msgid "list of regression test cases (without suffix), see below"
+msgstr "Liste de tests de regression (sans suffixe), voir plus bas"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1671
+msgid "<varname>REGRESS_OPTS</varname>"
+msgstr "<varname>REGRESS_OPTS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1674
+msgid "additional switches to pass to <application>pg_regress</application>"
+msgstr ""
+"Options supplémentaires à passer à <application>pg_regress</application>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1680
+msgid "<varname>ISOLATION</varname>"
+msgstr "<varname>ISOLATION</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1683
+msgid "list of isolation test cases, see below for more details"
+msgstr ""
+"Liste de cas de tests d'isolation, voir ci-dessous pour plus de détails"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1689
+msgid "<varname>ISOLATION_OPTS</varname>"
+msgstr "<varname>ISOLATION_OPTS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1692
+msgid ""
+"additional switches to pass to "
+"<application>pg_isolation_regress</application>"
+msgstr ""
+"Options supplémentaires pour réussir "
+"<application>pg_isolation_regress</application>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1699
+msgid "<varname>TAP_TESTS</varname>"
+msgstr "<varname>TAP_TESTS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1702
+msgid "switch defining if TAP tests need to be run, see below"
+msgstr ""
+"Option définissant si les tests TAP doivent être exécutées, voir ci-dessous."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1708
+msgid "<varname>NO_INSTALL</varname>"
+msgstr "<varname>NO_INSTALL</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1711
+msgid ""
+"don't define an <literal>install</literal> target, useful for test modules "
+"that don't need their build products to be installed"
+msgstr ""
+"Ne pas définir de cible <literal>install</literal>, utile pour les modules de"
+" test qui n'ont pas besoin que le produit soit installé"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1718
+msgid "<varname>NO_INSTALLCHECK</varname>"
+msgstr "<varname>NO_INSTALLCHECK</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1721
+msgid ""
+"don't define an <literal>installcheck</literal> target, useful e.g., if tests"
+" require special configuration, or don't use "
+"<application>pg_regress</application>"
+msgstr ""
+"Ne pas définir de cible <literal>installcheck</literal>, utile par exemple si"
+" les tests nécessitent une configuration spéciale, ou n'utilisent pas "
+"pg_regress"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1727
+msgid "<varname>EXTRA_CLEAN</varname>"
+msgstr "<varname>EXTRA_CLEAN</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1730
+msgid "extra files to remove in <literal>make clean</literal>"
+msgstr ""
+"Fichiers supplémentaire à supprimer par la commande <literal>make "
+"clean</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1736
+msgid "<varname>PG_CPPFLAGS</varname>"
+msgstr "<varname>PG_CPPFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1739
+msgid "will be prepended to <varname>CPPFLAGS</varname>"
+msgstr "Sera ajouté au début de <varname>CPPFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1745
+msgid "<varname>PG_CFLAGS</varname>"
+msgstr "<varname>PG_CFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1748
+msgid "will be appended to <varname>CFLAGS</varname>"
+msgstr "Sera ajouté à <varname>CFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1754
+msgid "<varname>PG_CXXFLAGS</varname>"
+msgstr "<varname>PG_CXXFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1757
+msgid "will be appended to <varname>CXXFLAGS</varname>"
+msgstr "Sera ajouté à <varname>CXXFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1763
+msgid "<varname>PG_LDFLAGS</varname>"
+msgstr "<varname>PG_LDFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1766
+msgid "will be prepended to <varname>LDFLAGS</varname>"
+msgstr "Sera ajouté au début de <varname>LDFLAGS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1772
+msgid "<varname>PG_LIBS</varname>"
+msgstr "<varname>PG_LIBS</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1775
+msgid "will be added to <varname>PROGRAM</varname> link line"
+msgstr "Sera ajouté à la ligne d'édition de lien de <varname>PROGRAM</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1781
+msgid "<varname>SHLIB_LINK</varname>"
+msgstr "<varname>SHLIB_LINK</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1784
+msgid "will be added to <varname>MODULE_big</varname> link line"
+msgstr ""
+"Sera ajouté à la ligne d'édition de lien de <varname>MODULE_big</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: extend.sgml:1790
+msgid "<varname>PG_CONFIG</varname>"
+msgstr "<varname>PG_CONFIG</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: extend.sgml:1793
+msgid ""
+"path to <application>pg_config</application> program for the "
+"<productname>PostgreSQL</productname> installation to build against "
+"(typically just <literal>pg_config</literal> to use the first one in your "
+"<varname>PATH</varname>)"
+msgstr ""
+"Chemin vers le programme <application>pg_config</application> de "
+"l'installation de <productname>PostgreSQL</productname> pour laquelle "
+"construire la bibliothèque ou le binaire (l'utilisation de "
+"<literal>pg_config</literal> seul permet d'utiliser le premier accessible par"
+" votre <varname>PATH</varname>)"
+
+#. chapter/sect1/para
+#: extend.sgml:1804
+msgid ""
+"Put this makefile as <literal>Makefile</literal> in the directory which holds"
+" your extension. Then you can do <literal>make</literal> to compile, and then"
+" <literal>make install</literal> to install your module. By default, the "
+"extension is compiled and installed for the "
+"<productname>PostgreSQL</productname> installation that corresponds to the "
+"first <command>pg_config</command> program found in your "
+"<varname>PATH</varname>. You can use a different installation by setting "
+"<varname>PG_CONFIG</varname> to point to its <command>pg_config</command> "
+"program, either within the makefile or on the <literal>make</literal> command"
+" line."
+msgstr ""
+"Placez ce fichier de construction comme <literal>Makefile</literal> dans le "
+"répertoire qui contient votre extension. Puis vous pouvez exécuter la "
+"commande <literal>make</literal> pour compiler, et ensuite <literal>make "
+"install</literal> pour déployer le module. Par défaut, l'extension est "
+"compilée et installée pour l'installation de "
+"<productname>PostgreSQL</productname> qui correspond au premier programme "
+"<command>pg_config</command> trouvé dans votre <varname>PATH</varname>. Vous "
+"pouvez utiliser une installation différente en définissant "
+"<varname>PG_CONFIG</varname> pour pointer sur le programme "
+"<command>pg_config</command> de votre choix, soit dans le fichier makefile, "
+"soit à partir de la ligne de commande de la commande <literal>make</literal>."
+
+#. chapter/sect1/para
+#: extend.sgml:1818
+msgid ""
+"You can select a separate directory prefix in which to install your "
+"extension's files, by setting the <command>make</command> variable "
+"<varname>prefix</varname> when executing <literal>make install</literal> like"
+" so:"
+msgstr ""
+"Vous pouvez sélectionner un préfixe de répertoire distinct pour "
+"l'installation des fichiers de votre extension en définissant la variable "
+"<command>make</command> <varname>prefix</varname> lors de l'exécution de "
+"<literal>make install</literal> comme suit :"
+
+#. chapter/sect1/para
+#: extend.sgml:1825
+msgid ""
+"This will install the extension control and SQL files into "
+"<filename>/usr/local/postgresql/share</filename> and the shared modules into "
+"<filename>/usr/local/postgresql/lib</filename>. If the prefix does not "
+"include the strings <literal>postgres</literal> or <literal>pgsql</literal>, "
+"such as"
+msgstr ""
+"Cela installera les fichiers de contrôle d'extension et SQL dans "
+"<filename>/usr/local/postgresql/share</filename> et les modules partagés dans"
+" <filename>/usr/local/postgresql/lib</filename>. Si le préfixe n'inclut pas "
+"les chaînes <literal>postgres</literal> ou <literal>pgsql</literal>, par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: extend.sgml:1833
+msgid ""
+"then <literal>postgresql</literal> will be appended to the directory names, "
+"installing the control and SQL files into "
+"<filename>/usr/local/extras/share/postgresql/extension</filename> and the "
+"shared modules into <filename>/usr/local/extras/lib/postgresql</filename>. "
+"Either way, you'll need to set <xref linkend=\"guc-extension-control-path\"/>"
+" and <xref linkend=\"guc-dynamic-library-path\"/> to enable the "
+"<productname>PostgreSQL</productname> server to find the files:"
+msgstr ""
+"Ensuite, <literal>postgresql</literal> sera ajouté aux noms de répertoire, "
+"installant les fichiers de contrôle et SQL dans "
+"<filename>/usr/local/extras/share/postgresql/extension</filename> et les "
+"modules partagés dans <filename>/usr/local/extras/lib/postgresql</filename>. "
+"Dans tous les cas, vous devrez définir <xref linkend=\"guc-extension-control-"
+"path\"/> et <xref linkend=\"guc-dynamic-library-path\"/> pour permettre au "
+"serveur <productname>PostgreSQL</productname> de trouver les fichiers :"
+
+#. chapter/sect1/para
+#: extend.sgml:1848
+msgid ""
+"You can also run <literal>make</literal> in a directory outside the source "
+"tree of your extension, if you want to keep the build directory separate. "
+"This procedure is also called a"
+msgstr ""
+"Vous pouvez aussi exécuter <literal>make</literal> dans un répertoire en "
+"dehors de l'arborescence des sources de votre extension, notamment si vous "
+"voulez séparer le répertoire de construction. Cette procédure est aussi "
+"appelée une construction"
+
+#. chapter/sect1/para/indexterm/primary
+#: extend.sgml:1851
+msgid "VPATH"
+msgstr "VPATH"
+
+#. chapter/sect1/para
+#: extend.sgml:1851
+msgid "<firstterm>VPATH</firstterm> build. Here's how:"
+msgstr "<firstterm>VPATH</firstterm>. Voici comment&nbsp;:"
+
+#. chapter/sect1/para
+#: extend.sgml:1862
+msgid ""
+"Alternatively, you can set up a directory for a VPATH build in a similar way "
+"to how it is done for the core code. One way to do this is using the core "
+"script <filename>config/prep_buildtree</filename>. Once this has been done "
+"you can build by setting the <literal>make</literal> variable "
+"<varname>VPATH</varname> like this:"
+msgstr ""
+"Autrement, vous pouvez configurer un répertoire pour une construction VPATH "
+"d'une façon similaire à ce qui est fait pour le code du moteur. Une façon de "
+"le faire revient à utiliser le script "
+"<filename>config/prep_buildtree</filename>. Une fois que cela est fait, vous "
+"pouvez lancer la construction en configurant la variable "
+"<varname>VPATH</varname> de <literal>make</literal> ainsi&nbsp;"
+
+#. chapter/sect1/para
+#: extend.sgml:1871
+msgid "This procedure can work with a greater variety of directory layouts."
+msgstr ""
+"Cette procédure peut fonctionner avec une grande variété de disposition de "
+"répertoires."
+
+#. chapter/sect1/para
+#: extend.sgml:1875
+msgid ""
+"The scripts listed in the <varname>REGRESS</varname> variable are used for "
+"regression testing of your module, which can be invoked by <literal>make "
+"installcheck</literal> after doing <literal>make install</literal>. For this "
+"to work you must have a running <productname>PostgreSQL</productname> server."
+" The script files listed in <varname>REGRESS</varname> must appear in a "
+"subdirectory named <literal>sql/</literal> in your extension's directory. "
+"These files must have extension <literal>.sql</literal>, which must not be "
+"included in the <varname>REGRESS</varname> list in the makefile. For each "
+"test there should also be a file containing the expected output in a "
+"subdirectory named <literal>expected/</literal>, with the same stem and "
+"extension <literal>.out</literal>. <literal>make installcheck</literal> "
+"executes each test script with <application>psql</application>, and compares "
+"the resulting output to the matching expected file. Any differences will be "
+"written to the file <literal>regression.diffs</literal> in <command>diff "
+"-c</command> format. Note that trying to run a test that is missing its "
+"expected file will be reported as <quote>trouble</quote>, so make sure you "
+"have all expected files."
+msgstr ""
+"Les scripts listés dans la variable <varname>REGRESS</varname> sont utilisés "
+"pour des tests de regression de votre module, qui peut être invoqué par "
+"<literal>make installcheck</literal> après avoir effectué <literal>make "
+"install</literal>. Pour que cela fonctionne, vous devez lancer le serveur "
+"<productname>PostgreSQL</productname> préalablement. Les fichiers de script "
+"listés dans la variable <varname>REGRESS</varname> doivent apparaître dans le"
+" sous-répertoire appelé <literal>sql/</literal> du répertoire de votre "
+"extension. Ces fichiers doivent avoir l'extension <literal>.sql</literal>, "
+"qui ne doit pas être inclus dans la liste <varname>REGRESS</varname> du "
+"makefile. Pour chaque test, il doit aussi y avoir un fichier qui contient les"
+" résultats attendus dans un sous-répertoire nommé "
+"<literal>expected</literal>, avec le même nom mais l'extension "
+"<literal>.out</literal>. La commande <literal>make installcheck</literal> "
+"exécute chaque script de test avec <application>psql</application>, et "
+"compare la sortie résultante au fichier de résultat correspondant. Toute "
+"différence sera écrite dans le fichier <literal>regression.diffs</literal> au"
+" format <command>diff -c</command>. Notez que l'exécution d'un test qui ne "
+"dispose pas des fichiers nécessaires sera rapportée comme une erreur dans le "
+"test, donc assurez-vous que tous les fichiers nécessaires soient présents."
+
+#. chapter/sect1/para
+#: extend.sgml:1895
+msgid ""
+"The scripts listed in the <varname>ISOLATION</varname> variable are used for "
+"tests stressing behavior of concurrent session with your module, which can be"
+" invoked by <literal>make installcheck</literal> after doing <literal>make "
+"install</literal>. For this to work you must have a running "
+"<productname>PostgreSQL</productname> server. The script files listed in "
+"<varname>ISOLATION</varname> must appear in a subdirectory named "
+"<literal>specs/</literal> in your extension's directory. These files must "
+"have extension <literal>.spec</literal>, which must not be included in the "
+"<varname>ISOLATION</varname> list in the makefile. For each test there should"
+" also be a file containing the expected output in a subdirectory named "
+"<literal>expected/</literal>, with the same stem and extension "
+"<literal>.out</literal>. <literal>make installcheck</literal> executes each "
+"test script, and compares the resulting output to the matching expected file."
+" Any differences will be written to the file "
+"<literal>output_iso/regression.diffs</literal> in <command>diff -c</command> "
+"format. Note that trying to run a test that is missing its expected file will"
+" be reported as <quote>trouble</quote>, so make sure you have all expected "
+"files."
+msgstr ""
+"Les scripts listés dans la variable <varname>ISOLATION</varname> sont "
+"utilisés pour des tests sur le comportement en cas de stress dû à des "
+"sessions concurrentes avec votre module, tests qui peuvent être invoqués par "
+"<literal>make installcheck</literal> après avoir exécuté <literal>make "
+"install</literal>. Pour que ceci fonctionne, vous devez avoir un serveur "
+"<productname>PostgreSQL</productname> fonctionnel. Les fichiers scripts "
+"listés dans <varname>ISOLATION</varname> doivent apparaître dans un sous-"
+"répertoire nommé <literal>specs/</literal> du répertoire de votre extension. "
+"Ces fichiers doivent avoir une extension <literal>.spec</literal>, qui ne "
+"doit pas être incluse dans la liste <varname>ISOLATION</varname> du makefile."
+" Pour chaque test, il doit aussi y avoir un fichier contenant la sortie "
+"attendue dans un sous-répertoire nommé <literal>expected/</literal>, avec le "
+"même nom et une extension <literal>.out</literal>. <literal>make "
+"installcheck</literal> exécute chaque script de test et compare la sortie "
+"résultante au fichier correspondant attendu. Toute différence sera écrite "
+"dans le fichier <literal>output_iso/regression.diffs</literal> au format "
+"<command>diff -c</command>. Notez qu'essayer d'exécuter un test dont le "
+"fichier attendu manque sera rapporté comme un problème, donc assurez-vous que"
+" vous avez tous les fichiers attendus."
+
+#. chapter/sect1/para
+#: extend.sgml:1916
+msgid ""
+"<literal>TAP_TESTS</literal> enables the use of TAP tests. Data from each run"
+" is present in a subdirectory named <literal>tmp_check/</literal>. See also "
+"<xref linkend=\"regress-tap\"/> for more details."
+msgstr ""
+"<literal>TAP_TESTS</literal> active l'utilisation des tests TAP. Les données "
+"de chaque exécution sont présentes dans un sous-répertoire nommé "
+"<literal>tmp_check/</literal>. Voir aussi <xref linkend=\"regress-tap\"/> "
+"pour plus de détails."
+
+#. chapter/sect1/tip/para
+#: extend.sgml:1923
+msgid ""
+"The easiest way to create the expected files is to create empty files, then "
+"do a test run (which will of course report differences). Inspect the actual "
+"result files found in the <literal>results/</literal> directory (for tests in"
+" <literal>REGRESS</literal>), or <literal>output_iso/results/</literal> "
+"directory (for tests in <literal>ISOLATION</literal>), then copy them to "
+"<literal>expected/</literal> if they match what you expect from the test."
+msgstr ""
+"Le moyen le plus simple de créer les fichiers nécessaires est de créer des "
+"fichiers vides, puis d'effectuer un jeu d'essai (qui bien sûr retournera des "
+"anomalies). Étudiez les résultats trouvés dans le répertoire "
+"<literal>results</literal> (for tests in <literal>REGRESS</literal>), or "
+"<literal>output_iso/results/</literal> directory (for tests in "
+"<literal>ISOLATION</literal>), et copiez-les dans le répertoire "
+"<literal>expected/</literal> s'ils correspondent à ce que vous attendiez du "
+"test correspondant."

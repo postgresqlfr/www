@@ -9,8 +9,8 @@ encadrés (notes, avertissements) et thème clair/sombre fonctionnent sans
 configuration particulière, ce qui correspond bien à un site dont la plus
 grande partie est la documentation de PostgreSQL. Son cœur est écrit en Rust
 et il met en cache les pages déjà rendues, ce qui le rend rapide : le site
-complet, avec les quelque 1 170 pages de la documentation, se construit en
-deux minutes environ, et beaucoup moins quand peu de pages changent. Il reste
+complet, avec les quelque 6000 pages de documentation, se construit en
+trois minutes environ, et beaucoup moins quand peu de pages changent. Il reste
 compatible avec l'écosystème Python-Markdown, et des scripts simples lancés
 avec uv préparent le contenu (`planete.py`, ou `convert_doc.py` pour convertir
 les pages HTML de la documentation en Markdown).

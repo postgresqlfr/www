@@ -1,0 +1,307 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 21 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: hash.sgml:4
+msgid "Hash Indexes"
+msgstr "Index Hash"
+
+#. sect1/indexterm/primary
+#: hash.sgml:7
+msgid "index"
+msgstr "index"
+
+#. sect1/indexterm/secondary
+#: hash.sgml:8
+msgid "Hash"
+msgstr "Hash"
+
+#. sect1/sect2/title
+#: hash.sgml:12
+msgid "Overview"
+msgstr "Aperçu"
+
+#. sect1/sect2/para
+#: hash.sgml:15
+msgid ""
+"<productname>PostgreSQL</productname> includes an implementation of "
+"persistent on-disk hash indexes, which are fully crash recoverable. Any data "
+"type can be indexed by a hash index, including data types that do not have a "
+"well-defined linear ordering. Hash indexes store only the hash value of the "
+"data being indexed, thus there are no restrictions on the size of the data "
+"column being indexed."
+msgstr ""
+"<productname>PostgreSQL</productname> propose une implémentation d'index hash"
+" sur disque, qui est résistant aux crashs. Tout type de données peut être "
+"indexé par un index hash, y compris les types de données qui n'ont pas un "
+"ordre linéaire bien défini. Les index hash stockent seulement la valeur "
+"hachée de la donnée en cours d'indexation. De ce fait, il n'y a pas de "
+"restrictions sur la taille de la colonne en cours d'indexation."
+
+#. sect1/sect2/para
+#: hash.sgml:25
+msgid ""
+"Hash indexes support only single-column indexes and do not allow uniqueness "
+"checking."
+msgstr ""
+"Les index hash supportent seulement les index à une colonne et ne gèrent pas "
+"l'unicité des valeurs."
+
+#. sect1/sect2/para
+#: hash.sgml:30
+msgid ""
+"Hash indexes support only the <literal>=</literal> operator, so WHERE clauses"
+" that specify range operations will not be able to take advantage of hash "
+"indexes."
+msgstr ""
+"Les index hash acceptent uniquement l'opérateur <literal>=</literal>, donc "
+"les clauses WHERE qui spécifient des opérations sur des intervalles ne seront"
+" pas capables de tirer avantages des index hash."
+
+#. sect1/sect2/para
+#: hash.sgml:36
+msgid ""
+"Each hash index tuple stores just the 4-byte hash value, not the actual "
+"column value. As a result, hash indexes may be much smaller than B-trees when"
+" indexing longer data items such as UUIDs, URLs, etc. The absence of the "
+"column value also makes all hash index scans lossy. Hash indexes may take "
+"part in bitmap index scans and backward scans."
+msgstr ""
+"Chaque ligne d'un index hash stocke la valeur hachée sur 4 octets, pas la "
+"valeur réelle de la colonne. Ceci a pour conséquence qu'un index hash peut "
+"être bien plus petit que le même index en B-tree lors de l'indexation de "
+"données volumineuses, telles que des UUID, des URL, etc. L'absence de la "
+"valeur dans la colonne rend aussi tous les parcours d'index à perte. Les "
+"index hash peuvent prendre part à des parcours d'index bitmap et à des "
+"parcours inverses."
+
+#. sect1/sect2/para
+#: hash.sgml:44
+msgid ""
+"Hash indexes are best optimized for SELECT and UPDATE-heavy workloads that "
+"use equality scans on larger tables. In a B-tree index, searches must descend"
+" through the tree until the leaf page is found. In tables with millions of "
+"rows, this descent can increase access time to data. The equivalent of a leaf"
+" page in a hash index is referred to as a bucket page. In contrast, a hash "
+"index allows accessing the bucket pages directly, thereby potentially "
+"reducing index access time in larger tables. This reduction in \"logical "
+"I/O\" becomes even more pronounced on indexes/data larger than "
+"shared_buffers/RAM."
+msgstr ""
+"Les index hash sont plus optimisés pour des charges de travail fortes en "
+"SELECT et UPDATE qui font des recherches d'égalité sur des tables "
+"volumineuses. Dans un index B-tree, les recherches doivent descendre dans "
+"l'arbre jusqu'à trouver le bloc feuille. Dans les tables avec des millions de"
+" lignes, cette descente peut augmenter le temps d'accès aux données. "
+"L'équivalent du bloc feuille dans un index hash est appelé un bloc bucket. "
+"Dans le cas d'un index hash, l'accès à ce bloc bucket est direct, réduisant "
+"ainsi le temps d'accès dans les tables volumineuses. Cette réduction des I/O "
+"logiques est encore plus prononcée sur les index/données qui sont plus "
+"volumineuses que le cache (shared_buffers) et la RAM."
+
+#. sect1/sect2/para
+#: hash.sgml:56
+msgid ""
+"Hash indexes have been designed to cope with uneven distributions of hash "
+"values. Direct access to the bucket pages works well if the hash values are "
+"evenly distributed. When inserts mean that the bucket page becomes full, "
+"additional overflow pages are chained to that specific bucket page, locally "
+"expanding the storage for index tuples that match that hash value. When "
+"scanning a hash bucket during queries, we need to scan through all of the "
+"overflow pages. Thus an unbalanced hash index might actually be worse than a "
+"B-tree in terms of number of block accesses required, for some data."
+msgstr ""
+"Les index hash ont été conçus pour faire face à des distributions inégales "
+"des valeurs hachées. L'accès direct aux blocs bucket fonctionne bien si les "
+"valeurs hachées sont distribuées de façon égale. Quand des insertions "
+"remplissent le bloc bucket, des blocs overflow supplémentaires sont chaînés à"
+" ce bloc bucket, étendant localement le stockage des lignes d'index qui "
+"correspondent à cette valeur hachée. Lors du parcours d'un bucket pour "
+"l'exécution des requêtes, nous avons besoin de parcourir tous les blocs "
+"overflow. De ce fait, un index hash non balancé pourrait se révéler pire "
+"qu'un B-Tree en terme de nombre d'accès aux blocs requis pour certaines "
+"données."
+
+#. sect1/sect2/para
+#: hash.sgml:68
+msgid ""
+"As a result of the overflow cases, we can say that hash indexes are most "
+"suitable for unique, nearly unique data or data with a low number of rows per"
+" hash bucket. One possible way to avoid problems is to exclude highly non-"
+"unique values from the index using a partial index condition, but this may "
+"not be suitable in many cases."
+msgstr ""
+"En résultat des cas d'overflow, nous pouvons dire que les index hash sont "
+"préférables dans le cas de données uniques, ou tout du moins pratiquement "
+"uniques, ou de données avec un petit nombre de lignes par bucket. Une façon "
+"d'éviter les problèmes est d'exclure les valeurs très fréquentes de l'index "
+"en utilisant une condition d'index partiel mais ceci n'est pas réalisable "
+"dans beaucoup de cas."
+
+#. sect1/sect2/para
+#: hash.sgml:77
+msgid ""
+"Like B-Trees, hash indexes perform simple index tuple deletion. This is a "
+"deferred maintenance operation that deletes index tuples that are known to be"
+" safe to delete (those whose item identifier's LP_DEAD bit is already set). "
+"If an insert finds no space is available on a page we try to avoid creating a"
+" new overflow page by attempting to remove dead index tuples. Removal cannot "
+"occur if the page is pinned at that time. Deletion of dead index pointers "
+"also occurs during VACUUM."
+msgstr ""
+"Tout comme les B-Trees, les index hash réalisent de simples suppressions de "
+"lignes d'index. Une opération de maintenance supprime les lignes d'index "
+"connues pour pouvoir être supprimées sans risque (ceux dont le bit LP_DEAD de"
+" l'identifiant de l'élément est déjà initialisé). Si une insertion ne trouve "
+"pas d'espace disponible sur un bloc, nous essayons d'éviter de créer un "
+"nouveau bloc overflow en tentant de supprimer les lignes d'index mortes. La "
+"suppression ne peut survenir si le bloc est verrouillé à ce moment. La "
+"suppression des pointeurs d'index morts survient aussi lors du VACUUM."
+
+#. sect1/sect2/para
+#: hash.sgml:87
+msgid ""
+"If it can, VACUUM will also try to squeeze the index tuples onto as few "
+"overflow pages as possible, minimizing the overflow chain. If an overflow "
+"page becomes empty, overflow pages can be recycled for reuse in other "
+"buckets, though we never return them to the operating system. There is "
+"currently no provision to shrink a hash index, other than by rebuilding it "
+"with REINDEX. There is no provision for reducing the number of buckets, "
+"either."
+msgstr ""
+"S'il peut, VACUUM essaiera aussi de faire tenir les lignes d'index dans aussi"
+" peu de blocs overflow que possible, minimisant ainsi la chaîne d'overflow. "
+"Si un bloc overflow devient vide, les blocs d'overflow peuvent être recyclés "
+"pour réutilisation dans les autres buckets, bien que nous ne les renvoyons "
+"jamais au système d'exploitation. Il n'y a actuellement aucune fonctionnalité"
+" pour réduire un index hash, autrement qu'en le reconstruisant avec REINDEX. "
+"Il n'existe pas non plus de fonctionnalité pour réduire le nombre de buckets."
+
+#. sect1/sect2/para
+#: hash.sgml:97
+msgid ""
+"Hash indexes may expand the number of bucket pages as the number of rows "
+"indexed grows. The hash key-to-bucket-number mapping is chosen so that the "
+"index can be incrementally expanded. When a new bucket is to be added to the "
+"index, exactly one existing bucket will need to be \"split\", with some of "
+"its tuples being transferred to the new bucket according to the updated key-"
+"to-bucket-number mapping."
+msgstr ""
+"Les index hash peuvent étendre le nombre de blocs bucket au fur et à mesure "
+"de l'augmentation du nombre de lignes indexées. La correspondance clé de "
+"hachage - numéro de bucket est choisie pour que l'index puisse croître de "
+"façon incrémentale. Quand un nouveau bucket est à ajouter à l'index, un seul "
+"bucket existant devra être divisé, avec certains de ses enregistrements "
+"transférés dans le nouveau bucket suivant la correspondance mise à jour clé -"
+" numéro de bucket."
+
+#. sect1/sect2/para
+#: hash.sgml:106
+msgid ""
+"The expansion occurs in the foreground, which could increase execution time "
+"for user inserts. Thus, hash indexes may not be suitable for tables with "
+"rapidly increasing number of rows."
+msgstr ""
+"Cet agrandissement survient en avant-plan, ce qui pourrait augmenter la durée"
+" d'exécution des insertions par les utilisateurs. De ce fait, les index hash "
+"pourraient ne pas convenir pour des tables ayant un nombre de lignes "
+"augmentant rapidement."
+
+#. sect1/sect2/title
+#: hash.sgml:114
+msgid "Implementation"
+msgstr "Implémentation"
+
+#. sect1/sect2/para
+#: hash.sgml:117
+msgid ""
+"There are four kinds of pages in a hash index: the meta page (page zero), "
+"which contains statically allocated control information; primary bucket "
+"pages; overflow pages; and bitmap pages, which keep track of overflow pages "
+"that have been freed and are available for re-use. For addressing purposes, "
+"bitmap pages are regarded as a subset of the overflow pages."
+msgstr ""
+"Il existe quatre types de blocs dans un index hash&nbsp;: le bloc de méta-"
+"données (bloc zéro), qui contient des informations de contrôle allouées "
+"statiquement&nbsp;; les blocs des buckets principaux&nbsp; les blocs "
+"overflow&nbsp;; et les blocs bitmap qui conservent la trace des blocs "
+"overflow libérés et disponibles pour réutilisation. Dans un but d'adressage, "
+"les blocs bitmap sont vus comme un sous-ensemble des blocs overflow."
+
+#. sect1/sect2/para
+#: hash.sgml:125
+msgid ""
+"Both scanning the index and inserting tuples require locating the bucket "
+"where a given tuple ought to be located. To do this, we need the bucket "
+"count, highmask, and lowmask from the metapage; however, it's undesirable for"
+" performance reasons to have to lock and pin the metapage for every such "
+"operation. Instead, we retain a cached copy of the metapage in each backend's"
+" relcache entry. This will produce the correct bucket mapping as long as the "
+"target bucket hasn't been split since the last cache refresh."
+msgstr ""
+"À la fois le parcours de l'index et l'insertion de lignes nécessitent de "
+"localiser le bucket où une ligne donnée doit être située. Pour faire cela, "
+"nous avons besoin du nombre de buckets, de la valeur haute "
+"(<foreignphrase>highmask</foreignphrase>) et de la valeur basse "
+"(<foreignphrase>lowmask</foreignphrase>) partir de le bloc de méta-"
+"données&nbsp;; néanmoins, il n'est pas souhaitable pour des raisons de "
+"performance d'avoir à verrouiller le bloc de méta-données à chaque fois qu'il"
+" est nécessaire de réaliser cette opération."
+
+#. sect1/sect2/para
+#: hash.sgml:135
+msgid ""
+"Primary bucket pages and overflow pages are allocated independently since any"
+" given index might need more or fewer overflow pages relative to its number "
+"of buckets. The hash code uses an interesting set of addressing rules to "
+"support a variable number of overflow pages while not having to move primary "
+"bucket pages around after they are created."
+msgstr ""
+"Les blocs buckets primaires et les blocs overflow sont alloués indépendamment"
+" car n'importe quel index pourrait avoir plus ou moins de blocs overflow "
+"suivant son nombre de buckets. Le code des index hash utilise un ensemble "
+"intéressant de règles d'adressage pour accepter un nombre variable de blocs "
+"overflow sans avoir à déplacer des blocs buckets primaires après leur "
+"création."
+
+#. sect1/sect2/para
+#: hash.sgml:143
+msgid ""
+"Each row in the table indexed is represented by a single index tuple in the "
+"hash index. Hash index tuples are stored in bucket pages, and if they exist, "
+"overflow pages. We speed up searches by keeping the index entries in any one "
+"index page sorted by hash code, thus allowing binary search to be used within"
+" an index page. Note however that there is *no* assumption about the relative"
+" ordering of hash codes across different index pages of a bucket."
+msgstr ""
+"Chaque ligne dans la table indexée est représentée par un seul enregistrement"
+" dans l'index hash. Les enregistrements de l'index hash sont stockés dans des"
+" blocs buckets et, s'ils existent, dans des blocs overflow. Nous accélérons "
+"les recherches en conservant les entrées d'index de tout bloc d'index triées "
+"par son code de hachage, permettant ainsi l'utilisation de recherche binaire "
+"dans un bloc d'index. Notez néanmoins qu'il n'y a pas de garantie d'un ordre "
+"des codes de hachage sur plusieurs blocs d'index d'un bucket."
+
+#. sect1/sect2/para
+#: hash.sgml:152
+msgid ""
+"The bucket splitting algorithms to expand the hash index are too complex to "
+"be worthy of mention here, though are described in more detail in "
+"<filename>src/backend/access/hash/README</filename>. The split algorithm is "
+"crash safe and can be restarted if not completed successfully."
+msgstr ""
+"Les algorithmes de division de bucket pour étendre un index hash sont trop "
+"complexes pour être mentionnés ici, mais ils sont décrits dans le fichier "
+"<filename>src/backend/access/hash/README</filename>. L'algorithme de division"
+" est garanti contre les crashs et peut être relancé s'il ne s'est pas terminé"
+" correctement."

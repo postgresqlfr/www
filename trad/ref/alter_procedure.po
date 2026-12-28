@@ -1,0 +1,372 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 44 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_procedure.sgml:8 ref/alter_procedure.sgml:12
+msgid "ALTER PROCEDURE"
+msgstr "ALTER PROCEDURE"
+
+#. refentry/refmeta
+#: ref/alter_procedure.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_procedure.sgml:18
+msgid "<refname>ALTER PROCEDURE</refname>"
+msgstr "<refname>ALTER PROCEDURE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_procedure.sgml:19
+msgid "change the definition of a procedure"
+msgstr "Modifier la définition d'une procédure"
+
+#. refentry/refsect1/title
+#: ref/alter_procedure.sgml:46
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:49
+msgid ""
+"<command>ALTER PROCEDURE</command> changes the definition of a procedure."
+msgstr ""
+"<command>ALTER PROCEDURE</command> modifie la définition d'une procédure."
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:54
+msgid ""
+"You must own the procedure to use <command>ALTER PROCEDURE</command>. To "
+"change a procedure's schema, you must also have <literal>CREATE</literal> "
+"privilege on the new schema. To alter the owner, you must be able to "
+"<literal>SET ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the procedure's schema. (These "
+"restrictions enforce that altering the owner doesn't do anything you couldn't"
+" do by dropping and recreating the procedure. However, a superuser can alter "
+"ownership of any procedure anyway.)"
+msgstr ""
+"Seul le propriétaire de la procédure peut utiliser <command>ALTER "
+"PROCEDURE</command>. Le droit <literal>CREATE</literal> sur le nouveau schéma"
+" est requis pour pouvoir changer le schéma de la procédure. Pour modifier le "
+"propriétaire, vous devez être capable d'utiliser <literal>SET ROLE</literal> "
+"vers le nouveau rôle propriétaire, et ce rôle doit avoir le droit "
+"<literal>CREATE</literal> sur le schéma de la procédure. Ces restrictions "
+"assurent que la modification du propriétaire n'a pas d'effets autres que ceux"
+" obtenus par la suppression et la re-création de la procédure&nbsp;; "
+"toutefois, un superutilisateur peut modifier le propriétaire de n'importe "
+"quelle procédure."
+
+#. refentry/refsect1/title
+#: ref/alter_procedure.sgml:67
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:71
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:74
+msgid ""
+"The name (optionally schema-qualified) of an existing procedure. If no "
+"argument list is specified, the name must be unique in its schema."
+msgstr ""
+"Le nom d'une procédure existante (éventuellement qualifié par le schéma). Si "
+"aucune liste d'arguments n'est spécifiée, le nom doit être unique dans son "
+"schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:81
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:85
+msgid ""
+"The mode of an argument: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal>, or <literal>VARIADIC</literal>. If omitted, the "
+"default is <literal>IN</literal>."
+msgstr ""
+"Le mode d'un argument&nbsp;: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal> ou <literal>VARIADIC</literal>. Si non précisé, le "
+"défaut est <literal>IN</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:93
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:97
+msgid ""
+"The name of an argument. Note that <command>ALTER PROCEDURE</command> does "
+"not actually pay any attention to argument names, since only the argument "
+"data types are used to determine the procedure's identity."
+msgstr ""
+"Le nom d'un argument. Notez que <command>ALTER PROCEDURE</command> ne fait "
+"pas vraiment attention aux noms des arguments, puisqu'il n'a besoin que des "
+"types des arguments pour déterminer la procédure."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:106
+msgid "<replaceable class=\"parameter\">argtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:110
+msgid ""
+"The data type(s) of the procedure's arguments (optionally schema-qualified), "
+"if any. See <xref linkend=\"sql-dropprocedure\"/> for the details of how the "
+"procedure is looked up using the argument data type(s)."
+msgstr ""
+"Les types de données des arguments de la procédure (éventuellement qualifiés "
+"par le schéma), s'il y en a. Voir <xref linkend=\"sql-dropprocedure\"/> pour "
+"les détails sur comment la procédure est recherchée en utilisant les types de"
+" données des arguments."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:119
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:122
+msgid "The new name of the procedure."
+msgstr "Le nouveau nom de la procédure."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:128
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:131
+msgid ""
+"The new owner of the procedure. Note that if the procedure is marked "
+"<literal>SECURITY DEFINER</literal>, it will subsequently execute as the new "
+"owner."
+msgstr ""
+"Le nouveau propriétaire de la procédure. Si cette procédure est marquée "
+"<literal>SECURITY DEFINER</literal>, elle s'exécute par la suite sous cette "
+"identité."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:139
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:142
+msgid "The new schema for the procedure."
+msgstr "Le nouveau schéma de la procédure."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:148
+msgid "<replaceable class=\"parameter\">extension_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_extension</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:151
+msgid ""
+"This form marks the procedure as dependent on the extension, or no longer "
+"dependent on the extension if <literal>NO</literal> is specified. A procedure"
+" that's marked as dependent on an extension is dropped when the extension is "
+"dropped, even if cascade is not specified. A procedure can depend upon "
+"multiple extensions, and will be dropped when any one of those extensions is "
+"dropped."
+msgstr ""
+"Cette forme marque la procédure comme dépendante de l'extension, ou comme "
+"indépendante de l'extension si <literal>NO</literal> est ajoutée. Une "
+"procédure marquée comme dépendante d'une extension est supprimée quand "
+"l'extension est supprimée même si la cascade n'est pas explicitement "
+"demandée. Une procédure peut dépendre de plusieurs extensions, et ne sera "
+"supprimée que quand une de ces extensions est supprimée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:162
+msgid "<literal><optional> EXTERNAL </optional> SECURITY INVOKER</literal>"
+msgstr "<literal><optional> EXTERNAL </optional> SECURITY INVOKER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:163
+msgid "<literal><optional> EXTERNAL </optional> SECURITY DEFINER</literal>"
+msgstr "<literal><optional> EXTERNAL </optional> SECURITY DEFINER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:167
+msgid ""
+"Change whether the procedure is a security definer or not. The key word "
+"<literal>EXTERNAL</literal> is ignored for SQL conformance. See <xref "
+"linkend=\"sql-createprocedure\"/> for more information about this capability."
+msgstr ""
+"Précise si la procédure doit être appelée avec les droits de l'utilisateur "
+"qui l'a créée. Le mot clé <literal>EXTERNAL</literal>, ignoré, existe pour "
+"des raisons de compatibilité SQL. Voir <xref linkend=\"sql-"
+"createprocedure\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:176
+msgid "<replaceable>configuration_parameter</replaceable>"
+msgstr "<replaceable>paramètre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:177
+msgid "<replaceable>value</replaceable>"
+msgstr "<replaceable>valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:180
+msgid ""
+"Add or change the assignment to be made to a configuration parameter when the"
+" procedure is called. If <replaceable>value</replaceable> is "
+"<literal>DEFAULT</literal> or, equivalently, <literal>RESET</literal> is "
+"used, the procedure-local setting is removed, so that the procedure executes "
+"with the value present in its environment. Use <literal>RESET ALL</literal> "
+"to clear all procedure-local settings. <literal>SET FROM CURRENT</literal> "
+"saves the value of the parameter that is current when <command>ALTER "
+"PROCEDURE</command> is executed as the value to be applied when the procedure"
+" is entered."
+msgstr ""
+"Ajoute ou modifie l'initialisation d'un paramètre de configuration lorsque la"
+" procédure est appelée. Si <replaceable>valeur</replaceable> est "
+"<literal>DEFAULT</literal> ou, de façon équivalente, si "
+"<literal>RESET</literal> est utilisé, le paramètre local de la procédure est "
+"supprimé pour que la procédure s'exécute avec la valeur par défaut du "
+"paramètre. Utiliser <literal>RESET ALL</literal> supprime toutes les valeurs "
+"spécifiques des paramètres pour cette procédure. <literal>SET FROM "
+"CURRENT</literal> sauvegarde la valeur actuelle du paramètre quand "
+"<command>ALTER PROCEDURE</command> est exécuté comme valeur à appliquer lors "
+"de l'exécution de la procédure."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:193
+msgid ""
+"See <xref linkend=\"sql-set\"/> and <xref linkend=\"runtime-config\"/> for "
+"more information about allowed parameter names and values."
+msgstr ""
+"Voir <xref linkend=\"sql-set\"/> et <xref linkend=\"runtime-config\"/> pour "
+"plus d'informations sur les noms de paramètres et valeurs autorisées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_procedure.sgml:201
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_procedure.sgml:205
+msgid "Ignored for conformance with the SQL standard."
+msgstr "Ignoré, présent pour des raisons de conformité avec le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_procedure.sgml:213
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:216
+msgid ""
+"To rename the procedure <literal>insert_data</literal> with two arguments of "
+"type <type>integer</type> to <literal>insert_record</literal>:"
+msgstr ""
+"Renommer la procédure <literal>insert_data</literal> ayant deux arguments de "
+"type <type>integer</type> vers <literal>insert_record</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:224
+msgid ""
+"To change the owner of the procedure <literal>insert_data</literal> with two "
+"arguments of type <type>integer</type> to <literal>joe</literal>:"
+msgstr ""
+"Changer le propriétaire de la procédure <literal>insert_data</literal> ayant "
+"deux arguments de type <type>integer</type> vers "
+"<literal>joe</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:232
+msgid ""
+"To change the schema of the procedure <literal>insert_data</literal> with two"
+" arguments of type <type>integer</type> to <literal>accounting</literal>:"
+msgstr ""
+"Changer le schéma de la procédure <literal>insert_data</literal> ayant deux "
+"arguments de type <type>integer</type> par "
+"<literal>accounting</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:241
+msgid ""
+"To mark the procedure <literal>insert_data(integer, integer)</literal> as "
+"being dependent on the extension <literal>myext</literal>:"
+msgstr ""
+"Marquer la procédure <literal>insert_data(integer, integer)</literal> comme "
+"dépendante de l'extension <literal>myext</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:249
+msgid "To adjust the search path that is automatically set for a procedure:"
+msgstr ""
+"Pour ajuster automatiquement le chemin de recherche des schémas pour une "
+"procédure&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:256
+msgid ""
+"To disable automatic setting of <varname>search_path</varname> for a "
+"procedure:"
+msgstr ""
+"Pour désactiver le paramètre <varname>search_path</varname> d'une "
+"procédure&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:260
+msgid ""
+"The procedure will now execute with whatever search path is used by its "
+"caller."
+msgstr ""
+"La procédure s'exécutera maintenant avec la valeur de la session pour cette "
+"variable."
+
+#. refentry/refsect1/title
+#: ref/alter_procedure.sgml:266
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_procedure.sgml:269
+msgid ""
+"This statement is partially compatible with the <command>ALTER "
+"PROCEDURE</command> statement in the SQL standard. The standard allows more "
+"properties of a procedure to be modified, but does not provide the ability to"
+" rename a procedure, make a procedure a security definer, attach "
+"configuration parameter values to a procedure, or change the owner, schema, "
+"or volatility of a procedure. The standard also requires the "
+"<literal>RESTRICT</literal> key word, which is optional in "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"La compatibilité de cette instruction avec l'instruction <command>ALTER "
+"PROCEDURE</command> du standard SQL est partielle. Le standard autorise la "
+"modification d'un plus grand nombre de propriétés d'une procédure mais ne "
+"laisse pas la possibilité de renommer une procédure, de placer l'option "
+"<literal>SECURITY DEFINER</literal> sur la procédure, d'y attacher des "
+"valeurs de paramètres ou d'en modifier le propriétaire, le schéma ou la "
+"volatilité. Le standard requiert le mot clé "
+"<literal>RESTRICT</literal>&nbsp;; il est optionnel avec "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_procedure.sgml:281
+msgid "See Also"
+msgstr "Voir aussi"

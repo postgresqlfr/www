@@ -1,0 +1,116 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 17 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_tsparser.sgml:8 ref/alter_tsparser.sgml:12
+msgid "ALTER TEXT SEARCH PARSER"
+msgstr "ALTER TEXT SEARCH PARSER"
+
+#. refentry/refmeta
+#: ref/alter_tsparser.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_tsparser.sgml:18
+msgid "<refname>ALTER TEXT SEARCH PARSER</refname>"
+msgstr "<refname>ALTER TEXT SEARCH PARSER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_tsparser.sgml:19
+msgid "change the definition of a text search parser"
+msgstr "modifier la définition d'un analyseur de recherche plein texte"
+
+#. refentry/refsect1/title
+#: ref/alter_tsparser.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_tsparser.sgml:33
+msgid ""
+"<command>ALTER TEXT SEARCH PARSER</command> changes the definition of a text "
+"search parser. Currently, the only supported functionality is to change the "
+"parser's name."
+msgstr ""
+"<command>ALTER TEXT SEARCH PARSER</command> modifie la définition d'un "
+"analyseur de recherche plein texte. Actuellement, la seule fonctionnalité "
+"supportée est la modification du nom de l'analyseur."
+
+#. refentry/refsect1/para
+#: ref/alter_tsparser.sgml:39
+msgid ""
+"You must be a superuser to use <command>ALTER TEXT SEARCH PARSER</command>."
+msgstr ""
+"Vous devez être superutilisateur pour utiliser <command>ALTER TEXT SEARCH "
+"PARSER</command>."
+
+#. refentry/refsect1/title
+#: ref/alter_tsparser.sgml:44
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsparser.sgml:48
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsparser.sgml:51
+msgid ""
+"The name (optionally schema-qualified) of an existing text search parser."
+msgstr ""
+"Le nom de l'analyseur de recherche plein texte (pouvant être qualifié du "
+"schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsparser.sgml:57
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsparser.sgml:60
+msgid "The new name of the text search parser."
+msgstr "Le nouveau nom de l'analyseur de recherche plein texte."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_tsparser.sgml:66
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_tsparser.sgml:69
+msgid "The new schema for the text search parser."
+msgstr "Le nouveau schéma de l'analyseur de recherche plein texte."
+
+#. refentry/refsect1/title
+#: ref/alter_tsparser.sgml:77
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_tsparser.sgml:80
+msgid ""
+"There is no <command>ALTER TEXT SEARCH PARSER</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>ALTER TEXT SEARCH PARSER</command> "
+"dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_tsparser.sgml:86
+msgid "See Also"
+msgstr "Voir aussi"

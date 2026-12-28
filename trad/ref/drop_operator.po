@@ -1,0 +1,177 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_operator.sgml:8 ref/drop_operator.sgml:12
+msgid "DROP OPERATOR"
+msgstr "DROP OPERATOR"
+
+#. refentry/refmeta
+#: ref/drop_operator.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_operator.sgml:18
+msgid "<refname>DROP OPERATOR</refname>"
+msgstr "<refname>DROP OPERATOR</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_operator.sgml:19
+msgid "remove an operator"
+msgstr "Supprimer un opérateur"
+
+#. refentry/refsect1/title
+#: ref/drop_operator.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_operator.sgml:32
+msgid ""
+"<command>DROP OPERATOR</command> drops an existing operator from the database"
+" system. To execute this command you must be the owner of the operator."
+msgstr ""
+"<command>DROP OPERATOR</command> supprime un opérateur. Seul le propriétaire "
+"de l'opérateur peut exécuter cette commande."
+
+#. refentry/refsect1/title
+#: ref/drop_operator.sgml:39
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:44
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:47
+msgid ""
+"Do not throw an error if the operator does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:54
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:57
+msgid "The name (optionally schema-qualified) of an existing operator."
+msgstr "Le nom de l'opérateur (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:63
+msgid "<replaceable class=\"parameter\">left_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_gauche</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:66
+msgid ""
+"The data type of the operator's left operand; write <literal>NONE</literal> "
+"if the operator has no left operand."
+msgstr ""
+"Le type de données de l'opérande gauche de l'opérateur&nbsp;; "
+"<literal>NONE</literal> si l'opérateur n'a pas d'opérande gauche."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:73
+msgid "<replaceable class=\"parameter\">right_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_droit</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:76
+msgid "The data type of the operator's right operand."
+msgstr "Le type de données de l'opérande droit de l'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:82
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:85
+msgid ""
+"Automatically drop objects that depend on the operator (such as views using "
+"it), and in turn all objects that depend on those objects (see <xref "
+"linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de l'opérateur sont automatiquement supprimés (tels "
+"que les vues les utilisant), ainsi que tous les objets dépendants de ces "
+"objets (voir <xref linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_operator.sgml:93
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_operator.sgml:96
+msgid ""
+"Refuse to drop the operator if any objects depend on it. This is the default."
+msgstr ""
+"L'opérateur n'est pas supprimé si un objet en dépend. Comportement par "
+"défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_operator.sgml:105
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_operator.sgml:108
+msgid ""
+"Remove the power operator <literal>a^b</literal> for type "
+"<type>integer</type>:"
+msgstr ""
+"Supprimer l'opérateur puissance <literal>a^b</literal> sur le type "
+"<type>integer</type>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_operator.sgml:115
+msgid ""
+"Remove the bitwise-complement prefix operator <literal>~b</literal> for type "
+"<type>bit</type>:"
+msgstr ""
+"Supprimer l'opérateur de complément binaire <literal>~b</literal> sur le type"
+" <type>bit</type>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_operator.sgml:123
+msgid "Remove multiple operators in one command:"
+msgstr "Supprimer de multiples opérateurs en une commande :"
+
+#. refentry/refsect1/title
+#: ref/drop_operator.sgml:130
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_operator.sgml:133
+msgid ""
+"There is no <command>DROP OPERATOR</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DROP OPERATOR</command> dans le "
+"standard SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_operator.sgml:138
+msgid "See Also"
+msgstr "Voir aussi"

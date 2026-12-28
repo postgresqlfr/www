@@ -1,0 +1,329 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/para
+#: contrib-spi.sgml:121
+msgid ""
+"Note that if these triggers are executed from another "
+"<literal>BEFORE</literal> trigger, they can fail unexpectedly. For example, "
+"if a user inserts row1 and then the <literal>BEFORE</literal> trigger inserts"
+" row2 and calls a trigger with the <function>check_foreign_key()</function>, "
+"the <function>check_foreign_key()</function> function will not see row1 and "
+"will fail."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: contrib-spi.sgml:4
+msgid "spi &mdash; Server Programming Interface features/examples"
+msgstr ""
+"spi &mdash; exemples et fonctionnalités du Server Programming Interface"
+
+#. sect1/indexterm/primary
+#: contrib-spi.sgml:7
+msgid "SPI"
+msgstr "SPI"
+
+#. sect1/indexterm/secondary
+#: contrib-spi.sgml:8
+msgid "examples"
+msgstr "examples"
+
+#. sect1/para
+#: contrib-spi.sgml:12
+msgid ""
+"The <application>spi</application> module provides several workable examples "
+"of using the <link linkend=\"spi\">Server Programming Interface</link> "
+"(<acronym>SPI</acronym>) and triggers. While these functions are of some "
+"value in their own right, they are even more useful as examples to modify for"
+" your own purposes. The functions are general enough to be used with any "
+"table, but you have to specify table and field names (as described below) "
+"while creating a trigger."
+msgstr ""
+"Le module <application>spi</application> fournit plusieurs exemples "
+"fonctionnels d'utilisation de l'<link linkend=\"spi\">interface de "
+"programmation du serveur (<foreignphrase>Server Programming "
+"Interface</foreignphrase>)</link> (<acronym>SPI</acronym>) et des triggers. "
+"Bien que ces fonctions aient un intérêt certain, elles sont encore plus "
+"utiles en tant qu'exemples à modifier pour atteindre ses propres buts. Les "
+"fonctions sont suffisamment généralistes pour être utilisées avec une table "
+"quelconque, mais la création d'un trigger impose que les noms des tables et "
+"des champs soient précisés (comme cela est décrit ci-dessous)."
+
+#. sect1/para
+#: contrib-spi.sgml:23
+msgid ""
+"Each of the groups of functions described below is provided as a separately-"
+"installable extension."
+msgstr ""
+"Chaque groupe de fonctions décrit ci-dessous est fourni comme une extension "
+"installable séparément."
+
+#. sect1/sect2/title
+#: contrib-spi.sgml:28
+msgid "refint &mdash; Functions for Implementing Referential Integrity"
+msgstr "refint &mdash; fonctions de codage de l'intégrité référentielle"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:31
+msgid ""
+"<function>check_primary_key()</function> and "
+"<function>check_foreign_key()</function> are used to check foreign key "
+"constraints. (This functionality is long since superseded by the built-in "
+"foreign key mechanism, of course, but the module is still useful as an "
+"example. This module will be removed in <productname>PostgreSQL</productname>"
+" 20.)"
+msgstr ""
+"<function>check_primary_key()</function> et "
+"<function>check_foreign_key()</function> sont utilisées pour vérifier les "
+"contraintes de clé étrangère. (Cette fonctionnalité est dépassée depuis "
+"longtemps par le mécanisme interne, mais le module conserve un rôle "
+"d'exemple.) Ce module sera supprimée dans "
+"<productname>PostgreSQL</productname> 20.)"
+
+#. sect1/sect2/note/para
+#: contrib-spi.sgml:40
+msgid ""
+"<filename>refint</filename> requires a <link linkend=\"ddl-schemas-"
+"patterns\">secure schema usage pattern</link> and data types where the "
+"equality operator is named <literal>=</literal>."
+msgstr ""
+"<filename>refint</filename> requiert un <link linkend=\"ddl-schemas-"
+"patterns\">modèle d'utilisation sécurisée du schéma</link> et les types de "
+"données où l'opérateur d'égalité est nommé <literal>=</literal>."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:47
+msgid ""
+"<function>check_primary_key()</function> checks the referencing table. To "
+"use, create an <literal>AFTER INSERT OR UPDATE</literal> trigger using this "
+"function on a table referencing another table. Specify as the trigger "
+"arguments: the referencing table's column name(s) which form the foreign key,"
+" the referenced table name, and the column names in the referenced table "
+"which form the primary/unique key. To handle multiple foreign keys, create a "
+"trigger for each reference."
+msgstr ""
+"<function>check_primary_key()</function> vérifie la table de référence. Pour "
+"l'utiliser, on crée un trigger <literal>AFTER INSERT OR UPDATE</literal> qui "
+"utilise cette fonction sur une table référençant une autre table. En "
+"arguments du trigger, on trouve&nbsp;: le nom de la colonne de la table "
+"référençant qui forme la clé étrangère, le nom de la table référencée et le "
+"nom de la colonne de la table référencée qui forme la clé primaire/unique. Il"
+" peut y avoir plusieurs colonnes. Pour gérer plusieurs clés étrangères, on "
+"crée un trigger pour chaque référence."
+
+#. sect1/sect2/note/para
+#: contrib-spi.sgml:58
+msgid ""
+"The <emphasis>referenced</emphasis> table name and column name arguments to "
+"<function>check_primary_key()</function> are copied as-is into internally "
+"generated SQL statements and therefore must be double-quoted by the user as "
+"necessary in the <command>CREATE TRIGGER</command> command. See <xref "
+"linkend=\"sql-syntax-identifiers\"/> for more information about quoting SQL "
+"identifiers. Conversely, the <emphasis>referencing</emphasis> table column "
+"name arguments should not be double quoted. See the following mock example of"
+" proper use of <function>check_primary_key()</function>:"
+msgstr ""
+"Les arguments de nom de la table et des colonnes "
+"<emphasis>référencés</emphasis> à <function>check_primary_key()</function> "
+"sont copiés tels quels dans les requêtes SQL générées en interne et, de ce "
+"fait, doivent être entre guillemets doubles par l'utilisateur si nécessaire "
+"dans la commande <command>CREATE TRIGGER</command>. Voir <xref linkend=\"sql-"
+"syntax-identifiers\"/> pour plus d'informations sur la mise entre guillemets "
+"des identifiants SQL. Inversement, les arguments des noms de colonne de la "
+"table <emphasis>référençante</emphasis> ne doivent pas être entre guillemets "
+"doubles. Voir l'exemple suivant d'utilisation correcte de "
+"<function>check_primary_key()</function>&nbsp;:"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:80
+msgid ""
+"<function>check_foreign_key()</function> checks the referenced table. To use,"
+" create an <literal>AFTER DELETE OR UPDATE</literal> trigger using this "
+"function on a table referenced by other table(s). Specify as the trigger "
+"arguments: the number of referencing tables for which the function has to "
+"perform checking, the action if a referencing key is found "
+"(<literal>cascade</literal> &mdash; to delete the referencing row, "
+"<literal>restrict</literal> &mdash; to abort transaction if referencing keys "
+"exist, <literal>setnull</literal> &mdash; to set referencing key fields to "
+"null), the referenced table's column names which form the primary/unique key,"
+" then the referencing table name and column names (repeated for as many "
+"referencing tables as were specified by first argument). Note that the "
+"primary/unique key columns should be marked NOT NULL and should have a unique"
+" index."
+msgstr ""
+"<function>check_foreign_key()</function> vérifie la table référencée. Pour "
+"l'utiliser, on crée un trigger <literal>AFTER DELETE OR UPDATE</literal> qui "
+"utilise cette fonction sur une table référencée par d'autres tables. En "
+"arguments du trigger, on trouve&nbsp;: le nombre de tables référençant pour "
+"lesquelles la fonction réalise la vérification, l'action à exécuter si une "
+"clé de référence est trouvée (<literal>cascade</literal> &mdash; pour "
+"supprimer une ligne qui référence, <literal>restrict</literal> &mdash; pour "
+"annuler la transaction si des clés de référence existent, "
+"<literal>setnull</literal> &mdash; pour initialiser les champs des clés "
+"référençant à NULL), les noms des colonnes de la table surveillées par le "
+"trigger, colonnes qui forment la clé primaire/unique, puis le nom de la table"
+" référençant et les noms des colonnes (répétés pour autant de tables "
+"référençant que cela est précisé par le premier argument). Les colonnes de "
+"clé primaire/unique doivent être marquées NOT NULL et posséder un index "
+"d'unicité."
+
+#. sect1/sect2/note/para
+#: contrib-spi.sgml:97
+msgid ""
+"The <emphasis>referencing</emphasis> table name and column name arguments to "
+"<function>check_foreign_key()</function> are copied as-is into internally "
+"generated SQL statements and therefore must be double-quoted by the user as "
+"necessary in the <command>CREATE TRIGGER</command> command. See <xref "
+"linkend=\"sql-syntax-identifiers\"/> for more information about quoting SQL "
+"identifiers. Conversely, the <emphasis>referenced</emphasis> table column "
+"name arguments should not be double quoted. See the following mock example of"
+" proper use of <function>check_foreign_key()</function>:"
+msgstr ""
+"Le nom de la table et colonne <emphasis>référençante</emphasis> en arguments "
+"de <function>check_foreign_key()</function> sont copiés tels quels dans les "
+"requêtes SQL générées en interne et doivent de ce fait être mises entre "
+"guillemets doubles par l'utilisateur si nécessaire dans la commande "
+"<command>CREATE TRIGGER</command>. Voir <xref linkend=\"sql-syntax-"
+"identifiers\"/> pour plus d'informations sur la mise entre guillemets des "
+"identifiants SQL. À l'inverse, le nom de colonne "
+"<emphasis>référencée</emphasis> en argument ne doit pas être mis entre "
+"guillemets doubles. Voir l'exemple suivant d'utilisation correcte de "
+"<function>check_foreign_key()</function>&nbsp;:"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:131
+msgid "There are examples in <filename>refint.example</filename>."
+msgstr "Il y a des exemples dans <filename>refint.example</filename>."
+
+#. sect1/sect2/title
+#: contrib-spi.sgml:136
+msgid "autoinc &mdash; Functions for Autoincrementing Fields"
+msgstr "autoinc &mdash; fonctions pour l'incrémentation automatique d'un champ"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:139
+msgid ""
+"<function>autoinc()</function> is a trigger that stores the next value of a "
+"sequence into an integer field. This has some overlap with the built-in "
+"<quote>serial column</quote> feature, but it is not the same. The trigger "
+"will replace the field's value only if that value is initially zero or null "
+"(after the action of the SQL statement that inserted or updated the row). "
+"Also, if the sequence's next value is zero, <function>nextval()</function> "
+"will be called a second time in order to obtain a non-zero value."
+msgstr ""
+"<function>autoinc()</function> est un trigger qui stocke la prochaine valeur "
+"d'une séquence dans un champ de type integer. Cela recouvre quelque peu la "
+"fonctionnalité interne de la colonne <quote>serial</quote>, mais ce n'est pas"
+" strictement identique. Le trigger remplacera la valeur du champ seulement si"
+" cette valeur est initialement à zéro ou NULL (après l'action de "
+"l'instruction SQL qui a inséré ou modifié la ligne). De plus, si la prochaine"
+" valeur de la séquence vaut zéro, <function>nextval()</function> sera appelée"
+" une deuxième fois pour obtenir une valeur différente de zéro."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:150
+msgid ""
+"To use, create a <literal>BEFORE INSERT</literal> (or optionally "
+"<literal>BEFORE INSERT OR UPDATE</literal>) trigger using this function. "
+"Specify two trigger arguments: the name of the integer column to be modified,"
+" and the name of the sequence object that will supply values. (Actually, you "
+"can specify any number of pairs of such names, if you'd like to update more "
+"than one autoincrementing column.)"
+msgstr ""
+"Pour l'utiliser, on crée un trigger <literal>BEFORE INSERT</literal> (ou en "
+"option <literal>BEFORE INSERT OR UPDATE</literal>) qui utilise cette "
+"fonction. Le trigger accepte deux arguments&nbsp;: le nom de la colonne de "
+"type integer à modifier et le nom de la séquence qui fournit les valeurs. (En"
+" fait, plusieurs paires de noms peuvent être indiquées pour actualiser "
+"plusieurs colonnes.)"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:159
+msgid "There is an example in <filename>autoinc.example</filename>."
+msgstr "Un exemple est fourni dans <filename>autoinc.example</filename>."
+
+#. sect1/sect2/title
+#: contrib-spi.sgml:165
+msgid "insert_username &mdash; Functions for Tracking Who Changed a Table"
+msgstr ""
+"insert_username &mdash; fonctions pour tracer les utilisateurs qui ont "
+"modifié une table"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:168
+msgid ""
+"<function>insert_username()</function> is a trigger that stores the current "
+"user's name into a text field. This can be useful for tracking who last "
+"modified a particular row within a table."
+msgstr ""
+"<function>insert_username()</function> est un trigger qui stocke le nom de "
+"l'utilisateur courant dans un champ texte. C'est utile pour savoir quel est "
+"le dernier utilisateur à avoir modifié une ligne particulière d'une table."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:174
+msgid ""
+"To use, create a <literal>BEFORE INSERT</literal> and/or "
+"<literal>UPDATE</literal> trigger using this function. Specify a single "
+"trigger argument: the name of the text column to be modified."
+msgstr ""
+"Pour l'utiliser, on crée un trigger <literal>BEFORE INSERT</literal> et/ou "
+"<literal>UPDATE</literal> qui utilise cette fonction. Le trigger prend pour "
+"seul argument le nom de la colonne texte à modifier."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:180
+msgid "There is an example in <filename>insert_username.example</filename>."
+msgstr ""
+"Un exemple est fourni dans <filename>insert_username.example</filename>."
+
+#. sect1/sect2/title
+#: contrib-spi.sgml:186
+msgid "moddatetime &mdash; Functions for Tracking Last Modification Time"
+msgstr ""
+"moddatetime &mdash; fonctions pour tracer la date et l'heure de la dernière "
+"modification"
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:189
+msgid ""
+"<function>moddatetime()</function> is a trigger that stores the current time "
+"into a <type>timestamp</type> field. This can be useful for tracking the last"
+" modification time of a particular row within a table."
+msgstr ""
+"<function>moddatetime()</function> est un trigger qui stocke la date et "
+"l'heure de la dernière modification dans un champ de type "
+"<type>timestamp</type>. C'est utile pour savoir quand a eu lieu la dernière "
+"modification sur une ligne particulière d'une table."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:195
+msgid ""
+"To use, create a <literal>BEFORE UPDATE</literal> trigger using this "
+"function. Specify a single trigger argument: the name of the column to be "
+"modified. The column must be of type <type>timestamp</type> or "
+"<type>timestamp with time zone</type>."
+msgstr ""
+"Pour l'utiliser, on crée un trigger <literal>BEFORE UPDATE</literal> qui "
+"utilise cette fonction. Le trigger prend pour seul argument le nom de la "
+"colonne de type à modifier. La colonne doit être de type "
+"<type>timestamp</type> ou <type>timestamp with time zone</type>."
+
+#. sect1/sect2/para
+#: contrib-spi.sgml:203
+msgid "There is an example in <filename>moddatetime.example</filename>."
+msgstr "Un exemple est fourni dans <filename>moddatetime.example</filename>."

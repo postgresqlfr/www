@@ -1,0 +1,547 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 60 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/fetch.sgml:9 ref/fetch.sgml:14 ref/fetch.sgml:17
+msgid "FETCH"
+msgstr "FETCH"
+
+#. refentry/indexterm/primary
+#: ref/fetch.sgml:13
+msgid "cursor"
+msgstr "curseur"
+
+#. refentry/refmeta
+#: ref/fetch.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/fetch.sgml:23
+msgid "<refname>FETCH</refname>"
+msgstr "<refname>FETCH</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/fetch.sgml:24
+msgid "retrieve rows from a query using a cursor"
+msgstr "Récupérer les lignes d'une requête à l'aide d'un curseur"
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:52
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:55
+msgid ""
+"<command>FETCH</command> retrieves rows using a previously-created cursor."
+msgstr ""
+"<command>FETCH</command> récupère des lignes en utilisant un curseur "
+"précédemment ouvert."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:59
+msgid ""
+"A cursor has an associated position, which is used by "
+"<command>FETCH</command>. The cursor position can be before the first row of "
+"the query result, on any particular row of the result, or after the last row "
+"of the result. When created, a cursor is positioned before the first row. "
+"After fetching some rows, the cursor is positioned on the row most recently "
+"retrieved. If <command>FETCH</command> runs off the end of the available rows"
+" then the cursor is left positioned after the last row, or before the first "
+"row if fetching backward. <command>FETCH ALL</command> or <command>FETCH "
+"BACKWARD ALL</command> will always leave the cursor positioned after the last"
+" row or before the first row."
+msgstr ""
+"À un curseur est associée une position associée utilisée par "
+"<command>FETCH</command>. Le curseur peut être positionné avant la première "
+"ligne du résultat de la requête, sur une ligne particulière du résultat ou "
+"après la dernière ligne du résultat. À sa création, le curseur est positionné"
+" avant la première ligne. Après récupération de lignes, le curseur est "
+"positionné sur la ligne la plus récemment récupérée. Si "
+"<command>FETCH</command> atteint la fin des lignes disponibles, il est "
+"positionné après la dernière ligne ou avant la première ligne dans le cas "
+"d'une récupération remontante. <command>FETCH ALL</command> ou <command>FETCH"
+" BACKWARD ALL</command> positionne toujours le curseur après la dernière "
+"ligne ou avant la première ligne."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:72
+msgid ""
+"The forms <literal>NEXT</literal>, <literal>PRIOR</literal>, "
+"<literal>FIRST</literal>, <literal>LAST</literal>, "
+"<literal>ABSOLUTE</literal>, <literal>RELATIVE</literal> fetch a single row "
+"after moving the cursor appropriately. If there is no such row, an empty "
+"result is returned, and the cursor is left positioned before the first row or"
+" after the last row as appropriate."
+msgstr ""
+"Les formes <literal>NEXT</literal>, <literal>PRIOR</literal>, "
+"<literal>FIRST</literal>, <literal>LAST</literal>, "
+"<literal>ABSOLUTE</literal>, <literal>RELATIVE</literal> récupèrent une seule"
+" ligne après déplacement approprié du curseur. Si cette ligne n'existe pas, "
+"un résultat vide est renvoyé et le curseur est positionné avant la première "
+"ligne ou après la dernière ligne, en fonction du sens de la progression."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:81
+msgid ""
+"The forms using <literal>FORWARD</literal> and <literal>BACKWARD</literal> "
+"retrieve the indicated number of rows moving in the forward or backward "
+"direction, leaving the cursor positioned on the last-returned row (or "
+"after/before all rows, if the <replaceable "
+"class=\"parameter\">count</replaceable> exceeds the number of rows "
+"available)."
+msgstr ""
+"Les formes utilisant <literal>FORWARD</literal> et "
+"<literal>BACKWARD</literal> récupèrent le nombre de lignes indiqué en se "
+"déplaçant en avant ou en arrière, laissant le curseur positionné sur la "
+"dernière ligne renvoyée (ou après/avant toutes les lignes si <replaceable "
+"class=\"parameter\">nombre</replaceable> dépasse le nombre de lignes "
+"disponibles)."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:90
+msgid ""
+"<literal>RELATIVE 0</literal>, <literal>FORWARD 0</literal>, and "
+"<literal>BACKWARD 0</literal> all request fetching the current row without "
+"moving the cursor, that is, re-fetching the most recently fetched row. This "
+"will succeed unless the cursor is positioned before the first row or after "
+"the last row; in which case, no row is returned."
+msgstr ""
+"<literal>RELATIVE 0</literal>, <literal>FORWARD 0</literal> et "
+"<literal>BACKWARD 0</literal> récupèrent tous la ligne actuelle sans déplacer"
+" le curseur, c'est-à-dire qu'ils effectuent une nouvelle récupération de la "
+"ligne dernièrement récupérée. La commande réussit sauf si le curseur est "
+"positionné avant la première ligne ou après la dernière ligne&nbsp;; dans ce "
+"cas, aucune ligne n'est renvoyée."
+
+#. refentry/refsect1/note/para
+#: ref/fetch.sgml:99
+msgid ""
+"This page describes usage of cursors at the SQL command level. If you are "
+"trying to use cursors inside a <application>PL/pgSQL</application> function, "
+"the rules are different &mdash; see <xref linkend=\"plpgsql-cursor-using\"/>."
+msgstr ""
+"Cette page décrit l'utilisation des curseurs au niveau de la commande SQL. Si"
+" vous voulez utiliser des curseurs dans une fonction "
+"<application>PL/pgSQL</application>, les règles sont différentes &mdash; voir"
+" <xref linkend=\"plpgsql-cursor-using\"/>."
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:108
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/fetch.sgml:112
+msgid "<replaceable class=\"parameter\">direction</replaceable>"
+msgstr "<replaceable class=\"parameter\">direction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:114
+msgid ""
+"<replaceable class=\"parameter\">direction</replaceable> defines the fetch "
+"direction and number of rows to fetch. It can be one of the following:"
+msgstr ""
+"La direction et le nombre de lignes à récupérer. Ce paramètre peut prendre "
+"les valeurs suivantes&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:120
+msgid "<literal>NEXT</literal>"
+msgstr "<literal>NEXT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:123
+msgid ""
+"Fetch the next row. This is the default if <replaceable "
+"class=\"parameter\">direction</replaceable> is omitted."
+msgstr ""
+"La ligne suivante est récupérée. C'est le comportement par défaut si "
+"<replaceable class=\"parameter\">direction</replaceable> est omis."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:130
+msgid "<literal>PRIOR</literal>"
+msgstr "<literal>PRIOR</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:133
+msgid "Fetch the prior row."
+msgstr "La ligne précédente est récupérée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:139
+msgid "<literal>FIRST</literal>"
+msgstr "<literal>FIRST</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:142
+msgid ""
+"Fetch the first row of the query (same as <literal>ABSOLUTE 1</literal>)."
+msgstr ""
+"La première ligne de la requête est récupérée. C'est identique à "
+"<literal>ABSOLUTE 1</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:148
+msgid "<literal>LAST</literal>"
+msgstr "<literal>LAST</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:151
+msgid ""
+"Fetch the last row of the query (same as <literal>ABSOLUTE -1</literal>)."
+msgstr ""
+"La dernière ligne de la requête est récupérée. C'est identique à "
+"<literal>ABSOLUTE -1</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:157
+msgid ""
+"<literal>ABSOLUTE <replaceable "
+"class=\"parameter\">count</replaceable></literal>"
+msgstr ""
+"<literal>ABSOLUTE <replaceable "
+"class=\"parameter\">nombre</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:160
+msgid ""
+"Fetch the <replaceable class=\"parameter\">count</replaceable>'th row of the "
+"query, or the <literal>abs(<replaceable "
+"class=\"parameter\">count</replaceable>)</literal>'th row from the end if "
+"<replaceable class=\"parameter\">count</replaceable> is negative. Position "
+"before first row or after last row if <replaceable "
+"class=\"parameter\">count</replaceable> is out of range; in particular, "
+"<literal>ABSOLUTE 0</literal> positions before the first row."
+msgstr ""
+"La <replaceable class=\"parameter\">nombre</replaceable>-ième ligne de la "
+"requête est récupérée, ou la <literal>abs(<replaceable "
+"class=\"parameter\">nombre</replaceable>)</literal>-ième ligne à partir de la"
+" fin si <replaceable class=\"parameter\">nombre</replaceable> est négatif. Le"
+" curseur est positionné avant la première ligne ou après la dernière si "
+"<replaceable class=\"parameter\">nombre</replaceable> est en dehors des "
+"bornes&nbsp;; en particulier, <literal>ABSOLUTE 0</literal> le positionne "
+"avant la première ligne."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:175
+msgid ""
+"<literal>RELATIVE <replaceable "
+"class=\"parameter\">count</replaceable></literal>"
+msgstr ""
+"<literal>RELATIVE <replaceable "
+"class=\"parameter\">nombre</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:178
+msgid ""
+"Fetch the <replaceable class=\"parameter\">count</replaceable>'th succeeding "
+"row, or the <literal>abs(<replaceable "
+"class=\"parameter\">count</replaceable>)</literal>'th prior row if "
+"<replaceable class=\"parameter\">count</replaceable> is negative. "
+"<literal>RELATIVE 0</literal> re-fetches the current row, if any."
+msgstr ""
+"La <replaceable class=\"parameter\">nombre</replaceable>-ième ligne suivante "
+"est récupérée, ou la <literal>abs(<replaceable "
+"class=\"parameter\">nombre</replaceable>)</literal>-ième ligne précédente si "
+"<replaceable class=\"parameter\">nombre</replaceable> est négatif. "
+"<literal>RELATIVE 0</literal> récupère de nouveau la ligne courante, si elle "
+"existe."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:190 ref/fetch.sgml:273
+msgid "<replaceable class=\"parameter\">count</replaceable>"
+msgstr "<replaceable class=\"parameter\">nombre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:193
+msgid ""
+"Fetch the next <replaceable class=\"parameter\">count</replaceable> rows "
+"(same as <literal>FORWARD <replaceable "
+"class=\"parameter\">count</replaceable></literal>)."
+msgstr ""
+"Les <replaceable class=\"parameter\">nombre</replaceable> lignes suivantes "
+"sont récupérées. C'est identique à <literal>FORWARD <replaceable "
+"class=\"parameter\">nombre</replaceable></literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:202
+msgid "<literal>ALL</literal>"
+msgstr "<literal>ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:205
+msgid "Fetch all remaining rows (same as <literal>FORWARD ALL</literal>)."
+msgstr ""
+"Toutes les lignes restantes sont récupérées. C'est identique à "
+"<literal>FORWARD ALL</literal>)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:211
+msgid "<literal>FORWARD</literal>"
+msgstr "<literal>FORWARD</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:214
+msgid "Fetch the next row (same as <literal>NEXT</literal>)."
+msgstr ""
+"La ligne suivante est récupérée. C'est identique à <literal>NEXT</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:220
+msgid ""
+"<literal>FORWARD <replaceable "
+"class=\"parameter\">count</replaceable></literal>"
+msgstr ""
+"<literal>FORWARD <replaceable "
+"class=\"parameter\">nombre</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:223
+msgid ""
+"Fetch the next <replaceable class=\"parameter\">count</replaceable> rows. "
+"<literal>FORWARD 0</literal> re-fetches the current row."
+msgstr ""
+"Les <replaceable class=\"parameter\">nombre</replaceable> lignes suivantes "
+"sont récupérées. <literal>FORWARD 0</literal> récupère de nouveau la ligne "
+"courante."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:231
+msgid "<literal>FORWARD ALL</literal>"
+msgstr "<literal>FORWARD ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:234
+msgid "Fetch all remaining rows."
+msgstr "Toutes les lignes restantes sont récupérées."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:240
+msgid "<literal>BACKWARD</literal>"
+msgstr "<literal>BACKWARD</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:243
+msgid "Fetch the prior row (same as <literal>PRIOR</literal>)."
+msgstr ""
+"La ligne précédente est récupérée. C'est identique à "
+"<literal>PRIOR</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:249
+msgid ""
+"<literal>BACKWARD <replaceable "
+"class=\"parameter\">count</replaceable></literal>"
+msgstr ""
+"<literal>BACKWARD <replaceable "
+"class=\"parameter\">nombre</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:252
+msgid ""
+"Fetch the prior <replaceable class=\"parameter\">count</replaceable> rows "
+"(scanning backwards). <literal>BACKWARD 0</literal> re-fetches the current "
+"row."
+msgstr ""
+"Les <replaceable class=\"parameter\">nombre</replaceable> lignes précédentes "
+"sont récupérées (parcours inverse). <literal>BACKWARD 0</literal> récupère de"
+" nouveau la ligne courante."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/fetch.sgml:261
+msgid "<literal>BACKWARD ALL</literal>"
+msgstr "<literal>BACKWARD ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:264
+msgid "Fetch all prior rows (scanning backwards)."
+msgstr "Toutes les lignes précédentes sont récupérées (parcours inverse)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:275
+msgid ""
+"<replaceable class=\"parameter\">count</replaceable> is a possibly-signed "
+"integer constant, determining the location or number of rows to fetch. For "
+"<literal>FORWARD</literal> and <literal>BACKWARD</literal> cases, specifying "
+"a negative <replaceable class=\"parameter\">count</replaceable> is equivalent"
+" to changing the sense of <literal>FORWARD</literal> and "
+"<literal>BACKWARD</literal>."
+msgstr ""
+"Constante de type entier éventuellement signé, qui précise l'emplacement ou "
+"le nombre de lignes à récupérer. Dans le cas de <literal>FORWARD</literal> et"
+" <literal>BACKWARD</literal>, préciser une valeur négative pour <replaceable "
+"class=\"parameter\">nombre</replaceable> est équivalent à modifier le sens de"
+" <literal>FORWARD</literal> et <literal>BACKWARD</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/fetch.sgml:286
+msgid "<replaceable class=\"parameter\">cursor_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_curseur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/fetch.sgml:289
+msgid "An open cursor's name."
+msgstr "Le nom d'un curseur ouvert."
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:297
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:300
+msgid ""
+"On successful completion, a <command>FETCH</command> command returns a "
+"command tag of the form"
+msgstr ""
+"En cas de succès, une commande <command>FETCH</command> renvoie une balise de"
+" commande de la forme"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:305
+msgid ""
+"The <replaceable class=\"parameter\">count</replaceable> is the number of "
+"rows fetched (possibly zero). Note that in <application>psql</application>, "
+"the command tag will not actually be displayed, since "
+"<application>psql</application> displays the fetched rows instead."
+msgstr ""
+"Le <replaceable class=\"parameter\">nombre</replaceable> est le nombre de "
+"lignes récupérées (éventuellement zéro). Dans "
+"<application>psql</application>, la balise de commande n'est pas réellement "
+"affichée car <application>psql</application> affiche à la place les lignes "
+"récupérées."
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:314
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:317
+msgid ""
+"The cursor should be declared with the <literal>SCROLL</literal> option if "
+"one intends to use any variants of <command>FETCH</command> other than "
+"<command>FETCH NEXT</command> or <command>FETCH FORWARD</command> with a "
+"positive count. For simple queries <productname>PostgreSQL</productname> will"
+" allow backwards fetch from cursors not declared with "
+"<literal>SCROLL</literal>, but this behavior is best not relied on. If the "
+"cursor is declared with <literal>NO SCROLL</literal>, no backward fetches are"
+" allowed."
+msgstr ""
+"Le curseur doit être déclaré avec l'option <literal>SCROLL</literal> si les "
+"variantes de <command>FETCH</command> autres que <command>FETCH "
+"NEXT</command> ou <command>FETCH FORWARD</command> avec un nombre positif "
+"sont utilisées. Pour les requêtes simples, "
+"<productname>PostgreSQL</productname> autorise les parcours inverses à partir"
+" de curseurs non déclarés avec <literal>SCROLL</literal>. il est toutefois "
+"préférable de ne pas se fonder sur ce comportement. Si le curseur est déclaré"
+" avec <literal>NO SCROLL</literal>, aucun parcours inverse n'est autorisé."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:328
+msgid ""
+"<literal>ABSOLUTE</literal> fetches are not any faster than navigating to the"
+" desired row with a relative move: the underlying implementation must "
+"traverse all the intermediate rows anyway. Negative absolute fetches are even"
+" worse: the query must be read to the end to find the last row, and then "
+"traversed backward from there. However, rewinding to the start of the query "
+"(as with <literal>FETCH ABSOLUTE 0</literal>) is fast."
+msgstr ""
+"Les récupérations <literal>ABSOLUTE</literal> ne sont pas plus rapides que la"
+" navigation vers la ligne désirée par déplacement relatif&nbsp;: de toute "
+"façon, l'implantation sous-jacente doit parcourir toutes les lignes "
+"intermédiaires. Les récupérations absolues négatives font même pis&nbsp;: la "
+"requête doit être lue jusqu'à la fin pour trouver la dernière ligne, puis "
+"relue en sens inverse à partir de là. Néanmoins, remonter vers le début de la"
+" requête (comme avec <literal>FETCH ABSOLUTE 0</literal>) est rapide."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:338
+msgid ""
+"<link linkend=\"sql-declare\"><command>DECLARE</command></link> is used to "
+"define a cursor. Use <link linkend=\"sql-"
+"move\"><command>MOVE</command></link> to change cursor position without "
+"retrieving data."
+msgstr ""
+"<link linkend=\"sql-declare\"><command>DECLARE</command></link> est utilisé "
+"pour définir un curseur. <link linkend=\"sql-"
+"move\"><command>MOVE</command></link> est utilisé pour modifier la position "
+"du curseur sans récupérer les données."
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:346
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:349
+msgid "The following example traverses a table using a cursor:"
+msgstr "Parcourir une table à l'aide d'un curseur&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:382
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:385
+msgid ""
+"The SQL standard defines <command>FETCH</command> for use in embedded SQL "
+"only. The variant of <command>FETCH</command> described here returns the data"
+" as if it were a <command>SELECT</command> result rather than placing it in "
+"host variables. Other than this point, <command>FETCH</command> is fully "
+"upward-compatible with the SQL standard."
+msgstr ""
+"Le standard SQL ne définit <command>FETCH</command> que pour une utilisation "
+"en SQL embarqué. La variante de <command>FETCH</command> décrite ici renvoie "
+"les données comme s'il s'agissait du résultat d'un <command>SELECT</command> "
+"plutôt que de le placer dans des variables hôtes. À part cela, "
+"<command>FETCH</command> est totalement compatible avec le standard SQL."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:394
+msgid ""
+"The <command>FETCH</command> forms involving <literal>FORWARD</literal> and "
+"<literal>BACKWARD</literal>, as well as the forms <literal>FETCH <replaceable"
+" class=\"parameter\">count</replaceable></literal> and <literal>FETCH "
+"ALL</literal>, in which <literal>FORWARD</literal> is implicit, are "
+"<productname>PostgreSQL</productname> extensions."
+msgstr ""
+"Les formes de <command>FETCH</command> qui impliquent "
+"<literal>FORWARD</literal> et <literal>BACKWARD</literal>, ainsi que les "
+"formes <literal>FETCH <replaceable "
+"class=\"parameter\">nombre</replaceable></literal> et <literal>FETCH "
+"ALL</literal>, dans lesquelles <literal>FORWARD</literal> est implicite, sont"
+" des extensions <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/fetch.sgml:403
+msgid ""
+"The SQL standard allows only <literal>FROM</literal> preceding the cursor "
+"name; the option to use <literal>IN</literal>, or to leave them out "
+"altogether, is an extension."
+msgstr ""
+"Le standard SQL n'autorise que <literal>FROM</literal> devant le nom du "
+"curseur&nbsp;; la possibilité d'utiliser <literal>IN</literal>, ou de les "
+"laisser, est une extension."
+
+#. refentry/refsect1/title
+#: ref/fetch.sgml:410
+msgid "See Also"
+msgstr "Voir aussi"

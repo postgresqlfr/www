@@ -1,0 +1,181 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 23 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/do.sgml:8 ref/do.sgml:16
+msgid "DO"
+msgstr "DO"
+
+#. refentry/indexterm/primary
+#: ref/do.sgml:12
+msgid "anonymous code blocks"
+msgstr "blocs de code anonymes"
+
+#. refentry/refmeta
+#: ref/do.sgml:17
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/do.sgml:22
+msgid "<refname>DO</refname>"
+msgstr "<refname>DO</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/do.sgml:23
+msgid "execute an anonymous code block"
+msgstr "exécute un bloc de code anonyme"
+
+#. refentry/refsect1/title
+#: ref/do.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/do.sgml:36
+msgid ""
+"<command>DO</command> executes an anonymous code block, or in other words a "
+"transient anonymous function in a procedural language."
+msgstr ""
+"<command>DO</command> exécute un bloc de code anonyme, autrement dit une "
+"fonction temporaire dans le langage de procédure indiqué."
+
+#. refentry/refsect1/para
+#: ref/do.sgml:41
+msgid ""
+"The code block is treated as though it were the body of a function with no "
+"parameters, returning <type>void</type>. It is parsed and executed a single "
+"time."
+msgstr ""
+"Le bloc de code est traité comme le corps d'une fonction sans paramètre et "
+"renvoyant <type>void</type>. Il est analysé et exécuté une seule fois."
+
+#. refentry/refsect1/para
+#: ref/do.sgml:47
+msgid ""
+"The optional <literal>LANGUAGE</literal> clause can be written either before "
+"or after the code block."
+msgstr ""
+"La clause <literal>LANGUAGE</literal> optionnelle est utilisable avant ou "
+"après le bloc de code."
+
+#. refentry/refsect1/title
+#: ref/do.sgml:53
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/do.sgml:57
+msgid "<replaceable class=\"parameter\">code</replaceable>"
+msgstr "<replaceable class=\"parameter\">code</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/do.sgml:60
+msgid ""
+"The procedural language code to be executed. This must be specified as a "
+"string literal, just as in <command>CREATE FUNCTION</command>. Use of a "
+"dollar-quoted literal is recommended."
+msgstr ""
+"Le code à exécuter. Il doit être spécifié comme une chaîne litérale, tout "
+"comme une fonction <command>CREATE FUNCTION</command>. L'utilisation de la "
+"syntaxe des guillemets dollar est recommandée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/do.sgml:68
+msgid "<replaceable class=\"parameter\">lang_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_lang</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/do.sgml:71
+msgid ""
+"The name of the procedural language the code is written in. If omitted, the "
+"default is <literal>plpgsql</literal>."
+msgstr ""
+"Le nom du langage utilisé par le code. Par défaut à "
+"<literal>plpgsql</literal>."
+
+#. refentry/refsect1/title
+#: ref/do.sgml:80
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/do.sgml:83
+msgid ""
+"The procedural language to be used must already have been installed into the "
+"current database by means of <command>CREATE EXTENSION</command>. "
+"<literal>plpgsql</literal> is installed by default, but other languages are "
+"not."
+msgstr ""
+"Le langage de procédure utilisé doit déjà être installé dans la base de "
+"données avec l'instruction <command>CREATE LANGUAGE</command>. "
+"<literal>plpgsql</literal> est installé par défaut contrairement aux autres "
+"langages."
+
+#. refentry/refsect1/para
+#: ref/do.sgml:89
+msgid ""
+"The user must have <literal>USAGE</literal> privilege for the procedural "
+"language, or must be a superuser if the language is untrusted. This is the "
+"same privilege requirement as for creating a function in the language."
+msgstr ""
+"L'utilisateur doit avoir le droit <literal>USAGE</literal> sur le langage de "
+"procédures ou être un superutilisateur s'il ne s'agit pas d'un langage de "
+"confiance. Il s'agit des mêmes prérequis que pour la création d'une fonction "
+"dans ce langage."
+
+#. refentry/refsect1/para
+#: ref/do.sgml:96
+msgid ""
+"If <command>DO</command> is executed in a transaction block, then the "
+"procedure code cannot execute transaction control statements. Transaction "
+"control statements are only allowed if <command>DO</command> is executed in "
+"its own transaction."
+msgstr ""
+"Si <command>DO</command> est exécuté dans un bloc de transaction, alors le "
+"code de la procédure ne peut pas exécuter des instructions de contrôle de la "
+"transaction. Ce type d'instruction n'est autorisé que si "
+"<command>DO</command> est exécuté dans sa propre transaction."
+
+#. refentry/refsect1/title
+#: ref/do.sgml:104
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/do.sgml:106
+msgid ""
+"Grant all privileges on all views in schema <literal>public</literal> to role"
+" <literal>webuser</literal>:"
+msgstr ""
+"Donner les droits sur toutes les vues du schéma <literal>public</literal> au "
+"rôle <literal>webuser</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/do.sgml:122
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/do.sgml:125
+msgid "There is no <command>DO</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DO</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/do.sgml:130
+msgid "See Also"
+msgstr "Voir aussi"

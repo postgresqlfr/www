@@ -1,0 +1,464 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 52 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_index.sgml:8 ref/alter_index.sgml:12
+msgid "ALTER INDEX"
+msgstr "ALTER INDEX"
+
+#. refentry/refmeta
+#: ref/alter_index.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_index.sgml:18
+msgid "<refname>ALTER INDEX</refname>"
+msgstr "<refname>ALTER INDEX</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_index.sgml:19
+msgid "change the definition of an index"
+msgstr "Modifier la définition d'un index"
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:38
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:41
+msgid ""
+"<command>ALTER INDEX</command> changes the definition of an existing index. "
+"There are several subforms described below. Note that the lock level required"
+" may differ for each subform. An <literal>ACCESS EXCLUSIVE</literal> lock is "
+"held unless explicitly noted. When multiple subcommands are listed, the lock "
+"held will be the strictest one required from any subcommand."
+msgstr ""
+"<command>ALTER INDEX</command> modifie la définition d'un index. Il y a "
+"plusieurs variantes décrites ci-dessous. Notez que le niveau de verrouillage "
+"requis peut différer entre chaque. Un verrou de niveau <literal>ACCESS "
+"EXCLUSIVE</literal> est pris, sauf exception dûment précisée. Lorsque "
+"plusieurs sous-commandes sont listées, le verrou pris sera le plus strict de "
+"l'ensemble des sous-commandes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:50
+msgid "<literal>RENAME</literal>"
+msgstr "<literal>RENAME</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:53
+msgid ""
+"The <literal>RENAME</literal> form changes the name of the index. If the "
+"index is associated with a table constraint (either "
+"<literal>UNIQUE</literal>, <literal>PRIMARY KEY</literal>, or "
+"<literal>EXCLUDE</literal>), the constraint is renamed as well. There is no "
+"effect on the stored data."
+msgstr ""
+"La forme <literal>RENAME</literal> modifie le nom de l'index. Si l'index est "
+"associé avec une contrainte de table (soit <literal>UNIQUE</literal>, soit "
+"<literal>PRIMARY KEY</literal>, soit <literal>EXCLUDE</literal>), la "
+"contrainte est elle-aussi renommée. Cela n'a aucun effet sur les données "
+"stockées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:60
+msgid ""
+"Renaming an index acquires a <literal>SHARE UPDATE EXCLUSIVE</literal> lock."
+msgstr ""
+"Le renommage d'index acquiert un verrou de niveau <literal>SHARE UPDATE "
+"EXCLUSIVE</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:67
+msgid "<literal>SET TABLESPACE</literal>"
+msgstr "<literal>SET TABLESPACE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:70
+msgid ""
+"This form changes the index's tablespace to the specified tablespace and "
+"moves the data file(s) associated with the index to the new tablespace. To "
+"change the tablespace of an index, you must own the index and have "
+"<literal>CREATE</literal> privilege on the new tablespace. All indexes in the"
+" current database in a tablespace can be moved by using the <literal>ALL IN "
+"TABLESPACE</literal> form, which will lock all indexes to be moved and then "
+"move each one. This form also supports <literal>OWNED BY</literal>, which "
+"will only move indexes owned by the roles specified. If the "
+"<literal>NOWAIT</literal> option is specified then the command will fail if "
+"it is unable to acquire all of the locks required immediately. Note that "
+"system catalogs will not be moved by this command, use <command>ALTER "
+"DATABASE</command> or explicit <command>ALTER INDEX</command> invocations "
+"instead if desired. See also <link linkend=\"sql-"
+"createtablespace\"><command>CREATE TABLESPACE</command></link>."
+msgstr ""
+"Cette forme remplace le tablespace de l'index par le tablespace spécifié et "
+"déplace les fichiers de données associés à l'index dans le nouveau "
+"tablespace. Pour modifier le tablespace d'un index, vous devez être le "
+"propriétaire de l'index et avoir le droit <literal>CREATE</literal> sur le "
+"nouveau tablespace. Toutes les index d'un tablespace de la base de données "
+"actuelle peuvent être déplacés en utilisant la forme <literal>ALL IN "
+"TABLESPACE</literal>, qui verrouillera tous les index à déplacer, puis les "
+"déplacera un par un. Cette forme supporte aussi la clause <literal>OWNED "
+"BY</literal>, qui ne déplacera que les index dont les propriétaires sont "
+"indiqués. Si l'option <literal>NOWAIT</literal> est spécifié, alors la "
+"commande échouera si elle est incapable de récupérer immédiatement tous les "
+"verrous requis. Notez que les catalogues systèmes ne seront pas déplacés par "
+"cette commande. Dans ce cas, il faut utiliser <command>ALTER "
+"DATABASE</command> ou <command>ALTER INDEX</command>. Voir aussi <link "
+"linkend=\"sql-createtablespace\"><command>CREATE TABLESPACE</command></link>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:90
+msgid ""
+"<literal>ATTACH PARTITION <replaceable "
+"class=\"parameter\">index_name</replaceable></literal>"
+msgstr ""
+"<literal>ATTACH PARTITION <replaceable "
+"class=\"parameter\">nom_index</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:93
+msgid ""
+"Causes the named index (possibly schema-qualified) to become attached to the "
+"altered index. The named index must be on a partition of the table containing"
+" the index being altered, and have an equivalent definition. An attached "
+"index cannot be dropped by itself, and will automatically be dropped if its "
+"parent index is dropped."
+msgstr ""
+"Attache l'index nommé (potentiellement qualifié du schéma) à l'index modifié."
+" L'index nommé doit être sur une partition de la table contenant l'index à "
+"modifier et avoir une définition équivalente. Un index attaché ne peut pas "
+"être lui-même supprimé. Il sera automatiquement supprimé si son index parent "
+"est supprimé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:101
+msgid ""
+"If the named index is already attached to the altered index, the command will"
+" attempt to validate the parent index if the parent is currently invalid."
+msgstr ""
+"Si l'index nommé est déjà attaché à l'index modifié, la commande tentera de "
+"valider l'index parent si le parent n'est pas actuellement valide."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:109
+msgid ""
+"<literal>DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">extension_name</replaceable></literal>"
+msgstr ""
+"<literal>DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">nom_extension</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:110
+msgid ""
+"<literal>NO DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">extension_name</replaceable></literal>"
+msgstr ""
+"<literal>NO DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">nom_extension</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:113
+msgid ""
+"This form marks the index as dependent on the extension, or no longer "
+"dependent on that extension if <literal>NO</literal> is specified. An index "
+"that's marked as dependent on an extension is automatically dropped when the "
+"extension is dropped."
+msgstr ""
+"Cette forme modifie un ou plusieurs paramètres spécifiques à la méthode "
+"d'indexage de cet index. Voir <link linkend=\"sql-"
+"createindex\"><command>CREATE INDEX</command></link> pour les détails sur les"
+" paramètres disponibles. Notez que le contenu de l'index ne sera pas "
+"immédiatement modifié par cette commande&nbsp;; suivant le paramètre, vous "
+"pourrez avoir besoin de reconstruire l'index avec <link linkend=\"sql-"
+"reindex\"><command>REINDEX</command></link> pour obtenir l'effet désiré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:122
+msgid ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">storage_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>ALTER [ COLUMN ] <replaceable "
+"class=\"parameter\">numéro_colonne</replaceable> SET STATISTICS <replaceable "
+"class=\"parameter\">integer</replaceable></literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:125
+msgid ""
+"This form changes one or more index-method-specific storage parameters for "
+"the index. See <link linkend=\"sql-createindex\"><command>CREATE "
+"INDEX</command></link> for details on the available parameters. Note that the"
+" index contents will not be modified immediately by this command; depending "
+"on the parameter you might need to rebuild the index with <link "
+"linkend=\"sql-reindex\"><command>REINDEX</command></link> to get the desired "
+"effects."
+msgstr ""
+"Cette syntaxe configure la cible de récupération des statistiques par colonne"
+" pour les opérations <link linkend=\"sql-"
+"analyze\"><command>ANALYZE</command></link> qui suivront, mais peut être "
+"utilisé seulement sur les colonnes d'index définies sous la forme d'une "
+"expression. Comme les expressions n'ont pas de nom unique, nous faisons "
+"référence à elles en utilisant le numéro ordinal de la colonne d'index. La "
+"cible peut être configurée sur l'intervalle 0 à 10000. Une configuration à -1"
+" annule l'ancienne configuration pour revenir à l'utilisation de la cible "
+"statistique par défaut du système (<xref linkend=\"guc-default-statistics-"
+"target\"/>). Pour plus d'informations sur l'utilisation de statistiques par "
+"l'optimiseur de requêtes de <productname>PostgreSQL</productname>, référez-"
+"vous à <xref linkend=\"planner-stats\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:138
+msgid ""
+"<literal>RESET ( <replaceable "
+"class=\"parameter\">storage_parameter</replaceable> [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">paramètre_stockage</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:141
+msgid ""
+"This form resets one or more index-method-specific storage parameters to "
+"their defaults. As with <literal>SET</literal>, a <literal>REINDEX</literal> "
+"might be needed to update the index entirely."
+msgstr ""
+"Cette forme modifie un ou plusieurs paramètres spécifiques à la méthode "
+"d'indexage de cet index. Voir <xref linkend=\"sql-createindex\"/> pour les "
+"détails sur les paramètres disponibles. Notez que le contenu de l'index ne "
+"sera pas immédiatement modifié par cette commande&nbsp;; suivant le "
+"paramètre, vous pouvez avoir besoin de reconstruire l'index avec <xref "
+"linkend=\"sql-reindex\"/> pour obtenir l'effet désiré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_index.sgml:149
+msgid ""
+"<literal>ALTER [ COLUMN ] <replaceable "
+"class=\"parameter\">column_number</replaceable> SET STATISTICS <replaceable "
+"class=\"parameter\">integer</replaceable></literal>"
+msgstr ""
+"<literal>RESET ( <replaceable "
+"class=\"parameter\">paramètre_stockage</replaceable> [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:152
+msgid ""
+"This form sets the per-column statistics-gathering target for subsequent "
+"<link linkend=\"sql-analyze\"><command>ANALYZE</command></link> operations, "
+"though can be used only on index columns that are defined as an expression. "
+"Since expressions lack a unique name, we refer to them using the ordinal "
+"number of the index column. The target can be set in the range 0 to 10000; "
+"alternatively, set it to -1 to revert to using the system default statistics "
+"target (<xref linkend=\"guc-default-statistics-target\"/>). For more "
+"information on the use of statistics by the "
+"<productname>PostgreSQL</productname> query planner, refer to <xref "
+"linkend=\"planner-stats\"/>."
+msgstr ""
+"Cette forme réinitialise un ou plusieurs paramètres de stockage spécifiques à"
+" la méthode d'indexage à leurs valeurs par défaut. Comme avec "
+"<literal>SET</literal>, un <literal>REINDEX</literal> peut être nécessaire "
+"pour mettre à jour l'index complètement."
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:173
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:178
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:181
+msgid ""
+"Do not throw an error if the index does not exist. A notice is issued in this"
+" case."
+msgstr ""
+"Ne retourne par d'erreur si l'index n'existe pas. Seul un message "
+"d'avertissement est retourné dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:188
+msgid "<replaceable class=\"parameter\">column_number</replaceable>"
+msgstr "<replaceable class=\"parameter\">numero_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:191
+msgid ""
+"The ordinal number refers to the ordinal (left-to-right) position of the "
+"index column."
+msgstr ""
+"Ce numéro fait référence à la position ordinale (de gauche à droite) de la "
+"colonne de l'index."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:198
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:201
+msgid "The name (possibly schema-qualified) of an existing index to alter."
+msgstr ""
+"Le nom de l'index à modifier (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:208
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:211
+msgid "The new name for the index."
+msgstr "Le nouveau nom de l'index."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:217
+msgid "<replaceable class=\"parameter\">tablespace_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:220
+msgid "The tablespace to which the index will be moved."
+msgstr "Le nom du tablespace dans lequel déplacer l'index."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:226
+msgid "<replaceable class=\"parameter\">extension_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_extension</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:229
+msgid "The name of the extension that the index is to depend on."
+msgstr "Le nom de l'extension dont l'index dépend."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:235
+msgid "<replaceable class=\"parameter\">storage_parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">paramètre_stockage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:238
+msgid "The name of an index-method-specific storage parameter."
+msgstr "Le nom du paramètre de stockage spécifique à la méthode d'indexage."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_index.sgml:244
+msgid "<replaceable class=\"parameter\">value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_index.sgml:247
+msgid ""
+"The new value for an index-method-specific storage parameter. This might be a"
+" number or a word depending on the parameter."
+msgstr ""
+"La nouvelle valeur du paramètre de stockage spécifique à la méthode "
+"d'indexage. Cette valeur peut être un nombre ou une chaîne suivant le "
+"paramètre."
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:257
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:260
+msgid ""
+"These operations are also possible using <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link>. <command>ALTER "
+"INDEX</command> is in fact just an alias for the forms of <command>ALTER "
+"TABLE</command> that apply to indexes."
+msgstr ""
+"Ces opérations sont aussi possibles en utilisant <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE</command></link>. <command>ALTER "
+"INDEX</command> n'est en fait qu'un alias pour les formes d'<command>ALTER "
+"TABLE</command> qui s'appliquent aux index."
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:267
+msgid ""
+"There was formerly an <command>ALTER INDEX OWNER</command> variant, but this "
+"is now ignored (with a warning). An index cannot have an owner different from"
+" its table's owner. Changing the table's owner automatically changes the "
+"index as well."
+msgstr ""
+"Auparavant, il existait une variante <command>ALTER INDEX OWNER</command> "
+"mais elle est maintenant ignorée (avec un message d'avertissement). Un index "
+"ne peut pas avoir un propriétaire différent de celui de la table. Modifier le"
+" propriétaire de la table modifie automatiquement celui de l'index."
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:274
+msgid "Changing any part of a system catalog index is not permitted."
+msgstr ""
+"Il est interdit de modifier toute partie d'un index du catalogue système."
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:279
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:281
+msgid "To rename an existing index:"
+msgstr "Renommer un index existant&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:288
+msgid "To move an index to a different tablespace:"
+msgstr "Déplacer un index dans un autre tablespace&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:295
+msgid ""
+"To change an index's fill factor (assuming that the index method supports "
+"it):"
+msgstr ""
+"Pour modifier le facteur de remplissage d'un index (en supposant que la "
+"méthode d'indexage le supporte)&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:303
+msgid "Set the statistics-gathering target for an expression index:"
+msgstr ""
+"Configure la cible de récupération des statistiques pour un index sur "
+"expression&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:312
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_index.sgml:315
+msgid ""
+"<command>ALTER INDEX</command> is a <productname>PostgreSQL</productname> "
+"extension."
+msgstr ""
+"<command>ALTER INDEX</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_index.sgml:322
+msgid "See Also"
+msgstr "Voir aussi"

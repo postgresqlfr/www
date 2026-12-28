@@ -1,0 +1,205 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 16 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/set_constraints.sgml:8 ref/set_constraints.sgml:12
+msgid "SET CONSTRAINTS"
+msgstr "SET CONSTRAINTS"
+
+#. refentry/refmeta
+#: ref/set_constraints.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/set_constraints.sgml:18
+msgid "<refname>SET CONSTRAINTS</refname>"
+msgstr "<refname>SET CONSTRAINTS</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/set_constraints.sgml:19
+msgid "set constraint check timing for the current transaction"
+msgstr ""
+"initialise le moment de vérification de contrainte de la transaction en cours"
+
+#. refentry/refsect1/title
+#: ref/set_constraints.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:32
+msgid ""
+"<command>SET CONSTRAINTS</command> sets the behavior of constraint checking "
+"within the current transaction. <literal>IMMEDIATE</literal> constraints are "
+"checked at the end of each statement. <literal>DEFERRED</literal> constraints"
+" are not checked until transaction commit. Each constraint has its own "
+"<literal>IMMEDIATE</literal> or <literal>DEFERRED</literal> mode."
+msgstr ""
+"<command>SET CONSTRAINTS</command> initialise le comportement de la "
+"vérification des contraintes dans la transaction en cours. Les contraintes "
+"<literal>IMMEDIATE</literal> sont vérifiées à la fin de chaque instruction. "
+"Les contraintes <literal>DEFERRED</literal> ne sont vérifiées qu'à la "
+"validation de la transaction. Chaque contrainte a son propre mode "
+"<literal>IMMEDIATE</literal> ou <literal>DEFERRED</literal>."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:41
+msgid ""
+"Upon creation, a constraint is given one of three characteristics: "
+"<literal>DEFERRABLE INITIALLY DEFERRED</literal>, <literal>DEFERRABLE "
+"INITIALLY IMMEDIATE</literal>, or <literal>NOT DEFERRABLE</literal>. The "
+"third class is always <literal>IMMEDIATE</literal> and is not affected by the"
+" <command>SET CONSTRAINTS</command> command. The first two classes start "
+"every transaction in the indicated mode, but their behavior can be changed "
+"within a transaction by <command>SET CONSTRAINTS</command>."
+msgstr ""
+"À la création, une contrainte se voit donner une des trois "
+"caractéristiques&nbsp;: <literal>DEFERRABLE INITIALLY DEFERRED</literal>, "
+"<literal>DEFERRABLE INITIALLY IMMEDIATE</literal> ou <literal>NOT "
+"DEFERRABLE</literal>. La troisième forme est toujours "
+"<literal>IMMEDIATE</literal> et n'est pas affectée par la commande "
+"<command>SET CONSTRAINTS</command>. Les deux premières classes commencent "
+"chaque transaction dans le mode indiqué mais leur comportement peut changer à"
+" l'intérieur d'une transaction par <command>SET CONSTRAINTS</command>."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:52
+msgid ""
+"<command>SET CONSTRAINTS</command> with a list of constraint names changes "
+"the mode of just those constraints (which must all be deferrable). Each "
+"constraint name can be schema-qualified. The current schema search path is "
+"used to find the first matching name if no schema name is specified. "
+"<command>SET CONSTRAINTS ALL</command> changes the mode of all deferrable "
+"constraints."
+msgstr ""
+"<command>SET CONSTRAINTS</command> avec une liste de noms de contraintes "
+"modifie le mode de ces contraintes (qui doivent toutes être différables). "
+"Chaque nom de contrainte peut être qualifié d'un schéma. Le chemin de "
+"recherche des schémas est utilisé pour trouver le premier nom correspondant "
+"si aucun nom de schéma n'a été indiqué. <command>SET CONSTRAINTS "
+"ALL</command> modifie le mode de toutes les contraintes déférables."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:61
+msgid ""
+"When <command>SET CONSTRAINTS</command> changes the mode of a constraint from"
+" <literal>DEFERRED</literal> to <literal>IMMEDIATE</literal>, the new mode "
+"takes effect retroactively: any outstanding data modifications that would "
+"have been checked at the end of the transaction are instead checked during "
+"the execution of the <command>SET CONSTRAINTS</command> command. If any such "
+"constraint is violated, the <command>SET CONSTRAINTS</command> fails (and "
+"does not change the constraint mode). Thus, <command>SET "
+"CONSTRAINTS</command> can be used to force checking of constraints to occur "
+"at a specific point in a transaction."
+msgstr ""
+"Lorsque <command>SET CONSTRAINTS</command> modifie le mode d'une contrainte "
+"de <literal>DEFERRED</literal> à <literal>IMMEDIATE</literal>, le nouveau "
+"mode prend effet rétroactivement&nbsp;: toute modification de données qui "
+"aurait été vérifiée à la fin de la transaction est en fait vérifiée lors de "
+"l'exécution de la commande <command>SET CONSTRAINTS</command>. Si une "
+"contrainte est violée, la commande <command>SET CONSTRAINTS</command> échoue "
+"(et ne change pas le mode de contrainte). Du coup, <command>SET "
+"CONSTRAINTS</command> peut être utilisée pour forcer la vérification de "
+"contraintes à un point spécifique d'une transaction."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:74
+msgid ""
+"Currently, only <literal>UNIQUE</literal>, <literal>PRIMARY KEY</literal>, "
+"<literal>REFERENCES</literal> (foreign key), and <literal>EXCLUDE</literal> "
+"constraints are affected by this setting. <literal>NOT NULL</literal> and "
+"<literal>CHECK</literal> constraints are always checked immediately when a "
+"row is inserted or modified (<emphasis>not</emphasis> at the end of the "
+"statement). Uniqueness and exclusion constraints that have not been declared "
+"<literal>DEFERRABLE</literal> are also checked immediately."
+msgstr ""
+"Actuellement, seules les contraintes <literal>UNIQUE</literal>, "
+"<literal>PRIMARY KEY</literal>, <literal>REFERENCES</literal> (clé étrangère)"
+" et <literal>EXCLUDE</literal> sont affectées par ce paramètre. Les "
+"contraintes <literal>NOT NULL</literal> et <literal>CHECK</literal> sont "
+"toujours vérifiées immédiatement quand une ligne est insérée ou modifiée "
+"(<emphasis>pas</emphasis> à la fin de l'instruction). Les contraintes uniques"
+" et d'exclusion qui n'ont pas été déclarées <literal>DEFERRABLE</literal> "
+"sont aussi vérifiées immédiatement."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:85
+msgid ""
+"The firing of triggers that are declared as <quote>constraint "
+"triggers</quote> is also controlled by this setting &mdash; they fire at the "
+"same time that the associated constraint should be checked."
+msgstr ""
+"Le déclenchement des triggers qui sont déclarés comme des <quote>triggers de "
+"contraintes</quote> est aussi contrôlé par ce paramètre &mdash; ils se "
+"déclenchent au même moment que la contrainte associée devait être vérifiée."
+
+#. refentry/refsect1/title
+#: ref/set_constraints.sgml:92
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:95
+msgid ""
+"Because <productname>PostgreSQL</productname> does not require constraint "
+"names to be unique within a schema (but only per-table), it is possible that "
+"there is more than one match for a specified constraint name. In this case "
+"<command>SET CONSTRAINTS</command> will act on all matches. For a non-schema-"
+"qualified name, once a match or matches have been found in some schema in the"
+" search path, schemas appearing later in the path are not searched."
+msgstr ""
+"Comme <productname>PostgreSQL</productname> ne nécessite pas les noms de "
+"contraintes d'être uniques à l'intérieur d'un schéma (mais seulement par "
+"tables), il est possible qu'il y ait plus d'une correspondance pour un nom de"
+" contrainte spécifié. Dans ce cas, <command>SET CONSTRAINTS</command> agira "
+"sur toutes les correspondances. Pour un nom sans qualification de schéma, une"
+" fois qu'une ou plusieurs correspondances ont été trouvées dans les schémas "
+"du chemin de recherche, les autres schémas du chemin ne sont pas testés."
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:105
+msgid ""
+"This command only alters the behavior of constraints within the current "
+"transaction. Issuing this outside of a transaction block emits a warning and "
+"otherwise has no effect."
+msgstr ""
+"Cette commande altère seulement le comportement des contraintes à l'intérieur"
+" de la transaction en cours. Exécuter cette commande en dehors d'un bloc de "
+"transaction cause l'émission d'un message d'avertissement mais n'a pas "
+"d'autres effets."
+
+#. refentry/refsect1/title
+#: ref/set_constraints.sgml:112
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/set_constraints.sgml:115
+msgid ""
+"This command complies with the behavior defined in the SQL standard, except "
+"for the limitation that, in <productname>PostgreSQL</productname>, it does "
+"not apply to <literal>NOT NULL</literal> and <literal>CHECK</literal> "
+"constraints. Also, <productname>PostgreSQL</productname> checks non-"
+"deferrable uniqueness constraints immediately, not at end of statement as the"
+" standard would suggest."
+msgstr ""
+"Cette commande est compatible avec le comportement défini par le standard SQL"
+" en dehors du fait que, dans <productname>PostgreSQL</productname>, il ne "
+"s'applique pas aux contraintes <literal>NOT NULL</literal> et "
+"<literal>CHECK</literal>. De plus, <productname>PostgreSQL</productname> "
+"vérifie les contraintes uniques non déferrables immédiatement, pas à la fin "
+"de l'instruction comme le standard le suggère."

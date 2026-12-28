@@ -1,0 +1,119 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 12 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pglogicalinspect.sgml:4
+msgid "pg_logicalinspect &mdash; logical decoding components inspection"
+msgstr ""
+"pg_logicalinspect &mdash; inspection des composants de décodage logique"
+
+#. sect1/indexterm/primary
+#: pglogicalinspect.sgml:7
+msgid "pg_logicalinspect"
+msgstr "pg_logicalinspect"
+
+#. sect1/para
+#: pglogicalinspect.sgml:11
+msgid ""
+"The <filename>pg_logicalinspect</filename> module provides SQL functions that"
+" allow you to inspect the contents of logical decoding components. It allows "
+"the inspection of serialized logical snapshots of a running "
+"<productname>PostgreSQL</productname> database cluster, which is useful for "
+"debugging or educational purposes."
+msgstr ""
+"Le module <filename>pg_logicalinspect</filename> fournit des fonctions SQL "
+"permettant d'inspecter le contenu des composants de décodage logique. Il "
+"permet l'inspection des instantanés logiques sérialisés d'une instance "
+"<productname>PostgreSQL</productname> en cours d'exécution, ce qui est utile "
+"à des fins de débogage ou d'apprentissage."
+
+#. sect1/para
+#: pglogicalinspect.sgml:19
+msgid ""
+"By default, use of these functions is restricted to superusers and members of"
+" the <literal>pg_read_server_files</literal> role. Access may be granted by "
+"superusers to others using <command>GRANT</command>."
+msgstr ""
+"Par défaut, l'utilisation de ces fonctions est restreinte aux "
+"superutilisateurs et aux membres du rôle "
+"<literal>pg_read_server_files</literal>. L'accès peut être accordé à d'autres"
+" utilisateurs par les superutilisateurs à l'aide de la commande "
+"<command>GRANT</command>."
+
+#. sect1/sect2/title
+#: pglogicalinspect.sgml:25
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pglogicalinspect.sgml:30
+msgid ""
+"<function>pg_get_logical_snapshot_meta(filename text) returns "
+"record</function>"
+msgstr ""
+"<function>pg_get_logical_snapshot_meta(filename text) returns "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pglogicalinspect.sgml:35
+msgid ""
+"Gets logical snapshot metadata about a snapshot file that is located in the "
+"server's <filename>pg_logical/snapshots</filename> directory. The "
+"<replaceable>filename</replaceable> argument represents the snapshot file "
+"name. For example:"
+msgstr ""
+"Récupère les métadonnées de l'instantané logique pour un fichier situé dans "
+"le répertoire <filename>pg_logical/snapshots</filename> du serveur. "
+"L'argument <replaceable>filename</replaceable> représente le nom du fichier "
+"d'instantané. Par exemple&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pglogicalinspect.sgml:63 pglogicalinspect.sgml:126
+msgid ""
+"If <replaceable>filename</replaceable> does not match a snapshot file, the "
+"function raises an error."
+msgstr ""
+"Si <replaceable>filename</replaceable> ne correspond pas à un fichier "
+"d'instantané, la fonction renvoie une erreur."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pglogicalinspect.sgml:71
+msgid ""
+"<function>pg_get_logical_snapshot_info(filename text) returns "
+"record</function>"
+msgstr ""
+"<function>pg_get_logical_snapshot_info(filename text) returns "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pglogicalinspect.sgml:76
+msgid ""
+"Gets logical snapshot information about a snapshot file that is located in "
+"the server's <filename>pg_logical/snapshots</filename> directory. The "
+"<replaceable>filename</replaceable> argument represents the snapshot file "
+"name. For example:"
+msgstr ""
+"Récupère les informations de l'instantané logique pour un fichier situé dans "
+"le répertoire <filename>pg_logical/snapshots</filename> du serveur. "
+"L'argument <replaceable>filename</replaceable> représente le nom du fichier "
+"d'instantané. Par exemple&nbsp;:"
+
+#. sect1/sect2/title
+#: pglogicalinspect.sgml:136
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pglogicalinspect.sgml:139
+msgid "Bertrand Drouvot <email>bertranddrouvot.pg@gmail.com</email>"
+msgstr "Bertrand Drouvot <email>bertranddrouvot.pg@gmail.com</email>"

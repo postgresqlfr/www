@@ -2,7 +2,7 @@
 title: "41.3. Déclarations"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Déclarations</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/plpgsql-declarations.html">17</a> / <a href="../16/plpgsql-declarations.html">16</a> / <a href="../15/plpgsql-declarations.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="plpgsql-structure.html" title="41.2. Structure de PL/pgSQL">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="plpgsql-expressions.html" title="41.4. Expressions">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">41.2. Structure de <span class="application">PL/pgSQL</span> </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 41.4. Expressions</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="server-programming.html">Programmation serveur</a></span> » <span class="breadcrumb-link"><a href="plpgsql.html"><span class="application">PL/pgSQL</span>  --  Langage de procédures <acronym class="acronym">SQL</acronym></a></span> » <span class="breadcrumb-node">Déclarations</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/plpgsql-declarations.html">17</a> / <a href="../16/plpgsql-declarations.html">16</a> / <a href="../15/plpgsql-declarations.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="plpgsql-structure.html" title="41.2. Structure de PL/pgSQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.2. Structure de PL/pgSQL</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/plpgsql-declarations.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-expressions.html" title="41.4. Expressions">41.4. Expressions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 41\.3\. Déclarations { id="PLPGSQL-DECLARATIONS" }
 
@@ -63,11 +63,15 @@ transaction_time CONSTANT timestamp with time zone := now();
       Une fois déclarée, la valeur d'une valeur peut être utilisée dans les
       expressions d'initialisation qui suivent, dans le même bloc. Par
       exemple :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 DECLARE
   x integer := 1;
   y integer := x + 1;
-</pre><p>
+```
+
+<div class="pgContent"><p>
   </p></div>
 
 ### 41\.3\.1\. Déclarer des paramètres de fonctions { id="PLPGSQL-DECLARATION-PARAMETERS" }
@@ -84,12 +88,18 @@ DECLARE
     un nom au paramètre dans la commande <code class="command">CREATE FUNCTION</code>,
     par exemple :
 
-    </p><pre class="programlisting">CREATE FUNCTION taxe_ventes(sous_total real) RETURNS real AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION taxe_ventes(sous_total real) RETURNS real AS $$
 BEGIN
     RETURN sous_total * 0.06;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
     L'autre façon est de déclarer explicitement un alias en utilisant la
     syntaxe de déclaration :
 
@@ -97,14 +107,20 @@ $$ LANGUAGE plpgsql;
     </pre><p>
 
     Le même exemple dans ce style ressemble à ceci :
-    </p><pre class="programlisting">CREATE FUNCTION taxe_ventes(real) RETURNS real AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION taxe_ventes(real) RETURNS real AS $$
 DECLARE
     sous_total ALIAS FOR $1;
 BEGIN
     RETURN sous_total * 0.06;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><div class="note"><h3 class="title">Note</h3><p>
      Ces deux exemples ne sont pas complètement identiques. Dans le premier cas,
      <code class="literal">sous_total</code> peut être référencé comme
@@ -113,7 +129,10 @@ $$ LANGUAGE plpgsql;
      <code class="literal">sous_total</code> aurait pu utiliser ce label à la place.)
     </p></div><p>
     Quelques exemples de plus :
-    </p><pre class="programlisting">CREATE FUNCTION instr(varchar, integer) RETURNS integer AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION instr(varchar, integer) RETURNS integer AS $$
 DECLARE
     v_string ALIAS FOR $1;
     index ALIAS FOR $2;
@@ -128,7 +147,10 @@ BEGIN
     RETURN in_t.f1 || in_t.f3 || in_t.f5 || in_t.f7;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Quand une fonction <span class="application">PL/pgSQL</span> est déclarée avec
     des paramètres en sortie, ces derniers se voient attribués les noms
@@ -139,26 +161,39 @@ $$ LANGUAGE plpgsql;
     La valeur finale du paramètre est ce qui est renvoyée. Par exemple,
     l'exemple taxe_ventes peut s'écrire de cette façon :
 
-    </p><pre class="programlisting">CREATE FUNCTION taxe_ventes(sous_total real, OUT taxe real) AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION taxe_ventes(sous_total real, OUT taxe real) AS $$
 BEGIN
     taxe := sous_total * 0.06;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Notez que nous avons omis <code class="literal">RETURNS real</code>. Nous aurions
     pu l'inclure mais cela aurait été redondant.
    </p><p>
     Pour appeler une fonction avec des paramètres <code class="literal">OUT</code>,
     omettez les paramètres en sortie dans l'appel de la fonction :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 SELECT sales_tax(100.00);
-</pre><p>
+```
+
+<div class="pgContent"><p>
    </p><p>
     Les paramètres en sortie sont encore plus utiles lors du retour de
     plusieurs valeurs. Un exemple trivial est :
 
-    </p><pre class="programlisting">CREATE FUNCTION somme_n_produits(x int, y int, OUT somme int, OUT produit int) AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION somme_n_produits(x int, y int, OUT somme int, OUT produit int) AS $$
 BEGIN
     somme := x + y;
     produit := x * y;
@@ -169,7 +204,10 @@ SELECT * FROM somme_n_produits(2, 4);
  somme | produit
 -------+---------
      6 |       8
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     D'après ce qui a été vu dans la <a class="xref" href="xfunc-sql.html#XFUNC-OUTPUT-PARAMETERS" title="36.5.4. Fonctions SQL avec des paramètres en sortie">Section 36.5.4</a>,
     ceci crée réellement un type d'enregistrement anonyme pour les résultats
@@ -178,22 +216,34 @@ SELECT * FROM somme_n_produits(2, 4);
    </p><p>
     Ceci fonctionne aussi avec les procédures, par exemple :
 
-    </p><pre class="programlisting">CREATE PROCEDURE sum_n_product(x int, y int, OUT sum int, OUT prod int) AS $$
+    </p></div>
+
+```sql
+CREATE PROCEDURE sum_n_product(x int, y int, OUT sum int, OUT prod int) AS $$
 BEGIN
     sum := x + y;
     prod := x * y;
 END;
-$$ LANGUAGE plpgsql;</pre><p>
+$$ LANGUAGE plpgsql;
+```
+
+<div class="pgContent"><p>
 
     Dans un appel à une procédure, tous les paramètres doivent être spécifiés.
     Pour les paramètres en sortie, <code class="literal">NULL</code> pourrait être
     indiqué lors de l'appel de la procédure en SQL :
 
-    </p><pre class="programlisting">CALL sum_n_product(2, 4, NULL, NULL);
+    </p></div>
+
+```sql
+CALL sum_n_product(2, 4, NULL, NULL);
 
  sum | prod
 -----+------
-   6 |    8</pre><p>
+   6 |    8
+```
+
+<div class="pgContent"><p>
 
     Néanmoins, lors de l'appel d'une procédure à partir de
     <span class="application">PL/pgSQL</span>, vous devez écrire à la place une
@@ -204,7 +254,9 @@ $$ LANGUAGE plpgsql;</pre><p>
     <span class="application">PL/pgSQL</span>, cette fois avec <code class="literal">RETURNS
      TABLE</code> :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION extended_sales(p_itemno int)
 RETURNS TABLE(quantity int, total numeric) AS $$
 BEGIN
@@ -212,7 +264,10 @@ BEGIN
                  WHERE s.itemno = p_itemno;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     C'est exactement équivalent à déclarer un ou plusieurs paramètres
     <code class="literal">OUT</code> et à spécifier <code class="literal">RETURNS SETOF
@@ -231,7 +286,10 @@ $$ LANGUAGE plpgsql;
     bien que cela ne soit pas requis. On peut aussi donner un alias à
     <code class="literal">$0</code>. Par exemple, cette fonction s'exécute comme un
     opérateur <code class="literal">+</code> pour n'importe quel type de données :
-    </p><pre class="programlisting">CREATE FUNCTION ajoute_trois_valeurs(v1 anyelement, v2 anyelement, v3 anyelement)
+    </p></div>
+
+```sql
+CREATE FUNCTION ajoute_trois_valeurs(v1 anyelement, v2 anyelement, v3 anyelement)
 RETURNS anyelement AS $$
 DECLARE
     resultat ALIAS FOR $0;
@@ -240,41 +298,60 @@ BEGIN
     RETURN resultat;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     Le même effet peut être obtenu en déclarant un ou plusieurs paramètres
     polymorphes en sortie de types. Dans ce
     cas, le paramètre spécial <code class="literal">$0</code> n'est pas utilisé ;
     les paramètres en sortie servent ce même but. Par exemple :
 
-    </p><pre class="programlisting">CREATE FUNCTION ajoute_trois_valeurs(v1 anyelement, v2 anyelement, v3 anyelement,
+    </p></div>
+
+```sql
+CREATE FUNCTION ajoute_trois_valeurs(v1 anyelement, v2 anyelement, v3 anyelement,
                                  OUT somme anyelement)
 AS $$
 BEGIN
     somme := v1 + v2 + v3;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     En pratique, il pourrait être plus utile de déclarer une fonction
     polymorphique en utilisant la famille de types
     <code class="type">anycompatible</code>, pour que survienne la promotion automatique
     des arguments en entrée vers un type commune. Par exemple :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION ajoute_trois_valeurs(v1 anycompatible, v2 anycompatible, v3 anycompatible)
 RETURNS anycompatible AS $$
 BEGIN
     RETURN v1 + v2 + v3;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Avec cet exemple, un appel tel que
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 SELECT ajoute_trois_valeurs(1, 2, 4.7);
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     fonctionnera, promouvant automatiquement les arguments entiers en
     numériques. La fonction utilisant <code class="type">anyelement</code> nécessiterait
@@ -295,11 +372,16 @@ SELECT ajoute_trois_valeurs(1, 2, 4.7);
     ou <code class="varname">OLD</code> au sein d'une fonction trigger.
    </p><p>
     Exemples:
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 DECLARE
   anterieur ALIAS FOR old;
   misajour ALIAS FOR new;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     <code class="literal">ALIAS</code> créant deux manières différentes de nommer
     le même objet, son utilisation à outrance peut prêter à confusion. Il vaut
@@ -383,7 +465,10 @@ user_ids users.user_id%TYPE ARRAY[4];  -- équivalent à la ligne précédente
     et <code class="structname">table2</code> sont des tables ayant au moins les champs
     mentionnés :
 
-    </p><pre class="programlisting">CREATE FUNCTION assemble_champs(t_ligne table1) RETURNS text AS $$
+    </p></div>
+
+```sql
+CREATE FUNCTION assemble_champs(t_ligne table1) RETURNS text AS $$
 DECLARE
     t2_ligne table2%ROWTYPE;
 BEGIN
@@ -393,7 +478,10 @@ END;
 $$ LANGUAGE plpgsql;
 
 SELECT assemble_champs(t.*) FROM table1 t WHERE ... ;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p></div>
 
 ### 41\.3\.5\. Types record { id="PLPGSQL-DECLARATION-RECORDS" }
@@ -437,16 +525,21 @@ SELECT assemble_champs(t.*) FROM table1 t WHERE ... ;
     opérations sensibles au collationnement dans la fonction. Par exemple,
     avec cette fonction
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION plus_petit_que(a text, b text) RETURNS boolean AS $$
 BEGIN
-    RETURN a &lt; b;
+    RETURN a < b;
 END;
 $$ LANGUAGE plpgsql;
 
 SELECT plus_petit_que(champ_text_1, champ_text_2) FROM table1;
 SELECT plus_petit_que(champ_text_1, champ_text_2 COLLATE "C") FROM table1;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     La première utilisation de <code class="function">less_than</code> utilisera
     le collationnement par défaut de <code class="structfield">champ_text_1</code>
@@ -459,16 +552,21 @@ SELECT plus_petit_que(champ_text_1, champ_text_2 COLLATE "C") FROM table1;
     coup, cette procédure stockée ne fonctionnera pas différemment de
     celle-ci :
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION plus_petit_que(a text, b text) RETURNS boolean AS $$
 DECLARE
     local_a text := a;
     local_b text := b;
 BEGIN
-    RETURN local_a &lt; local_b;
+    RETURN local_a < local_b;
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
    </p><p>
     S'il n'y a pas de paramètres pour les types de données collationnables
     ou qu'aucun collationnement commun ne peut être identifié pour eux,
@@ -482,10 +580,15 @@ $$ LANGUAGE plpgsql;
     un collationnement différent qui lui est associé en incluant l'option
     <code class="literal">COLLATE</code> dans sa déclaration, par exemple
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 DECLARE
     local_a text COLLATE "en_US";
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Cette option surcharge le collationnement qui serait normalement
     donné à la variable d'après les règles ci-dessus.
@@ -495,15 +598,20 @@ DECLARE
     d'un collationnement particulier est souhaité pour une opération
     particulière. Par exemple,
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE FUNCTION plus_petit_que_c(a text, b text) RETURNS boolean AS $$
 BEGIN
-    RETURN a &lt; b COLLATE "C";
+    RETURN a < b COLLATE "C";
 END;
 $$ LANGUAGE plpgsql;
-    </pre><p>
+    
+```
+
+<div class="pgContent"><p>
 
     Ceci surcharge les collationnements associés avec les colonnes de la
     table, les paramètres ou la variable locales utilisées dans
     l'expression, comme cela arriverait dans une commande SQL simple.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="plpgsql-structure.html" title="41.2. Structure de PL/pgSQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 41.2. Structure de PL/pgSQL</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="plpgsql.html" title="Chapitre 41. PL/pgSQL  --  Langage de procédures SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/plpgsql-declarations.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="plpgsql-expressions.html" title="41.4. Expressions">41.4. Expressions <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/plpgsql-declarations.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/plpgsql.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

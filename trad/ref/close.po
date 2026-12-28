@@ -1,0 +1,173 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/close.sgml:8 ref/close.sgml:13 ref/close.sgml:17
+msgid "CLOSE"
+msgstr "CLOSE"
+
+#. refentry/indexterm/primary
+#: ref/close.sgml:12
+msgid "cursor"
+msgstr "curseur"
+
+#. refentry/refmeta
+#: ref/close.sgml:18
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/close.sgml:23
+msgid "<refname>CLOSE</refname>"
+msgstr "<refname>CLOSE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/close.sgml:24
+msgid "close a cursor"
+msgstr "Fermer un curseur"
+
+#. refentry/refsect1/title
+#: ref/close.sgml:34
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/close.sgml:37
+msgid ""
+"<command>CLOSE</command> frees the resources associated with an open cursor. "
+"After the cursor is closed, no subsequent operations are allowed on it. A "
+"cursor should be closed when it is no longer needed."
+msgstr ""
+"<command>CLOSE</command> libère les ressources associées à un curseur ouvert."
+" Une fois le curseur fermé, aucune opération n'est autorisée sur celui-ci. Un"
+" curseur doit être fermé lorsqu'il n'est plus nécessaire."
+
+#. refentry/refsect1/para
+#: ref/close.sgml:44
+msgid ""
+"Every non-holdable open cursor is implicitly closed when a transaction is "
+"terminated by <command>COMMIT</command> or <command>ROLLBACK</command>. A "
+"holdable cursor is implicitly closed if the transaction that created it "
+"aborts via <command>ROLLBACK</command>. If the creating transaction "
+"successfully commits, the holdable cursor remains open until an explicit "
+"<command>CLOSE</command> is executed, or the client disconnects."
+msgstr ""
+"Tout curseur volatil ouvert (en anglais <literal>non-holdable "
+"cursor</literal>, soit un curseur qui ne perdure pas au-delà de la "
+"transaction qui l'a créé) est fermé implicitement lorsqu'une transaction est "
+"terminée avec <command>COMMIT</command> ou <command>ROLLBACK</command>. Un "
+"curseur persistant (en anglais <literal>holdable cursor</literal>, soit un "
+"curseur qui perdure au-delà de la transaction initiale) est implicitement "
+"fermé si la transaction qui l'a créé est annulée via "
+"<command>ROLLBACK</command>. Si cette transaction est validée (avec succès), "
+"ce curseur reste ouvert jusqu'à ce qu'une commande <command>CLOSE</command> "
+"explicite soit lancée ou jusqu'à la déconnexion du client."
+
+#. refentry/refsect1/title
+#: ref/close.sgml:56
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/close.sgml:60
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/close.sgml:63
+msgid "The name of an open cursor to close."
+msgstr "Le nom du curseur ouvert à fermer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/close.sgml:69
+msgid "<literal>ALL</literal>"
+msgstr "<literal>ALL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/close.sgml:72
+msgid "Close all open cursors."
+msgstr "Ferme tous les curseurs ouverts."
+
+#. refentry/refsect1/title
+#: ref/close.sgml:81
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/close.sgml:84
+msgid ""
+"<productname>PostgreSQL</productname> does not have an explicit "
+"<command>OPEN</command> cursor statement; a cursor is considered open when it"
+" is declared. Use the <link linkend=\"sql-"
+"declare\"><command>DECLARE</command></link> statement to declare a cursor."
+msgstr ""
+"<productname>PostgreSQL</productname> ne possède pas d'instruction explicite "
+"d'ouverture (<command>OPEN</command>) de curseur&nbsp;; un curseur est "
+"considéré ouvert à sa déclaration. Un curseur est déclaré à l'aide de "
+"l'instruction <link linkend=\"sql-"
+"declare\"><command>DECLARE</command></link>."
+
+#. refentry/refsect1/para
+#: ref/close.sgml:92
+msgid ""
+"You can see all available cursors by querying the <link linkend=\"view-pg-"
+"cursors\"><structname>pg_cursors</structname></link> system view."
+msgstr ""
+"Vous pouvez voir tous les curseurs disponibles en exécutant une requête sur "
+"la vue système <link linkend=\"view-pg-"
+"cursors\"><structname>pg_cursors</structname></link>."
+
+#. refentry/refsect1/para
+#: ref/close.sgml:97
+msgid ""
+"If a cursor is closed after a savepoint which is later rolled back, the "
+"<command>CLOSE</command> is not rolled back; that is, the cursor remains "
+"closed."
+msgstr ""
+"Si un curseur est fermé après un point de sauvegarde qui est annulé par la "
+"suite, la commande <command>CLOSE</command> n'est pas annulée&nbsp;; "
+"autrement dit, le curseur reste fermé."
+
+#. refentry/refsect1/title
+#: ref/close.sgml:104
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/close.sgml:107
+msgid "Close the cursor <literal>liahona</literal>:"
+msgstr "Fermer le curseur <literal>liahona</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/close.sgml:114
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/close.sgml:117
+msgid ""
+"<command>CLOSE</command> is fully conforming with the SQL standard. "
+"<command>CLOSE ALL</command> is a <productname>PostgreSQL</productname> "
+"extension."
+msgstr ""
+"<command>CLOSE</command> est totalement conforme au standard SQL. "
+"<command>CLOSE ALL</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/close.sgml:124
+msgid "See Also"
+msgstr "Voir aussi"

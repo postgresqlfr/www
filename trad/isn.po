@@ -1,0 +1,622 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 79 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: isn.sgml:4
+msgid ""
+"isn &mdash; data types for international standard numbers (ISBN, EAN, UPC, "
+"etc.)"
+msgstr ""
+"isn &mdash; types de données pour les nombres du standard international "
+"(ISBN, EAN, UPC, etc.)"
+
+#. sect1/indexterm/primary
+#: isn.sgml:7
+msgid "isn"
+msgstr "isn"
+
+#. sect1/para
+#: isn.sgml:11
+msgid ""
+"The <filename>isn</filename> module provides data types for the following "
+"international product numbering standards: EAN13, UPC, ISBN (books), ISMN "
+"(music), and ISSN (serials). Numbers are validated on input according to a "
+"hard-coded list of prefixes; this list of prefixes is also used to hyphenate "
+"numbers on output. Since new prefixes are assigned from time to time, the "
+"list of prefixes may be out of date. It is hoped that a future version of "
+"this module will obtain the prefix list from one or more tables that can be "
+"easily updated by users as needed; however, at present, the list can only be "
+"updated by modifying the source code and recompiling. Alternatively, prefix "
+"validation and hyphenation support may be dropped from a future version of "
+"this module."
+msgstr ""
+"Le module <filename>isn</filename> fournit des types de données pour les "
+"standards internationaux de numérotation suivants&nbsp;: EAN13, UPC, ISBN "
+"(livres), ISMN (musique) et ISSN (numéro de série). Les nombres sont validés "
+"en saisie suivant une liste de préfixes codés en dur&nbsp;; cette liste de "
+"préfixes est aussi utilisée pour placer un trait d'union sur les nombres en "
+"sortie. Comme de nouveaux préfixes sont ajoutés de temps en temps, la liste "
+"des préfixes pourrait devenir obsolète. Il est probable qu'une prochaine "
+"version de ce module utilisera une liste stockée sous la forme d'une ou "
+"plusieurs tables qui pourront être modifiées aisément par les utilisateurs "
+"quand cela se révélera nécessaire. Néanmoins, actuellement, la liste est "
+"modifiable uniquement par changement du code source et recompilation. Il est "
+"aussi possible que la validation du préfixe et le support des traits d'union "
+"soient supprimés de ce module dans une version future."
+
+#. sect1/para
+#: isn.sgml:25
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: isn.sgml:31
+msgid "Data Types"
+msgstr "Types de données"
+
+#. sect1/sect2/para
+#: isn.sgml:34
+msgid ""
+"<xref linkend=\"isn-datatypes\"/> shows the data types provided by the "
+"<filename>isn</filename> module."
+msgstr ""
+"<xref linkend=\"isn-datatypes\"/> affiche les types de données fournis par le"
+" module <filename>isn</filename>."
+
+#. sect1/sect2/table/title
+#: isn.sgml:39
+msgid "<filename>isn</filename> Data Types"
+msgstr "Types de données <filename>isn</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: isn.sgml:45
+msgid "Data Type"
+msgstr "Type de données"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: isn.sgml:46 isn.sgml:247
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:52
+msgid "<type>EAN13</type>"
+msgstr "<type>EAN13</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:54
+msgid "European Article Numbers, always displayed in the EAN13 display format"
+msgstr ""
+"Numéro d'article européen (<foreignphrase>European Article "
+"Numbers</foreignphrase>), toujours affiché dans le format de l'EAN13"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:59
+msgid "<type>ISBN13</type>"
+msgstr "<type>ISBN13</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:61
+msgid ""
+"International Standard Book Numbers to be displayed in the new EAN13 display "
+"format"
+msgstr ""
+"Numéro standard international pour les livres (<foreignphrase>International "
+"Standard Book Numbers</foreignphrase>) à afficher dans le nouveau format "
+"EAN13"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:67
+msgid "<type>ISMN13</type>"
+msgstr "<type>ISMN13</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:69
+msgid ""
+"International Standard Music Numbers to be displayed in the new EAN13 display"
+" format"
+msgstr ""
+"Numéro standard international pour la musique (<foreignphrase>International "
+"Standard Music Numbers</foreignphrase>) à afficher dans le nouveau format "
+"EAN13"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:74
+msgid "<type>ISSN13</type>"
+msgstr "<type>ISSN13</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:76
+msgid ""
+"International Standard Serial Numbers to be displayed in the new EAN13 "
+"display format"
+msgstr ""
+"Numéro de série au standard international (<foreignphrase>International "
+"Standard Serial Numbers</foreignphrase>) à afficher dans le nouveau format "
+"EAN13"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:81
+msgid "<type>ISBN</type>"
+msgstr "<type>ISBN</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:83
+msgid ""
+"International Standard Book Numbers to be displayed in the old short display "
+"format"
+msgstr ""
+"Numéro standard international pour les livres (<foreignphrase>International "
+"Standard Book Numbers</foreignphrase>) à afficher dans l'ancien format court"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:88
+msgid "<type>ISMN</type>"
+msgstr "<type>ISMN</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:90
+msgid ""
+"International Standard Music Numbers to be displayed in the old short display"
+" format"
+msgstr ""
+"Numéro standard international pour la musique (<foreignphrase>International "
+"Standard Music Numbers</foreignphrase>) à afficher dans l'ancien format court"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:95
+msgid "<type>ISSN</type>"
+msgstr "<type>ISSN</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:97
+msgid ""
+"International Standard Serial Numbers to be displayed in the old short "
+"display format"
+msgstr ""
+"Numéro de série au standard international (<foreignphrase>International "
+"Standard Serial Numbers</foreignphrase>) à afficher dans l'ancien format "
+"court"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:102
+msgid "<type>UPC</type>"
+msgstr "<type>UPC</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: isn.sgml:104
+msgid "Universal Product Codes"
+msgstr ""
+"Code produit universel (<foreignphrase>Universal Product "
+"Codes</foreignphrase>)"
+
+#. sect1/sect2/para
+#: isn.sgml:112
+msgid "Some notes:"
+msgstr "Quelques notes&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:117
+msgid "ISBN13, ISMN13, ISSN13 numbers are all EAN13 numbers."
+msgstr "Les nombres ISBN13, ISMN13, ISSN13 sont tous des nombres EAN13."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:120
+msgid "EAN13 numbers aren't always ISBN13, ISMN13 or ISSN13 (some are)."
+msgstr ""
+"Les nombres EAN13 ne sont pas toujours des ISBN13, ISMN13 ou ISSN13 (mais "
+"certains le sont)."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:124
+msgid "Some ISBN13 numbers can be displayed as ISBN."
+msgstr "Certains nombres ISBN13 peuvent être affichés comme des ISBN."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:127
+msgid "Some ISMN13 numbers can be displayed as ISMN."
+msgstr "Certains nombres ISMN13 peuvent être affichés comme des ISMN."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:130
+msgid "Some ISSN13 numbers can be displayed as ISSN."
+msgstr "Certains nombres ISSN13 peuvent être affichés comme des ISSN."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:133
+msgid ""
+"UPC numbers are a subset of the EAN13 numbers (they are basically EAN13 "
+"without the first <literal>0</literal> digit)."
+msgstr ""
+"Les nombres UPC sont un sous-ensemble des nombres EAN13 (ce sont basiquement "
+"des EAN13 sans le premier <literal>0</literal>)."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: isn.sgml:137
+msgid ""
+"All UPC, ISBN, ISMN and ISSN numbers can be represented as EAN13 numbers."
+msgstr ""
+"Tous les nombres UPC, ISBN, ISMN et ISSN numbers peuvent être représentés "
+"sous la forme EAN13."
+
+#. sect1/sect2/para
+#: isn.sgml:143
+msgid ""
+"Internally, all these types use the same representation (a 64-bit integer), "
+"and all are interchangeable. Multiple types are provided to control display "
+"formatting and to permit tighter validity checking of input that is supposed "
+"to denote one particular type of number."
+msgstr ""
+"En interne, tous ces types utilisent la même représentation (un entier sur 64"
+" bits), et tous sont interchangeables. Plusieurs types sont fournis pour "
+"contrôler le formatage de l'affichage et pour permettre une vérification très"
+" fine de la validité des entrées qui est supposée dénoter un type particulier"
+" de nombre."
+
+#. sect1/sect2/para
+#: isn.sgml:150
+msgid ""
+"The <type>ISBN</type>, <type>ISMN</type>, and <type>ISSN</type> types will "
+"display the short version of the number (ISxN 10) whenever it's possible, and"
+" will show ISxN 13 format for numbers that do not fit in the short version. "
+"The <type>EAN13</type>, <type>ISBN13</type>, <type>ISMN13</type> and "
+"<type>ISSN13</type> types will always display the long version of the ISxN "
+"(EAN13)."
+msgstr ""
+"Les types <type>ISBN</type>, <type>ISMN</type> et <type>ISSN</type> "
+"afficheront la version courte du nombre (ISxN 10) quand c'est possible, et "
+"afficheront la version au format ISxN 13 pour les nombres qui ne tiennent pas"
+" dans la version courte. Les types <type>EAN13</type>, <type>ISBN13</type>, "
+"<type>ISMN13</type> et <type>ISSN13</type> afficheront toujours la version "
+"longue de l'ISxN (EAN13)."
+
+#. sect1/sect2/title
+#: isn.sgml:160
+msgid "Casts"
+msgstr "Conversions"
+
+#. sect1/sect2/para
+#: isn.sgml:163
+msgid ""
+"The <filename>isn</filename> module provides the following pairs of type "
+"casts:"
+msgstr ""
+"Le module <filename>isn</filename> fournit les paires suivantes pour les "
+"conversions de types&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:169
+msgid "ISBN13 &lt;=&gt; EAN13"
+msgstr "ISBN13 &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:174
+msgid "ISMN13 &lt;=&gt; EAN13"
+msgstr "ISMN13 &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:179
+msgid "ISSN13 &lt;=&gt; EAN13"
+msgstr "ISSN13 &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:184
+msgid "ISBN &lt;=&gt; EAN13"
+msgstr "ISBN &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:189
+msgid "ISMN &lt;=&gt; EAN13"
+msgstr "ISMN &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:194
+msgid "ISSN &lt;=&gt; EAN13"
+msgstr "ISSN &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:199
+msgid "UPC &lt;=&gt; EAN13"
+msgstr "UPC &lt;=&gt; EAN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:204
+msgid "ISBN &lt;=&gt; ISBN13"
+msgstr "ISBN &lt;=&gt; ISBN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:209
+msgid "ISMN &lt;=&gt; ISMN13"
+msgstr "ISMN &lt;=&gt; ISMN13"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: isn.sgml:214
+msgid "ISSN &lt;=&gt; ISSN13"
+msgstr "ISSN &lt;=&gt; ISSN13"
+
+#. sect1/sect2/para
+#: isn.sgml:220
+msgid ""
+"When casting from <type>EAN13</type> to another type, there is a run-time "
+"check that the value is within the domain of the other type, and an error is "
+"thrown if not. The other casts are simply relabelings that will always "
+"succeed."
+msgstr ""
+"Lors d'une conversion d'<type>EAN13</type> vers un autre type, il y a une "
+"vérification à l'exécution que la valeur est dans le domaine de l'autre type "
+"et une erreur est renvoyée dans le cas contraire. Les autres conversions sont"
+" simplement un renommage qui succèdera à chaque fois."
+
+#. sect1/sect2/title
+#: isn.sgml:228
+msgid "Functions and Operators"
+msgstr "Fonctions et opérateurs"
+
+#. sect1/sect2/para
+#: isn.sgml:231
+msgid ""
+"The <filename>isn</filename> module provides the standard comparison "
+"operators, plus B-tree and hash indexing support for all these data types. In"
+" addition, there are several specialized functions, shown in <xref "
+"linkend=\"isn-functions\"/>. In this table, <type>isn</type> means any one of"
+" the module's data types."
+msgstr ""
+"Le module <filename>isn</filename> fournit des opérateurs de comparaison "
+"standard, plus un support des index B-Tree et hachés pour tous les types de "
+"données. De plus, il existe plusieurs fonctions spécialisées, listées dans "
+"<xref linkend=\"isn-functions\"/>. Dans cette table, <type>isn</type> "
+"signifie un des types de données de ce module&nbsp;:"
+
+#. sect1/sect2/table/title
+#: isn.sgml:239
+msgid "<filename>isn</filename> Functions"
+msgstr "Fonctions de <filename>isn</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: isn.sgml:244
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: isn.sgml:255
+msgid "make_valid"
+msgstr "make_valid"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:256
+msgid ""
+"<function>make_valid</function> ( <type>isn</type> ) "
+"<returnvalue>isn</returnvalue>"
+msgstr ""
+"<function>make_valid</function> ( <type>isn</type> ) "
+"<returnvalue>isn</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:260
+msgid "Clears the invalid-check-digit flag of the value."
+msgstr "Efface le drapeau invalid-check-digit de la valeur."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: isn.sgml:266
+msgid "is_valid"
+msgstr "is_valid"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:267
+msgid ""
+"<function>is_valid</function> ( <type>isn</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>is_valid</function> ( <type>isn</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:271
+msgid "Checks for the presence of the invalid-check-digit flag."
+msgstr "Vérifie la présence du drapeau invalid-check-digit."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: isn.sgml:277
+msgid "isn_weak"
+msgstr "isn_weak"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:278
+msgid ""
+"<function>isn_weak</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isn_weak</function> ( <type>boolean</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:282
+msgid ""
+"Sets the weak input mode, and returns the new setting. This function is "
+"retained for backward compatibility. The recommended way to set weak mode is "
+"via the <varname>isn.weak</varname> configuration parameter."
+msgstr ""
+"Met en place le mode fiable, et renvoie la nouvelle configuration. Cette "
+"fonction est conservée pour la compatibilité ascendante. La façon recommandée"
+" pour configurer le mode fiable est via le paramètre de configuration "
+"<varname>isn.weak</varname>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:291
+msgid "<function>isn_weak</function> () <returnvalue>boolean</returnvalue>"
+msgstr "<function>isn_weak</function> () <returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: isn.sgml:295
+msgid ""
+"Returns the current status of the weak mode. This function is retained for "
+"backward compatibility. The recommended way to check weak mode is via the "
+"<varname>isn.weak</varname> configuration parameter."
+msgstr ""
+"Renvoie le statut actuel du mode fiable. Cette fonction est conservée pour la"
+" compatibilité ascendante. La façon recommandée pour configurer le mode "
+"fiable est via le paramètre de configuration <varname>isn.weak</varname>."
+
+#. sect1/sect2/title
+#: isn.sgml:307
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: isn.sgml:312
+msgid "<varname>isn.weak</varname> (<type>boolean</type>)"
+msgstr "<varname>isn.weak</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: isn.sgml:314
+msgid "<varname>isn.weak</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>isn.weak</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: isn.sgml:319
+msgid ""
+"<varname>isn.weak</varname> enables the weak input mode, which allows ISN "
+"input values to be accepted even when their check digit is wrong. The default"
+" is <literal>false</literal>, which rejects invalid check digits."
+msgstr ""
+"<varname>isn.weak</varname> active le mode de saisie faible, qui permet "
+"d'accepter des valeurs en entrée ISN même si le chiffre de vérification est "
+"faux. La valeur par défaut est <literal>false</literal>, qui rejette les "
+"chiffres de vérification invalides. digits."
+
+#. sect1/sect2/para
+#: isn.sgml:329
+msgid ""
+"Why would you want to use the weak mode? Well, it could be that you have a "
+"huge collection of ISBN numbers, and that there are so many of them that for "
+"weird reasons some have the wrong check digit (perhaps the numbers were "
+"scanned from a printed list and the OCR got the numbers wrong, perhaps the "
+"numbers were manually captured... who knows). Anyway, the point is you might "
+"want to clean the mess up, but you still want to be able to have all the "
+"numbers in your database and maybe use an external tool to locate the invalid"
+" numbers in the database so you can verify the information and validate it "
+"more easily; so for example you'd want to select all the invalid numbers in "
+"the table."
+msgstr ""
+"Pourquoi voudriez-vous utiliser le mode faible&nbsp;? Tout simplement parce "
+"que vous pouvez avoir une grosse collection de nombres ISBN, et que beaucoup "
+"d'entre eux, quelque soit la raison, ont un mauvais chiffre de vérification "
+"(peut-être que les nombres ont été scannés à partir d'une liste imprimée et "
+"que l'OCR s'est trompé sur les numéros, peut-être que les numéros ont été "
+"saisis manuellement... qui sait). Bref, le fait est que vous pouvez vouloir "
+"corriger ça, mais que vous voulez être capable d'avoir tous les nombres dans "
+"votre base de données pour que vous puissiez vérifier l'information et peut-"
+"être utiliser un outil externe pour localiser les nombres invalides dans la "
+"base de données, puis les vérifier et valider plus facilement&nbsp;; donc par"
+" exemple, vous voudrez sélectionner tous les nombres invalides dans la table."
+
+#. sect1/sect2/para
+#: isn.sgml:342
+msgid ""
+"When you insert invalid numbers in a table using the weak mode, the number "
+"will be inserted with the corrected check digit, but it will be displayed "
+"with an exclamation mark (<literal>!</literal>) at the end, for example "
+"<literal>0-11-000322-5!</literal>. This invalid marker can be checked with "
+"the <function>is_valid</function> function and cleared with the "
+"<function>make_valid</function> function."
+msgstr ""
+"Quand vous insérez des nombres invalides dans une table en utilisant le mode "
+"faible, le nombre sera inséré avec le chiffre de vérification corrigé, mais "
+"il sera affiché avec un point d'exclamation (<literal>!</literal>) à la fin, "
+"par exemple <literal>0-11-000322-5!</literal>. Ce marqueur d'invalidité peut "
+"être vérifié avec la fonction <function>is_valid</function> et effacé avec la"
+" fonction <function>make_valid</function>."
+
+#. sect1/sect2/para
+#: isn.sgml:351
+msgid ""
+"You can also force the insertion of marked-as-invalid numbers even when not "
+"in the weak mode, by appending the <literal>!</literal> character at the end "
+"of the number."
+msgstr ""
+"Vous pouvez aussi forcer l'insertion de nombres marquées comme invalides, "
+"même quand vous n'êtes pas dans le mode faible, en ajoutant le caractère "
+"<literal>!</literal> à la fin du nombre."
+
+#. sect1/sect2/para
+#: isn.sgml:357
+msgid ""
+"Another special feature is that during input, you can write "
+"<literal>?</literal> in place of the check digit, and the correct check digit"
+" will be inserted automatically."
+msgstr ""
+"Une autre fonctionnalité spéciale est que, durant la saisie, vous pouvez "
+"écrire <literal>?</literal> à la place du chiffre de vérification. Ce dernier"
+" sera calculé et inséré automatiquement."
+
+#. sect1/sect2/title
+#: isn.sgml:364
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/title
+#: isn.sgml:408
+msgid "Bibliography"
+msgstr "Bibliographie"
+
+#. sect1/sect2/para
+#: isn.sgml:411
+msgid ""
+"The information to implement this module was collected from several sites, "
+"including:"
+msgstr ""
+"Les informations qui ont permis l'implémentation de ce module ont été "
+"récupérées sur plusieurs sites, dont&nbsp;:"
+
+#. sect1/sect2/para
+#: isn.sgml:420
+msgid "The prefixes used for hyphenation were also compiled from:"
+msgstr ""
+"Les préfixes utilisées pour le formatage ont été récupérés à partir de&nbsp;:"
+
+#. sect1/sect2/para
+#: isn.sgml:429
+msgid ""
+"Care was taken during the creation of the algorithms and they were "
+"meticulously verified against the suggested algorithms in the official ISBN, "
+"ISMN, ISSN User Manuals."
+msgstr ""
+"Nous avons porté une grande attention lors de la création des algorithmes et "
+"ils ont été vérifiés méticuleusement par rapport aux algorithmes suggérés "
+"dans les manuels utilisateurs officiels ISBN, ISMN et ISSN."
+
+#. sect1/sect2/title
+#: isn.sgml:436
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: isn.sgml:438
+msgid "Germ&aacute;n M&eacute;ndez Bravo (Kronuz), 2004&ndash;2006"
+msgstr "Germán Méndez Bravo (Kronuz), 2004&ndash;2006"
+
+#. sect1/sect2/para
+#: isn.sgml:442
+msgid ""
+"This module was inspired by Garrett A. Wollman's "
+"<filename>isbn_issn</filename> code."
+msgstr ""
+"Ce module est inspiré du code <filename>isbn_issn</filename> de Garrett A. "
+"Wollman."

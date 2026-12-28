@@ -1,0 +1,277 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 14 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pgtesttiming.sgml:33
+msgid ""
+"<application>pg_test_timing</application> is a tool to measure the timing "
+"overhead on your system and confirm that the system time never moves "
+"backwards. It reads supported clock sources over and over again as fast as it"
+" can for a specified length of time, and then prints statistics about the "
+"observed differences in successive clock readings, as well as which clock "
+"source will be used."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pgtesttiming.sgml:41
+msgid ""
+"Smaller (but not zero) differences are better, since they imply both more-"
+"precise clock hardware and less overhead to collect a clock reading. Systems "
+"that are slow to collect timing data can give less accurate <command>EXPLAIN "
+"ANALYZE</command> results."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pgtesttiming.sgml:47
+msgid ""
+"This tool is also helpful to determine if the "
+"<varname>track_io_timing</varname> configuration parameter is likely to "
+"produce useful results, and whether the <acronym>TSC</acronym> clock source "
+"(see <xref linkend=\"guc-timing-clock-source\"/>) is available and if it will"
+" be used by default."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtesttiming.sgml:70
+msgid ""
+"Specifies the cutoff percentage for the list of exact observed timing "
+"durations (that is, the changes in the system clock value from one reading to"
+" the next). The list will end once the running percentage total reaches or "
+"exceeds this value, except that the largest observed duration will always be "
+"printed. The default cutoff is 99.99."
+msgstr ""
+
+#. refentry/refsect1/refsect2/para
+#: ref/pgtesttiming.sgml:126
+msgid ""
+"The first block of output has four columns, with rows showing a shifted-by-"
+"one log2(ns) histogram of timing durations (that is, the differences between "
+"successive clock readings). This is not the classic log2(n+1) histogram as it"
+" counts zeros separately and then switches to log2(ns) starting from value 1."
+msgstr ""
+
+#. refentry/refsect1/refsect2/para
+#: ref/pgtesttiming.sgml:133
+msgid "The columns are:"
+msgstr ""
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/simpara
+#: ref/pgtesttiming.sgml:136
+msgid "nanosecond value that is &gt;= the durations in this bucket"
+msgstr ""
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/simpara
+#: ref/pgtesttiming.sgml:140
+msgid "percentage of durations in this bucket"
+msgstr ""
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/simpara
+#: ref/pgtesttiming.sgml:143
+msgid "running-sum percentage of durations in this and previous buckets"
+msgstr ""
+
+#. refentry/refsect1/refsect2/para/itemizedlist/listitem/simpara
+#: ref/pgtesttiming.sgml:147
+msgid "count of durations in this bucket"
+msgstr ""
+
+#. refentry/refsect1/refsect2/para
+#: ref/pgtesttiming.sgml:152
+msgid ""
+"The second block of output goes into more detail, showing the exact timing "
+"differences observed. For brevity this list is cut off when the running-sum "
+"percentage exceeds the user-selectable cutoff value. However, the largest "
+"observed difference is always shown."
+msgstr ""
+
+#. refentry/refsect1/refsect2/para
+#: ref/pgtesttiming.sgml:158
+msgid ""
+"On platforms that support the <acronym>TSC</acronym> clock source, additional"
+" output sections are shown for the <command>RDTSCP</command> instruction "
+"(used for general timing needs, such as <varname>track_io_timing</varname>) "
+"and the <command>RDTSC</command> instruction (used for <command>EXPLAIN "
+"ANALYZE</command>). At the end of the output, the <acronym>TSC</acronym> "
+"frequency, which may either be sourced from CPU information directly, or the "
+"alternate calibration mechanism are shown, as well as whether the "
+"<acronym>TSC</acronym> clock source will be used by default."
+msgstr ""
+
+#. refentry/refsect1/refsect2/para
+#: ref/pgtesttiming.sgml:170
+msgid ""
+"The example results below show system clock timing where 99.99% of loops took"
+" between 16 and 63 nanoseconds. In the second block, we can see that the "
+"typical loop time is 40 nanoseconds, and the readings appear to have full "
+"nanosecond precision. Following the system clock results, the "
+"<acronym>TSC</acronym> clock source results are shown, in the same fashion. "
+"The <command>RDTSCP</command> instruction shows most loops completing in "
+"20&ndash;30 nanoseconds, while the <command>RDTSC</command> instruction is "
+"the fastest with an average loop time of 20 nanoseconds. In this example the "
+"<acronym>TSC</acronym> clock source will be used by default, but can be "
+"disabled by setting <varname>timing_clock_source</varname> to "
+"<literal>system</literal>."
+msgstr ""
+
+#. refentry/refsect1/simplelist/member
+#: ref/pgtesttiming.sgml:303
+msgid ""
+"<ulink url=\"https://wiki.postgresql.org/wiki/Pg_test_timing\">Wiki "
+"discussion about timing</ulink>"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:66
+#, fuzzy
+#| msgid ""
+#| "<option>-d <replaceable class=\"parameter\">duration</replaceable></option>"
+msgid "<option>-c <replaceable class=\"parameter\">cutoff</replaceable></option>"
+msgstr "<option>-d <replaceable class=\"parameter\">durée</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:67
+#, fuzzy
+#| msgid ""
+#| "<option>--duration=<replaceable "
+#| "class=\"parameter\">duration</replaceable></option>"
+msgid ""
+"<option>--cutoff=<replaceable "
+"class=\"parameter\">cutoff</replaceable></option>"
+msgstr ""
+"<option>--duration=<replaceable "
+"class=\"parameter\">durée</replaceable></option>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 19 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pgtesttiming.sgml:8
+msgid "pg_test_timing"
+msgstr "pg_test_timing"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pgtesttiming.sgml:12
+msgid "<application>pg_test_timing</application>"
+msgstr "<application>pg_test_timing</application>"
+
+#. refentry/refmeta
+#: ref/pgtesttiming.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pgtesttiming.sgml:18
+msgid "<refname>pg_test_timing</refname>"
+msgstr "<refname>pg_test_timing</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pgtesttiming.sgml:19
+msgid "measure timing overhead"
+msgstr "mesure de l'impact du chronométrage"
+
+#. refentry/refsect1/title
+#: ref/pgtesttiming.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/title
+#: ref/pgtesttiming.sgml:57
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pgtesttiming.sgml:60
+msgid ""
+"<application>pg_test_timing</application> accepts the following command-line "
+"options:"
+msgstr ""
+"<application>pg_test_timing</application> accepte les options de ligne de "
+"commande suivantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:81
+msgid "<option>-d <replaceable class=\"parameter\">duration</replaceable></option>"
+msgstr "<option>-d <replaceable class=\"parameter\">durée</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:82
+msgid ""
+"<option>--duration=<replaceable "
+"class=\"parameter\">duration</replaceable></option>"
+msgstr ""
+"<option>--duration=<replaceable "
+"class=\"parameter\">durée</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtesttiming.sgml:85
+msgid ""
+"Specifies the test duration, in seconds. Longer durations give slightly "
+"better accuracy, and are more likely to discover problems with the system "
+"clock moving backwards. The default test duration is 3 seconds."
+msgstr ""
+"Indique la durée du test, en secondes. Des durées plus longues ont une "
+"précision bien meilleure, et ont plus de chances de détecter des problèmes "
+"avec les horloges systèmes qui prennent du retard. La durée par défaut du "
+"test est de 3 secondes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:94
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:95
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtesttiming.sgml:98
+msgid "Print the <application>pg_test_timing</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_test_timing</application> puis termine."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pgtesttiming.sgml:105
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pgtesttiming.sgml:108
+msgid ""
+"Show help about <application>pg_test_timing</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide concernant les arguments de la commande "
+"<application>pg_test_timing</application>, puis termine."
+
+#. refentry/refsect1/title
+#: ref/pgtesttiming.sgml:120
+msgid "Usage"
+msgstr "Usage"
+
+#. refentry/refsect1/refsect2/title
+#: ref/pgtesttiming.sgml:123
+msgid "Interpreting Results"
+msgstr "Interprétation des résultats"
+
+#. refentry/refsect1/title
+#: ref/pgtesttiming.sgml:298
+msgid "See Also"
+msgstr "Voir aussi"

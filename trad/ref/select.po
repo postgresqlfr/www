@@ -1,0 +1,3480 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/select.sgml:1763
+msgid ""
+"To join the table <structname>films</structname> with the table "
+"<structname>distributors</structname>:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1779
+msgid ""
+"To sum the column <structfield>len</structfield> of all films and group the "
+"results by <structfield>kind</structfield>:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:804
+#, fuzzy
+#| msgid ""
+#| "<literal>GROUP BY</literal> will condense into a single row all selected rows"
+#| " that share the same values for the grouped expressions. An <replaceable "
+#| "class=\"parameter\">expression</replaceable> used inside a <replaceable "
+#| "class=\"parameter\">grouping_element</replaceable> can be an input column "
+#| "name, or the name or ordinal number of an output column "
+#| "(<command>SELECT</command> list item), or an arbitrary expression formed from"
+#| " input-column values. In case of ambiguity, a <literal>GROUP BY</literal> "
+#| "name will be interpreted as an input-column name rather than an output column"
+#| " name."
+msgid ""
+"<literal>GROUP BY</literal> will condense into a single row all selected rows"
+" that share the same values for the grouped expressions. An <replaceable "
+"class=\"parameter\">expression</replaceable> used inside a <replaceable "
+"class=\"parameter\">grouping_element</replaceable> can be an input column "
+"name, or the name or ordinal number of an output column "
+"(<command>SELECT</command> list item), or an arbitrary expression formed from"
+" input-column values; however, it cannot contain an aggregate function or a "
+"window function. In case of ambiguity, a <literal>GROUP BY</literal> name "
+"will be interpreted as an input-column name rather than an output column "
+"name."
+msgstr ""
+"<literal>GROUP BY</literal> condensera en une seule ligne toutes les lignes "
+"sélectionnées partageant les mêmes valeurs pour les expressions regroupées. "
+"Une <replaceable class=\"parameter\">expression</replaceable> utilisée à "
+"l'intérieur d'un <replaceable "
+"class=\"parameter\">element_regroupement</replaceable> peut être un nom de "
+"colonne en entrée, ou le nom ou le numéro d'une colonne en sortie (élément de"
+" la liste <command>SELECT</command>), ou une expression arbitraire formée à "
+"partir des valeurs ou colonnes en entrée. En cas d'ambiguité, un nom "
+"<literal>GROUP BY</literal> sera interprété comme un nom de colonne en entrée"
+" plutôt qu'en tant que nom de colonne en sortie."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:818
+#, fuzzy
+#| msgid ""
+#| "If any of <literal>GROUPING SETS</literal>, <literal>ROLLUP</literal> or "
+#| "<literal>CUBE</literal> are present as grouping elements, then the "
+#| "<literal>GROUP BY</literal> clause as a whole defines some number of "
+#| "independent <replaceable>grouping sets</replaceable>. The effect of this is "
+#| "equivalent to constructing a <literal>UNION ALL</literal> between subqueries "
+#| "with the individual grouping sets as their <literal>GROUP BY</literal> "
+#| "clauses. The optional <literal>DISTINCT</literal> clause removes duplicate "
+#| "sets before processing; it does <emphasis>not</emphasis> transform the "
+#| "<literal>UNION ALL</literal> into a <literal>UNION DISTINCT</literal>. For "
+#| "further details on the handling of grouping sets see <xref linkend=\"queries-"
+#| "grouping-sets\"/>."
+msgid ""
+"If any of <literal>GROUPING SETS</literal>, <literal>ROLLUP</literal> or "
+"<literal>CUBE</literal> are present as grouping elements, then the "
+"<literal>GROUP BY</literal> clause as a whole defines some number of "
+"independent <replaceable>grouping sets</replaceable>. The effect of this is "
+"equivalent to constructing a <literal>UNION ALL</literal> between subqueries "
+"having the individual grouping sets as their <literal>GROUP BY</literal> "
+"clauses. The optional <literal>DISTINCT</literal> key word removes duplicate "
+"grouping sets before processing; it does <emphasis>not</emphasis> transform "
+"the implied <literal>UNION ALL</literal> into a <literal>UNION "
+"DISTINCT</literal>. For further details on the handling of grouping sets see "
+"<xref linkend=\"queries-grouping-sets\"/>."
+msgstr ""
+"Si une clause parmi <literal>GROUPING SETS</literal>, "
+"<literal>ROLLUP</literal> ou <literal>CUBE</literal> est présente comme "
+"élément de regroupement, alors la clause <literal>GROUP BY</literal> dans sa "
+"globalité définit un certain nombre d'<replaceable>ensembles de "
+"regroupement</replaceable> indépendants. L'effet de ceci est l'équivalent de "
+"la construction d'un <literal>UNION ALL</literal> des sous-requêtes pour "
+"chaque ensemble de regroupement individuel avec leur propre clause "
+"<literal>GROUP BY</literal>. La clause optionnelle "
+"<literal>DISTINCT</literal> supprime les ensembles dupliqués avant le "
+"traitement&nbsp;; elle ne transforme <emphasis>pas</emphasis> le "
+"<literal>UNION ALL</literal> en un <literal>UNION DISTINCT</literal>. Pour "
+"plus de détails sur la gestion des ensembles de regroupement, voir <xref "
+"linkend=\"queries-grouping-sets\"/>."
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1841
+#, fuzzy
+#| msgid ""
+#| "The next example shows how to obtain the union of the tables "
+#| "<literal>distributors</literal> and <literal>actors</literal>, restricting "
+#| "the results to those that begin with the letter W in each table. Only "
+#| "distinct rows are wanted, so the key word <literal>ALL</literal> is omitted."
+msgid ""
+"The next example shows how to obtain the union of the tables "
+"<structname>distributors</structname> and <structname>actors</structname>, "
+"restricting the results to those that begin with the letter W in each table. "
+"Only distinct rows are wanted, so the key word <literal>ALL</literal> is "
+"omitted."
+msgstr ""
+"L'exemple suivant présente l'union des tables "
+"<literal>distributeurs</literal> et <literal>acteurs</literal>, restreignant "
+"les résultats à ceux de chaque table dont la première lettre est un W. Le mot"
+" clé <literal>ALL</literal> est omis, ce qui permet de n'afficher que les "
+"lignes distinctes."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 237 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/select.sgml:8 ref/select.sgml:21
+msgid "SELECT"
+msgstr "SELECT"
+
+#. refentry/indexterm/primary
+#: ref/select.sgml:12
+msgid "TABLE command"
+msgstr "commande TABLE"
+
+#. refentry/indexterm/primary
+#: ref/select.sgml:16
+msgid "WITH"
+msgstr "WITH"
+
+#. refentry/indexterm/secondary
+#: ref/select.sgml:17
+msgid "in SELECT"
+msgstr "dans SELECT"
+
+#. refentry/refmeta
+#: ref/select.sgml:22
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/select.sgml:27
+msgid ""
+"<refname>SELECT</refname> <refname>TABLE</refname> <refname>WITH</refname>"
+msgstr ""
+"<refname>SELECT</refname> <refname>TABLE</refname> <refname>WITH</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/select.sgml:30
+msgid "retrieve rows from a table or view"
+msgstr "récupère des lignes d'une table ou d'une vue"
+
+#. refentry/refsect1/title
+#: ref/select.sgml:87
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:90
+msgid ""
+"<command>SELECT</command> retrieves rows from zero or more tables. The "
+"general processing of <command>SELECT</command> is as follows:"
+msgstr ""
+"<command>SELECT</command> récupère des lignes de zéro ou plusieurs tables. Le"
+" traitement général de <command>SELECT</command> est le suivant&nbsp;:"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:96
+msgid ""
+"All queries in the <literal>WITH</literal> list are computed. These "
+"effectively serve as temporary tables that can be referenced in the "
+"<literal>FROM</literal> list. A <literal>WITH</literal> query that is "
+"referenced more than once in <literal>FROM</literal> is computed only once, "
+"unless specified otherwise with <literal>NOT MATERIALIZED</literal>. (See "
+"<xref linkend=\"sql-with\"/> below.)"
+msgstr ""
+"Toutes les requêtes dans la liste <literal>WITH</literal> sont évaluées. "
+"Elles jouent le rôle de tables temporaires qui peuvent être référencées dans "
+"la liste <literal>FROM</literal>. Une requête <literal>WITH</literal> qui est"
+" référencée plus d'une fois dans <literal>FROM</literal> n'est calculée "
+"qu'une fois, unless specified otherwise with <literal>NOT "
+"MATERIALIZED</literal> (voir <xref linkend=\"sql-with\"/> ci-dessous)."
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:108
+msgid ""
+"All elements in the <literal>FROM</literal> list are computed. (Each element "
+"in the <literal>FROM</literal> list is a real or virtual table.) If more than"
+" one element is specified in the <literal>FROM</literal> list, they are "
+"cross-joined together. (See <xref linkend=\"sql-from\"/> below.)"
+msgstr ""
+"Tous les éléments de la liste <literal>FROM</literal> sont calculés. (Chaque "
+"élément dans la liste <literal>FROM</literal> est une table réelle ou "
+"virtuelle.) Si plus d'un élément sont spécifiés dans la liste "
+"<literal>FROM</literal>, ils font l'objet d'une jointure croisée (cross-"
+"join). (Voir <xref linkend=\"sql-from\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:118
+msgid ""
+"If the <literal>WHERE</literal> clause is specified, all rows that do not "
+"satisfy the condition are eliminated from the output. (See <xref "
+"linkend=\"sql-where\"/> below.)"
+msgstr ""
+"Si la clause <literal>WHERE</literal> est spécifiée, toutes les lignes qui ne"
+" satisfont pas les conditions sont éliminées de l'affichage. (Voir <xref "
+"linkend=\"sql-where\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:126
+msgid ""
+"If the <literal>GROUP BY</literal> clause is specified, or if there are "
+"aggregate function calls, the output is combined into groups of rows that "
+"match on one or more values, and the results of aggregate functions are "
+"computed. If the <literal>HAVING</literal> clause is present, it eliminates "
+"groups that do not satisfy the given condition. (See <xref linkend=\"sql-"
+"groupby\"/> and <xref linkend=\"sql-having\"/> below.) Although query output "
+"columns are nominally computed in the next step, they can also be referenced "
+"(by name or ordinal number) in the <literal>GROUP BY</literal> clause."
+msgstr ""
+"Si la clause <literal>GROUP BY</literal> est spécifiée or if there are "
+"aggregate function calls, l'affichage est divisé en groupes de lignes qui "
+"correspondent à une ou plusieurs valeurs, et aux résultats des fonctions "
+"d'agrégat calculés. Si la clause <literal>HAVING</literal> est présente, elle"
+" élimine les groupes qui ne satisfont pas la condition donnée. (Voir <xref "
+"linkend=\"sql-groupby\"/> et <xref linkend=\"sql-having\"/> ci-dessous.) Bien"
+" que les colonnes en sortie d'une requête sont calculées nominalement à la "
+"prochaine étape, elles peuvent aussi être référencées (par nom ou numéro) "
+"dans la clause <literal>GROUP BY</literal>."
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:142
+msgid ""
+"The actual output rows are computed using the <command>SELECT</command> "
+"output expressions for each selected row or row group. (See <xref "
+"linkend=\"sql-select-list\"/> below.)"
+msgstr ""
+"Les lignes retournées sont traitées en utilisant les expressions de sortie de"
+" <command>SELECT</command> pour chaque ligne ou groupe de ligne sélectionné. "
+"(Voir <xref linkend=\"sql-select-list\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:149
+msgid ""
+"<literal>SELECT DISTINCT</literal> eliminates duplicate rows from the result."
+" <literal>SELECT DISTINCT ON</literal> eliminates rows that match on all the "
+"specified expressions. <literal>SELECT ALL</literal> (the default) will "
+"return all candidate rows, including duplicates. (See <xref linkend=\"sql-"
+"distinct\"/> below.)"
+msgstr ""
+"<literal>SELECT DISTINCT</literal> élimine du résultat les lignes en double. "
+"<literal>SELECT DISTINCT ON</literal> élimine les lignes qui correspondent "
+"sur toute l'expression spécifiée. <literal>SELECT ALL</literal> (l'option par"
+" défaut) retourne toutes les lignes, y compris les doublons. (cf. <xref "
+"linkend=\"sql-distinct\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:159
+msgid ""
+"Using the operators <literal>UNION</literal>, <literal>INTERSECT</literal>, "
+"and <literal>EXCEPT</literal>, the output of more than one "
+"<command>SELECT</command> statement can be combined to form a single result "
+"set. The <literal>UNION</literal> operator returns all rows that are in one "
+"or both of the result sets. The <literal>INTERSECT</literal> operator returns"
+" all rows that are strictly in both result sets. The "
+"<literal>EXCEPT</literal> operator returns the rows that are in the first "
+"result set but not in the second. In all three cases, duplicate rows are "
+"eliminated unless <literal>ALL</literal> is specified. The noise word "
+"<literal>DISTINCT</literal> can be added to explicitly specify eliminating "
+"duplicate rows. Notice that <literal>DISTINCT</literal> is the default "
+"behavior here, even though <literal>ALL</literal> is the default for "
+"<command>SELECT</command> itself. (See <xref linkend=\"sql-union\"/>, <xref "
+"linkend=\"sql-intersect\"/>, and <xref linkend=\"sql-except\"/> below.)"
+msgstr ""
+"En utilisant les opérateurs <literal>UNION</literal>, "
+"<literal>INTERSECT</literal> et <literal>EXCEPT</literal>, l'affichage de "
+"plusieurs instructions <command>SELECT</command> peut être combiné pour "
+"former un ensemble unique de résultats. L'opérateur <literal>UNION</literal> "
+"renvoie toutes les lignes qui appartiennent, au moins, à l'un des ensembles "
+"de résultats. L'opérateur <literal>INTERSECT</literal> renvoie toutes les "
+"lignes qui sont dans tous les ensembles de résultats. L'opérateur "
+"<literal>EXCEPT</literal> renvoie les lignes qui sont présentes dans le "
+"premier ensemble de résultats mais pas dans le deuxième. Dans les trois cas, "
+"les lignes dupliquées sont éliminées sauf si <literal>ALL</literal> est "
+"spécifié. Le mot-clé supplémentaire <literal>DISTINCT</literal> peut être "
+"ajouté pour signifier explicitement que les lignes en doublon sont éliminées."
+" Notez bien que <literal>DISTINCT</literal> est là le comportement par "
+"défaut, bien que <literal>ALL</literal> soit le défaut pour la commande "
+"<command>SELECT</command>. (Voir <xref linkend=\"sql-union\"/>, <xref "
+"linkend=\"sql-intersect\"/> et <xref linkend=\"sql-except\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:181
+msgid ""
+"If the <literal>ORDER BY</literal> clause is specified, the returned rows are"
+" sorted in the specified order. If <literal>ORDER BY</literal> is not given, "
+"the rows are returned in whatever order the system finds fastest to produce. "
+"(See <xref linkend=\"sql-orderby\"/> below.)"
+msgstr ""
+"Si la clause <literal>ORDER BY</literal> est spécifiée, les lignes renvoyées "
+"sont triées dans l'ordre spécifié. Si <literal>ORDER BY</literal> n'est pas "
+"indiqué, les lignes sont retournées dans l'ordre qui permet la réponse la "
+"plus rapide du système. (Voir <xref linkend=\"sql-orderby\"/> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:191
+msgid ""
+"If the <literal>LIMIT</literal> (or <literal>FETCH FIRST</literal>) or "
+"<literal>OFFSET</literal> clause is specified, the <command>SELECT</command> "
+"statement only returns a subset of the result rows. (See <xref linkend=\"sql-"
+"limit\"/> below.)"
+msgstr ""
+"Si les clauses <literal>LIMIT</literal> (ou <literal>FETCH FIRST</literal>) "
+"ou <literal>OFFSET</literal> sont spécifiées, l'instruction "
+"<command>SELECT</command> ne renvoie qu'un sous-ensemble de lignes de "
+"résultats. (Voir <xref linkend=\"sql-limit\" /> ci-dessous.)"
+
+#. refentry/refsect1/para/orderedlist/listitem/para
+#: ref/select.sgml:200
+msgid ""
+"If <literal>FOR UPDATE</literal>, <literal>FOR NO KEY UPDATE</literal>, "
+"<literal>FOR SHARE</literal> or <literal>FOR KEY SHARE</literal> is "
+"specified, the <command>SELECT</command> statement locks the selected rows "
+"against concurrent updates. (See <xref linkend=\"sql-for-update-share\"/> "
+"below.)"
+msgstr ""
+"Si la clause <literal>FOR UPDATE</literal>, <literal>FOR NO KEY "
+"UPDATE</literal>, <literal>FOR SHARE</literal> ou <literal>FOR KEY "
+"SHARE</literal> est spécifiée, l'instruction <command>SELECT</command> "
+"verrouille les lignes sélectionnées contre les mises à jour concurrentes. "
+"(Voir <xref linkend=\"sql-for-update-share\" /> ci-dessous.)"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:212
+msgid ""
+"You must have <literal>SELECT</literal> privilege on each column used in a "
+"<command>SELECT</command> command. The use of <literal>FOR NO KEY "
+"UPDATE</literal>, <literal>FOR UPDATE</literal>, <literal>FOR SHARE</literal>"
+" or <literal>FOR KEY SHARE</literal> requires <literal>UPDATE</literal> "
+"privilege as well (for at least one column of each table so selected)."
+msgstr ""
+"Le droit <literal>SELECT</literal> sur chaque colonne utilisée dans une "
+"commande <command>SELECT</command> est nécessaire pour lire ses valeurs. "
+"L'utilisation de <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> ou <literal>FOR KEY "
+"SHARE</literal> requiert en plus le droit <literal>UPDATE</literal> (pour au "
+"moins une colonne de chaque table sélectionnée)."
+
+#. refentry/refsect1/title
+#: ref/select.sgml:222
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:225
+msgid "<literal>WITH</literal> Clause"
+msgstr "Clause <literal>WITH</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:228
+msgid ""
+"The <literal>WITH</literal> clause allows you to specify one or more "
+"subqueries that can be referenced by name in the primary query. The "
+"subqueries effectively act as temporary tables or views for the duration of "
+"the primary query. Each subquery can be a <command>SELECT</command>, "
+"<command>TABLE</command>, <command>VALUES</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, or <command>MERGE</command> statement. When "
+"writing a data-modifying statement (<command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command>) in <literal>WITH</literal>, it is usual to include "
+"a <literal>RETURNING</literal> clause. It is the output of "
+"<literal>RETURNING</literal>, <emphasis>not</emphasis> the underlying table "
+"that the statement modifies, that forms the temporary table that is read by "
+"the primary query. If <literal>RETURNING</literal> is omitted, the statement "
+"is still executed, but it produces no output so it cannot be referenced as a "
+"table by the primary query."
+msgstr ""
+"La clause <literal>WITH</literal> vous permet de spécifier une ou plusieurs "
+"sous-requêtes qui peuvent être utilisées par leur nom dans la requête "
+"principale. Les sous-requêtes se comportent comme des tables temporaires ou "
+"des vues pendant la durée d'exécution de la requête principale. Chaque sous-"
+"requête peut être un ordre <command>SELECT</command>, "
+"<command>TABLE</command>, <command>VALUES</command>, "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>MERGE</command>. Lorsque vous écrivez "
+"un ordre de modification de données (<command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command> ou "
+"<command>MERGE</command>) dans une clause <literal>WITH</literal>, il est "
+"habituel d'inclure une clause <literal>RETURNING</literal>. C'est la sortie "
+"de cette clause <literal>RETURNING</literal>, <emphasis>et non pas</emphasis>"
+" la table sous-jacente que l'ordre modifie, qui donne lieu à la table "
+"temporaire lue par la requête principale. Si la clause "
+"<literal>RETURNING</literal> est omise, l'ordre est tout de même exécuté, "
+"mais il ne produit pas de sortie&nbsp;; il ne peut donc pas être référencé "
+"comme une table par la requête principale."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:246
+msgid ""
+"A name (without schema qualification) must be specified for each "
+"<literal>WITH</literal> query. Optionally, a list of column names can be "
+"specified; if this is omitted, the column names are inferred from the "
+"subquery."
+msgstr ""
+"Un nom (sans qualification de schéma) doit être spécifié pour chaque requête "
+"<literal>WITH</literal>. En option, une liste de noms de colonnes peut être "
+"spécifié&nbsp;; si elle est omise, les noms de colonnes sont déduites de la "
+"sous-requête."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:253
+msgid ""
+"If <literal>RECURSIVE</literal> is specified, it allows a "
+"<command>SELECT</command> subquery to reference itself by name. Such a "
+"subquery must have the form"
+msgstr ""
+"Si <literal>RECURSIVE</literal> est spécifié, la sous-requête "
+"<command>SELECT</command> peut se référencer elle même. Une sous-requête de "
+"ce type doit avoir la forme"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:259
+msgid ""
+"where the recursive self-reference must appear on the right-hand side of the "
+"<literal>UNION</literal>. Only one recursive self-reference is permitted per "
+"query. Recursive data-modifying statements are not supported, but you can use"
+" the results of a recursive <command>SELECT</command> query in a data-"
+"modifying statement. See <xref linkend=\"queries-with\"/> for an example."
+msgstr ""
+"où l'auto-référence récursive doit apparaître dans la partie droite de "
+"l'<literal>UNION</literal>. Seule une auto-référence récursive est autorisée "
+"par requête. Les ordres de modification récursifs ne sont pas supportés, mais"
+" vous pouvez utiliser le résultat d'une commande <command>SELECT</command> "
+"récursive dans un ordre de modification. Voir <xref linkend=\"queries-"
+"with\"/> pour un exemple."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:269
+msgid ""
+"Another effect of <literal>RECURSIVE</literal> is that "
+"<literal>WITH</literal> queries need not be ordered: a query can reference "
+"another one that is later in the list. (However, circular references, or "
+"mutual recursion, are not implemented.) Without <literal>RECURSIVE</literal>,"
+" <literal>WITH</literal> queries can only reference sibling "
+"<literal>WITH</literal> queries that are earlier in the "
+"<literal>WITH</literal> list."
+msgstr ""
+"Un autre effet de <literal>RECURSIVE</literal> est que les requêtes "
+"<literal>WITH</literal> n'ont pas besoin d'être ordonnées&nbsp;: une requête "
+"peut en référencer une autre qui se trouve plus loin dans la liste "
+"(toutefois, les références circulaires, ou récursion mutuelle, ne sont pas "
+"implémentées). Sans <literal>RECURSIVE</literal>, les requêtes "
+"<literal>WITH</literal> ne peuvent référencer d'autres requêtes "
+"<literal>WITH</literal> soœurs que si elles sont déclarées avant dans la "
+"liste <literal>WITH</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:279
+msgid ""
+"When there are multiple queries in the <literal>WITH</literal> clause, "
+"<literal>RECURSIVE</literal> should be written only once, immediately after "
+"<literal>WITH</literal>. It applies to all queries in the "
+"<literal>WITH</literal> clause, though it has no effect on queries that do "
+"not use recursion or forward references."
+msgstr ""
+"La clause optionnelle <literal>SEARCH</literal> calcule une "
+"<firstterm>colonne de séquence de recherche</firstterm> qui peut être utilisé"
+" pour trier les résultats d'une requête récursive soit en "
+"<foreignphrase>breadth-first</foreignphrase> ou des <foreignphrase>depth-"
+"first</foreignphrase>. La liste de noms de colonnes fournie indique la clé de"
+" ligne qui est utilisée pour garder trace des lignes visitées. Une colonne "
+"nommée <replaceable>search_seq_col_name</replaceable> sera ajoutée à la liste"
+" des colonnes résultats de la requête <literal>WITH</literal>. Cette colonne "
+"peut être triée dans la requête externe pour réaliser le tri demandé. Voir "
+"<xref linkend=\"queries-with-search\"/> pour des exemples."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:287
+msgid ""
+"The optional <literal>SEARCH</literal> clause computes a <firstterm>search "
+"sequence column</firstterm> that can be used for ordering the results of a "
+"recursive query in either breadth-first or depth-first order. The supplied "
+"column name list specifies the row key that is to be used for keeping track "
+"of visited rows. A column named "
+"<replaceable>search_seq_col_name</replaceable> will be added to the result "
+"column list of the <literal>WITH</literal> query. This column can be ordered "
+"by in the outer query to achieve the respective ordering. See <xref "
+"linkend=\"queries-with-search\"/> for examples."
+msgstr ""
+"La clause optionnelle <literal>CYCLE</literal> est utilisé pour détecter les "
+"cycles dans les requêtes récursives. La liste des noms de colonnes fournie "
+"indiqué la clé de ligne qui est à utiliser pour garder trace des lignes "
+"visitées. Une colonne nommée <replaceable>cycle_mark_col_name</replaceable> "
+"sera ajoutée à la liste de colonnes en résultat de la requête "
+"<literal>WITH</literal>. Cette colonne est initialisée à "
+"<replaceable>cycle_mark_value</replaceable> quand un cycle est détecté, et "
+"sinon à <replaceable>cycle_mark_default</replaceable>. De plus, le traitement"
+" de l'union récursif s'arrêtera quand un cycle aura été détecté. "
+"<replaceable>cycle_mark_value</replaceable> et "
+"<replaceable>cycle_mark_default</replaceable> doivent être des constantes et "
+"elles sont convertibles automatiquement vers un type de données commun. Le "
+"type de données doit avoir un opérateur d'inégalité. (Le standard SQL "
+"requiert qu'elles doivent être de type booléen ou chaîne de caractères, mais "
+"PostgreSQL ne l'oblige pas.) Par défaut, <literal>TRUE</literal> et "
+"<literal>FALSE</literal> (de type <type>boolean</type>) sont utilisés. De "
+"plus, une colonne nommée <replaceable>cycle_path_col_name</replaceable> sera "
+"ajoutée à la liste de colonnes en résultat de la requête "
+"<literal>WITH</literal>. Cette colonne est utilisée en interne pour traquer "
+"les lignes visitées. Voir <xref linkend=\"queries-with-cycle\"/> pour des "
+"exemples."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:299
+msgid ""
+"The optional <literal>CYCLE</literal> clause is used to detect cycles in "
+"recursive queries. The supplied column name list specifies the row key that "
+"is to be used for keeping track of visited rows. A column named "
+"<replaceable>cycle_mark_col_name</replaceable> will be added to the result "
+"column list of the <literal>WITH</literal> query. This column will be set to "
+"<replaceable>cycle_mark_value</replaceable> when a cycle has been detected, "
+"else to <replaceable>cycle_mark_default</replaceable>. Furthermore, "
+"processing of the recursive union will stop when a cycle has been detected. "
+"<replaceable>cycle_mark_value</replaceable> and "
+"<replaceable>cycle_mark_default</replaceable> must be constants and they must"
+" be coercible to a common data type, and the data type must have an "
+"inequality operator. (The SQL standard requires that they be Boolean "
+"constants or character strings, but PostgreSQL does not require that.) By "
+"default, <literal>TRUE</literal> and <literal>FALSE</literal> (of type "
+"<type>boolean</type>) are used. Furthermore, a column named "
+"<replaceable>cycle_path_col_name</replaceable> will be added to the result "
+"column list of the <literal>WITH</literal> query. This column is used "
+"internally for tracking visited rows. See <xref linkend=\"queries-with-"
+"cycle\"/> for examples."
+msgstr ""
+"Les clauses <literal>SEARCH</literal> et <literal>CYCLE</literal> sont "
+"seulement valides pour les requêtes <literal>WITH</literal> récursives. "
+"<replaceable>with_query</replaceable> doit être une "
+"<literal>UNION</literal>(ou <literal>UNION ALL</literal>) de deux commandes "
+"<literal>SELECT</literal> (ou équivalent) commands (pas de "
+"<literal>UNION</literal>imbriqués). Si les deux clauses sont utilisées, la "
+"colonne ajoutée par la clause <literal>SEARCH</literal> apparaît avant les "
+"colonnes ajoutées par la clause <literal>CYCLE</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:321
+msgid ""
+"Both the <literal>SEARCH</literal> and the <literal>CYCLE</literal> clause "
+"are only valid for recursive <literal>WITH</literal> queries. The "
+"<replaceable>with_query</replaceable> must be a <literal>UNION</literal> (or "
+"<literal>UNION ALL</literal>) of two <literal>SELECT</literal> (or "
+"equivalent) commands (no nested <literal>UNION</literal>s). If both clauses "
+"are used, the column added by the <literal>SEARCH</literal> clause appears "
+"before the columns added by the <literal>CYCLE</literal> clause."
+msgstr ""
+"La requête principale et les requêtes <literal>WITH</literal> sont toutes "
+"exécutées en même temps. Ceci implique que les effets d'une requête modifiant"
+" des données dans la clause <literal>WITH</literal> ne peuvent pas être vus "
+"des autres parties de la requête, autrement qu'en lisant son retour avec la "
+"clause <literal>RETURNING</literal>. Si des telles instructions de "
+"modification de données essaient de modifier la même ligne, les résultats "
+"sont inconnus."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:331
+msgid ""
+"The primary query and the <literal>WITH</literal> queries are all "
+"(notionally) executed at the same time. This implies that the effects of a "
+"data-modifying statement in <literal>WITH</literal> cannot be seen from other"
+" parts of the query, other than by reading its <literal>RETURNING</literal> "
+"output. If two such data-modifying statements attempt to modify the same row,"
+" the results are unspecified."
+msgstr ""
+"Quand il y a plusieurs requêtes dans la clause <literal>WITH</literal>, "
+"<literal>RECURSIVE</literal> ne devra être écrit qu'une seule fois, "
+"immédiatement après <literal>WITH</literal>. Cela s'applique à toutes les "
+"requêtes de la clause <literal>WITH</literal>, bien que cela n'a pas d'effet "
+"sur les requêtes qui n'utilisent pas de récursion de référence en avant "
+"(<foreignphrase>forward references</foreignphrase>)."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:340
+msgid ""
+"A key property of <literal>WITH</literal> queries is that they are normally "
+"evaluated only once per execution of the primary query, even if the primary "
+"query refers to them more than once. In particular, data-modifying statements"
+" are guaranteed to be executed once and only once, regardless of whether the "
+"primary query reads all or any of their output."
+msgstr ""
+"Une propriété clé des requêtes <literal>WITH</literal> est qu'elles ne sont "
+"normalement évaluées qu'une seule fois par exécution de la requête "
+"principale, même si la 1requête principale les utilise plus d'une fois. En "
+"particulier, vous avez la garantie que les traitements de modification de "
+"données sont exécutés une seule et unique fois, que la requête principale "
+"lise tout ou partie de leur sortie."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:349
+msgid ""
+"However, a <literal>WITH</literal> query can be marked <literal>NOT "
+"MATERIALIZED</literal> to remove this guarantee. In that case, the "
+"<literal>WITH</literal> query can be folded into the primary query much as "
+"though it were a simple sub-<literal>SELECT</literal> in the primary query's "
+"<literal>FROM</literal> clause. This results in duplicate computations if the"
+" primary query refers to that <literal>WITH</literal> query more than once; "
+"but if each such use requires only a few rows of the <literal>WITH</literal> "
+"query's total output, <literal>NOT MATERIALIZED</literal> can provide a net "
+"savings by allowing the queries to be optimized jointly. <literal>NOT "
+"MATERIALIZED</literal> is ignored if it is attached to a "
+"<literal>WITH</literal> query that is recursive or is not side-effect-free "
+"(i.e., is not a plain <literal>SELECT</literal> containing no volatile "
+"functions)."
+msgstr ""
+"Néanmoins, une requête <literal>WITH</literal> peut être marquée <literal>NOT"
+" MATERIALIZED</literal> pour supprimer cette garantie. Dans ce cas, la "
+"requête <literal>WITH</literal> peut être intégrée dans la requête principale"
+" comme s'il s'agissait d'un simple sous-<literal>SELECT</literal> dans la "
+"clause <literal>FROM</literal> de la requête principale. Ceci résulte en des "
+"calculs dupliquées sur la requête principale fait référence à la requête "
+"<literal>WITH</literal> plus d'une fois&nbsp;; mais si chaque utilisation "
+"requiert seulement quelques lignes de la sortie complète de la requête "
+"<literal>WITH</literal>, la clause <literal>NOT MATERIALIZED</literal> peut "
+"apporter un gain net en autorisant les requêtes à être optimisées "
+"globalement. <literal>NOT MATERIALIZED</literal> est ignoré s'il est attaché "
+"à une requête <literal>WITH</literal> récursive ou qui n'est pas sans effet "
+"de bord (autrement dit, pas un simple <literal>SELECT</literal> contenant "
+"aucune fonction volatile)."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:366
+msgid ""
+"By default, a side-effect-free <literal>WITH</literal> query is folded into "
+"the primary query if it is used exactly once in the primary query's "
+"<literal>FROM</literal> clause. This allows joint optimization of the two "
+"query levels in situations where that should be semantically invisible. "
+"However, such folding can be prevented by marking the <literal>WITH</literal>"
+" query as <literal>MATERIALIZED</literal>. That might be useful, for example,"
+" if the <literal>WITH</literal> query is being used as an optimization fence "
+"to prevent the planner from choosing a bad plan. "
+"<productname>PostgreSQL</productname> versions before v12 never did such "
+"folding, so queries written for older versions might rely on "
+"<literal>WITH</literal> to act as an optimization fence."
+msgstr ""
+"Par défaut, une requête <literal>WITH</literal> sans effet de bord est "
+"intégrée dans la requête principale si elle est utilisée exactement une fois "
+"dans la clause <literal>FROM</literal> de la requête. Ceci permet une "
+"optimisation de la jointure des deux requêtes dans des situations où cela "
+"serait sémantiquement invisible. Néanmoins, cette intégration peut être "
+"empêchée en marquant la requête <literal>WITH</literal> avec le mot-clé "
+"<literal>MATERIALIZED</literal>. Ceci peut être utile si la requête "
+"<literal>WITH</literal> est utilisée comme barrière d'optimisation pour "
+"empêcher le planificateur de choisir un mauvais plan. Les versions de "
+"<productname>PostgreSQL</productname> antérieures à la 12 ne faisaient jamais"
+" ce type d'intégration, donc les requêtes écrites pour les versions "
+"précédentes pourraient se fier sur <literal>WITH</literal> comme barrières "
+"d'optimisation."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:381
+msgid "See <xref linkend=\"queries-with\"/> for additional information."
+msgstr "Voir <xref linkend=\"queries-with\"/> pour plus d'informations."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:386
+msgid "<literal>FROM</literal> Clause"
+msgstr "Clause <literal>FROM</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:389
+msgid ""
+"The <literal>FROM</literal> clause specifies one or more source tables for "
+"the <command>SELECT</command>. If multiple sources are specified, the result "
+"is the Cartesian product (cross join) of all the sources. But usually "
+"qualification conditions are added (via <literal>WHERE</literal>) to restrict"
+" the returned rows to a small subset of the Cartesian product."
+msgstr ""
+"La clause <literal>FROM</literal> spécifie une ou plusieurs tables source "
+"pour le <command>SELECT</command>. Si plusieurs sources sont spécifiées, le "
+"résultat est un produit cartésien (jointure croisée) de toutes les sources. "
+"Mais habituellement, des conditions de qualification (via "
+"<literal>WHERE</literal>) sont ajoutées pour restreindre les lignes renvoyées"
+" à un petit sous-ensemble du produit cartésien."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:398
+msgid "The <literal>FROM</literal> clause can contain the following elements:"
+msgstr ""
+"La clause <literal>FROM</literal> peut contenir les éléments suivants&nbsp;:"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:403
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:406
+msgid ""
+"The name (optionally schema-qualified) of an existing table or view. If "
+"<literal>ONLY</literal> is specified before the table name, only that table "
+"is scanned. If <literal>ONLY</literal> is not specified, the table and all "
+"its descendant tables (if any) are scanned. Optionally, <literal>*</literal> "
+"can be specified after the table name to explicitly indicate that descendant "
+"tables are included."
+msgstr ""
+"Le nom (éventuellement qualifié par le nom du schéma) d'une table ou vue "
+"existante. Si <literal>ONLY</literal> est spécifié avant le nom de la table, "
+"seule cette table est parcourue. Dans le cas contraire, la table et toutes "
+"ses tables filles (s'il y en a) sont parcourues. En option, "
+"<literal>*</literal> peut être ajouté après le nom de la table pour indiquer "
+"explicitement que les tables filles sont inclues."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:417
+msgid "<replaceable class=\"parameter\">alias</replaceable>"
+msgstr "<replaceable class=\"parameter\">alias</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:420
+msgid ""
+"A substitute name for the <literal>FROM</literal> item containing the alias. "
+"An alias is used for brevity or to eliminate ambiguity for self-joins (where "
+"the same table is scanned multiple times). When an alias is provided, it "
+"completely hides the actual name of the table or function; for example given "
+"<literal>FROM foo AS f</literal>, the remainder of the "
+"<command>SELECT</command> must refer to this <literal>FROM</literal> item as "
+"<literal>f</literal> not <literal>foo</literal>. If an alias is written, a "
+"column alias list can also be written to provide substitute names for one or "
+"more columns of the table."
+msgstr ""
+"Un nom de substitution pour l'élément <literal>FROM</literal> contenant l' "
+"alias. Un alias est utilisé par brièveté ou pour lever toute ambiguïté lors "
+"d'auto-jointures (la même table est parcourue plusieurs fois). Quand un alias"
+" est fourni, il cache complètement le nom réel de la table ou fonction&nbsp;;"
+" par exemple, avec <literal>FROM truc AS</literal>, le reste du "
+"<command>SELECT</command> doit faire référence à cet élément de "
+"<literal>FROM</literal> par <literal>f</literal> et non pas par "
+"<literal>truc</literal>. Si un alias est donné, une liste d' alias de "
+"colonnes peut aussi être saisi comme noms de substitution pour différentes "
+"colonnes de la table."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:435
+msgid ""
+"<literal>TABLESAMPLE <replaceable "
+"class=\"parameter\">sampling_method</replaceable> ( <replaceable "
+"class=\"parameter\">argument</replaceable> [, ...] ) [ REPEATABLE ( "
+"<replaceable class=\"parameter\">seed</replaceable> ) ]</literal>"
+msgstr ""
+"<literal>TABLESAMPLE <replaceable "
+"class=\"parameter\">methode_echantillonnage</replaceable> ( <replaceable "
+"class=\"parameter\">argument</replaceable> [, ...] ) [ REPEATABLE ( "
+"<replaceable class=\"parameter\">pourcentage_echantillon</replaceable> ) "
+"]</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:438
+msgid ""
+"A <literal>TABLESAMPLE</literal> clause after a <replaceable "
+"class=\"parameter\">table_name</replaceable> indicates that the specified "
+"<replaceable class=\"parameter\">sampling_method</replaceable> should be used"
+" to retrieve a subset of the rows in that table. This sampling precedes the "
+"application of any other filters such as <literal>WHERE</literal> clauses. "
+"The standard <productname>PostgreSQL</productname> distribution includes two "
+"sampling methods, <literal>BERNOULLI</literal> and <literal>SYSTEM</literal>,"
+" and other sampling methods can be installed in the database via extensions."
+msgstr ""
+"Une clause <literal>TABLESAMPLE</literal> après un <replaceable "
+"class=\"parameter\">nom_table</replaceable> indique que la <replaceable "
+"class=\"parameter\">methode_echantillonnage</replaceable> indiquée doit être "
+"utilisé pour récupérer un sous-ensemble des lignes de cette table. Cet "
+"échantillonnage précède l'application de tout autre filtre tel que la clause "
+"<literal>WHERE</literal>. La distribution standard de "
+"<productname>PostgreSQL</productname> inclut deux méthodes d'échantillonnage,"
+" <literal>BERNOULLI</literal>et <literal>SYSTEM</literal> mais d'autres "
+"méthodes d'échantillonnage peuvent être installées via des extensions."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:451
+msgid ""
+"The <literal>BERNOULLI</literal> and <literal>SYSTEM</literal> sampling "
+"methods each accept a single <replaceable "
+"class=\"parameter\">argument</replaceable> which is the fraction of the table"
+" to sample, expressed as a percentage between 0 and 100. This argument can be"
+" any <type>real</type>-valued expression. (Other sampling methods might "
+"accept more or different arguments.) These two methods each return a "
+"randomly-chosen sample of the table that will contain approximately the "
+"specified percentage of the table's rows. The <literal>BERNOULLI</literal> "
+"method scans the whole table and selects or ignores individual rows "
+"independently with the specified probability. The <literal>SYSTEM</literal> "
+"method does block-level sampling with each block having the specified chance "
+"of being selected; all rows in each selected block are returned. The "
+"<literal>SYSTEM</literal> method is significantly faster than the "
+"<literal>BERNOULLI</literal> method when small sampling percentages are "
+"specified, but it may return a less-random sample of the table as a result of"
+" clustering effects."
+msgstr ""
+"Les méthodes d'échantillonnage <literal>BERNOULLI</literal> et "
+"<literal>SYSTEM</literal> acceptent chacune un seul <replaceable "
+"class=\"parameter\">argument</replaceable> correspondant à la fraction à "
+"échantillonner pour la table, exprimée sous la forme d'un pourcentage entre 0"
+" et 100. Cet argument peut être une expression renvoyant un flottant "
+"(<type>real</type>). (D'autres méthodes d'échantillonnage pourraient accepter"
+" plus d'arguments ou des arguments différents.) Ces deux méthodes retournent "
+"chacune un sous-ensemble choisi au hasard de la table qui contiendra "
+"approximativement le pourcentage indiqué de lignes pour cette table. La "
+"méthode <literal>BERNOULLI</literal> parcourt la table complète et "
+"sélectionne ou ignore des lignes individuelles indépendemment avec la "
+"probabilité sélectionnée. La méthode <literal>SYSTEM</literal> fait un "
+"échantillonnage au niveau des blocs, chaque bloc ayant la chance indiquée "
+"d'être sélectionnée&nbsp;; toutes les lignes de chaque bloc sélectionné sont "
+"renvoyées. La méthode <literal>SYSTEM</literal> est bien plus rapide que la "
+"méthode <literal>BERNOULLI</literal> quand un petit pourcentage est indiqué "
+"pour l'échantillonnage mais elle peut renvoyer un échantillon moins aléatoire"
+" de la table, dû aux effets de l'ordre des lignes."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:472
+msgid ""
+"The optional <literal>REPEATABLE</literal> clause specifies a <replaceable "
+"class=\"parameter\">seed</replaceable> number or expression to use for "
+"generating random numbers within the sampling method. The seed value can be "
+"any non-null floating-point value. Two queries that specify the same seed and"
+" <replaceable class=\"parameter\">argument</replaceable> values will select "
+"the same sample of the table, if the table has not been changed meanwhile. "
+"But different seed values will usually produce different samples. If "
+"<literal>REPEATABLE</literal> is not given then a new random sample is "
+"selected for each query, based upon a system-generated seed. Note that some "
+"add-on sampling methods do not accept <literal>REPEATABLE</literal>, and will"
+" always produce new samples on each use."
+msgstr ""
+"La clause optionnelle <literal>REPEATABLE</literal> indique un nombre "
+"<replaceable class=\"parameter\">seed</replaceable> ou une expression à "
+"utiliser pour générer des nombres aléatoires pour la méthode "
+"d'échantillonnage. La valeur peut être toute valeur flottante non NULL. Deux "
+"requêtes précisant la même valeur seed et les mêmes valeurs en <replaceable "
+"class=\"parameter\">argument</replaceable> sélectionneront le même "
+"échantillon de la table si celle-ci n'a pas changé entre temps. Mais "
+"différentes valeurs seed produiront généralement des échantillons différents."
+" Si <literal>REPEATABLE</literal> n'est pas indiqué, alors un nouvel "
+"échantillon est choisi au hasard pour chaque requête, basé sur une graine "
+"générée par le système. Notez que certaines méthodes d'échantillonnage "
+"supplémentaires pourraient ne pas accepter la clausse "
+"<literal>REPEATABLE</literal>, et toujours produire de nouveau échantillon à "
+"chaque utilisation."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:490
+msgid "<replaceable class=\"parameter\">select</replaceable>"
+msgstr "<replaceable class=\"parameter\">select</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:493
+msgid ""
+"A sub-<command>SELECT</command> can appear in the <literal>FROM</literal> "
+"clause. This acts as though its output were created as a temporary table for "
+"the duration of this single <command>SELECT</command> command. Note that the "
+"sub-<command>SELECT</command> must be surrounded by parentheses, and an alias"
+" can be provided in the same way as for a table. A <link linkend=\"sql-"
+"values\"><command>VALUES</command></link> command can also be used here."
+msgstr ""
+"Un sous-<command>SELECT</command> peut apparaître dans la clause "
+"<literal>FROM</literal>. Il agit comme si sa sortie était transformée en "
+"table temporaire pour la durée de cette seule commande "
+"<command>SELECT</command>. Le sous-<command>SELECT</command> doit être "
+"entouré de parenthèses et un alias peut lui être fourni de la même façon que "
+"pour une table. Une commande <link linkend=\"sql-"
+"values\"><command>VALUES</command></link> peut aussi être utilisée ici."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:507
+msgid "<replaceable class=\"parameter\">with_query_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">requête_with</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:510
+msgid ""
+"A <literal>WITH</literal> query is referenced by writing its name, just as "
+"though the query's name were a table name. (In fact, the "
+"<literal>WITH</literal> query hides any real table of the same name for the "
+"purposes of the primary query. If necessary, you can refer to a real table of"
+" the same name by schema-qualifying the table's name.) An alias can be "
+"provided in the same way as for a table."
+msgstr ""
+"Une requête <literal>WITH</literal> est référencée par l'écriture de son nom,"
+" exactement comme si le nom de la requête était un nom de table (en fait, la "
+"requête <literal>WITH</literal> cache toutes les tables qui auraient le même "
+"nom dans la requête principale. Si nécessaire, vous pouvez accéder à une "
+"table réelle du même nom en précisant le schéma du nom de la table). Un alias"
+" peut être indiqué de la même façon que pour une table."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:522
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:525
+msgid ""
+"Function calls can appear in the <literal>FROM</literal> clause. (This is "
+"especially useful for functions that return result sets, but any function can"
+" be used.) This acts as though the function's output were created as a "
+"temporary table for the duration of this single <command>SELECT</command> "
+"command. If the function's result type is composite (including the case of a "
+"function with multiple <literal>OUT</literal> parameters), each attribute "
+"becomes a separate column in the implicit table."
+msgstr ""
+"Des appels de fonctions peuvent apparaître dans la clause "
+"<literal>FROM</literal>. (Cela est particulièrement utile pour les fonctions "
+"renvoyant des ensembles de résultats, mais n'importe quelle fonction peut "
+"être utilisée.) Un appel de fonction agit comme si la sortie de la fonction "
+"était créée comme une table temporaire pour la durée de cette seule commande "
+"<command>SELECT</command>. Si le type du résultat de la fonction est "
+"composite (en incluant le cas d'une fonction avec plusieurs paramètres "
+"<literal>OUT</literal>), chaque attribut devient une colonne séparée dans la "
+"table implicite."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:536
+msgid ""
+"When the optional <command>WITH ORDINALITY</command> clause is added to the "
+"function call, an additional column of type <type>bigint</type> will be "
+"appended to the function's result column(s). This column numbers the rows of "
+"the function's result set, starting from 1. By default, this column is named "
+"<literal>ordinality</literal>."
+msgstr ""
+"Quand la clause optionnelle <command>WITH ORDINALITY</command> est ajoutée à "
+"l'appel de fonction, une colonne supplémentaire de type <type>bigint</type> "
+"sera ajouté aux colonnes du résultat de la fonction. Cette colonne numérote "
+"les lignes de l'ensemble de résultats de la fonction, en commençant à 1. Par "
+"défaut, cette colonne est nommée <literal>ordinality</literal>."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:544
+msgid ""
+"An alias can be provided in the same way as for a table. If an alias is "
+"written, a column alias list can also be written to provide substitute names "
+"for one or more attributes of the function's composite return type, including"
+" the ordinality column if present."
+msgstr ""
+"Un alias peut être fourni de la même façon pour une table. Si un alias de "
+"table est donné, une liste d'alias de colonnes peut aussi être écrite pour "
+"fournir des noms de substitution pour un ou plusieurs attributs du type "
+"composite en retour de la fonction, ceci incluant la colonne numérotée "
+"automatiquement."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:552
+msgid ""
+"Multiple function calls can be combined into a single "
+"<literal>FROM</literal>-clause item by surrounding them with <literal>ROWS "
+"FROM( ... )</literal>. The output of such an item is the concatenation of the"
+" first row from each function, then the second row from each function, etc. "
+"If some of the functions produce fewer rows than others, null values are "
+"substituted for the missing data, so that the total number of rows returned "
+"is always the same as for the function that produced the most rows."
+msgstr ""
+"Plusieurs appels de fonction peuvent être combinés en un seul élément dans la"
+" clause <literal>FROM</literal> en les entourant de <literal>ROWS FROM( ... "
+")</literal>. La sortie d'un tel élément est la concaténation de la première "
+"ligne de chaque fonction, puis la deuxième ligne de chaque fonction, etc. Si "
+"certaines fonctions produisent moins de lignes que d'autres, des NULL sont "
+"ajoutées pour les données manquantes, ce qui permet d'avoir comme nombre de "
+"lignes celui de la fonction qui en renvoie le plus."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:563
+msgid ""
+"If the function has been defined as returning the <type>record</type> data "
+"type, then an alias or the key word <literal>AS</literal> must be present, "
+"followed by a column definition list in the form <literal>( <replaceable "
+"class=\"parameter\">column_name</replaceable> <replaceable "
+"class=\"parameter\">data_type</replaceable> <optional>, ... "
+"</optional>)</literal>. The column definition list must match the actual "
+"number and types of columns returned by the function."
+msgstr ""
+"Si la fonction a été définie comme renvoyant le type de données "
+"<type>record</type>, un alias ou le mot clé <literal>AS</literal> doivent "
+"être présents, suivi par une liste de définition de colonnes de la forme "
+"<literal>( <replaceable class=\"parameter\">nom_colonne</replaceable> "
+"<replaceable class=\"parameter\">type_donnée</replaceable> <optional>, ... "
+"</optional>)</literal>. La liste de définition des colonnes doit correspondre"
+" au nombre réel et aux types réels des colonnes renvoyées par la fonction."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:574
+msgid ""
+"When using the <literal>ROWS FROM( ... )</literal> syntax, if one of the "
+"functions requires a column definition list, it's preferred to put the column"
+" definition list after the function call inside <literal>ROWS FROM( ... "
+")</literal>. A column definition list can be placed after the <literal>ROWS "
+"FROM( ... )</literal> construct only if there's just a single function and no"
+" <literal>WITH ORDINALITY</literal> clause."
+msgstr ""
+"Lors de l'utilisation de la syntaxe <literal>ROWS FROM( ... )</literal>, si "
+"une des fonctions nécessite une liste de définition des colonnes, il est "
+"préférable de placer la liste de définition des colonnes après l'appel de la "
+"fonction dans <literal>ROWS FROM( ... )</literal>. Une liste ded définition "
+"des colonnes peut être placé après la construction <literal>ROWS FROM( ... "
+")</literal> seulement s'il n'y a qu'une seule fonction et pas de clause "
+"<literal>WITH ORDINALITY</literal>."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:583
+msgid ""
+"To use <literal>ORDINALITY</literal> together with a column definition list, "
+"you must use the <literal>ROWS FROM( ... )</literal> syntax and put the "
+"column definition list inside <literal>ROWS FROM( ... )</literal>."
+msgstr ""
+"Pour utiliser <literal>ORDINALITY</literal> avec une liste de définition de "
+"colonnes, vous devez utiliser la syntaxe <literal>ROWS FROM( ... )</literal> "
+"et placer la liste de définition de colonnes dans <literal>ROWS FROM( ... "
+")</literal>."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:591
+msgid "<replaceable class=\"parameter\">join_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_jointure</replaceable>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:594
+msgid "One of"
+msgstr "Un des éléments"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/select.sgml:597
+msgid "<literal>[ INNER ] JOIN</literal>"
+msgstr "<literal>[ INNER ] JOIN</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/select.sgml:600
+msgid "<literal>LEFT [ OUTER ] JOIN</literal>"
+msgstr "<literal>LEFT [ OUTER ] JOIN</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/select.sgml:603
+msgid "<literal>RIGHT [ OUTER ] JOIN</literal>"
+msgstr "<literal>RIGHT [ OUTER ] JOIN</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/select.sgml:606
+msgid "<literal>FULL [ OUTER ] JOIN</literal>"
+msgstr "<literal>FULL [ OUTER ] JOIN</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:610
+msgid ""
+"For the <literal>INNER</literal> and <literal>OUTER</literal> join types, a "
+"join condition must be specified, namely exactly one of <literal>ON "
+"<replaceable class=\"parameter\">join_condition</replaceable></literal>, "
+"<literal>USING (<replaceable class=\"parameter\">join_column</replaceable> [,"
+" ...])</literal>, or <literal>NATURAL</literal>. See below for the meaning."
+msgstr ""
+"Pour les types de jointures <literal>INNER</literal> et "
+"<literal>OUTER</literal>, une condition de jointure doit être spécifiée, à "
+"choisir parmi <literal>ON <replaceable "
+"class=\"parameter\">condition_jointure</replaceable></literal> ou "
+"<literal>USING (<replaceable "
+"class=\"parameter\">colonne_jointure</replaceable> [, ...])</literal>, ou "
+"<literal>NATURAL</literal>. Voir ci-dessous pour la signification."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:620
+msgid ""
+"A <literal>JOIN</literal> clause combines two <literal>FROM</literal> items, "
+"which for convenience we will refer to as <quote>tables</quote>, though in "
+"reality they can be any type of <literal>FROM</literal> item. Use parentheses"
+" if necessary to determine the order of nesting. In the absence of "
+"parentheses, <literal>JOIN</literal>s nest left-to-right. In any case "
+"<literal>JOIN</literal> binds more tightly than the commas separating "
+"<literal>FROM</literal>-list items. All the <literal>JOIN</literal> options "
+"are just a notational convenience, since they do nothing you couldn't do with"
+" plain <literal>FROM</literal> and <literal>WHERE</literal>."
+msgstr ""
+"Une clause <literal>JOIN</literal> combine deux éléments "
+"<literal>FROM</literal>, que nous allons appelons <quote>tables</quote> par "
+"simplicité bien qu'ils puissent être n'importe quel élément utilisable dans "
+"une clause <literal>FROM</literal>. Les parenthèses peuvent être utilisées "
+"pour déterminer l'ordre d'imbrication. En l'absence de parenthèses, les "
+"<literal>JOIN</literal> sont imbriqués de gauche à droite. Dans tous les cas,"
+" <literal>JOIN</literal> est plus prioritaire que les virgules séparant les "
+"éléments <literal>FROM</literal>. Toutes les options de "
+"<literal>JOIN</literal> sont une facilité d'écriture car elles ne font rien "
+"que vous ne pourriez faire avec des clauses <literal>FROM</literal> et "
+"<literal>WHERE</literal> basiques."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:632
+msgid ""
+"<literal>LEFT OUTER JOIN</literal> returns all rows in the qualified "
+"Cartesian product (i.e., all combined rows that pass its join condition), "
+"plus one copy of each row in the left-hand table for which there was no "
+"right-hand row that passed the join condition. This left-hand row is extended"
+" to the full width of the joined table by inserting null values for the "
+"right-hand columns. Note that only the <literal>JOIN</literal> clause's own "
+"condition is considered while deciding which rows have matches. Outer "
+"conditions are applied afterwards."
+msgstr ""
+"<literal>LEFT OUTER JOIN</literal> renvoie toutes les lignes du produit "
+"cartésien qualifié (c'est-à-dire toutes les lignes combinées qui satisfont la"
+" condition de jointure), plus une copie de chaque ligne de la table de gauche"
+" pour laquelle il n'y a pas de ligne à droite qui satisfasse la condition de "
+"jointure. La ligne de gauche est étendue à la largeur complète de la table "
+"jointe par insertion de valeurs NULL pour les colonnes de droite. Seule la "
+"condition de la clause <literal>JOIN</literal> est utilisée pour décider des "
+"lignes qui correspondent. Les conditions externes sont appliquées après coup."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:644
+msgid ""
+"Conversely, <literal>RIGHT OUTER JOIN</literal> returns all the joined rows, "
+"plus one row for each unmatched right-hand row (extended with nulls on the "
+"left). This is just a notational convenience, since you could convert it to a"
+" <literal>LEFT OUTER JOIN</literal> by switching the left and right tables."
+msgstr ""
+"À l'inverse, <literal>RIGHT OUTER JOIN</literal> renvoie toutes les lignes "
+"jointes plus une ligne pour chaque ligne de droite sans correspondance "
+"(complétée par des NULL pour le côté gauche). C'est une simple aide à la "
+"notation car il est aisément convertible en <literal>LEFT</literal> en "
+"inversant les tables gauche et droite."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:651
+msgid ""
+"<literal>FULL OUTER JOIN</literal> returns all the joined rows, plus one row "
+"for each unmatched left-hand row (extended with nulls on the right), plus one"
+" row for each unmatched right-hand row (extended with nulls on the left)."
+msgstr ""
+"<literal>FULL OUTER JOIN</literal> renvoie toutes les lignes jointes, plus "
+"chaque ligne gauche sans correspondance (étendue par des NULL à droite), plus"
+" chaque ligne droite sans correspondance (étendue par des NULL à gauche)."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:660
+msgid ""
+"<literal>ON <replaceable "
+"class=\"parameter\">join_condition</replaceable></literal>"
+msgstr ""
+"<literal>ON <replaceable "
+"class=\"parameter\">condition_jointure</replaceable></literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:662
+msgid ""
+"<replaceable class=\"parameter\">join_condition</replaceable> is an "
+"expression resulting in a value of type <type>boolean</type> (similar to a "
+"<literal>WHERE</literal> clause) that specifies which rows in a join are "
+"considered to match."
+msgstr ""
+"<replaceable class=\"parameter\">condition_jointure</replaceable> est une "
+"expression qui retourne une valeur de type <type>boolean</type> (comme une "
+"clause <literal>WHERE</literal>) qui spécifie les lignes d'une jointure "
+"devant correspondre."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:672
+msgid ""
+"<literal>USING ( <replaceable class=\"parameter\">join_column</replaceable> "
+"[, ...] ) [ AS <replaceable "
+"class=\"parameter\">join_using_alias</replaceable> ]</literal>"
+msgstr ""
+"<literal>USING (<replaceable "
+"class=\"parameter\">colonne_jointure</replaceable> [, ...]) [ AS <replaceable"
+" class=\"parameter\">jointure_utilisant_alias</replaceable> ]</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:675
+msgid ""
+"A clause of the form <literal>USING ( a, b, ... )</literal> is shorthand for "
+"<literal>ON left_table.a = right_table.a AND left_table.b = right_table.b "
+"...</literal>. Also, <literal>USING</literal> implies that only one of each "
+"pair of equivalent columns will be included in the join output, not both."
+msgstr ""
+"Une clause de la forme <literal>USING ( a, b, ... )</literal> est un "
+"raccourci pour <literal>ON table_gauche.a = table_droite.a AND table_gauche.b"
+" = table_droite.b ...</literal>. De plus, <literal>USING</literal> implique "
+"l'affichage d'une seule paire des colonnes correspondantes dans la sortie de "
+"la jointure."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:684
+msgid ""
+"If a <replaceable class=\"parameter\">join_using_alias</replaceable> name is "
+"specified, it provides a table alias for the join columns. Only the join "
+"columns listed in the <literal>USING</literal> clause are addressable by this"
+" name. Unlike a regular <replaceable class=\"parameter\">alias</replaceable>,"
+" this does not hide the names of the joined tables from the rest of the "
+"query. Also unlike a regular <replaceable "
+"class=\"parameter\">alias</replaceable>, you cannot write a column alias list"
+" &mdash; the output names of the join columns are the same as they appear in "
+"the <literal>USING</literal> list."
+msgstr ""
+"Si un nom <replaceable "
+"class=\"parameter\">jointure_utilisant_alias</replaceable> est indiqué, il "
+"fournit un alias de table pour les colonnes de la jointure. Seules les "
+"colonnes de la jointure listées dans la clause <literal>USING</literal> sont "
+"adressables par ce nom. Contrairement à l'habituel <replaceable "
+"class=\"parameter\">alias</replaceable>, cela ne cache pas les noms des "
+"tables jointes du reste de la requête. De plus, contrairement à un "
+"<replaceable class=\"parameter\">alias</replaceable> standard, vous ne pouvez"
+" pas écrire une liste d'alias de colonnes &mdash; les noms en sortie des "
+"colonnes de jointure sont identiques à comment elles apparaissent en "
+"utilisant la liste <literal>USING</literal>."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:698
+msgid "<literal>NATURAL</literal>"
+msgstr "<literal>NATURAL</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:701
+msgid ""
+"<literal>NATURAL</literal> is shorthand for a <literal>USING</literal> list "
+"that mentions all columns in the two tables that have matching names. If "
+"there are no common column names, <literal>NATURAL</literal> is equivalent to"
+" <literal>ON TRUE</literal>."
+msgstr ""
+"<literal>NATURAL</literal> est un raccourci pour une liste "
+"<literal>USING</literal> qui mentionne toutes les colonnes de même nom dans "
+"les deux tables. <literal>USING</literal> qui mentionne toutes les colonnes "
+"de même nom dans les deux tables. S'il n'y a pas de noms de colonnes communs,"
+" <literal>NATURAL</literal> est équivalent à <literal>ON TRUE</literal>."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:711
+msgid "<literal>CROSS JOIN</literal>"
+msgstr "<literal>CROSS JOIN</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:714
+msgid ""
+"<literal>CROSS JOIN</literal> is equivalent to <literal>INNER JOIN ON "
+"(TRUE)</literal>, that is, no rows are removed by qualification. They produce"
+" a simple Cartesian product, the same result as you get from listing the two "
+"tables at the top level of <literal>FROM</literal>, but restricted by the "
+"join condition (if any)."
+msgstr ""
+"<literal>CROSS JOIN</literal> est équivalent à <literal>INNER JOIN ON "
+"(TRUE)</literal>, autrement dit, aucune ligne n'est supprimé par la "
+"qualification. Ils réalisent un produit cartésien, vous obtenez le même "
+"résultat en listant les deux tables au plus haut niveau de "
+"<literal>FROM</literal> mais restreinte par la condition de jointure s'il y "
+"en a une."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/term
+#: ref/select.sgml:724
+msgid "<literal>LATERAL</literal>"
+msgstr "<literal>LATERAL</literal>"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:727
+msgid ""
+"The <literal>LATERAL</literal> key word can precede a "
+"sub-<command>SELECT</command> <literal>FROM</literal> item. This allows the "
+"sub-<command>SELECT</command> to refer to columns of <literal>FROM</literal> "
+"items that appear before it in the <literal>FROM</literal> list. (Without "
+"<literal>LATERAL</literal>, each sub-<command>SELECT</command> is evaluated "
+"independently and so cannot cross-reference any other <literal>FROM</literal>"
+" item.)"
+msgstr ""
+"Le mot clé <literal>LATERAL</literal> peut précéder un élément "
+"sous-<command>SELECT</command> de la clause <literal>FROM</literal>. Ceci "
+"permet au sous-<command>SELECT</command> de faire référence aux colonnes des "
+"éléments du <literal>FROM</literal> qui apparaissent avant lui dans la liste "
+"<literal>FROM</literal>. (Sans <literal>LATERAL</literal>, chaque "
+"sous-<command>SELECT</command> est évalué indépendamment et donc ne peut pas "
+"faire référence à tout autre élément de la clause <literal>FROM</literal>.)"
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:736
+msgid ""
+"<literal>LATERAL</literal> can also precede a function-call "
+"<literal>FROM</literal> item, but in this case it is a noise word, because "
+"the function expression can refer to earlier <literal>FROM</literal> items in"
+" any case."
+msgstr ""
+"<literal>LATERAL</literal> peut aussi précéder un élément fonction dans la "
+"clause <literal>FROM</literal> mais dans ce cas, ce n'est pas requis car "
+"l'expression de la fonction peut faire référence aux éléments du "
+"<literal>FROM</literal> dans tous les cas."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:743
+msgid ""
+"A <literal>LATERAL</literal> item can appear at top level in the "
+"<literal>FROM</literal> list, or within a <literal>JOIN</literal> tree. In "
+"the latter case it can also refer to any items that are on the left-hand side"
+" of a <literal>JOIN</literal> that it is on the right-hand side of."
+msgstr ""
+"Un élément <literal>LATERAL</literal> peut apparaître au niveau haut dans la "
+"liste <literal>FROM</literal> ou à l'intérieur d'un arbre "
+"<literal>JOIN</literal>. Dans ce dernier cas, il peut aussi faire référence à"
+" tout élément qui se trouvent à la gauche d'un <literal>JOIN</literal> qui "
+"est à sa droite."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:750
+msgid ""
+"When a <literal>FROM</literal> item contains <literal>LATERAL</literal> "
+"cross-references, evaluation proceeds as follows: for each row of the "
+"<literal>FROM</literal> item providing the cross-referenced column(s), or set"
+" of rows of multiple <literal>FROM</literal> items providing the columns, the"
+" <literal>LATERAL</literal> item is evaluated using that row or row set's "
+"values of the columns. The resulting row(s) are joined as usual with the rows"
+" they were computed from. This is repeated for each row or set of rows from "
+"the column source table(s)."
+msgstr ""
+"Quand un élément <literal>FROM</literal> contient des références croisées "
+"<literal>LATERAL</literal>, l'évaluation se fait ainsi&nbsp;: pour chaque "
+"ligne d'un élément <literal>FROM</literal> fournissant les colonnes "
+"référencées, ou pour chaque ensemble de lignes de plusieurs éléments "
+"<literal>FROM</literal> fournissant les colonnes, l'élément "
+"<literal>LATERAL</literal> est évalué en utilisant cette valeur de ligne ou "
+"cette valeur d'ensemble de lignes. Les lignes résultantes sont jointes comme "
+"d'habitude aux lignes résultant du calcul. C'est répété pour chaque ligne ou "
+"ensemble de lignes provenant de la table source."
+
+#. refentry/refsect1/refsect2/para/variablelist/varlistentry/listitem/para
+#: ref/select.sgml:761
+msgid ""
+"The column source table(s) must be <literal>INNER</literal> or "
+"<literal>LEFT</literal> joined to the <literal>LATERAL</literal> item, else "
+"there would not be a well-defined set of rows from which to compute each set "
+"of rows for the <literal>LATERAL</literal> item. Thus, although a construct "
+"such as <literal><replaceable>X</replaceable> RIGHT JOIN LATERAL "
+"<replaceable>Y</replaceable></literal> is syntactically valid, it is not "
+"actually allowed for <replaceable>Y</replaceable> to reference "
+"<replaceable>X</replaceable>."
+msgstr ""
+"Le(s) table(s) contenant les colonnes référencées doivent être jointes avec "
+"<literal>INNER</literal> ou <literal>LEFT</literal> à l'élément "
+"<literal>LATERAL</literal>. Sinon il n'y aurait pas un ensemble bien défini "
+"de lignes à partir duquel on pourrait construire chaque ensemble de lignes "
+"pour l'élément <literal>LATERAL</literal>. Du coup, bien qu'une construction "
+"comme <literal><replaceable>X</replaceable> RIGHT JOIN LATERAL "
+"<replaceable>Y</replaceable></literal> est valide syntaxiquement, il n'est "
+"pas permis à <replaceable>Y</replaceable> de référencer "
+"<replaceable>X</replaceable>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:777
+msgid "<literal>WHERE</literal> Clause"
+msgstr "Clause <literal>WHERE</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:780
+msgid "The optional <literal>WHERE</literal> clause has the general form"
+msgstr "La clause optionnelle <literal>WHERE</literal> a la forme générale"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:784
+msgid ""
+"where <replaceable class=\"parameter\">condition</replaceable> is any "
+"expression that evaluates to a result of type <type>boolean</type>. Any row "
+"that does not satisfy this condition will be eliminated from the output. A "
+"row satisfies the condition if it returns true when the actual row values are"
+" substituted for any variable references."
+msgstr ""
+"où <replaceable class=\"parameter\">condition</replaceable> est une "
+"expression dont le résultat est de type <type>boolean</type>. Toute ligne qui"
+" ne satisfait pas cette condition est éliminée de la sortie. Une ligne "
+"satisfait la condition si elle retourne vrai quand les valeurs réelles de la "
+"ligne sont substituées à toute référence de variable."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:794
+msgid "<literal>GROUP BY</literal> Clause"
+msgstr "Clause <literal>GROUP BY</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:797
+msgid "The optional <literal>GROUP BY</literal> clause has the general form"
+msgstr "La clause <literal>GROUP BY</literal> optionnelle a la forme générale"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:833
+msgid ""
+"Aggregate functions, if any are used, are computed across all rows making up "
+"each group, producing a separate value for each group. (If there are "
+"aggregate functions but no <literal>GROUP BY</literal> clause, the query is "
+"treated as having a single group comprising all the selected rows.) The set "
+"of rows fed to each aggregate function can be further filtered by attaching a"
+" <literal>FILTER</literal> clause to the aggregate function call; see <xref "
+"linkend=\"syntax-aggregates\"/> for more information. When a "
+"<literal>FILTER</literal> clause is present, only those rows matching it are "
+"included in the input to that aggregate function."
+msgstr ""
+"Les fonctions d'agrégat, si utilisées, sont calculées pour toutes les lignes "
+"composant un groupe, produisant une valeur séparée pour chaque groupe. (S'il "
+"y a des fonctions d'agrégat mais pas de clause <literal>GROUP BY</literal>, "
+"la requête est traitée comme ayant un seul groupe contenant toutes les lignes"
+" sélectionnées.) L'ensemble de lignes envoyées à la fonction d'agrégat peut "
+"être en plus filtré en ajoutant une clause <literal>FILTER</literal> lors de "
+"l'appel à la fonction d'agrégat&nbsp;; voir <xref linkend=\"syntax-"
+"aggregates\"/> pour plus d'informations. Quand une clause "
+"<literal>FILTER</literal> est présente, seules les lignes correspondant au "
+"filtre sont incluses en entrée de cette fonction d'agrégat."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:846
+msgid ""
+"When <literal>GROUP BY</literal> is present, or any aggregate functions are "
+"present, it is not valid for the <command>SELECT</command> list expressions "
+"to refer to ungrouped columns except within aggregate functions or when the "
+"ungrouped column is functionally dependent on the grouped columns, since "
+"there would otherwise be more than one possible value to return for an "
+"ungrouped column. A functional dependency exists if the grouped columns (or a"
+" subset thereof) are the primary key of the table containing the ungrouped "
+"column."
+msgstr ""
+"Quand <literal>GROUP BY</literal> est présent ou que des fonctions d'agrégat "
+"sont présentes, les expressions du <command>SELECT</command> ne peuvent faire"
+" référence qu'à des colonnes groupées, sauf à l'intérieur de fonctions "
+"d'agrégat, ou bien si la colonne non groupée dépend fonctionnellement des "
+"colonnes groupées. En effet, s'il en était autrement, il y aurait plus d'une "
+"valeur possible pour la colonne non groupée. Une dépendance fonctionnelle "
+"existe si les colonnes groupées (ou un sous-ensemble de ces dernières) sont "
+"la clé primaire de la table contenant les colonnes non groupées."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:858
+msgid ""
+"Keep in mind that all aggregate functions are evaluated before evaluating any"
+" <quote>scalar</quote> expressions in the <literal>HAVING</literal> clause or"
+" <literal>SELECT</literal> list. This means that, for example, a "
+"<literal>CASE</literal> expression cannot be used to skip evaluation of an "
+"aggregate function; see <xref linkend=\"syntax-express-eval\"/>."
+msgstr ""
+"Rappelez-vous que toutes les fonctions d'agrégat sont évaluées avant "
+"l'évaluation des expressions <quote>scalaires</quote> dans la clause "
+"<literal>HAVING</literal> ou la liste <literal>SELECT</literal>. Ceci "
+"signifie que, par exemple, une expression <literal>CASE</literal> ne peut pas"
+" être utilisée pour ignorer l'évaluation de la fonction d'agrégat&nbsp;; voir"
+" <xref linkend=\"syntax-express-eval\"/>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:866
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified with <literal>GROUP BY</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiées avec <literal>GROUP "
+"BY</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:873
+msgid "<literal>HAVING</literal> Clause"
+msgstr "Clause <literal>HAVING</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:876
+msgid "The optional <literal>HAVING</literal> clause has the general form"
+msgstr "La clause optionnelle <literal>HAVING</literal> a la forme générale"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:880
+msgid ""
+"where <replaceable class=\"parameter\">condition</replaceable> is the same as"
+" specified for the <literal>WHERE</literal> clause."
+msgstr ""
+"où <replaceable class=\"parameter\">condition</replaceable> est identique à "
+"celle spécifiée pour la clause <literal>WHERE</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:885
+msgid ""
+"<literal>HAVING</literal> eliminates group rows that do not satisfy the "
+"condition. <literal>HAVING</literal> is different from "
+"<literal>WHERE</literal>: <literal>WHERE</literal> filters individual rows "
+"before the application of <literal>GROUP BY</literal>, while "
+"<literal>HAVING</literal> filters group rows created by <literal>GROUP "
+"BY</literal>. Each column referenced in <replaceable "
+"class=\"parameter\">condition</replaceable> must unambiguously reference a "
+"grouping column, unless the reference appears within an aggregate function or"
+" the ungrouped column is functionally dependent on the grouping columns."
+msgstr ""
+"<literal>HAVING</literal> élimine les lignes groupées qui ne satisfont pas à "
+"la condition. <literal>HAVING</literal> est différent de "
+"<literal>WHERE</literal>&nbsp;: <literal>WHERE</literal> filtre les lignes "
+"individuelles avant l'application de <literal>GROUP BY</literal> alors que "
+"<literal>HAVING</literal> filtre les lignes groupées créées par "
+"<literal>GROUP BY</literal>. Chaque colonne référencée dans <replaceable "
+"class=\"parameter\">condition</replaceable> doit faire référence sans "
+"ambiguïté à une colonne groupée, sauf si la référence apparaît dans une "
+"fonction d'agrégat ou que les colonnes non groupées sont fonctionnement "
+"dépendantes des colonnes groupées."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:898
+msgid ""
+"The presence of <literal>HAVING</literal> turns a query into a grouped query "
+"even if there is no <literal>GROUP BY</literal> clause. This is the same as "
+"what happens when the query contains aggregate functions but no "
+"<literal>GROUP BY</literal> clause. All the selected rows are considered to "
+"form a single group, and the <command>SELECT</command> list and "
+"<literal>HAVING</literal> clause can only reference table columns from within"
+" aggregate functions. Such a query will emit a single row if the "
+"<literal>HAVING</literal> condition is true, zero rows if it is not true."
+msgstr ""
+"Même en l'absence de clause <literal>GROUP BY</literal>, la présence de "
+"<literal>HAVING</literal> transforme une requête en requête groupée. Cela "
+"correspond au comportement d'une requête contenant des fonctions d'agrégats "
+"mais pas de clause <literal>GROUP BY</literal>. Les lignes sélectionnées ne "
+"forment qu'un groupe, la liste du <command>SELECT</command> et la clause "
+"<literal>HAVING</literal> ne peuvent donc faire référence qu'à des colonnes à"
+" l'intérieur de fonctions d'agrégats. Une telle requête ne produira qu'une "
+"seule ligne si la condition <literal>HAVING</literal> est réalisée, aucune "
+"dans le cas contraire."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:909
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified with <literal>HAVING</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiées avec <literal>GROUP "
+"BY</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:916
+msgid "<literal>WINDOW</literal> Clause"
+msgstr "Clause <literal>WINDOW</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:919
+msgid "The optional <literal>WINDOW</literal> clause has the general form"
+msgstr "La clause optionnelle <literal>WINDOW</literal> a la forme générale"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:923
+msgid ""
+"where <replaceable class=\"parameter\">window_name</replaceable> is a name "
+"that can be referenced from <literal>OVER</literal> clauses or subsequent "
+"window definitions, and <replaceable "
+"class=\"parameter\">window_definition</replaceable> is"
+msgstr ""
+"où <replaceable class=\"parameter\">nom_window</replaceable> est un nom qui "
+"peut être référencé par des clauses <literal>OVER</literal> ou par des "
+"définitions Window, et <replaceable "
+"class=\"parameter\">définition_window</replaceable> est"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:936
+msgid ""
+"If an <replaceable class=\"parameter\">existing_window_name</replaceable> is "
+"specified it must refer to an earlier entry in the <literal>WINDOW</literal> "
+"list; the new window copies its partitioning clause from that entry, as well "
+"as its ordering clause if any. In this case the new window cannot specify its"
+" own <literal>PARTITION BY</literal> clause, and it can specify "
+"<literal>ORDER BY</literal> only if the copied window does not have one. The "
+"new window always uses its own frame clause; the copied window must not "
+"specify a frame clause."
+msgstr ""
+"Si un <replaceable class=\"parameter\">nom_window_existante</replaceable> est"
+" spécifié, il doit se référer à une entrée précédente dans la liste "
+"<literal>WINDOW</literal>&nbsp;; la nouvelle Window copie sa clause de "
+"partitionnement de cette entrée, ainsi que sa clause de tri s'il y en a. Dans"
+" ce cas, la nouvelle Window ne peut pas spécifier sa propre clause "
+"<literal>PARTITION BY</literal>, et ne peut spécifier de <literal>ORDER "
+"BY</literal> que si la Window copiée n'en a pas. La nouvelle Window utilise "
+"toujours sa propre clause frame&nbsp;; la Window copiée ne doit pas posséder "
+"de clause frame."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:947
+msgid ""
+"The elements of the <literal>PARTITION BY</literal> list are interpreted in "
+"much the same fashion as elements of a <link linkend=\"sql-"
+"groupby\"><literal>GROUP BY</literal></link> clause, except that they are "
+"always simple expressions and never the name or number of an output column. "
+"Another difference is that these expressions can contain aggregate function "
+"calls, which are not allowed in a regular <literal>GROUP BY</literal> clause."
+" They are allowed here because windowing occurs after grouping and "
+"aggregation."
+msgstr ""
+"Les éléments de la liste <literal>PARTITION BY</literal> sont interprétés à "
+"peu près de la même façon que des éléments d'une clause <link linkend=\"sql-"
+"groupby\"><literal>GROUP BY</literal></link>, sauf qu'ils sont toujours des "
+"expressions simples et jamais le nom ou le numéro d'une colonne en sortie. "
+"Une autre différence est que ces expressions peuvent contenir des appels à "
+"des fonctions d' agrégat, ce qui n'est pas autorisé dans une clause "
+"<literal>GROUP BY</literal> classique. Ceci est autorisé ici parce que le "
+"windowing se produit après le regroupement et l' agrégation."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:959
+msgid ""
+"Similarly, the elements of the <literal>ORDER BY</literal> list are "
+"interpreted in much the same fashion as elements of a statement-level <link "
+"linkend=\"sql-orderby\"><literal>ORDER BY</literal></link> clause, except "
+"that the expressions are always taken as simple expressions and never the "
+"name or number of an output column."
+msgstr ""
+"De façon similaire, les éléments de la liste <literal>ORDER BY</literal> sont"
+" interprétés à peu près de la même façon que les éléments d'un <link "
+"linkend=\"sql-orderby\"><literal>ORDER BY</literal></link>, sauf que les "
+"expressions sont toujours prises comme de simples expressions et jamais comme"
+" le nom ou le numéro d'une colonne en sortie."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:967
+msgid ""
+"The optional <replaceable class=\"parameter\">frame_clause</replaceable> "
+"defines the <firstterm>window frame</firstterm> for window functions that "
+"depend on the frame (not all do). The window frame is a set of related rows "
+"for each row of the query (called the <firstterm>current row</firstterm>). "
+"The <replaceable class=\"parameter\">frame_clause</replaceable> can be one of"
+msgstr ""
+"La clause <replaceable class=\"parameter\">clause_frame</replaceable> "
+"optionnelle définit la <firstterm>frame window</firstterm> pour les fonctions"
+" window qui dépendent de la frame (ce n'est pas le cas de toutes). La frame "
+"window est un ensemble de lignes liées à chaque ligne de la requête (appelée "
+"la <firstterm>ligne courante</firstterm>). La <replaceable "
+"class=\"parameter\">clause_frame</replaceable> peut être une des clauses "
+"suivantes&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:978
+msgid ""
+"where <replaceable>frame_start</replaceable> and "
+"<replaceable>frame_end</replaceable> can be one of"
+msgstr ""
+"où <replaceable>début_frame</replaceable> et "
+"<replaceable>fin_frame</replaceable> peuvent valoir"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:989
+msgid "and <replaceable>frame_exclusion</replaceable> can be one of"
+msgstr "et <replaceable>exclusion_portée</replaceable> peut valoir"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:998
+msgid ""
+"If <replaceable>frame_end</replaceable> is omitted it defaults to "
+"<literal>CURRENT ROW</literal>. Restrictions are that "
+"<replaceable>frame_start</replaceable> cannot be <literal>UNBOUNDED "
+"FOLLOWING</literal>, <replaceable>frame_end</replaceable> cannot be "
+"<literal>UNBOUNDED PRECEDING</literal>, and the "
+"<replaceable>frame_end</replaceable> choice cannot appear earlier in the "
+"above list of <replaceable>frame_start</replaceable> and "
+"<replaceable>frame_end</replaceable> options than the "
+"<replaceable>frame_start</replaceable> choice does &mdash; for example "
+"<literal>RANGE BETWEEN CURRENT ROW AND <replaceable>offset</replaceable> "
+"PRECEDING</literal> is not allowed."
+msgstr ""
+"Si <replaceable>fin_frame</replaceable> n'est pas précisé, il vaut par défaut"
+" <literal>CURRENT ROW</literal>. Les restrictions sont les suivantes&nbsp;: "
+"<replaceable>début_frame</replaceable> ne peut pas valoir <literal>UNBOUNDED "
+"FOLLOWING</literal>, <replaceable>fin_frame</replaceable> ne peut pas valoir "
+"<literal>UNBOUNDED PRECEDING</literal>, et le choix "
+"<replaceable>fin_frame</replaceable> ne peut apparaître avant les options "
+"<replaceable>frame_start</replaceable> et "
+"<replaceable>frame_end</replaceable> que le choix "
+"<replaceable>début_frame</replaceable> &mdash; par exemple <literal>RANGE "
+"BETWEEN CURRENT ROW AND <replaceable>décalage</replaceable> "
+"PRECEDING</literal> n'est pas permis."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1011
+msgid ""
+"The default framing option is <literal>RANGE UNBOUNDED PRECEDING</literal>, "
+"which is the same as <literal>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT "
+"ROW</literal>; it sets the frame to be all rows from the partition start up "
+"through the current row's last <firstterm>peer</firstterm> (a row that the "
+"window's <literal>ORDER BY</literal> clause considers equivalent to the "
+"current row; all rows are peers if there is no <literal>ORDER BY</literal>). "
+"In general, <literal>UNBOUNDED PRECEDING</literal> means that the frame "
+"starts with the first row of the partition, and similarly <literal>UNBOUNDED "
+"FOLLOWING</literal> means that the frame ends with the last row of the "
+"partition, regardless of <literal>RANGE</literal>, <literal>ROWS</literal> or"
+" <literal>GROUPS</literal> mode. In <literal>ROWS</literal> mode, "
+"<literal>CURRENT ROW</literal> means that the frame starts or ends with the "
+"current row; but in <literal>RANGE</literal> or <literal>GROUPS</literal> "
+"mode it means that the frame starts or ends with the current row's first or "
+"last peer in the <literal>ORDER BY</literal> ordering. The "
+"<replaceable>offset</replaceable> <literal>PRECEDING</literal> and "
+"<replaceable>offset</replaceable> <literal>FOLLOWING</literal> options vary "
+"in meaning depending on the frame mode. In <literal>ROWS</literal> mode, the "
+"<replaceable>offset</replaceable> is an integer indicating that the frame "
+"starts or ends that many rows before or after the current row. In "
+"<literal>GROUPS</literal> mode, the <replaceable>offset</replaceable> is an "
+"integer indicating that the frame starts or ends that many peer groups before"
+" or after the current row's peer group, where a <firstterm>peer "
+"group</firstterm> is a group of rows that are equivalent according to the "
+"window's <literal>ORDER BY</literal> clause. In <literal>RANGE</literal> "
+"mode, use of an <replaceable>offset</replaceable> option requires that there "
+"be exactly one <literal>ORDER BY</literal> column in the window definition. "
+"Then the frame contains those rows whose ordering column value is no more "
+"than <replaceable>offset</replaceable> less than (for "
+"<literal>PRECEDING</literal>) or more than (for <literal>FOLLOWING</literal>)"
+" the current row's ordering column value. In these cases the data type of the"
+" <replaceable>offset</replaceable> expression depends on the data type of the"
+" ordering column. For numeric ordering columns it is typically of the same "
+"type as the ordering column, but for datetime ordering columns it is an "
+"<type>interval</type>. In all these cases, the value of the "
+"<replaceable>offset</replaceable> must be non-null and non-negative. Also, "
+"while the <replaceable>offset</replaceable> does not have to be a simple "
+"constant, it cannot contain variables, aggregate functions, or window "
+"functions."
+msgstr ""
+"L'option de portée par défaut est <literal>RANGE UNBOUNDED "
+"PRECEDING</literal>, qui est identique à <literal>RANGE BETWEEN UNBOUNDED "
+"PRECEDING AND CURRENT ROW</literal>&nbsp;; cela configure la portée à toutes "
+"les lignes du début de la partition jusqu'au dernier "
+"<firstterm>peer</firstterm> de la ligne courant (une ligne que la clause "
+"<literal>ORDER BY</literal> de fenêtrage considère équivalente à la ligne "
+"courante&nbsp;; toutes les lignes sont dans ce cas s'il n'y a pas "
+"d'<literal>ORDER BY</literal>). En général, <literal>UNBOUNDED "
+"PRECEDING</literal> signifie que la portée comment avec la première ligne de "
+"la partition et, de façon similaire, <literal>UNBOUNDED FOLLOWING</literal> "
+"signifie que la portée se termine avec la dernière ligne de la partition, "
+"quelque soit le mot (<literal>RANGE</literal>, <literal>ROWS</literal> or "
+"<literal>GROUPS</literal>). Dans le mode <literal>ROWS</literal>, "
+"<literal>CURRENT ROW</literal> signifie que la portée commence ou se termine "
+"avec la ligne actuelle&nbsp;; mais dans les modes <literal>RANGE</literal> et"
+" <literal>GROUPS</literal>, il signifie que la portée commence ou se termine "
+"avec le premier ou le dernier équivalent de la ligne courante d'après le tri "
+"<literal>ORDER BY</literal>. Les options <replaceable>offset</replaceable> "
+"<literal>PRECEDING</literal> et <replaceable>offset</replaceable> "
+"<literal>FOLLOWING</literal> varient en signification suivant le mode de "
+"portée. Dans le mode <literal>ROWS</literal>, "
+"<replaceable>offset</replaceable> est un entier indiquant que la portée "
+"commence ou se termine par ce nombre de lignes avant ou après la ligne "
+"actuelle. Dans le mode <literal>GROUPS</literal>, "
+"<replaceable>offset</replaceable> est un entier indiquant que la portée "
+"commence ou se termine par ce nombre de groupes d'équivalents avant ou après "
+"le groupe d'équivalents de la ligne courante, où un <firstterm>groupe "
+"d'équivalents</firstterm> est un groupe de lignes équivalentes suivant la "
+"clause <literal>ORDER BY</literal> de fenêtrage. Dans le mode "
+"<literal>RANGE</literal>, l'utilisation de l'option "
+"<replaceable>offset</replaceable> requiert qu'il y ait exactement une colonne"
+" <literal>ORDER BY</literal> dans la définition de la fenêtre. Ensuite, la "
+"portée contient ces lignes dont la valeur de la colonne de tri n'est pas "
+"inférieur de <replaceable>offset</replaceable> (pour "
+"<literal>PRECEDING</literal>) ou supérieur (pour "
+"<literal>FOLLOWING</literal>) à la valeur de la colonne de tri de la ligne "
+"courante. Dans ces cas, le type de données de l'expression "
+"<replaceable>offset</replaceable> dépend du typ de données de la colonne de "
+"tri. Pour les colonnes numériques, il s'agit typiquement du même type que la "
+"colonne de tri. Pour les colonnes date/heure, il s'agit typiquement d'un "
+"<type>interval</type>. Dans tous les cas, la valeur de "
+"<replaceable>offset</replaceable> doit être non NULL et non négative. De "
+"plus, alors que <replaceable>offset</replaceable> n'a pas besoin d'être une "
+"simple constante, elle ne peut pas contenir des variables, des fonctions "
+"d'agrégat et des fonctions de fenêtrage."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1060
+msgid ""
+"The <replaceable>frame_exclusion</replaceable> option allows rows around the "
+"current row to be excluded from the frame, even if they would be included "
+"according to the frame start and frame end options. <literal>EXCLUDE CURRENT "
+"ROW</literal> excludes the current row from the frame. <literal>EXCLUDE "
+"GROUP</literal> excludes the current row and its ordering peers from the "
+"frame. <literal>EXCLUDE TIES</literal> excludes any peers of the current row "
+"from the frame, but not the current row itself. <literal>EXCLUDE NO "
+"OTHERS</literal> simply specifies explicitly the default behavior of not "
+"excluding the current row or its peers."
+msgstr ""
+"L'option <replaceable>exclusion_portée</replaceable> autorise les lignes "
+"autour de la ligne courante d'être exclues de la portée, même si elles "
+"devraient être includes d'après les options de début et de fin de portée. "
+"<literal>EXCLUDE CURRENT ROW</literal> exclut la ligne courante de la portée."
+" <literal>EXCLUDE GROUP</literal> exclut la ligne courante et ses équivalents"
+" de tri à partir de la portée. <literal>EXCLUDE TIES</literal> exclut tout "
+"équivalent de la ligne courante à partir de la portée, mais pas la ligne "
+"courante elle-même. <literal>EXCLUDE NO OTHERS</literal> indique seulement "
+"explicitement le comportement par défaut qui est de ne pas exclure la ligne "
+"courante et ses équivalents."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1074
+msgid ""
+"Beware that the <literal>ROWS</literal> mode can produce unpredictable "
+"results if the <literal>ORDER BY</literal> ordering does not order the rows "
+"uniquely. The <literal>RANGE</literal> and <literal>GROUPS</literal> modes "
+"are designed to ensure that rows that are peers in the <literal>ORDER "
+"BY</literal> ordering are treated alike: all rows of a given peer group will "
+"be in the frame or excluded from it."
+msgstr ""
+"Notez que le mode <literal>ROWS</literal> peut produire des résultats "
+"inattendus si la clause <literal>ORDER BY</literal> ne trie pas les lignes de"
+" façon unique. Les modes <literal>RANGE</literal> et "
+"<literal>GROUPS</literal> sont conçus pour s'assurer que les lignes "
+"équivalents d'après le tri <literal>ORDER BY</literal> sont traitées de la "
+"même façon &nbsp;: toutes les lignes d'un groupe d'équivalent sera inclus "
+"dans la portée ou en sera exclus."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1083
+msgid ""
+"The purpose of a <literal>WINDOW</literal> clause is to specify the behavior "
+"of <firstterm>window functions</firstterm> appearing in the query's <link "
+"linkend=\"sql-select-list\"><command>SELECT</command> list</link> or <link "
+"linkend=\"sql-orderby\"><literal>ORDER BY</literal></link> clause. These "
+"functions can reference the <literal>WINDOW</literal> clause entries by name "
+"in their <literal>OVER</literal> clauses. A <literal>WINDOW</literal> clause "
+"entry does not have to be referenced anywhere, however; if it is not used in "
+"the query it is simply ignored. It is possible to use window functions "
+"without any <literal>WINDOW</literal> clause at all, since a window function "
+"call can specify its window definition directly in its "
+"<literal>OVER</literal> clause. However, the <literal>WINDOW</literal> clause"
+" saves typing when the same window definition is needed for more than one "
+"window function."
+msgstr ""
+"L'utilité d'une clause <literal>WINDOW</literal> est de spécifier le "
+"comportement des <firstterm>fonctions window</firstterm> apparaissant dans la"
+" clause <link linkend=\"sql-select-list\"><command>SELECT</command></link> ou"
+" la clause <link linkend=\"sql-orderby\"><literal>ORDER BY</literal></link> "
+"de la requête. Ces fonctions peuvent référencer les entrées de clauses "
+"<literal>WINDOW</literal> par nom dans leurs clauses <literal>OVER</literal>."
+" Toutefois, il n'est pas obligatoire qu'une entrée de clause "
+"<literal>WINDOW</literal> soit référencée quelque part&nbsp;; si elle n'est "
+"pas utilisée dans la requête, elle est simplement ignorée. Il est possible "
+"d'utiliser des fonctions window sans aucune clause <literal>WINDOW</literal> "
+"puisqu'une fonction window peut spécifier sa propre définition de window "
+"directement dans sa clause <literal>OVER</literal>. Toutefois, la clause "
+"<literal>WINDOW</literal> économise de la saisie quand la même définition "
+"window est utilisée pour plus d'une fonction window."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1100
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified with <literal>WINDOW</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiées avec <literal>GROUP "
+"BY</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1106
+msgid ""
+"Window functions are described in detail in <xref linkend=\"tutorial-"
+"window\"/>, <xref linkend=\"syntax-window-functions\"/>, and <xref "
+"linkend=\"queries-window\"/>."
+msgstr ""
+"Les fonctions window sont décrites en détail dans <xref linkend=\"tutorial-"
+"window\"/>, <xref linkend=\"syntax-window-functions\"/> et <xref "
+"linkend=\"queries-window\"/>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1114
+msgid "<command>SELECT</command> List"
+msgstr "Liste <command>SELECT</command>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1117
+msgid ""
+"The <command>SELECT</command> list (between the key words "
+"<literal>SELECT</literal> and <literal>FROM</literal>) specifies expressions "
+"that form the output rows of the <command>SELECT</command> statement. The "
+"expressions can (and usually do) refer to columns computed in the "
+"<literal>FROM</literal> clause."
+msgstr ""
+"La liste <command>SELECT</command> (entre les mots clés "
+"<literal>SELECT</literal> et <literal>FROM</literal>) spécifie les "
+"expressions qui forment les lignes en sortie de l'instruction "
+"<command>SELECT</command>. Il se peut que les expressions fassent référence "
+"aux colonnes traitées dans la clause <literal>FROM</literal>. En fait, en "
+"général, elles le font."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1125
+msgid ""
+"Just as in a table, every output column of a <command>SELECT</command> has a "
+"name. In a simple <command>SELECT</command> this name is just used to label "
+"the column for display, but when the <command>SELECT</command> is a sub-query"
+" of a larger query, the name is seen by the larger query as the column name "
+"of the virtual table produced by the sub-query. To specify the name to use "
+"for an output column, write <literal>AS</literal> <replaceable "
+"class=\"parameter\">output_name</replaceable> after the column's expression. "
+"(You can omit <literal>AS</literal>, but only if the desired output name does"
+" not match any <productname>PostgreSQL</productname> keyword (see <xref "
+"linkend=\"sql-keywords-appendix\"/>). For protection against possible future "
+"keyword additions, it is recommended that you always either write "
+"<literal>AS</literal> or double-quote the output name.) If you do not specify"
+" a column name, a name is chosen automatically by "
+"<productname>PostgreSQL</productname>. If the column's expression is a simple"
+" column reference then the chosen name is the same as that column's name. In "
+"more complex cases a function or type name may be used, or the system may "
+"fall back on a generated name such as <literal>?column?</literal>."
+msgstr ""
+"Comme pour une table, chaque colonne de sortie d'un <command>SELECT</command>"
+" a un nom. Dans un <command>SELECT</command> simple, ce nom est juste utilisé"
+" pour donner un titre à la colonne pour l'affichage, mais quand le "
+"<command>SELECT</command> est une sous-requête d'une requête plus grande, le "
+"nom est vu par la grande requête comme le nom de colonne de la table "
+"virtuelle produite par la sous-requête. Pour indiquer le nom à utiliser pour "
+"une colonne de sortie, écrivez <literal>AS</literal> <replaceable "
+"class=\"parameter\">nom_de_sortie</replaceable> après l'expression de la "
+"colonne. (Vous pouvez omettre <literal>AS</literal> seulement si le nom de "
+"colonne souhaité n'est pas un mot clé réservé par "
+"<productname>PostgreSQL</productname> (voir <xref linkend=\"sql-keywords-"
+"appendix\"/>). Pour vous protéger contre l'ajout futur d'un mot clé, il est "
+"recommandé que vous écriviez toujours <literal>AS</literal> ou que vous "
+"mettiez le nom de sortie entre guillemets. Si vous n'indiquez pas de nom de "
+"colonne, un nom est choisi automatiquement par "
+"<productname>PostgreSQL</productname>. Si l'expression de la colonne est une "
+"simple référence à une colonne alors le nom choisi est le même que le nom de "
+"la colonne. Dans les cas plus complexes, un nom de fonction ou de type peut "
+"être utilisé, ou le système peut opter pour un nom généré automatiquement tel"
+" que <literal>?column?</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1147
+msgid ""
+"An output column's name can be used to refer to the column's value in "
+"<literal>ORDER BY</literal> and <literal>GROUP BY</literal> clauses, but not "
+"in the <literal>WHERE</literal> or <literal>HAVING</literal> clauses; there "
+"you must write out the expression instead."
+msgstr ""
+"Un nom de colonne de sortie peut être utilisé pour se référer à la valeur de "
+"la colonne dans les clauses <literal>ORDER BY</literal> et <literal>GROUP "
+"BY</literal>, mais pas dans la clause<literal>WHERE</literal> ou "
+"<literal>HAVING</literal>&nbsp;; à cet endroit, vous devez écrire "
+"l'expression."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1154
+msgid ""
+"Instead of an expression, <literal>*</literal> can be written in the output "
+"list as a shorthand for all the columns of the selected rows. Also, you can "
+"write <literal><replaceable "
+"class=\"parameter\">table_name</replaceable>.*</literal> as a shorthand for "
+"the columns coming from just that table. In these cases it is not possible to"
+" specify new names with <literal>AS</literal>; the output column names will "
+"be the same as the table columns' names."
+msgstr ""
+"<literal>*</literal> peut être utilisé, à la place d'une expression, dans la "
+"liste de sortie comme raccourci pour toutes les colonnes des lignes "
+"sélectionnées. De plus, <literal><replaceable "
+"class=\"parameter\">nom_table</replaceable>.*</literal> peut être écrit comme"
+" raccourci pour toutes les colonnes de cette table. Dans ces cas, il est "
+"impossible de spécifier de nouveaux noms avec <literal>AS</literal>&nbsp;; "
+"les noms des colonnes de sorties seront les même que ceux de la table."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1164
+msgid ""
+"According to the SQL standard, the expressions in the output list should be "
+"computed before applying <literal>DISTINCT</literal>, <literal>ORDER "
+"BY</literal>, or <literal>LIMIT</literal>. This is obviously necessary when "
+"using <literal>DISTINCT</literal>, since otherwise it's not clear what values"
+" are being made distinct. However, in many cases it is convenient if output "
+"expressions are computed after <literal>ORDER BY</literal> and "
+"<literal>LIMIT</literal>; particularly if the output list contains any "
+"volatile or expensive functions. With that behavior, the order of function "
+"evaluations is more intuitive and there will not be evaluations corresponding"
+" to rows that never appear in the output. "
+"<productname>PostgreSQL</productname> will effectively evaluate output "
+"expressions after sorting and limiting, so long as those expressions are not "
+"referenced in <literal>DISTINCT</literal>, <literal>ORDER BY</literal> or "
+"<literal>GROUP BY</literal>. (As a counterexample, <literal>SELECT f(x) FROM "
+"tab ORDER BY 1</literal> clearly must evaluate <function>f(x)</function> "
+"before sorting.) Output expressions that contain set-returning functions are "
+"effectively evaluated after sorting and before limiting, so that "
+"<literal>LIMIT</literal> will act to cut off the output from a set-returning "
+"function."
+msgstr ""
+"Suivant le standard SQL, les expressions dans la liste en sortie doivent être"
+" calculées avant d'appliquer les clauses <literal>DISTINCT</literal>, "
+"<literal>ORDER BY</literal> et <literal>LIMIT</literal>. Ceci est évidemment "
+"nécessaire lors de l'utilisation de <literal>DISTINCT</literal> car, dans le "
+"cas contraire, il est difficile de distinguer les valeurs. Néanmoins, dans de"
+" nombreux cas, il est plus intéressant que les expressions en sortie soient "
+"calculées après les clauses <literal>ORDER BY</literal> et "
+"<literal>LIMIT</literal>, tout particulièrement si la liste en sortie "
+"contient des fonctions volatiles ou coûteuses. Avec ce comportement, l'ordre "
+"d'évaluation des fonctions est plus intuitive et il n'y aurait pas "
+"d'évaluations correspondant aux lignes n'apparaissant pas en sortie. "
+"<productname>PostgreSQL</productname> évaluera réellement les expressions en "
+"sortie après le tri et la limite, si tant est que ces expressions ne sont pas"
+" référencées dans les clauses <literal>DISTINCT</literal>, <literal>ORDER "
+"BY</literal> et <literal>GROUP BY</literal>. (En contre-exemple, "
+"<literal>SELECT f(x) FROM tab ORDER BY 1</literal> doit forcément évaluer "
+"<function>f(x)</function> avant de réaliser le tri.) Les expressions en "
+"sortie contenant des fonctions renvoyant plusieurs lignes sont réellement "
+"évaluées après le tri et avant l'application de la limite, pour que "
+"<literal>LIMIT</literal> permette d'éviter l'exécution inutile de la "
+"fonction."
+
+#. refentry/refsect1/refsect2/note/para
+#: ref/select.sgml:1187
+msgid ""
+"<productname>PostgreSQL</productname> versions before 9.6 did not provide any"
+" guarantees about the timing of evaluation of output expressions versus "
+"sorting and limiting; it depended on the form of the chosen query plan."
+msgstr ""
+"Les versions de <productname>PostgreSQL</productname> antérieures à la 9.6 ne"
+" fournissaient pas de garantie sur la durée de l'évaluation des expressions "
+"en sortie par rapport aux tris et aux limites. Cela dépendait de la forme du "
+"plan d'exécution sélectionné."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1195
+msgid "<literal>DISTINCT</literal> Clause"
+msgstr "Clause <literal>DISTINCT</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1198
+msgid ""
+"If <literal>SELECT DISTINCT</literal> is specified, all duplicate rows are "
+"removed from the result set (one row is kept from each group of duplicates). "
+"<literal>SELECT ALL</literal> specifies the opposite: all rows are kept; that"
+" is the default."
+msgstr ""
+"Si <literal>SELECT DISTINCT</literal> est spécifié, toutes les lignes en "
+"double sont supprimées de l'ensemble de résultats (une ligne est conservée "
+"pour chaque groupe de doublons). <literal>SELECT ALL</literal> spécifie le "
+"contraire : toutes les lignes sont conservées. C'est l'option par défaut."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1205
+msgid ""
+"<literal>SELECT DISTINCT ON ( <replaceable "
+"class=\"parameter\">expression</replaceable> [, ...] )</literal> keeps only "
+"the first row of each set of rows where the given expressions evaluate to "
+"equal. The <literal>DISTINCT ON</literal> expressions are interpreted using "
+"the same rules as for <literal>ORDER BY</literal> (see above). Note that the "
+"<quote>first row</quote> of each set is unpredictable unless <literal>ORDER "
+"BY</literal> is used to ensure that the desired row appears first. For "
+"example:"
+msgstr ""
+"<literal>SELECT DISTINCT ON ( <replaceable "
+"class=\"parameter\">expression</replaceable> [, ...] )</literal> conserve "
+"seulement la première ligne de chaque ensemble de lignes pour lesquelles le "
+"résultat de l'expression est identique. Les expressions <literal>DISTINCT "
+"ON</literal> expressions sont interprétées avec les mêmes règles que pour "
+"<literal>ORDER BY</literal> (voir ci-dessous). Notez que la <quote>première "
+"ligne</quote> de chaque ensemble est imprévisible, à moins que la clause "
+"<literal>ORDER BY</literal> ne soit utilisée, assurant ainsi que la ligne "
+"souhaitée apparaisse en premier. Par exemple :"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1219
+msgid ""
+"retrieves the most recent weather report for each location. But if we had not"
+" used <literal>ORDER BY</literal> to force descending order of time values "
+"for each location, we'd have gotten a report from an unpredictable time for "
+"each location."
+msgstr ""
+"renvoie le rapport météo le plus récent de chaque endroit. Mais si nous "
+"n'avions pas utilisé <literal>ORDER BY</literal> afin de forcer le tri du "
+"temps dans le sens descendant des temps pour chaque endroit, nous aurions "
+"récupéré, pour chaque lieu, n'importe quel bulletin de ce lieu."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1226
+msgid ""
+"The <literal>DISTINCT ON</literal> expression(s) must match the leftmost "
+"<literal>ORDER BY</literal> expression(s). The <literal>ORDER BY</literal> "
+"clause will normally contain additional expression(s) that determine the "
+"desired precedence of rows within each <literal>DISTINCT ON</literal> group."
+msgstr ""
+"La (ou les) expression(s) <literal>DISTINCT ON</literal> doivent correspondre"
+" à l'expression (ou aux expressions) <literal>ORDER BY</literal> la(les) plus"
+" à gauche. La clause <literal>ORDER BY</literal> contient habituellement des "
+"expressions supplémentaires qui déterminent l'ordre des lignes au sein de "
+"chaque groupe <literal>DISTINCT ON</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1233
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified with <literal>DISTINCT</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiées avec "
+"<literal>DISTINCT</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1240
+msgid "<literal>UNION</literal> Clause"
+msgstr "Clause <literal>UNION</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1243
+msgid "The <literal>UNION</literal> clause has this general form:"
+msgstr "La clause <literal>UNION</literal> a la forme générale&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1246
+msgid ""
+"<replaceable class=\"parameter\">select_statement</replaceable> is any "
+"<command>SELECT</command> statement without an <literal>ORDER BY</literal>, "
+"<literal>LIMIT</literal>, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal>, or <literal>FOR KEY "
+"SHARE</literal> clause. (<literal>ORDER BY</literal> and "
+"<literal>LIMIT</literal> can be attached to a subexpression if it is enclosed"
+" in parentheses. Without parentheses, these clauses will be taken to apply to"
+" the result of the <literal>UNION</literal>, not to its right-hand input "
+"expression.)"
+msgstr ""
+"<replaceable class=\"parameter\">instruction_select</replaceable> est une "
+"instruction <command>SELECT</command> sans clause <literal>ORDER "
+"BY</literal>, <literal>LIMIT</literal>, <literal>FOR SHARE</literal> ou "
+"<literal>FOR UPDATE</literal>. (<literal>ORDER BY</literal> et "
+"<literal>LIMIT</literal> peuvent être attachés à une sous-expression si elle "
+"est entourée de parenthèses. Sans parenthèses, ces clauses s'appliquent au "
+"résultat de l'<literal>UNION</literal>, non à l'expression à sa droite.)"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1258
+msgid ""
+"The <literal>UNION</literal> operator computes the set union of the rows "
+"returned by the involved <command>SELECT</command> statements. A row is in "
+"the set union of two result sets if it appears in at least one of the result "
+"sets. The two <command>SELECT</command> statements that represent the direct "
+"operands of the <literal>UNION</literal> must produce the same number of "
+"columns, and corresponding columns must be of compatible data types."
+msgstr ""
+"L'opérateur <literal>UNION</literal> calcule l'union ensembliste des lignes "
+"renvoyées par les instructions <command>SELECT</command> impliquées. Une "
+"ligne est dans l'union de deux ensembles de résultats si elle apparaît dans "
+"au moins un des ensembles. Les deux instructions <command>SELECT</command> "
+"qui représentent les opérandes directes de l'<literal>UNION</literal> doivent"
+" produire le même nombre de colonnes et les colonnes correspondantes doivent "
+"être d'un type de données compatible."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1269
+msgid ""
+"The result of <literal>UNION</literal> does not contain any duplicate rows "
+"unless the <literal>ALL</literal> option is specified. <literal>ALL</literal>"
+" prevents elimination of duplicates. (Therefore, <literal>UNION ALL</literal>"
+" is usually significantly quicker than <literal>UNION</literal>; use "
+"<literal>ALL</literal> when you can.) <literal>DISTINCT</literal> can be "
+"written to explicitly specify the default behavior of eliminating duplicate "
+"rows."
+msgstr ""
+"Sauf lorsque l'option <literal>ALL</literal> est spécifiée, il n'y a pas de "
+"doublons dans le résultat de <literal>UNION</literal>. <literal>ALL</literal>"
+" empêche l'élimination des lignes dupliquées. <literal>UNION ALL</literal> "
+"est donc significativement plus rapide qu'<literal>UNION</literal>, et sera "
+"préféré. <literal>DISTINCT</literal> peut éventuellement être ajouté pour "
+"préciser explicitement le comportement par défaut&nbsp;: l'élimination des "
+"lignes en double."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1279
+msgid ""
+"Multiple <literal>UNION</literal> operators in the same "
+"<command>SELECT</command> statement are evaluated left to right, unless "
+"otherwise indicated by parentheses."
+msgstr ""
+"Si une instruction <command>SELECT</command> contient plusieurs opérateurs "
+"<literal>UNION</literal>, ils sont évalués de gauche à droite, sauf si "
+"l'utilisation de parenthèses impose un comportement différent."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1285
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified either for a <literal>UNION</literal> "
+"result or for any input of a <literal>UNION</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiés pour un résultat "
+"d'<literal>UNION</literal> ou pour toute entrée d'un "
+"<literal>UNION</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1293
+msgid "<literal>INTERSECT</literal> Clause"
+msgstr "Clause <literal>INTERSECT</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1296
+msgid "The <literal>INTERSECT</literal> clause has this general form:"
+msgstr "La clause <literal>INTERSECT</literal> a la forme générale&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1299 ref/select.sgml:1347
+msgid ""
+"<replaceable class=\"parameter\">select_statement</replaceable> is any "
+"<command>SELECT</command> statement without an <literal>ORDER BY</literal>, "
+"<literal>LIMIT</literal>, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal>, or <literal>FOR KEY "
+"SHARE</literal> clause."
+msgstr ""
+"<replaceable class=\"parameter\">instruction_select</replaceable> est une "
+"instruction <command>SELECT</command> sans clause <literal>ORDER "
+"BY</literal>, <literal>LIMIT</literal>, <literal>FOR NO KEY UPDATE</literal>,"
+" <literal>FOR UPDATE</literal>, <literal>FOR SHARE</literal> ou <literal>FOR "
+"KEY SHARE</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1306
+msgid ""
+"The <literal>INTERSECT</literal> operator computes the set intersection of "
+"the rows returned by the involved <command>SELECT</command> statements. A row"
+" is in the intersection of two result sets if it appears in both result sets."
+msgstr ""
+"L'opérateur <literal>INTERSECT</literal> calcule l'intersection des lignes "
+"renvoyées par les instructions <command>SELECT</command> impliquées. Une "
+"ligne est dans l'intersection des deux ensembles de résultats si elle "
+"apparaît dans chacun des deux ensembles."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1313
+msgid ""
+"The result of <literal>INTERSECT</literal> does not contain any duplicate "
+"rows unless the <literal>ALL</literal> option is specified. With "
+"<literal>ALL</literal>, a row that has <replaceable>m</replaceable> "
+"duplicates in the left table and <replaceable>n</replaceable> duplicates in "
+"the right table will appear "
+"min(<replaceable>m</replaceable>,<replaceable>n</replaceable>) times in the "
+"result set. <literal>DISTINCT</literal> can be written to explicitly specify "
+"the default behavior of eliminating duplicate rows."
+msgstr ""
+"Le résultat d'<literal>INTERSECT</literal> ne contient aucune ligne dupliquée"
+" sauf si l'option <literal>ALL</literal> est spécifiée. Dans ce cas, une "
+"ligne dupliquée <replaceable>m</replaceable> fois dans la table gauche et "
+"<replaceable>n</replaceable> fois dans la table droite apparaît "
+"min(<replaceable>m</replaceable>,<replaceable>n</replaceable>) fois dans "
+"l'ensemble de résultats. <literal>DISTINCT</literal> peut éventuellement être"
+" ajouté pour préciser explicitement le comportement par défaut&nbsp;: "
+"l'élimination des lignes en double."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1323
+msgid ""
+"Multiple <literal>INTERSECT</literal> operators in the same "
+"<command>SELECT</command> statement are evaluated left to right, unless "
+"parentheses dictate otherwise. <literal>INTERSECT</literal> binds more "
+"tightly than <literal>UNION</literal>. That is, <literal>A UNION B INTERSECT "
+"C</literal> will be read as <literal>A UNION (B INTERSECT C)</literal>."
+msgstr ""
+"Si une instruction <command>SELECT</command> contient plusieurs opérateurs "
+"<literal>INTERSECT</literal>, ils sont évalués de gauche à droite, sauf si "
+"l'utilisation de parenthèses impose un comportement différent. "
+"<literal>INTERSECT</literal> a une priorité supérieur à celle "
+"d'<literal>UNION</literal>. C'est-à-dire que <literal>A UNION B INTERSECT "
+"C</literal> est lu comme <literal>A UNION (B INTERSECT C)</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1333
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified either for an "
+"<literal>INTERSECT</literal> result or for any input of an "
+"<literal>INTERSECT</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiés pour un résultat "
+"d'<literal>INTERSECT</literal> ou pour une entrée "
+"d'<literal>INTERSECT</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1341
+msgid "<literal>EXCEPT</literal> Clause"
+msgstr "Clause <literal>EXCEPT</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1344
+msgid "The <literal>EXCEPT</literal> clause has this general form:"
+msgstr "La clause <literal>EXCEPT</literal> a la forme générale&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1354
+msgid ""
+"The <literal>EXCEPT</literal> operator computes the set of rows that are in "
+"the result of the left <command>SELECT</command> statement but not in the "
+"result of the right one."
+msgstr ""
+"L'opérateur <literal>EXCEPT</literal> calcule l'ensemble de lignes qui "
+"appartiennent au résultat de l'instruction <command>SELECT</command> de "
+"gauche mais pas à celui de droite."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1360
+msgid ""
+"The result of <literal>EXCEPT</literal> does not contain any duplicate rows "
+"unless the <literal>ALL</literal> option is specified. With "
+"<literal>ALL</literal>, a row that has <replaceable>m</replaceable> "
+"duplicates in the left table and <replaceable>n</replaceable> duplicates in "
+"the right table will appear "
+"max(<replaceable>m</replaceable>-<replaceable>n</replaceable>,0) times in the"
+" result set. <literal>DISTINCT</literal> can be written to explicitly specify"
+" the default behavior of eliminating duplicate rows."
+msgstr ""
+"Le résultat d'<literal>EXCEPT</literal> ne contient aucune ligne dupliquée "
+"sauf si l'option <literal>ALL</literal> est spécifiée. Dans ce cas, une ligne"
+" dupliquée <replaceable>m</replaceable> fois dans la table gauche et "
+"<replaceable>n</replaceable> fois dans la table droite apparaît "
+"max(<replaceable>m</replaceable>-<replaceable>n</replaceable>,0) fois dans "
+"l'ensemble de résultats. <literal>DISTINCT</literal> peut éventuellement être"
+" ajouté pour préciser explicitement le comportement par défaut&nbsp;: "
+"l'élimination des lignes en double."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1370
+msgid ""
+"Multiple <literal>EXCEPT</literal> operators in the same "
+"<command>SELECT</command> statement are evaluated left to right, unless "
+"parentheses dictate otherwise. <literal>EXCEPT</literal> binds at the same "
+"level as <literal>UNION</literal>."
+msgstr ""
+"Si une instruction <command>SELECT</command> contient plusieurs opérateurs "
+"<literal>EXCEPT</literal>, ils sont évalués de gauche à droite, sauf si "
+"l'utilisation de parenthèses impose un comportement différent. "
+"<literal>EXCEPT</literal> a la même priorité qu'<literal>UNION</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1377
+msgid ""
+"Currently, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> and <literal>FOR KEY "
+"SHARE</literal> cannot be specified either for an <literal>EXCEPT</literal> "
+"result or for any input of an <literal>EXCEPT</literal>."
+msgstr ""
+"Actuellement, <literal>FOR NO KEY UPDATE</literal>, <literal>FOR "
+"UPDATE</literal>, <literal>FOR SHARE</literal> et <literal>FOR KEY "
+"SHARE</literal> ne peuvent pas être spécifiés dans un résultat "
+"<literal>EXCEPT</literal> ou pour une entrée d'un <literal>EXCEPT</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1385
+msgid "<literal>ORDER BY</literal> Clause"
+msgstr "Clause <literal>ORDER BY</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1388
+msgid "The optional <literal>ORDER BY</literal> clause has this general form:"
+msgstr ""
+"La clause optionnelle <literal>ORDER BY</literal> a la forme générale&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1392
+msgid ""
+"The <literal>ORDER BY</literal> clause causes the result rows to be sorted "
+"according to the specified expression(s). If two rows are equal according to "
+"the leftmost expression, they are compared according to the next expression "
+"and so on. If they are equal according to all specified expressions, they are"
+" returned in an implementation-dependent order."
+msgstr ""
+"La clause <literal>ORDER BY</literal> impose le tri des lignes de résultat "
+"suivant les expressions spécifiées. Si deux lignes sont identiques suivant "
+"l'expression la plus à gauche, elles sont comparées avec l'expression "
+"suivante et ainsi de suite. Si elles sont identiques pour toutes les "
+"expressions de tri, elles sont renvoyées dans un ordre dépendant de "
+"l'implantation."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1401
+msgid ""
+"Each <replaceable class=\"parameter\">expression</replaceable> can be the "
+"name or ordinal number of an output column (<command>SELECT</command> list "
+"item), or it can be an arbitrary expression formed from input-column values."
+msgstr ""
+"Chaque <replaceable class=\"parameter\">expression</replaceable> peut être le"
+" nom ou le numéro ordinal d'une colonne en sortie (élément de la liste "
+"<command>SELECT</command>). Elle peut aussi être une expression arbitraire "
+"formée à partir de valeurs des colonnes."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1408
+msgid ""
+"The ordinal number refers to the ordinal (left-to-right) position of the "
+"output column. This feature makes it possible to define an ordering on the "
+"basis of a column that does not have a unique name. This is never absolutely "
+"necessary because it is always possible to assign a name to an output column "
+"using the <literal>AS</literal> clause."
+msgstr ""
+"Le numéro ordinal fait référence à la position ordinale (de gauche à droite) "
+"de la colonne de résultat. Cette fonctionnalité permet de définir un ordre "
+"sur la base d'une colonne dont le nom n'est pas unique. Ce n'est pas "
+"particulièrement nécessaire parce qu'il est toujours possible d'affecter un "
+"nom à une colonne de résultat avec la clause <literal>AS</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1417
+msgid ""
+"It is also possible to use arbitrary expressions in the <literal>ORDER "
+"BY</literal> clause, including columns that do not appear in the "
+"<command>SELECT</command> output list. Thus the following statement is valid:"
+msgstr ""
+"Il est aussi possible d'utiliser des expressions quelconques dans la clause "
+"<literal>ORDER BY</literal>, ce qui inclut des colonnes qui n'apparaissent "
+"pas dans la liste résultat du <command>SELECT</command>. Ainsi, l'instruction"
+" suivante est valide&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1424
+msgid ""
+"A limitation of this feature is that an <literal>ORDER BY</literal> clause "
+"applying to the result of a <literal>UNION</literal>, "
+"<literal>INTERSECT</literal>, or <literal>EXCEPT</literal> clause can only "
+"specify an output column name or number, not an expression."
+msgstr ""
+"Il y a toutefois une limitation à cette fonctionnalité. La clause "
+"<literal>ORDER BY</literal> qui s'applique au résultat d'une clause "
+"<literal>UNION</literal>, <literal>INTERSECT</literal> ou "
+"<literal>EXCEPT</literal> ne peut spécifier qu'un nom ou numéro de colonne en"
+" sortie, pas une expression."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1431
+msgid ""
+"If an <literal>ORDER BY</literal> expression is a simple name that matches "
+"both an output column name and an input column name, <literal>ORDER "
+"BY</literal> will interpret it as the output column name. This is the "
+"opposite of the choice that <literal>GROUP BY</literal> will make in the same"
+" situation. This inconsistency is made to be compatible with the SQL "
+"standard."
+msgstr ""
+"Si une expression <literal>ORDER BY</literal> est un nom qui correspond à la "
+"fois à celui d'une colonne résultat et à celui d'une colonne en entrée, "
+"<literal>ORDER BY</literal> l'interprète comme le nom de la colonne résultat."
+" Ce comportement est à l'opposé de celui de <literal>GROUP BY</literal> dans "
+"la même situation. Cette incohérence est imposée par la compatibilité avec le"
+" standard SQL."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1440
+msgid ""
+"Optionally one can add the key word <literal>ASC</literal> (ascending) or "
+"<literal>DESC</literal> (descending) after any expression in the "
+"<literal>ORDER BY</literal> clause. If not specified, <literal>ASC</literal> "
+"is assumed by default. Alternatively, a specific ordering operator name can "
+"be specified in the <literal>USING</literal> clause. An ordering operator "
+"must be a less-than or greater-than member of some B-tree operator family. "
+"<literal>ASC</literal> is usually equivalent to <literal>USING &lt;</literal>"
+" and <literal>DESC</literal> is usually equivalent to <literal>USING "
+"&gt;</literal>. (But the creator of a user-defined data type can define "
+"exactly what the default sort ordering is, and it might correspond to "
+"operators with other names.)"
+msgstr ""
+"Un mot clé <literal>ASC</literal> (ascendant) ou <literal>DESC</literal> "
+"(descendant) peut être ajouté après toute expression de la clause "
+"<literal>ORDER BY</literal>. <literal>ASC</literal> est la valeur utilisée "
+"par défaut. Un nom d'opérateur d'ordre spécifique peut également être fourni "
+"dans la clause <literal>USING</literal>. Un opérateur de tri doit être un "
+"membre plus-petit-que ou plus-grand-que de certaines familles d'opérateur "
+"B-tree. <literal>ASC</literal> est habituellement équivalent à <literal>USING"
+" &lt;</literal> et <literal>DESC</literal> à <literal>USING &gt;</literal>. "
+"Le créateur d'un type de données utilisateur peut définir à sa guise le tri "
+"par défaut qui peut alors correspondre à des opérateurs de nom différent."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1455
+msgid ""
+"If <literal>NULLS LAST</literal> is specified, null values sort after all "
+"non-null values; if <literal>NULLS FIRST</literal> is specified, null values "
+"sort before all non-null values. If neither is specified, the default "
+"behavior is <literal>NULLS LAST</literal> when <literal>ASC</literal> is "
+"specified or implied, and <literal>NULLS FIRST</literal> when "
+"<literal>DESC</literal> is specified (thus, the default is to act as though "
+"nulls are larger than non-nulls). When <literal>USING</literal> is specified,"
+" the default nulls ordering depends on whether the operator is a less-than or"
+" greater-than operator."
+msgstr ""
+"Si <literal>NULLS LAST</literal> est indiqué, les valeurs NULL sont listées "
+"après toutes les valeurs non NULL&nbsp; si <literal>NULLS FIRST</literal> est"
+" indiqué, les valeurs NULL apparaissent avant toutes les valeurs non NULL. Si"
+" aucune des deux n'est présente, le comportement par défaut est "
+"<literal>NULLS LAST</literal> quand <literal>ASC</literal> est utilisé (de "
+"façon explicite ou non) et <literal>NULLS FIRST</literal> quand "
+"<literal>DESC</literal> est utilisé (donc la valeur par défaut est d'agir "
+"comme si les NULL étaient plus grands que les non NULL). Quand "
+"<literal>USING</literal> est indiqué, le tri des NULL par défaut dépend du "
+"fait que l'opérateur est un plus-petit-que ou un plus-grand-que."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1466
+msgid ""
+"Note that ordering options apply only to the expression they follow; for "
+"example <literal>ORDER BY x, y DESC</literal> does not mean the same thing as"
+" <literal>ORDER BY x DESC, y DESC</literal>."
+msgstr ""
+"Notez que les options de tri s'appliquent seulement à l'expression qu'elles "
+"suivent. Par exemple, <literal>ORDER BY x, y DESC</literal> ne signifie pas "
+"la même chose que <literal>ORDER BY x DESC, y DESC</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1472
+msgid ""
+"Character-string data is sorted according to the collation that applies to "
+"the column being sorted. That can be overridden at need by including a "
+"<literal>COLLATE</literal> clause in the <replaceable "
+"class=\"parameter\">expression</replaceable>, for example <literal>ORDER BY "
+"mycolumn COLLATE \"en_US\"</literal>. For more information see <xref "
+"linkend=\"sql-syntax-collate-exprs\"/> and <xref linkend=\"collation\"/>."
+msgstr ""
+"Les chaînes de caractères sont triées suivant le collationnement qui "
+"s'applique à la colonne triée. Ce collationnement est surchargeable si "
+"nécessaire en ajoutant une clause <literal>COLLATE</literal> dans "
+"l'<replaceable class=\"parameter\">expression</replaceable>, par exemple "
+"<literal>ORDER BY mycolumn COLLATE \"en_US\"</literal>. Pour plus "
+"d'informations, voir <xref linkend=\"sql-syntax-collate-exprs\"/> et <xref "
+"linkend=\"collation\"/>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1483
+msgid "<literal>LIMIT</literal> Clause"
+msgstr "Clause <literal>LIMIT</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1486
+msgid ""
+"The <literal>LIMIT</literal> clause consists of two independent sub-clauses:"
+msgstr ""
+"La clause <literal>LIMIT</literal> est constituée de deux sous-clauses "
+"indépendantes&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1492
+msgid ""
+"The parameter <replaceable class=\"parameter\">count</replaceable> specifies "
+"the maximum number of rows to return, while <replaceable "
+"class=\"parameter\">start</replaceable> specifies the number of rows to skip "
+"before starting to return rows. When both are specified, <replaceable "
+"class=\"parameter\">start</replaceable> rows are skipped before starting to "
+"count the <replaceable class=\"parameter\">count</replaceable> rows to be "
+"returned."
+msgstr ""
+"<replaceable class=\"parameter\">nombre</replaceable> spécifie le nombre "
+"maximum de lignes à renvoyer alors que <replaceable "
+"class=\"parameter\">début</replaceable> spécifie le nombre de lignes à passer"
+" avant de commencer à renvoyer des lignes. Lorsque les deux clauses sont "
+"spécifiées, <replaceable class=\"parameter\">début</replaceable> lignes sont "
+"passées avant de commencer à compter les <replaceable "
+"class=\"parameter\">nombre</replaceable> lignes à renvoyer."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1502
+msgid ""
+"If the <replaceable class=\"parameter\">count</replaceable> expression "
+"evaluates to NULL, it is treated as <literal>LIMIT ALL</literal>, i.e., no "
+"limit. If <replaceable class=\"parameter\">start</replaceable> evaluates to "
+"NULL, it is treated the same as <literal>OFFSET 0</literal>."
+msgstr ""
+"Si l'expression de <replaceable class=\"parameter\">compte</replaceable> est "
+"évaluée à NULL, il est traité comme <literal>LIMIT ALL</literal>, c'est-à-"
+"dire sans limite. Si <replaceable class=\"parameter\">début</replaceable> est"
+" évalué à NULL, il est traité comme <literal>OFFSET 0</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1509
+msgid ""
+"SQL:2008 introduced a different syntax to achieve the same result, which "
+"<productname>PostgreSQL</productname> also supports. It is:"
+msgstr ""
+"SQL:2008 a introduit une sytaxe différente pour obtenir le même résultat. "
+"<productname>PostgreSQL</productname> supporte aussi cette syntaxe."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1515
+msgid ""
+"In this syntax, the <replaceable class=\"parameter\">start</replaceable> or "
+"<replaceable class=\"parameter\">count</replaceable> value is required by the"
+" standard to be a literal constant, a parameter, or a variable name; as a "
+"<productname>PostgreSQL</productname> extension, other expressions are "
+"allowed, but will generally need to be enclosed in parentheses to avoid "
+"ambiguity. If <replaceable class=\"parameter\">count</replaceable> is omitted"
+" in a <literal>FETCH</literal> clause, it defaults to 1. The <literal>WITH "
+"TIES</literal> option is used to return any additional rows that tie for the "
+"last place in the result set according to the <literal>ORDER BY</literal> "
+"clause; <literal>ORDER BY</literal> is mandatory in this case, and "
+"<literal>SKIP LOCKED</literal> is not allowed. <literal>ROW</literal> and "
+"<literal>ROWS</literal> as well as <literal>FIRST</literal> and "
+"<literal>NEXT</literal> are noise words that don't influence the effects of "
+"these clauses. According to the standard, the <literal>OFFSET</literal> "
+"clause must come before the <literal>FETCH</literal> clause if both are "
+"present; but <productname>PostgreSQL</productname> is laxer and allows either"
+" order."
+msgstr ""
+"Avec cette syntaxe, le standard SQL exige que la valeur de <replaceable "
+"class=\"parameter\">start</replaceable> ou <replaceable "
+"class=\"parameter\">count</replaceable> soit une constante litérale, un "
+"paramètre ou un nom de variable. <productname>PostgreSQL</productname> "
+"propose en extension l'utilisation d'autres expressions. Ces dernières "
+"devront généralement être entre parenthèses pour éviter toute ambiguïté. Si "
+"<replaceable class=\"parameter\">compte</replaceable> est omis dans une "
+"clause <literal>FETCH</literal>, il vaut 1 par défaut. L'option <literal>WITH"
+" TIES</literal> est utilisée pour renvoyer toute ligne supplémentaire qui se "
+"lie pour la dernière place dans le jeu de résultats selon la clause "
+"<literal>ORDER BY</literal>&nbsp;; <literal>ORDER BY</literal> est requis "
+"dans ce cas, et <literal>SKIP LOCKED</literal> n'est pas autorisé. "
+"<literal>ROW</literal> et <literal>ROWS</literal> ainsi que "
+"<literal>FIRST</literal> et <literal>NEXT</literal> sont des mots qui "
+"n'influencent pas les effets de ces clauses. D'après le standard, la clause "
+"<literal>OFFSET</literal> doit venir avant la clause <literal>FETCH</literal>"
+" si les deux sont présentes&nbsp;; <productname>PostgreSQL</productname> est "
+"plus laxiste et autorise un ordre différent."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1537
+msgid ""
+"When using <literal>LIMIT</literal>, it is a good idea to use an "
+"<literal>ORDER BY</literal> clause that constrains the result rows into a "
+"unique order. Otherwise you will get an unpredictable subset of the query's "
+"rows &mdash; you might be asking for the tenth through twentieth rows, but "
+"tenth through twentieth in what ordering? You don't know what ordering unless"
+" you specify <literal>ORDER BY</literal>."
+msgstr ""
+"Avec <literal>LIMIT</literal>, utiliser la clause <literal>ORDER BY</literal>"
+" permet de contraindre l'ordre des lignes de résultat. Dans le cas contraire,"
+" le sous-ensemble obtenu n'est pas prévisible &mdash; rien ne permet de "
+"savoir à quel ordre correspondent les lignes retournées. Celui-ci ne sera pas"
+" connu tant qu'<literal>ORDER BY</literal> n'aura pas été précisé."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1546
+msgid ""
+"The query planner takes <literal>LIMIT</literal> into account when generating"
+" a query plan, so you are very likely to get different plans (yielding "
+"different row orders) depending on what you use for <literal>LIMIT</literal> "
+"and <literal>OFFSET</literal>. Thus, using different "
+"<literal>LIMIT</literal>/<literal>OFFSET</literal> values to select different"
+" subsets of a query result <emphasis>will give inconsistent "
+"results</emphasis> unless you enforce a predictable result ordering with "
+"<literal>ORDER BY</literal>. This is not a bug; it is an inherent consequence"
+" of the fact that SQL does not promise to deliver the results of a query in "
+"any particular order unless <literal>ORDER BY</literal> is used to constrain "
+"the order."
+msgstr ""
+"Lors de la génération d'un plan de requête, le planificateur tient compte de "
+"<literal>LIMIT</literal>. Le risque est donc grand d'obtenir des plans qui "
+"diffèrent (ordres des lignes différents) suivant les valeurs utilisées pour "
+"<literal>LIMIT</literal> et <literal>OFFSET</literal>. Ainsi, sélectionner "
+"des sous-ensembles différents d'un résultat à partir de valeurs différentes "
+"de <literal>LIMIT</literal>/<literal>OFFSET</literal> <emphasis>aboutit à des"
+" résultats incohérents</emphasis> à moins d'avoir figé l'ordre des lignes à "
+"l'aide de la clause <literal>ORDER BY</literal>. Ce n'est pas un bogue, mais "
+"une conséquence du fait que SQL n'assure pas l'ordre de présentation des "
+"résultats sans utilisation d'une clause <literal>ORDER BY</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1560
+msgid ""
+"It is even possible for repeated executions of the same "
+"<literal>LIMIT</literal> query to return different subsets of the rows of a "
+"table, if there is not an <literal>ORDER BY</literal> to enforce selection of"
+" a deterministic subset. Again, this is not a bug; determinism of the results"
+" is simply not guaranteed in such a case."
+msgstr ""
+"Il est même possible pour des exécutions répétées de la même requête "
+"<literal>LIMIT</literal> de renvoyer différents sous-ensembles des lignes "
+"d'une table s'il n'y a pas de clause <literal>ORDER BY</literal> pour forcer "
+"la sélection d'un sous-ensemble déterministe. Encore une fois, ce n'est pas "
+"un bogue&nbsp;; le déterminisme des résultats n'est tout simplement pas "
+"garanti dans un tel cas."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1569
+msgid "The Locking Clause"
+msgstr "Clause de verrouillage"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1572
+msgid ""
+"<literal>FOR UPDATE</literal>, <literal>FOR NO KEY UPDATE</literal>, "
+"<literal>FOR SHARE</literal> and <literal>FOR KEY SHARE</literal> are "
+"<firstterm>locking clauses</firstterm>; they affect how "
+"<literal>SELECT</literal> locks rows as they are obtained from the table."
+msgstr ""
+"<literal>FOR UPDATE</literal>, <literal>FOR NO KEY UPDATE</literal>, "
+"<literal>FOR SHARE</literal> et <literal>FOR KEY SHARE</literal> sont des "
+"<firstterm>clauses de verrouillage</firstterm>. Elles affectent la façon dont"
+" <literal>SELECT</literal> verrouille les lignes au moment de leur obtention "
+"sur la table."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1579
+msgid "The locking clause has the general form"
+msgstr "La clause de verrouillage a la forme suivante&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1585
+msgid "where <replaceable>lock_strength</replaceable> can be one of"
+msgstr "où <replaceable>force_verrou</replaceable> fait partie de&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1596
+msgid ""
+"<replaceable class=\"parameter\">from_reference</replaceable> must be a table"
+" <replaceable class=\"parameter\">alias</replaceable> or non-hidden "
+"<replaceable class=\"parameter\">table_name</replaceable> referenced in the "
+"<literal>FROM</literal> clause. For more information on each row-level lock "
+"mode, refer to <xref linkend=\"locking-rows\"/>."
+msgstr ""
+"<replaceable class=\"parameter\">reference_from</replaceable> doit être un "
+"<replaceable class=\"parameter\">alias</replaceable> de table ou un "
+"<replaceable class=\"parameter\">nom_table</replaceable> non caché référencé "
+"dans la clause <literal>FROM</literal>. Pour plus d'informations sur chaque "
+"mode de verrou de niveau ligne, référez-vous à <xref linkend=\"locking-"
+"rows\"/>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1604
+msgid ""
+"To prevent the operation from waiting for other transactions to commit, use "
+"either the <literal>NOWAIT</literal> or <literal>SKIP LOCKED</literal> "
+"option. With <literal>NOWAIT</literal>, the statement reports an error, "
+"rather than waiting, if a selected row cannot be locked immediately. With "
+"<literal>SKIP LOCKED</literal>, any selected rows that cannot be immediately "
+"locked are skipped. Skipping locked rows provides an inconsistent view of the"
+" data, so this is not suitable for general purpose work, but can be used to "
+"avoid lock contention with multiple consumers accessing a queue-like table. "
+"Note that <literal>NOWAIT</literal> and <literal>SKIP LOCKED</literal> apply "
+"only to the row-level lock(s) &mdash; the required <literal>ROW "
+"SHARE</literal> table-level lock is still taken in the ordinary way (see "
+"<xref linkend=\"mvcc\"/>). You can use <link linkend=\"sql-"
+"lock\"><command>LOCK</command></link> with the <literal>NOWAIT</literal> "
+"option first, if you need to acquire the table-level lock without waiting."
+msgstr ""
+"Pour éviter que l'opération attende la validation d'autres transactions, "
+"utilisez soit l'option <literal>NOWAIT</literal> soit l'option <literal>SKIP "
+"LOCKED</literal>. Avec <literal>NOWAIT</literal>, l'instruction renvoie une "
+"erreur, plutôt que de rester en attente, si une ligne sélectionnée ne peut "
+"pas être immédiatement verrouillée. Avec <literal>SKIP LOCKED</literal>, "
+"toute ligne sélectionnée qui ne peut pas être immédiatement verrouillée est "
+"ignorée. Ignorer les lignes verrouillées fournit une vue incohérente des "
+"données, donc ce n'est pas acceptable dans un cadre général, mais ça peut "
+"être utilisé pour éviter les contentions de verrou lorsque plusieurs "
+"consommateurs cherchent à accéder à une table de style queue. Notez que "
+"<literal>NOWAIT</literal> et <literal>SKIP LOCKED</literal> s'appliquent "
+"seulement au(x) verrou(x) niveau ligne &mdash; le verrou niveau table "
+"<literal>ROW SHARE</literal> est toujours pris de façon ordinaire (voir <xref"
+" linkend=\"mvcc\"/>). L'option <literal>NOWAIT</literal> de <link "
+"linkend=\"sql-lock\"><command>LOCK</command></link> peut toujours être "
+"utilisée pour acquérir le verrou niveau table sans attendre."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1623
+msgid ""
+"If specific tables are named in a locking clause, then only rows coming from "
+"those tables are locked; any other tables used in the "
+"<command>SELECT</command> are simply read as usual. A locking clause without "
+"a table list affects all tables used in the statement. If a locking clause is"
+" applied to a view or sub-query, it affects all tables used in the view or "
+"sub-query. However, these clauses do not apply to <literal>WITH</literal> "
+"queries referenced by the primary query. If you want row locking to occur "
+"within a <literal>WITH</literal> query, specify a locking clause within the "
+"<literal>WITH</literal> query."
+msgstr ""
+"Si des tables particulières sont nommées dans une clause de verrouillage, "
+"alors seules les lignes provenant de ces tables sont verrouillées&nbsp;; "
+"toute autre table utilisée dans le <command>SELECT</command> est simplement "
+"lue. Une clause de verrouillage sans liste de tables affecte toutes les "
+"tables utilisées dans l'instruction. Si une clause de verrouillage est "
+"appliquée à une vue ou à une sous-requête, cela affecte toutes les tables "
+"utilisées dans la vue ou la sous-requête. Néanmoins, ces clauses ne "
+"s'appliquent pas aux requêtes <literal>WITH</literal> référencées par la clé "
+"primaire. Si vous voulez qu'un verrouillage de lignes intervienne dans une "
+"requête <literal>WITH</literal>, spécifiez une clause de verrouillage à "
+"l'intérieur de la requête <literal>WITH</literal>."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1638
+msgid ""
+"Multiple locking clauses can be written if it is necessary to specify "
+"different locking behavior for different tables. If the same table is "
+"mentioned (or implicitly affected) by more than one locking clause, then it "
+"is processed as if it was only specified by the strongest one. Similarly, a "
+"table is processed as <literal>NOWAIT</literal> if that is specified in any "
+"of the clauses affecting it. Otherwise, it is processed as <literal>SKIP "
+"LOCKED</literal> if that is specified in any of the clauses affecting it."
+msgstr ""
+"Plusieurs clauses de verrouillage peuvent être données si il est nécessaire "
+"de spécifier différents comportements de verrouillage pour différentes "
+"tables. Si la même table est mentionné (ou affectée implicitement) par plus "
+"d'une clause de verrouillage, alors elle est traitée comme la clause la plus "
+"forte. De façon similaire, une table est traitée avec "
+"<literal>NOWAIT</literal> si c'est spécifiée sur au moins une des clauses qui"
+" l'affectent. Sinon, il est traité comme <literal>SKIP LOCKED</literal> si "
+"c'est indiqué dans une des clauses qui l'affectent."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1651
+msgid ""
+"The locking clauses cannot be used in contexts where returned rows cannot be "
+"clearly identified with individual table rows; for example they cannot be "
+"used with aggregation."
+msgstr ""
+"Les clauses de verrouillage nécessitent que chaque ligne retournée soit "
+"clairement identifiable par une ligne individuelle d'une table&nbsp;; ces "
+"options ne peuvent, par exemple, pas être utilisées avec des fonctions "
+"d'agrégats."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1657
+msgid ""
+"When a locking clause appears at the top level of a <command>SELECT</command>"
+" query, the rows that are locked are exactly those that are returned by the "
+"query; in the case of a join query, the rows locked are those that contribute"
+" to returned join rows. In addition, rows that satisfied the query conditions"
+" as of the query snapshot will be locked, although they will not be returned "
+"if they were updated after the snapshot and no longer satisfy the query "
+"conditions. If a <literal>LIMIT</literal> is used, locking stops once enough "
+"rows have been returned to satisfy the limit (but note that rows skipped over"
+" by <literal>OFFSET</literal> will get locked). Similarly, if a locking "
+"clause is used in a cursor's query, only rows actually fetched or stepped "
+"past by the cursor will be locked."
+msgstr ""
+"Quand une clause de verrouillage apparaissent au niveau le plus élevé d'une "
+"requête <command>SELECT</command>, les lignes verrouillées sont exactement "
+"celles qui sont renvoyées par la requête&nbsp;; dans le cas d'une requête "
+"avec jointure, les lignes verrouillées sont celles qui contribuent aux lignes"
+" jointes renvoyées. De plus, les lignes qui ont satisfait aux conditions de "
+"la requête au moment de la prise de son instantané sont verrouillées, bien "
+"qu'elles ne seront pas retournées si elles ont été modifiées après la prise "
+"du snapshot et ne satisfont plus les conditions de la requête. Si "
+"<literal>LIMIT</literal> est utilisé, le verrouillage cesse une fois que "
+"suffisamment de lignes ont été renvoyées pour satisfaire la limite (mais "
+"notez que les lignes ignorées à cause de la clause <literal>OFFSET</literal> "
+"seront verrouillées). De la même manière, si une clause de verrouillage est "
+"utilisé pour la requête d'un curseur, seules les lignes réellement récupérées"
+" ou parcourues par le curseur seront verrouillées."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1674
+msgid ""
+"When a locking clause appears in a sub-<command>SELECT</command>, the rows "
+"locked are those returned to the outer query by the sub-query. This might "
+"involve fewer rows than inspection of the sub-query alone would suggest, "
+"since conditions from the outer query might be used to optimize execution of "
+"the sub-query. For example,"
+msgstr ""
+"Si une clause de verrouillage apparait dans un "
+"sous-<command>SELECT</command>, les lignes verrouillées sont celles renvoyées"
+" par la sous-requête à la requête externe. Cela peut concerner moins de "
+"lignes que l'étude de la sous-requête seule pourrait faire penser, parce que "
+"les conditions de la requête externe peuvent être utilisées pour optimiser "
+"l'exécution de la sous-requête. Par exemple,"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1683
+msgid ""
+"will lock only rows having <literal>col1 = 5</literal>, even though that "
+"condition is not textually within the sub-query."
+msgstr ""
+"verrouillera uniquement le lignes pour lesquelles <literal>col1 = "
+"5</literal>, même si cette condition n'est pas écrite dans la sous-requête."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1688
+msgid ""
+"Previous releases failed to preserve a lock which is upgraded by a later "
+"savepoint. For example, this code:"
+msgstr ""
+"Les anciennes versions échouaient à préserver un verrou qui est mis à jour "
+"par un point de sauvegarde ultérieur. Par exemple, ce code&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1697
+msgid ""
+"would fail to preserve the <literal>FOR UPDATE</literal> lock after the "
+"<command>ROLLBACK TO</command>. This has been fixed in release 9.3."
+msgstr ""
+"va échouer à conserver le verrou <literal>FOR UPDATE</literal> après la "
+"commande <command>ROLLBACK TO</command>. Ceci a été corrigé en 9.3."
+
+#. refentry/refsect1/refsect2/caution/para
+#: ref/select.sgml:1703
+msgid ""
+"It is possible for a <command>SELECT</command> command running at the "
+"<literal>READ COMMITTED</literal> transaction isolation level and using "
+"<literal>ORDER BY</literal> and a locking clause to return rows out of order."
+" This is because <literal>ORDER BY</literal> is applied first. The command "
+"sorts the result, but might then block trying to obtain a lock on one or more"
+" of the rows. Once the <literal>SELECT</literal> unblocks, some of the "
+"ordering column values might have been modified, leading to those rows "
+"appearing to be out of order (though they are in order in terms of the "
+"original column values). This can be worked around at need by placing the "
+"<literal>FOR UPDATE/SHARE</literal> clause in a sub-query, for example"
+msgstr ""
+"Il est possible qu'une commande <command>SELECT</command> exécutée au niveau "
+"d'isolation <literal>READ COMMITTED</literal> et utilisant <literal>ORDER "
+"BY</literal> et une clause de verrouillage renvoie les lignes dans le "
+"désordre. C'est possible car l' <literal>ORDER BY</literal> est appliqué en "
+"premier. La commande trie le résultat, mais peut alors être bloquée le temps "
+"d'obtenir un verrou sur une ou plusieurs des lignes. Une fois que le "
+"<literal>SELECT</literal> est débloqué, des valeurs sur la colonne qui sert à"
+" ordonner peuvent avoir été modifiées, ce qui entraîne ces lignes "
+"apparaissant dans le désordre (bien qu'elles soient dans l'ordre par rapport "
+"aux valeurs d'origine de ces colonnes). Ceci peut être contourné si besoin en"
+" plaçant la clause <literal>FOR UPDATE/SHARE</literal> dans une sous-requête,"
+" par exemple"
+
+#. refentry/refsect1/refsect2/caution/para
+#: ref/select.sgml:1717
+msgid ""
+"Note that this will result in locking all rows of "
+"<structname>mytable</structname>, whereas <literal>FOR UPDATE</literal> at "
+"the top level would lock only the actually returned rows. This can make for a"
+" significant performance difference, particularly if the <literal>ORDER "
+"BY</literal> is combined with <literal>LIMIT</literal> or other restrictions."
+" So this technique is recommended only if concurrent updates of the ordering "
+"columns are expected and a strictly sorted result is required."
+msgstr ""
+"Notez que cela entraîne le verrouillage de toutes les lignes de "
+"<structname>matable</structname>, alors que <literal>FOR UPDATE</literal> au "
+"niveau supérieur verrouillerait seulement les lignes réellement renvoyées. "
+"Cela peut causer une différence de performance significative, en particulier "
+"si l' <literal>ORDER BY</literal> est combiné avec <literal>LIMIT</literal> "
+"ou d'autres restrictions. Cette technique est donc recommandée uniquement si "
+"vous vous attendez à des mises à jour concurrentes sur les colonnes servant à"
+" l'ordonnancement et qu'un résultat strictement ordonné est requis."
+
+#. refentry/refsect1/refsect2/caution/para
+#: ref/select.sgml:1727
+msgid ""
+"At the <literal>REPEATABLE READ</literal> or <literal>SERIALIZABLE</literal> "
+"transaction isolation level this would cause a serialization failure (with an"
+" <literal>SQLSTATE</literal> of <literal>'40001'</literal>), so there is no "
+"possibility of receiving rows out of order under these isolation levels."
+msgstr ""
+"Au niveau d'isolation de transactions <literal>REPEATABLE READ</literal> et "
+"<literal>SERIALIZABLE</literal>, cela causera une erreur de sérialisation "
+"(avec un <literal>SQLSTATE</literal> valant <literal>'40001'</literal>), donc"
+" il n'est pas possible de recevoir des lignes non triées avec ces niveaux "
+"d'isolation."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1736
+msgid "<literal>TABLE</literal> Command"
+msgstr "Commande <literal>TABLE</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1739
+msgid "The command"
+msgstr "La commande"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1743
+msgid "is equivalent to"
+msgstr "est équivalent à&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:1747
+msgid ""
+"It can be used as a top-level command or as a space-saving syntax variant in "
+"parts of complex queries. Only the <literal>WITH</literal>, "
+"<literal>UNION</literal>, <literal>INTERSECT</literal>, "
+"<literal>EXCEPT</literal>, <literal>ORDER BY</literal>, "
+"<literal>LIMIT</literal>, <literal>OFFSET</literal>, <literal>FETCH</literal>"
+" and <literal>FOR</literal> locking clauses can be used with "
+"<command>TABLE</command>; the <literal>WHERE</literal> clause and any form of"
+" aggregation cannot be used."
+msgstr ""
+"Elle peut être utilisée comme commande principale d'une requête, ou bien "
+"comme une variante syntaxique permettant de gagner de la place dans des "
+"parties de requêtes complexes. Seuls les clauses de verrou de "
+"<literal>WITH</literal>, <literal>UNION</literal>, "
+"<literal>INTERSECT</literal>, <literal>EXCEPT</literal>, <literal>ORDER "
+"BY</literal>, <literal>LIMIT</literal>, <literal>OFFSET</literal>, "
+"<literal>FETCH</literal> et <literal>FOR</literal> peuvent être utilisées "
+"avec <command>TABLE</command>&nbsp;; la clause <literal>WHERE</literal> et "
+"toute forme d'agrégation ne peuvent pas être utilisées."
+
+#. refentry/refsect1/title
+#: ref/select.sgml:1760
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1796
+msgid ""
+"To sum the column <structfield>len</structfield> of all films, group the "
+"results by <structfield>kind</structfield> and show those group totals that "
+"are less than 5 hours:"
+msgstr ""
+"Additionner la colonne <structfield>longueur</structfield> de tous les films,"
+" grouper les résultats par <structfield>genre</structfield> et afficher les "
+"groupes dont les totaux font moins de cinq heures&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1814
+msgid ""
+"The following two examples are identical ways of sorting the individual "
+"results according to the contents of the second column "
+"(<structfield>name</structfield>):"
+msgstr ""
+"Les deux exemples suivants représentent des façons identiques de trier les "
+"résultats individuels en fonction du contenu de la deuxième colonne "
+"(<structfield>nom</structfield>)&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1876
+msgid ""
+"This example shows how to use a function in the <literal>FROM</literal> "
+"clause, both with and without a column definition list:"
+msgstr ""
+"L'exemple suivant présente l'utilisation d'une fonction dans la clause "
+"<literal>FROM</literal>, avec et sans liste de définition de colonnes&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1901
+msgid "Here is an example of a function with an ordinality column added:"
+msgstr "Voici un exemple d'une fonction avec la colonne ordinality&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1918
+msgid "This example shows how to use a simple <literal>WITH</literal> clause:"
+msgstr ""
+"Cet exemple montre comment utiliser une clause <literal>WITH</literal> "
+"simple:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1937
+msgid ""
+"Notice that the <literal>WITH</literal> query was evaluated only once, so "
+"that we got two sets of the same three random values."
+msgstr ""
+"Notez que la requête <literal>WITH</literal> n'a été évaluée qu'une seule "
+"fois, ce qui fait qu'on a deux jeux contenant les mêmes trois valeurs."
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1942
+msgid ""
+"This example uses <literal>WITH RECURSIVE</literal> to find all subordinates "
+"(direct or indirect) of the employee Mary, and their level of indirectness, "
+"from a table that shows only direct subordinates:"
+msgstr ""
+"Cet exemple utilise <literal>WITH RECURSIVE</literal> pour trouver tous les "
+"subordonnés (directs ou indirects) de l'employée Marie, et leur niveau de "
+"subordination, à partir d'une table qui ne donne que les subordonnés "
+"directs&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1960
+msgid ""
+"Notice the typical form of recursive queries: an initial condition, followed "
+"by <literal>UNION</literal>, followed by the recursive part of the query. Be "
+"sure that the recursive part of the query will eventually return no tuples, "
+"or else the query will loop indefinitely. (See <xref linkend=\"queries-"
+"with\"/> for more examples.)"
+msgstr ""
+"Notez la forme typique des requêtes récursives&nbsp;: une condition initiale,"
+" suivie par <literal>UNION</literal>, suivis par la partie récursive de la "
+"requête. Assurez-vous que la partie récursive de la requête finira par ne "
+"plus retourner d'enregistrement, sinon la requête bouclera indéfiniment (Voir"
+" <xref linkend=\"queries-with\"/> pour plus d'exemples)."
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1969
+msgid ""
+"This example uses <literal>LATERAL</literal> to apply a set-returning "
+"function <function>get_product_names()</function> for each row of the "
+"<structname>manufacturers</structname> table:"
+msgstr ""
+"Cet exemple utilise <literal>LATERAL</literal> pour appliquer une fonction "
+"renvoyant des lignes, <function>recupere_nom_produits()</function>, pour "
+"chaque ligne de la table <structname>manufacturiers</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1978
+msgid ""
+"Manufacturers not currently having any products would not appear in the "
+"result, since it is an inner join. If we wished to include the names of such "
+"manufacturers in the result, we could do:"
+msgstr ""
+"Les manufacturiers qui n'ont pas encore de produits n'apparaîtront pas dans "
+"le résultat car la jointure est interne. Si vous voulons inclure les noms de "
+"ces manufacturiers, la requête doit être écrite ainsi&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/select.sgml:1989
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/select.sgml:1992
+msgid ""
+"Of course, the <command>SELECT</command> statement is compatible with the SQL"
+" standard. But there are some extensions and some missing features."
+msgstr ""
+"L'instruction <command>SELECT</command> est évidemment compatible avec le "
+"standard SQL. Mais il y a des extensions et quelques fonctionnalités "
+"manquantes."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:1998
+msgid "Omitted <literal>FROM</literal> Clauses"
+msgstr "Clauses <literal>FROM</literal> omises"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2001
+msgid ""
+"<productname>PostgreSQL</productname> allows one to omit the "
+"<literal>FROM</literal> clause. It has a straightforward use to compute the "
+"results of simple expressions:"
+msgstr ""
+"<productname>PostgreSQL</productname> autorise l'omission de la clause "
+"<literal>FROM</literal>. Cela permet par exemple de calculer le résultat "
+"d'expressions simples&nbsp;:"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2011
+msgid ""
+"Some other <acronym>SQL</acronym> databases cannot do this except by "
+"introducing a dummy one-row table from which to do the "
+"<command>SELECT</command>."
+msgstr ""
+"D'autres bases de données <acronym>SQL</acronym> interdisent ce comportement,"
+" sauf à introduire une table virtuelle d'une seule ligne sur laquelle "
+"exécuter la commande <command>SELECT</command>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2018
+msgid "Empty <literal>SELECT</literal> Lists"
+msgstr "Listes <literal>SELECT</literal> vides"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2021
+msgid ""
+"The list of output expressions after <literal>SELECT</literal> can be empty, "
+"producing a zero-column result table. This is not valid syntax according to "
+"the SQL standard. <productname>PostgreSQL</productname> allows it to be "
+"consistent with allowing zero-column tables. However, an empty list is not "
+"allowed when <literal>DISTINCT</literal> is used."
+msgstr ""
+"La liste des expressions en sortie après <literal>SELECT</literal> peut être "
+"vide, produisant ainsi une table de résultats à zéro colonne. Ceci n'est pas "
+"une syntaxe valide suivant le standard SQL. "
+"<productname>PostgreSQL</productname> l'autorise pour être cohérent avec le "
+"fait qu'il accepte des tables à zéro colonne. Néanmoins, une liste vide n'est"
+" pas autorisé quand un <literal>DISTINCT</literal> est utilisé."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2031
+msgid "Omitting the <literal>AS</literal> Key Word"
+msgstr "Omettre le mot clé <literal>AS</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2034
+msgid ""
+"In the SQL standard, the optional key word <literal>AS</literal> can be "
+"omitted before an output column name whenever the new column name is a valid "
+"column name (that is, not the same as any reserved keyword). "
+"<productname>PostgreSQL</productname> is slightly more restrictive: "
+"<literal>AS</literal> is required if the new column name matches any keyword "
+"at all, reserved or not. Recommended practice is to use <literal>AS</literal>"
+" or double-quote output column names, to prevent any possible conflict "
+"against future keyword additions."
+msgstr ""
+"Dans le standard SQL, le mot clé <literal>AS</literal> peut être omis devant "
+"une colonne de sortie à partir du moment où le nouveau nom de colonne est un "
+"nom valide de colonne (c'est-à-dire, différent d'un mot clé réservé). "
+"<productname>PostgreSQL</productname> est légèrement plus restrictif&nbsp;: "
+"<literal>AS</literal> est nécessaire si le nouveau nom de colonne est un mot "
+"clé quel qu'il soit, réservé ou non. Il est recommandé d'utiliser "
+"<literal>AS</literal> ou des colonnes de sortie entourées de guillemets, pour"
+" éviter tout risque de conflit en cas d'ajout futur de mot clé."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2045
+msgid ""
+"In <literal>FROM</literal> items, both the standard and "
+"<productname>PostgreSQL</productname> allow <literal>AS</literal> to be "
+"omitted before an alias that is an unreserved keyword. But this is "
+"impractical for output column names, because of syntactic ambiguities."
+msgstr ""
+"Dans les éléments de <literal>FROM</literal>, le standard et "
+"<productname>PostgreSQL</productname> permettent que <literal>AS</literal> "
+"soit omis avant un alias qui n'est pas un mot clé réservé. Mais c'est peu "
+"pratique pour les noms de colonnes, à causes d'ambiguïtés syntaxiques."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2054
+msgid ""
+"Omitting Sub-<command>SELECT</command> Aliases in <literal>FROM</literal>"
+msgstr ""
+"Omettre les alias pour les sous-<command>SELECT</command> dans "
+"<literal>FROM</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2057
+msgid ""
+"According to the SQL standard, a sub-<command>SELECT</command> in the "
+"<literal>FROM</literal> list must have an alias. In "
+"<productname>PostgreSQL</productname>, this alias may be omitted."
+msgstr ""
+"D'après le standard SQL, un sous-<command>SELECT</command> dans la liste "
+"<literal>FROM</literal> doit avoir un alias. Avec "
+"<productname>PostgreSQL</productname>, cet alias peut être omis."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2064
+msgid "<literal>ONLY</literal> and Inheritance"
+msgstr "<literal>ONLY</literal> et l'héritage"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2067
+msgid ""
+"The SQL standard requires parentheses around the table name when writing "
+"<literal>ONLY</literal>, for example <literal>SELECT * FROM ONLY (tab1), ONLY"
+" (tab2) WHERE ...</literal>. <productname>PostgreSQL</productname> considers "
+"these parentheses to be optional."
+msgstr ""
+"Le standard SQL impose des parenthèses autour du nom de table après la clause"
+" <literal>ONLY</literal>, comme dans <literal>SELECT * FROM ONLY (tab1), ONLY"
+" (tab2) WHERE ...</literal>. <productname>PostgreSQL</productname> considère "
+"les parenthèses comme étant optionnelles."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2074
+msgid ""
+"<productname>PostgreSQL</productname> allows a trailing <literal>*</literal> "
+"to be written to explicitly specify the non-<literal>ONLY</literal> behavior "
+"of including child tables. The standard does not allow this."
+msgstr ""
+"<productname>PostgreSQL</productname> autorise une <literal>*</literal> en "
+"fin pour indiquer explicitement le comportement opposé de la clause "
+"<literal>ONLY</literal> (donc inclure les tables filles). Le standard ne le "
+"permet pas."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2080
+msgid ""
+"(These points apply equally to all SQL commands supporting the "
+"<literal>ONLY</literal> option.)"
+msgstr ""
+"(Ces points s'appliquent de la même façon à toutes les commandes SQL "
+"supportant l'option <literal>ONLY</literal>.)"
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2086
+msgid "<literal>TABLESAMPLE</literal> Clause Restrictions"
+msgstr "Restrictions de la clause <literal>TABLESAMPLE</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2089
+msgid ""
+"The <literal>TABLESAMPLE</literal> clause is currently accepted only on "
+"regular tables and materialized views. According to the SQL standard it "
+"should be possible to apply it to any <literal>FROM</literal> item."
+msgstr ""
+"La clause <literal>TABLESAMPLE</literal> est actuellement seulement acceptée "
+"pour les tables standards et les vues matérialisées. D'après le standard SQL,"
+" il devrait être possible de l'appliquer à tout élément faisant partie de la "
+"clause <literal>FROM</literal>."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2096
+msgid "Function Calls in <literal>FROM</literal>"
+msgstr "Appels de fonction dans la clause <literal>FROM</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2099
+msgid ""
+"<productname>PostgreSQL</productname> allows a function call to be written "
+"directly as a member of the <literal>FROM</literal> list. In the SQL standard"
+" it would be necessary to wrap such a function call in a "
+"sub-<command>SELECT</command>; that is, the syntax <literal>FROM "
+"<replaceable>func</replaceable>(...) "
+"<replaceable>alias</replaceable></literal> is approximately equivalent to "
+"<literal>FROM LATERAL (SELECT <replaceable>func</replaceable>(...)) "
+"<replaceable>alias</replaceable></literal>. Note that "
+"<literal>LATERAL</literal> is considered to be implicit; this is because the "
+"standard requires <literal>LATERAL</literal> semantics for an "
+"<literal>UNNEST()</literal> item in <literal>FROM</literal>. "
+"<productname>PostgreSQL</productname> treats <literal>UNNEST()</literal> the "
+"same as other set-returning functions."
+msgstr ""
+"<productname>PostgreSQL</productname> autorise un appel de fonction dans la "
+"liste <literal>FROM</literal>. Pour le standard SQL, il serait nécessaire de "
+"placer cet appel de fonction dans un sous-<command>SELECT</command>&nbsp;; "
+"autrement dit, la syntaxe <literal>FROM <replaceable>fonc</replaceable>(...) "
+"<replaceable>alias</replaceable></literal> est à peu près équivalente à "
+"<literal>FROM LATERAL (SELECT <replaceable>fonc</replaceable>(...)) "
+"<replaceable>alias</replaceable></literal>. Notez que "
+"<literal>LATERAL</literal> est considéré comme étant implicite&nbsp;; ceci "
+"est dû au fait que le standard réclame la sémantique de "
+"<literal>LATERAL</literal> pour un élément <literal>UNNEST()</literal> dans "
+"la clause <literal>FROM</literal>. <productname>PostgreSQL</productname> "
+"traite <literal>UNNEST()</literal> de la même façon que les autres fonctions "
+"renvoyant des lignes."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2115
+msgid ""
+"Namespace Available to <literal>GROUP BY</literal> and <literal>ORDER "
+"BY</literal>"
+msgstr ""
+"Espace logique disponible pour <literal>GROUP BY</literal> et <literal>ORDER "
+"BY</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2118
+msgid ""
+"In the SQL-92 standard, an <literal>ORDER BY</literal> clause can only use "
+"output column names or numbers, while a <literal>GROUP BY</literal> clause "
+"can only use expressions based on input column names. "
+"<productname>PostgreSQL</productname> extends each of these clauses to allow "
+"the other choice as well (but it uses the standard's interpretation if there "
+"is ambiguity). <productname>PostgreSQL</productname> also allows both clauses"
+" to specify arbitrary expressions. Note that names appearing in an expression"
+" will always be taken as input-column names, not as output-column names."
+msgstr ""
+"Dans le standard SQL-92, une clause <literal>ORDER BY</literal> ne peut "
+"utiliser que les noms ou numéros des colonnes en sortie, une clause "
+"<literal>GROUP BY</literal> que des expressions fondées sur les noms de "
+"colonnes en entrée. <productname>PostgreSQL</productname> va plus loin, "
+"puisqu'il autorise chacune de ces clauses à utiliser également l'autre "
+"possibilité. En cas d'ambiguïté, c'est l'interprétation du standard qui "
+"prévaut. <productname>PostgreSQL</productname> autorise aussi l'utilisation "
+"d'expressions quelconques dans les deux clauses. Les noms apparaissant dans "
+"ces expressions sont toujours considérés comme nom de colonne en entrée, pas "
+"en tant que nom de colonne du résultat."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2131
+msgid ""
+"SQL:1999 and later use a slightly different definition which is not entirely "
+"upward compatible with SQL-92. In most cases, however, "
+"<productname>PostgreSQL</productname> will interpret an <literal>ORDER "
+"BY</literal> or <literal>GROUP BY</literal> expression the same way SQL:1999 "
+"does."
+msgstr ""
+"SQL:1999 et suivant utilisent une définition légèrement différente, pas "
+"totalement compatible avec le SQL-92. Néanmoins, dans la plupart des cas, "
+"<productname>PostgreSQL</productname> interprète une expression "
+"<literal>ORDER BY</literal> ou <literal>GROUP BY</literal> en suivant la "
+"norme SQL:1999."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2140
+msgid "Functional Dependencies"
+msgstr "Dépendances fonctionnelles"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2143
+msgid ""
+"<productname>PostgreSQL</productname> recognizes functional dependency "
+"(allowing columns to be omitted from <literal>GROUP BY</literal>) only when a"
+" table's primary key is included in the <literal>GROUP BY</literal> list. The"
+" SQL standard specifies additional conditions that should be recognized."
+msgstr ""
+"<productname>PostgreSQL</productname> reconnaît les dépendances "
+"fonctionnelles (qui permettent que les nom des colonnes ne soient pas dans le"
+" <literal>GROUP BY</literal>) seulement lorsqu'une clé primaire est présente "
+"dans la liste du <literal>GROUP BY</literal>. Le standard SQL spécifie des "
+"configurations supplémentaires qui doivent être reconnues."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2152
+msgid "<literal>LIMIT</literal> and <literal>OFFSET</literal>"
+msgstr "<literal>LIMIT</literal> et <literal>OFFSET</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2155
+msgid ""
+"The clauses <literal>LIMIT</literal> and <literal>OFFSET</literal> are "
+"<productname>PostgreSQL</productname>-specific syntax, also used by "
+"<productname>MySQL</productname>. The SQL:2008 standard has introduced the "
+"clauses <literal>OFFSET ... FETCH {FIRST|NEXT} ...</literal> for the same "
+"functionality, as shown above in <xref linkend=\"sql-limit\"/>. This syntax "
+"is also used by <productname>IBM DB2</productname>. (Applications written for"
+" <productname>Oracle</productname> frequently use a workaround involving the "
+"automatically generated <literal>rownum</literal> column, which is not "
+"available in PostgreSQL, to implement the effects of these clauses.)"
+msgstr ""
+"Les clauses <literal>LIMIT</literal> et <literal>OFFSET</literal> sont une "
+"syntaxe spécifique à <productname>PostgreSQL</productname>, aussi utilisée "
+"dans <productname>MySQL</productname>. La norme SQL:2008 a introduit les "
+"clauses <literal>OFFSET ... FETCH {FIRST|NEXT}...</literal> pour la même "
+"fonctionnalité, comme montré plus haut dans <xref linkend=\"sql-limit\"/>. "
+"Cette syntaxe est aussi utilisée par <productname>IBM DB2</productname>. (Les"
+" applications écrites pour <productname>Oracle</productname> contournent "
+"fréquemment le problème par l'utilisation de la colonne auto-générée "
+"<literal>rownum</literal> pour obtenir les effets de ces clauses, qui n'est "
+"pas disponible sous PostgreSQL)."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2170
+msgid ""
+"<literal>FOR NO KEY UPDATE</literal>, <literal>FOR UPDATE</literal>, "
+"<literal>FOR SHARE</literal>, <literal>FOR KEY SHARE</literal>"
+msgstr ""
+"<literal>FOR NO KEY UPDATE</literal>, <literal>FOR UPDATE</literal>, "
+"<literal>FOR SHARE</literal>, <literal>FOR KEY SHARE</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2173
+msgid ""
+"Although <literal>FOR UPDATE</literal> appears in the SQL standard, the "
+"standard allows it only as an option of <command>DECLARE CURSOR</command>. "
+"<productname>PostgreSQL</productname> allows it in any "
+"<command>SELECT</command> query as well as in sub-<command>SELECT</command>s,"
+" but this is an extension. The <literal>FOR NO KEY UPDATE</literal>, "
+"<literal>FOR SHARE</literal> and <literal>FOR KEY SHARE</literal> variants, "
+"as well as the <literal>NOWAIT</literal> and <literal>SKIP LOCKED</literal> "
+"options, do not appear in the standard."
+msgstr ""
+"Bien que <literal>FOR UPDATE</literal> soit présent dans le standard SQL, le "
+"standard ne l'autorise que comme une option de <command>DECLARE "
+"CURSOR</command>. <productname>PostgreSQL</productname> l'autorise dans toute"
+" requête <command>SELECT</command> et dans toute sous-requête "
+"<command>SELECT</command>, mais c'est une extension. Les variantes "
+"<literal>FOR NO KEY UPDATE</literal>, <literal>FOR SHARE</literal> et "
+"<literal>FOR KEY SHARE</literal>, ainsi que <literal>NOWAIT</literal> et "
+"<literal>SKIP LOCKED</literal>, n'apparaissent pas dans le standard."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2185
+msgid "Data-Modifying Statements in <literal>WITH</literal>"
+msgstr "Ordres de modification de données avec <literal>WITH</literal>"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2188
+msgid ""
+"<productname>PostgreSQL</productname> allows <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, and "
+"<command>MERGE</command> to be used as <literal>WITH</literal> queries. This "
+"is not found in the SQL standard."
+msgstr ""
+"<productname>PostgreSQL</productname> permet que les clauses "
+"<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> et <command>MERGE</command> soient utilisées comme "
+"requêtes <literal>WITH</literal>. Ceci n'est pas présent dans le standard "
+"SQL."
+
+#. refentry/refsect1/refsect2/title
+#: ref/select.sgml:2196
+msgid "Nonstandard Clauses"
+msgstr "Clauses non standard"
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2199
+msgid ""
+"<literal>DISTINCT ON ( ... )</literal> is an extension of the SQL standard."
+msgstr ""
+"La clause <literal>DISTINCT ON</literal> est une extension du standard SQL."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2204
+msgid ""
+"<literal>ROWS FROM( ... )</literal> is an extension of the SQL standard."
+msgstr "<literal>ROWS FROM( ... )</literal> est une extension du standard SQL."
+
+#. refentry/refsect1/refsect2/para
+#: ref/select.sgml:2208
+msgid ""
+"The <literal>MATERIALIZED</literal> and <literal>NOT MATERIALIZED</literal> "
+"options of <literal>WITH</literal> are extensions of the SQL standard."
+msgstr ""
+"Les options <literal>MATERIALIZED</literal> et <literal>NOT "
+"MATERIALIZED</literal> de la clause <literal>WITH</literal> sont des "
+"extensions au standard SQL."

@@ -1,0 +1,804 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 65 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: nls.sgml:4
+msgid "Native Language Support"
+msgstr "Support natif des langues"
+
+#. chapter/sect1/title
+#: nls.sgml:7
+msgid "For the Translator"
+msgstr "Pour le traducteur"
+
+#. chapter/sect1/para
+#: nls.sgml:10
+msgid ""
+"<productname>PostgreSQL</productname> programs (server and client) can issue "
+"their messages in your favorite language &mdash; if the messages have been "
+"translated. Creating and maintaining translated message sets needs the help "
+"of people who speak their own language well and want to contribute to the "
+"<productname>PostgreSQL</productname> effort. You do not have to be a "
+"programmer at all to do this. This section explains how to help."
+msgstr ""
+"Les programmes <productname>PostgreSQL</productname> (serveur et client) "
+"peuvent afficher leur message dans la langue préférée de l'utilisateur "
+"&mdash; si les messages ont été traduits. Créer et maintenir les ensembles de"
+" messages traduits nécessite l'aide de personnes parlant leur propre langue "
+"et souhaitant contribuer à <productname>PostgreSQL</productname>. Il n'est "
+"nul besoin d'être un développeur pour cela. Cette section explique comment "
+"apporter son aide."
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:21
+msgid "Requirements"
+msgstr "Prérequis"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:24
+msgid ""
+"We won't judge your language skills &mdash; this section is about software "
+"tools. Theoretically, you only need a text editor. But this is only in the "
+"unlikely event that you do not want to try out your translated messages. When"
+" you configure your source tree, be sure to use the <option>--enable-"
+"nls</option> option. This will also check for the "
+"<application>libintl</application> library and the "
+"<filename>msgfmt</filename> program, which all end users will need anyway. To"
+" try out your work, follow the applicable portions of the installation "
+"instructions."
+msgstr ""
+"Les compétences dans sa langue d'un traducteur ne seront pas jugées &mdash; "
+"cette section concerne uniquement les outils logiciels. Théoriquement, seul "
+"un éditeur de texte est nécessaire. Mais ceci n'est vrai que dans le cas très"
+" improbable où un traducteur ne souhaiterait pas tester ses traductions des "
+"messages. Lors de la configuration des sources, il faudra s'assurer "
+"d'utiliser l'option <option>--enable-nls</option>. Ceci assurera également la"
+" présence de la bibliothèque <application>libintl</application> et du "
+"programme <filename>msgfmt</filename> dont tous les utilisateurs finaux ont "
+"indéniablement besoin. Pour tester son travail, il sera utile de suivre les "
+"parties pertinentes des instructions d'installation."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:36
+msgid ""
+"If you want to start a new translation effort or want to do a message catalog"
+" merge (described later), you will need the programs "
+"<filename>xgettext</filename> and <filename>msgmerge</filename>, "
+"respectively, in a GNU-compatible implementation. Later, we will try to "
+"arrange it so that if you use a packaged source distribution, you won't need "
+"<filename>xgettext</filename>. (If working from Git, you will still need it.)"
+" <application>GNU Gettext 0.10.36</application> or later is currently "
+"recommended."
+msgstr ""
+"Pour commencer un nouvel effort de traduction ou pour faire un assemblage de "
+"catalogues de messages (décrit ci-après), il faudra installer respectivement "
+"les programmes <filename>xgettext</filename> et <filename>msgmerge</filename>"
+" dans une implémentation compatible GNU. Il est prévu dans le futur que "
+"<filename>xgettext</filename> ne soit plus nécessaire lorsqu'une distribution"
+" empaquetée des sources est utilisée (en travaillant à partir du Git, il sera"
+" toujours utile). <application>GNU Gettext 0.10.36</application> ou "
+"ultérieure est actuellement recommandé."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:47
+msgid ""
+"Your local gettext implementation should come with its own documentation. "
+"Some of that is probably duplicated in what follows, but for additional "
+"details you should look there."
+msgstr ""
+"Toute implémentation locale de gettext devrait être disponible avec sa propre"
+" documentation. Une partie en est certainement dupliquée dans ce qui suit "
+"mais des détails complémentaires y sont certainement disponibles."
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:54
+msgid "Concepts"
+msgstr "Concepts"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:57
+msgid ""
+"The pairs of original (English) messages and their (possibly) translated "
+"equivalents are kept in <firstterm>message catalogs</firstterm>, one for each"
+" program (although related programs can share a message catalog) and for each"
+" target language. There are two file formats for message catalogs: The first "
+"is the <quote>PO</quote> file (for Portable Object), which is a plain text "
+"file with special syntax that translators edit. The second is the "
+"<quote>MO</quote> file (for Machine Object), which is a binary file generated"
+" from the respective PO file and is used while the internationalized program "
+"is run. Translators do not deal with MO files; in fact hardly anyone does."
+msgstr ""
+"Les couples de messages originaux (anglais) et de leurs (possibles) "
+"traductions sont conservés dans les <firstterm>catalogues de "
+"messages</firstterm>, un pour chaque programme (bien que des programmes liés "
+"puissent partager un catalogue de messages) et pour chaque langue cible. Il "
+"existe deux formats de fichiers pour les catalogues de messages&nbsp;: le "
+"premier est le fichier <quote>PO</quote> (pour \"Portable Object\" ou Objet "
+"Portable), qui est un fichier texte muni d'une syntaxe spéciale et que les "
+"traducteurs éditent. Le second est un fichier <quote>MO</quote> (pour "
+"\"Machine Object\" ou Objet Machine), qui est un fichier binaire engendré à "
+"partir du fichier PO respectif et qui est utilisé lorsque le programme "
+"internationalisé est exécuté. Les traducteurs ne s'occupent pas des fichiers "
+"MO&nbsp;; en fait, quasiment personne ne s'en occupe."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:71
+msgid ""
+"The extension of the message catalog file is to no surprise either "
+"<filename>.po</filename> or <filename>.mo</filename>. The base name is either"
+" the name of the program it accompanies, or the language the file is for, "
+"depending on the situation. This is a bit confusing. Examples are "
+"<filename>psql.po</filename> (PO file for psql) or <filename>fr.mo</filename>"
+" (MO file in French)."
+msgstr ""
+"L'extension du fichier de catalogue de messages est, sans surprise, soit "
+"<filename>.po</filename>, soit <filename>.mo</filename>. Le nom de base est "
+"soit le nom du programme qu'il accompagne soit la langue utilisée dans le "
+"fichier, suivant la situation. Ceci peut s'avérer être une source de "
+"confusion. Des exemples sont <filename>psql.po</filename> (fichier PO pour "
+"psql) ou <filename>fr.mo</filename> (fichier MO en français)."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:80
+msgid "The file format of the PO files is illustrated here:"
+msgstr "Le format du fichier PO est illustré ici&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:93
+msgid ""
+"The msgid lines are extracted from the program source. (They need not be, but"
+" this is the most common way.) The msgstr lines are initially empty and are "
+"filled in with useful strings by the translator. The strings can contain "
+"C-style escape characters and can be continued across lines as illustrated. "
+"(The next line must start at the beginning of the line.)"
+msgstr ""
+"Les chaînes msgid sont extraites des sources du programme. (Elles n'ont pas "
+"besoin de l'être mais c'est le moyen le plus commun). Les lignes msgstr sont "
+"initialement vides puis complétées avec les chaînes traduites. Les chaînes "
+"peuvent contenir des caractères d'échappement de style C et peuvent être sur "
+"plusieurs lignes comme le montre l'exemple ci-dessus (la ligne suivante doit "
+"démarrer au début de la ligne)."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:102
+msgid ""
+"The # character introduces a comment. If whitespace immediately follows the #"
+" character, then this is a comment maintained by the translator. There can "
+"also be automatic comments, which have a non-whitespace character immediately"
+" following the #. These are maintained by the various tools that operate on "
+"the PO files and are intended to aid the translator."
+msgstr ""
+"Le caractère # introduit un commentaire. Si une espace fine suit "
+"immédiatement le caractère #, c'est qu'il s'agit là d'un commentaire maintenu"
+" par le traducteur. On trouve aussi des commentaires automatiques qui n'ont "
+"pas d'espace fine suivant immédiatement le caractère #. Ils sont maintenus "
+"par les différents outils qui opèrent sur les fichiers PO et ont pour but "
+"d'aider le traducteur."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:113
+msgid ""
+"The #. style comments are extracted from the source file where the message is"
+" used. Possibly the programmer has inserted information for the translator, "
+"such as about expected alignment. The #: comments indicate the exact "
+"locations where the message is used in the source. The translator need not "
+"look at the program source, but can if there is doubt about the correct "
+"translation. The #, comments contain flags that describe the message in some "
+"way. There are currently two flags: <literal>fuzzy</literal> is set if the "
+"message has possibly been outdated because of changes in the program source. "
+"The translator can then verify this and possibly remove the fuzzy flag. Note "
+"that fuzzy messages are not made available to the end user. The other flag is"
+" <literal>c-format</literal>, which indicates that the message is a "
+"<function>printf</function>-style format template. This means that the "
+"translation should also be a format string with the same number and type of "
+"placeholders. There are tools that can verify this, which key off the "
+"c-format flag."
+msgstr ""
+"Les commentaires du style #. sont extraits du fichier source où le message "
+"est utilisé. Il est possible que le développeur ait ajouté des informations "
+"pour le traducteur, telles que l'alignement attendu. Les commentaires #: "
+"indiquent l'emplacement exact où le message est utilisé dans le source. Le "
+"traducteur n'a pas besoin de regarder le source du programme, mais il peut le"
+" faire s'il subsiste un doute sur l'exactitude d'une traduction. Le "
+"commentaire #, contient des drapeaux décrivant le message d'une certaine "
+"façon. Il existe actuellement deux drapeaux&nbsp;: <literal>fuzzy</literal> "
+"est positionné si le message risque d'être rendu obsolète par des changements"
+" dans les sources. Le traducteur peut alors vérifier ceci et supprimer ce "
+"drapeau. Notez que les messages <quote>fuzzy</quote> ne sont pas accessibles "
+"à l'utilisateur final. L'autre drapeau est <literal>c-format</literal> "
+"indiquant que le message utilise le format de la fonction C "
+"<function>printf</function>. Ceci signifie que la traduction devrait aussi "
+"être de ce format avec le même nombre et le même type de paramètres fictifs. "
+"Il existe des outils qui vérifient que le message est une chaîne au format "
+"printf et valident le drapeau c-format en conséquence."
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:134
+msgid "Creating and Maintaining Message Catalogs"
+msgstr "Créer et maintenir des catalogues de messages"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:137
+msgid ""
+"OK, so how does one create a <quote>blank</quote> message catalog? First, go "
+"into the directory that contains the program whose messages you want to "
+"translate. If there is a file <filename>nls.mk</filename>, then this program "
+"has been prepared for translation."
+msgstr ""
+"OK, alors comment faire pour créer un catalogue de messages "
+"<quote>vide</quote>&nbsp;? Tout d'abord, se placer dans le répertoire "
+"contenant le programme dont on souhaite traduire les messages. S'il existe un"
+" fichier <filename>nls.mk</filename>, alors ce programme est préparé pour la "
+"traduction."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:145
+msgid ""
+"If there are already some <filename>.po</filename> files, then someone has "
+"already done some translation work. The files are named "
+"<filename><replaceable>language</replaceable>.po</filename>, where "
+"<replaceable>language</replaceable> is the <ulink "
+"url=\"https://www.loc.gov/standards/iso639-2/php/English_list.php\"> ISO "
+"639-1 two-letter language code (in lower case)</ulink>, e.g., "
+"<filename>fr.po</filename> for French. If there is really a need for more "
+"than one translation effort per language then the files can also be named "
+"<filename><replaceable>language</replaceable>_<replaceable>region</replaceable>.po</filename>"
+" where <replaceable>region</replaceable> is the <ulink "
+"url=\"https://www.iso.org/iso-3166-country-codes.html\"> ISO 3166-1 two-"
+"letter country code (in upper case)</ulink>, e.g., "
+"<filename>pt_BR.po</filename> for Portuguese in Brazil. If you find the "
+"language you wanted you can just start working on that file."
+msgstr ""
+"S'il y a déjà des fichiers <filename>.po</filename>, alors quelqu'un a déjà "
+"réalisé des travaux de traduction. Les fichiers sont nommés "
+"<filename><replaceable>langue</replaceable>.po</filename>, où "
+"<replaceable>langue</replaceable> est le code de langue sur deux caractères "
+"(en minuscules) tel que défini par l'<ulink "
+"url=\"https://www.loc.gov/standards/iso639-2/php/English_list.php\"> ISO "
+"639-1, le code du pays composé de deux lettres en minuscule</ulink>, c'est-à-"
+"dire <filename>fr.po</filename> pour le français. S'il existe réellement un "
+"besoin pour plus d'une traduction par langue, alors les fichiers peuvent être"
+" renommés "
+"<filename><replaceable>langue</replaceable>_<replaceable>region</replaceable>.po</filename>"
+" où <replaceable>region</replaceable> est le code de langue sur deux "
+"caractères (en majuscules), tel que défini par l'<ulink "
+"url=\"https://www.iso.org/iso/country_names_and_code_elements\">ISO 3166-1, "
+"le code du pays sur deux lettres en majuscule</ulink>, c'est-à-dire "
+"<filename>pt_BR.po</filename> pour le portugais du Brésil. Si vous trouvez la"
+" langue que vous souhaitez, vous pouvez commencer à travailler sur ce "
+"fichier."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:165
+msgid ""
+"If you need to start a new translation effort, then first run the command:"
+msgstr ""
+"Pour commencer une nouvelle traduction, il faudra préalablement exécuter la "
+"commande&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:170
+msgid ""
+"This will create a file "
+"<filename><replaceable>progname</replaceable>.pot</filename>. "
+"(<filename>.pot</filename> to distinguish it from PO files that are <quote>in"
+" production</quote>. The <literal>T</literal> stands for "
+"<quote>template</quote>.) Copy this file to "
+"<filename><replaceable>language</replaceable>.po</filename> and edit it. To "
+"make it known that the new language is available, also edit the file "
+"<filename>po/LINGUAS</filename> and add the language (or language and "
+"country) code next to languages already listed, like:"
+msgstr ""
+"Ceci créera un fichier "
+"<filename><replaceable>nomprog</replaceable>.pot</filename>. "
+"(<filename>.pot</filename> pour le distinguer des fichiers PO qui sont "
+"<quote>en production</quote>. Le <literal>T</literal> signifie "
+"<quote>template</quote> (NdT&nbsp;: modèle en anglais). On copiera ce fichier"
+" sous le nom <filename><replaceable>langue</replaceable>.po</filename>. On "
+"peut alors l'éditer. Pour faire savoir qu'une nouvelle langue est disponible,"
+" il faut également éditer le fichier <filename>po/LINGUAS</filename> et y "
+"ajouter le code de la langue (ou de la langue et du pays) à côté des langues "
+"déjà listées&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:184
+msgid "(Other languages can appear, of course.)"
+msgstr "(d'autres langues peuvent apparaître, bien entendu)."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:188
+msgid ""
+"As the underlying program or library changes, messages might be changed or "
+"added by the programmers. In this case you do not need to start from scratch."
+" Instead, run the command:"
+msgstr ""
+"À mesure que le programme ou la bibliothèque change, des messages peuvent "
+"être modifiés ou ajoutés par les développeurs. Dans ce cas, il n'est pas "
+"nécessaire de tout recommencer depuis le début. À la place, on lancera la "
+"commande&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:194
+msgid ""
+"which will create a new blank message catalog file (the pot file you started "
+"with) and will merge it with the existing PO files. If the merge algorithm is"
+" not sure about a particular message it marks it <quote>fuzzy</quote> as "
+"explained above. The new PO file is saved with a <filename>.po.new</filename>"
+" extension."
+msgstr ""
+"qui créera un nouveau catalogue de messages vides (le fichier pot avec lequel"
+" la traduction a été initiée) et le fusionnera avec les fichiers PO "
+"existants. Si l'algorithme de fusion a une incertitude sur un message "
+"particulier, il le marquera <quote>fuzzy</quote> comme expliqué ci-dessus. Le"
+" nouveau fichier PO est sauvegardé avec l'extension "
+"<filename>.po.new</filename>."
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:203
+msgid "Editing the PO Files"
+msgstr "Éditer les fichiers PO"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:206
+msgid ""
+"The PO files can be edited with a regular text editor. There are also several"
+" specialized editors for PO files which can help the process with "
+"translation-specific features. There is (unsurprisingly) a PO mode for Emacs,"
+" which can be quite useful."
+msgstr ""
+"Les fichiers PO sont éditables avec un éditeur de texte standard. Il existe "
+"aussi plusieurs éditeurs spécialisés pour les fichiers PO. Ils aident ce "
+"travail en apportant quelques fonctionnalités spécifiques pour la traduction."
+" Il existe, ce qui n'est pas surprenant, un mode PO pour Emacs, que peut se "
+"révéler utile)."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:214
+msgid ""
+"The translator should only change the area between the quotes after the "
+"msgstr directive, add comments, and alter the fuzzy flag."
+msgstr ""
+"Le traducteur doit seulement changer l'aire entre les guillemets après la "
+"directive msgstr, ajouter des commentaires, et modifier le drapeau fuzzy."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:219
+msgid ""
+"The PO files need not be completely filled in. The software will "
+"automatically fall back to the original string if no translation (or an empty"
+" translation) is available. It is no problem to submit incomplete "
+"translations for inclusions in the source tree; that gives room for other "
+"people to pick up your work. However, you are encouraged to give priority to "
+"removing fuzzy entries after doing a merge. Remember that fuzzy entries will "
+"not be installed; they only serve as reference for what might be the right "
+"translation."
+msgstr ""
+"Les fichiers PO n'ont pas besoin d'être entièrement remplis. Le logiciel "
+"retournera automatiquement à la chaîne originale si une traduction n'est pas "
+"disponible ou est laissée vide. Soumettre des traductions incomplètes pour "
+"les inclure dans l'arborescence des sources n'est pas un problème&nbsp;; cela"
+" permet à d'autres personnes de récupérer le travail commencé pour le "
+"continuer. Néanmoins, les traducteurs sont encouragés à donner une haute "
+"priorité à la suppression des entrées fuzzy après avoir fait une fusion. Les "
+"entrées fuzzy ne seront pas installées&nbsp;; elles servent seulement de "
+"référence à ce qui pourrait être une bonne traduction."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:231
+msgid "Here are some things to keep in mind while editing the translations:"
+msgstr ""
+"Certaines choses sont à garder à l'esprit lors de l'édition des "
+"traductions&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:236
+msgid ""
+"Make sure that if the original ends with a newline, the translation does, "
+"too. Similarly for tabs, etc."
+msgstr ""
+"S'assurer que si la chaîne originale se termine par un retour chariot, la "
+"traduction le fasse bien aussi. De même pour les tabulations, etc."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:243
+msgid ""
+"If the original is a <function>printf</function> format string, the "
+"translation also needs to be. The translation also needs to have the same "
+"format specifiers in the same order. Sometimes the natural rules of the "
+"language make this impossible or at least awkward. In that case you can "
+"modify the format specifiers like this:"
+msgstr ""
+"Si la chaîne originale est une chaîne au format <function>printf</function>, "
+"la traduction doit l'être aussi. La traduction doit également avoir les même "
+"spécificateurs de format et dans le même ordre. Quelquefois, les règles "
+"naturelles de la langue rendent cela impossible ou tout au moins difficile. "
+"Dans ce cas, il est possible de modifier les spécificateurs de format de la "
+"façon suivante&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:251
+msgid ""
+"Then the first placeholder will actually use the second argument from the "
+"list. The <literal><replaceable>digits</replaceable>$</literal> needs to "
+"follow the % immediately, before any other format manipulators. (This feature"
+" really exists in the <function>printf</function> family of functions. You "
+"might not have heard of it before because there is little use for it outside "
+"of message internationalization.)"
+msgstr ""
+"Le premier paramètre fictif sera alors utilisé par le deuxième argument de la"
+" liste. Le <literal><replaceable>chiffre</replaceable>$</literal> a besoin de"
+" suivre immédiatement le %, avant tout autre manipulateur de format (cette "
+"fonctionnalité existe réellement dans la famille des fonctions "
+"<function>printf</function>, mais elle est peu connue, n'ayant que peu "
+"d'utilité en dehors de l'internationalisation des messages)."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:264
+msgid ""
+"If the original string contains a linguistic mistake, report that (or fix it "
+"yourself in the program source) and translate normally. The corrected string "
+"can be merged in when the program sources have been updated. If the original "
+"string contains a factual mistake, report that (or fix it yourself) and do "
+"not translate it. Instead, you can mark the string with a comment in the PO "
+"file."
+msgstr ""
+"Si la chaîne originale contient une erreur linguistique, on pourra la "
+"rapporter (ou la corriger soi-même dans le source du programme) et la "
+"traduire normalement. La chaîne corrigée peut être fusionnée lorsque les "
+"programmes sources auront été mis à jour. Si la chaîne originale contient une"
+" erreur factuelle, on la rapportera (ou la corrigera soi-même) mais on ne la "
+"traduira pas. À la place, on marquera la chaîne avec un commentaire dans le "
+"fichier PO."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:276
+msgid ""
+"Maintain the style and tone of the original string. Specifically, messages "
+"that are not sentences (<literal>cannot open file %s</literal>) should "
+"probably not start with a capital letter (if your language distinguishes "
+"letter case) or end with a period (if your language uses punctuation marks). "
+"It might help to read <xref linkend=\"error-style-guide\"/>."
+msgstr ""
+"Maintenir le style et le ton de la chaîne originale. En particulier, les "
+"messages qui ne sont pas des phrases (<literal>cannot open file %s</literal>,"
+" soit <literal>ne peut pas ouvrir le fichier %s</literal>) ne devraient "
+"probablement pas commencer avec une lettre capitale (si votre langue "
+"distingue la casse des lettres) ou finir avec un point (si votre langue "
+"utilise des marques de ponctuation). Lire <xref linkend=\"error-style-"
+"guide\"/> peut aider."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:287
+msgid ""
+"If you don't know what a message means, or if it is ambiguous, ask on the "
+"developers' mailing list. Chances are that English speaking end users might "
+"also not understand it or find it ambiguous, so it's best to improve the "
+"message."
+msgstr ""
+"Lorsque la signification d'un message n'est pas connue ou s'il est ambigu, on"
+" pourra demander sa signification sur la liste de diffusion des développeurs."
+" Il est possible qu'un anglophone puisse aussi ne pas le comprendre ou le "
+"trouver ambigu. Il est alors préférable d'améliorer le message."
+
+#. chapter/sect1/title
+#: nls.sgml:302
+msgid "For the Programmer"
+msgstr "Pour le développeur"
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:305
+msgid "Mechanics"
+msgstr "Mécaniques"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:308
+msgid ""
+"This section describes how to implement native language support in a program "
+"or library that is part of the <productname>PostgreSQL</productname> "
+"distribution. Currently, it only applies to C programs."
+msgstr ""
+"Cette section explique comment implémenter le support natif d'une langue dans"
+" un programme ou dans une bibliothèque qui fait partie de la distribution "
+"<productname>PostgreSQL</productname>. Actuellement, cela s'applique "
+"uniquement aux programmes C."
+
+#. chapter/sect1/sect2/procedure/title
+#: nls.sgml:315
+msgid "Adding NLS Support to a Program"
+msgstr "Ajouter le support NLS à un programme"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:319
+msgid "Insert this code into the start-up sequence of the program:"
+msgstr ""
+"Le code suivant est inséré dans la séquence initiale du programme&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:333
+msgid ""
+"(The <replaceable>progname</replaceable> can actually be chosen freely.)"
+msgstr ""
+"(<replaceable>nomprog</replaceable> peut être choisi tout à fait librement)."
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:340
+msgid ""
+"Wherever a message that is a candidate for translation is found, a call to "
+"<function>gettext()</function> needs to be inserted. E.g.:"
+msgstr ""
+"Partout où un message candidat à la traduction est trouvé, un appel à "
+"<function>gettext()</function> doit être inséré. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:345
+msgid "would be changed to:"
+msgstr "devra être changé avec&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:349
+msgid ""
+"(<symbol>gettext</symbol> is defined as a no-op if NLS support is not "
+"configured.)"
+msgstr ""
+"(<symbol>gettext</symbol> est défini comme une opération nulle si NLS n'est "
+"pas configuré)."
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:354
+msgid "This tends to add a lot of clutter. One common shortcut is to use:"
+msgstr ""
+"Cela peut engendrer du fouillis. Un raccourci habituel consiste à "
+"utiliser&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:358
+msgid ""
+"Another solution is feasible if the program does much of its communication "
+"through one or a few functions, such as <function>ereport()</function> in the"
+" backend. Then you make this function call <function>gettext</function> "
+"internally on all input strings."
+msgstr ""
+"Une autre solution est envisageable si le programme effectue la plupart de "
+"ses communications via une fonction ou un nombre restreint de fonctions, "
+"telle <function>ereport()</function> pour le moteur. Le fonctionnement "
+"interne de cette fonction peut alors être modifiée pour qu'elle appelle "
+"<function>gettext</function> pour toutes les chaînes en entrée."
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:368
+msgid ""
+"Add a file <filename>nls.mk</filename> in the directory with the program "
+"sources. This file will be read as a makefile. The following variable "
+"assignments need to be made here:"
+msgstr ""
+"Un fichier <filename>nls.mk</filename> est ajouté dans le répertoire des "
+"sources du programme. Ce fichier sera lu comme un makefile. Les affectations "
+"des variables suivantes doivent être réalisées ici&nbsp;:"
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/term
+#: nls.sgml:374
+msgid "<varname>CATALOG_NAME</varname>"
+msgstr "<varname>CATALOG_NAME</varname>"
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/listitem/para
+#: nls.sgml:378
+msgid ""
+"The program name, as provided in the <function>textdomain()</function> call."
+msgstr ""
+"Le nom du programme tel que fourni lors de l'appel à "
+"<function>textdomain()</function>."
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/term
+#: nls.sgml:385
+msgid "<varname>GETTEXT_FILES</varname>"
+msgstr "<varname>GETTEXT_FILES</varname>"
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/listitem/para
+#: nls.sgml:389
+msgid ""
+"List of files that contain translatable strings, i.e., those marked with "
+"<function>gettext</function> or an alternative solution. Eventually, this "
+"will include nearly all source files of the program. If this list gets too "
+"long you can make the first <quote>file</quote> be a <literal>+</literal> and"
+" the second word be a file that contains one file name per line."
+msgstr ""
+"Liste des fichiers contenant les chaînes traduisibles, c'est-à-dire celles "
+"marquées avec <function>gettext</function> ou avec une solution alternative. "
+"Il se peut que cette liste inclut pratiquement tous les fichiers sources du "
+"programme. Si cette liste est trop longue, le premier <quote>fichier</quote> "
+"peut être remplacé par un <literal>+</literal> et le deuxième mot représenter"
+" un fichier contenant un nom de fichier par ligne."
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/term
+#: nls.sgml:401
+msgid "<varname>GETTEXT_TRIGGERS</varname>"
+msgstr "<varname>GETTEXT_TRIGGERS</varname>"
+
+#. chapter/sect1/sect2/procedure/step/para/variablelist/varlistentry/listitem/para
+#: nls.sgml:405
+msgid ""
+"The tools that generate message catalogs for the translators to work on need "
+"to know what function calls contain translatable strings. By default, only "
+"<function>gettext()</function> calls are known. If you used "
+"<function>_</function> or other identifiers you need to list them here. If "
+"the translatable string is not the first argument, the item needs to be of "
+"the form <literal>func:2</literal> (for the second argument). If you have a "
+"function that supports pluralized messages, the item should look like "
+"<literal>func:1,2</literal> (identifying the singular and plural message "
+"arguments)."
+msgstr ""
+"Les outils qui engendrent des catalogues de messages pour les traducteurs ont"
+" besoin de connaître les appels de fonction contenant des chaînes à traduire."
+" Par défaut, seuls les appels à <function>gettext()</function> sont reconnus."
+" Si <function>_</function> ou d'autres identifiants sont utilisés, il est "
+"nécessaire de les lister ici. Si la chaîne traduisible n'est pas le premier "
+"argument, l'élément a besoin d'être de la forme <literal>func:2</literal> "
+"(pour le second argument). Si vous avez une fonction qui supporte les "
+"messages au format pluriel, l'élément ressemblera à "
+"<literal>func:1,2</literal> (identifiant les arguments singulier et pluriel "
+"du message)."
+
+#. chapter/sect1/sect2/procedure/step/para
+#: nls.sgml:425
+msgid ""
+"Add a file <filename>po/LINGUAS</filename>, which will contain the list of "
+"provided translations &mdash; initially empty."
+msgstr ""
+"Ajouter un fichier <filename>po/LINGUAS</filename>, qui contiendra la liste "
+"des traductions fournies &mdash; initialement vide."
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:432
+msgid ""
+"The build system will automatically take care of building and installing the "
+"message catalogs."
+msgstr ""
+"Le système de construction s'occupera automatiquement de construire et "
+"installer les catalogues de messages."
+
+#. chapter/sect1/sect2/title
+#: nls.sgml:438
+msgid "Message-Writing Guidelines"
+msgstr "Guide d'écriture des messages"
+
+#. chapter/sect1/sect2/para
+#: nls.sgml:441
+msgid ""
+"Here are some guidelines for writing messages that are easily translatable."
+msgstr ""
+"Voici quelques lignes de conduite pour l'écriture de messages facilement "
+"traduisibles."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:447
+msgid "Do not construct sentences at run-time, like:"
+msgstr "Ne pas construire de phrases à l'exécution, telles que&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:451
+msgid ""
+"The word order within the sentence might be different in other languages. "
+"Also, even if you remember to call <function>gettext()</function> on each "
+"fragment, the fragments might not translate well separately. It's better to "
+"duplicate a little code so that each message to be translated is a coherent "
+"whole. Only numbers, file names, and such-like run-time variables should be "
+"inserted at run time into a message text."
+msgstr ""
+"L'ordre des mots d'une phrase peut être différent dans d'autres langues. De "
+"plus, même si <function>gettext()</function> est correctement appelé sur "
+"chaque fragment, il pourrait être difficile de traduire séparément les "
+"fragments. Il est préférable de dupliquer un peu de code de façon à ce que "
+"chaque message à traduire forme un tout cohérent. Seuls les nombres, noms de "
+"fichiers et autres variables d'exécution devraient être insérés au moment de "
+"l'exécution dans le texte d'un message."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:463
+msgid "For similar reasons, this won't work:"
+msgstr "Pour des raisons similaires, ceci ne fonctionnera pas&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:467
+msgid ""
+"because it assumes how the plural is formed. If you figured you could solve "
+"it like this:"
+msgstr ""
+"parce que cette forme présume de la façon dont la forme plurielle est "
+"obtenue. L'idée de résoudre ce cas de la façon suivante&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:475
+msgid ""
+"then be disappointed. Some languages have more than two forms, with some "
+"peculiar rules. It's often best to design the message to avoid the issue "
+"altogether, for instance like this:"
+msgstr ""
+"sera source de déception. Certaines langues ont plus de deux formes avec des "
+"règles particulières. Il est souvent préférable de concevoir le message de "
+"façon à éviter le problème, par exemple ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:484
+msgid ""
+"If you really want to construct a properly pluralized message, there is "
+"support for this, but it's a bit awkward. When generating a primary or detail"
+" error message in <function>ereport()</function>, you can write something "
+"like this:"
+msgstr ""
+"Si vous voulez vraiment construire un message correctement pluralisé, il "
+"existe un support pour cela, mais il est un peu étrange. Quand vous générez "
+"un message d'erreur primaire ou détaillé dans <function>ereport()</function>,"
+" vous pouvez écrire quelque-chose comme ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:494
+msgid ""
+"The first argument is the format string appropriate for English singular "
+"form, the second is the format string appropriate for English plural form, "
+"and the third is the integer control value that determines which plural form "
+"to use. Subsequent arguments are formatted per the format string as usual. "
+"(Normally, the pluralization control value will also be one of the values to "
+"be formatted, so it has to be written twice.) In English it only matters "
+"whether <replaceable>n</replaceable> is 1 or not 1, but in other languages "
+"there can be many different plural forms. The translator sees the two English"
+" forms as a group and has the opportunity to supply multiple substitute "
+"strings, with the appropriate one being selected based on the run-time value "
+"of <replaceable>n</replaceable>."
+msgstr ""
+"Le premier argument est la chaîne dans le format approprié pour la forme au "
+"singulier en anglais, le second est le format de chaîne approprié pour la "
+"forme plurielle en anglais, et le troisième est la valeur entière déterminant"
+" la forme à utiliser. Des arguments additionnels sont formatés suivant la "
+"chaîne de formatage comme d'habitude. (Habituellement, la valeur de contrôle "
+"de la pluralisation sera aussi une des valeurs à formater, donc elle sera "
+"écrite deux fois.) En anglais, cela n'importe que si "
+"<replaceable>n</replaceable> est égale à 1 ou est différent de 1, mais dans "
+"d'autres langues, il pourrait y avoir plusieurs formes de pluriel. Le "
+"traducteur voit les deux formes anglaises comme un groupe et a l'opportunité "
+"de fournir des chaînes de substitution supplémentaires, la bonne étant "
+"sélectionnée suivant la valeur à l'exécution de <replaceable>n</replaceable>."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:509
+msgid ""
+"If you need to pluralize a message that isn't going directly to an "
+"<function>errmsg</function> or <function>errdetail</function> report, you "
+"have to use the underlying function <function>ngettext</function>. See the "
+"gettext documentation."
+msgstr ""
+"Si vous avez besoin de pluraliser un message qui ne va pas directement à "
+"<function>errmsg</function> ou <function>errdetail</function>, vous devez "
+"utiliser la fonction sous-jacente <function>ngettext</function>. Voir la "
+"documentation gettext."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:518
+msgid ""
+"If you want to communicate something to the translator, such as about how a "
+"message is intended to line up with other output, precede the occurrence of "
+"the string with a comment that starts with <literal>translator</literal>, "
+"e.g.:"
+msgstr ""
+"Lorsque quelque chose doit être communiqué au traducteur, telle que la façon "
+"dont un message doit être aligné avec quelque autre sortie, on pourra faire "
+"précéder l'occurrence de la chaîne d'un commentaire commençant par "
+"<literal>translator</literal>, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: nls.sgml:525
+msgid ""
+"These comments are copied to the message catalog files so that the "
+"translators can see them."
+msgstr ""
+"Ces commentaires sont copiés dans les catalogues de messages de façon à ce "
+"que les traducteurs les voient."

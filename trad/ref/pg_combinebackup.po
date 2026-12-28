@@ -1,0 +1,594 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 59 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_combinebackup.sgml:8
+msgid "pg_combinebackup"
+msgstr "pg_combinebackup"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_combinebackup.sgml:12
+msgid "<application>pg_combinebackup</application>"
+msgstr "<application>pg_combinebackup</application>"
+
+#. refentry/refmeta
+#: ref/pg_combinebackup.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_combinebackup.sgml:18
+msgid "<refname>pg_combinebackup</refname>"
+msgstr "<refname>pg_combinebackup</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_combinebackup.sgml:19
+msgid ""
+"reconstruct a full backup from an incremental backup and dependent backups"
+msgstr ""
+"reconstruit une sauvegarde complète à partir d'une sauvegarde incrémentale et"
+" de toutes celles dont elle dépend"
+
+#. refentry/refsect1/title
+#: ref/pg_combinebackup.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:33
+msgid ""
+"<application>pg_combinebackup</application> is used to reconstruct a "
+"synthetic full backup from an <link linkend=\"backup-incremental-"
+"backup\">incremental backup</link> and the earlier backups upon which it "
+"depends."
+msgstr ""
+"<application>pg_combinebackup</application> est utilisé pour reconstruire une"
+" sauvegarde complète synthétique à partir d'une <link linkend=\"backup-"
+"incremental-backup\">sauvegarde incrémentale</link> et de toutes les "
+"sauvegardes précédentes dont celle-ci dépend."
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:40
+msgid ""
+"Specify all of the required backups on the command line from oldest to "
+"newest. That is, the first backup directory should be the path to the full "
+"backup, and the last should be the path to the final incremental backup that "
+"you wish to restore. The reconstructed backup will be written to the output "
+"directory specified by the <option>-o</option> option."
+msgstr ""
+"Spécifier sur la ligne de commande toutes les sauvegardes requises, de la "
+"plus ancienne à la plus récente. Le premier répertoire de sauvegarde doit "
+"donc être le chemin vers la sauvegarde complète, et le dernier le chemin de "
+"la sauvegarde incrémentale finale que vous souhaitez restaurer. La sauvegarde"
+" ainsi reconstruite sera écrite dans le répertoire de sortie spécifié avec "
+"l'option <option>-o</option>."
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:48
+msgid ""
+"<application>pg_combinebackup</application> will attempt to verify that the "
+"backups you specify form a legal backup chain from which a correct full "
+"backup can be reconstructed. However, it is not designed to help you keep "
+"track of which backups depend on which other backups. If you remove one or "
+"more of the previous backups upon which your incremental backup relies, you "
+"will not be able to restore it. Moreover, "
+"<application>pg_combinebackup</application> only attempts to verify that the "
+"backups have the correct relationship to each other, not that each individual"
+" backup is intact; for that, use <xref linkend=\"app-pgverifybackup\" />."
+msgstr ""
+"<application>pg_combinebackup</application> essaiera de vérifier que les "
+"sauvegardes fournies forment une chaîne de sauvegardes valide, à partir "
+"desquelle une sauvegarde complète correcte peut être reconstruite. Cependant,"
+" il n'est pas conçu pour vous aider à suivre quelles sauvegardes dépendent de"
+" quelles autres sauvegardes. Si vous supprimez une ou plusieurs des "
+"sauvegardes précédentes dont dépend votre sauvegarde incrémentale, vous ne "
+"pourrez pas la restaurer. De plus, "
+"<application>pg_combinebackup</application> tente seulement de vérifier que "
+"les sauvegardes sont correctement reliées entre elles, et pas que chaque "
+"sauvegarde individuelle est intacte&nbsp;; pour cela, utilisez <xref "
+"linkend=\"app-pgverifybackup\" />."
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:61
+msgid ""
+"Since the output of <application>pg_combinebackup</application> is a "
+"synthetic full backup, it can be used as an input to a future invocation of "
+"<application>pg_combinebackup</application>. The synthetic full backup would "
+"be specified on the command line in lieu of the chain of backups from which "
+"it was reconstructed."
+msgstr ""
+"Puisque la sortie de <application>pg_combinebackup</application> est une "
+"sauvegarde complète synthétique, elle peut elle-même être utilisée comme "
+"source d'une future invocation de "
+"<application>pg_combinebackup</application>. La sauvegarde complète "
+"synthétique est à fournir sur la ligne de commande à la place de la chaîne de"
+" sauvegardes à partir de laquelle elle fut reconstruite."
+
+#. refentry/refsect1/title
+#: ref/pg_combinebackup.sgml:70
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:75
+msgid "<option>-d</option>"
+msgstr "<option>-d</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:76
+msgid "<option>--debug</option>"
+msgstr "<option>--debug</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:79
+msgid "Print lots of debug logging output on <filename>stderr</filename>."
+msgstr "Affiche beaucoup de messages de debug sur <filename>stderr</filename>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:85
+msgid "<option>-k</option>"
+msgstr "<option>-k</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:86
+msgid "<option>--link</option>"
+msgstr "<option>--link</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:89
+msgid ""
+"Use hard links instead of copying files to the synthetic backup. "
+"Reconstruction of the synthetic backup might be faster (no file copying) and "
+"use less disk space, but care must be taken when using the output directory, "
+"because any modifications to that directory (for example, starting the "
+"server) can also affect the input directories. Likewise, changes to the input"
+" directories (for example, starting the server on the full backup) could "
+"affect the output directory. Thus, this option is best used when the input "
+"directories are only copies that will be removed after "
+"<application>pg_combinebackup</application> has completed."
+msgstr ""
+"Utilise des liens physiques au lieu de copier les fichiers vers la sauvegarde"
+" synthétique. La reconstruction d'une sauvegarde synthétique pourrait être "
+"plus rapide (pas de copie de fichiers) et utiliser moins d'espace disque, "
+"mais une attention doit être portée lors de l'utilisation du répertoire en "
+"sortie parce que toute modification dans ce répertoire (par exemple en "
+"redémarrant le serveur) peut aussi affecter les répertoires en entrée. De "
+"même, changer les répertoires en entrée (par exemple en démarrant le serveur "
+"sur la sauvegarde complète) pourrait affecter le répertoire en sortie. De ce "
+"fait, cette option est mieux utilisée quand les répertoires en entrée sont "
+"seulement des copies qui seront supprimées après la fin de "
+"<application>pg_combinebackup</application>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:101
+msgid ""
+"Requires that the input backups and the output directory are in the same file"
+" system."
+msgstr ""
+"Cela nécessite que les sauvegardes en entrée et le répertoire en sortie "
+"soient dans le même système de fichiers."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:106
+msgid ""
+"If a backup manifest is not available or does not contain checksum of the "
+"right type, hard links will still be created, but the file will be also read "
+"block-by-block for the checksum calculation."
+msgstr ""
+"Si un manifeste de sauvegarde n'est pas disponible ou s'il ne contient pas de"
+" sommes de contrôle du bon type, les liens physiques seront toujours créés "
+"mais le fichier sera aussi lu bloc par bloc lors du calcul de la somme de "
+"contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:114
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:115
+msgid "<option>--dry-run</option>"
+msgstr "<option>--dry-run</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:118
+msgid ""
+"The <option>-n</option>/<option>--dry-run</option> option instructs "
+"<command>pg_combinebackup</command> to figure out what would be done without "
+"actually creating the target directory or any output files. It is "
+"particularly useful in combination with <option>--debug</option>."
+msgstr ""
+"L'option <option>-n</option>/<option>--dry-run</option> demande à "
+"<command>pg_combinebackup</command> de déterminer ce qui serait fait, sans "
+"réellement créer le répertoire cible ou les fichiers de sortie éventuels. "
+"Elle est particulièrement utile en combinaison avec l'option "
+"<option>--debug</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:127
+msgid "<option>-N</option>"
+msgstr "<option>-N</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:128
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:131
+msgid ""
+"By default, <command>pg_combinebackup</command> will wait for all files to be"
+" written safely to disk. This option causes "
+"<command>pg_combinebackup</command> to return without waiting, which is "
+"faster, but means that a subsequent operating system crash can leave the "
+"output backup corrupt. Generally, this option is useful for testing but "
+"should not be used when creating a production installation."
+msgstr ""
+"Par défaut, <command>pg_combinebackup</command> attend que tous les fichiers "
+"soient écrits et sécurisés sur le disque. Cette option lui permet de rendre "
+"la main sans attendre, ce qui est plus rapide, mais implique qu'un crash "
+"ultérieur du système d'exploitation peut corrompre la sauvegarde obtenue. De "
+"manière générale, cette option est utile durant les tests, mais ne devrait "
+"pas être utilisée dans un environnement de production."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:142
+msgid ""
+"<option>-o <replaceable class=\"parameter\">outputdir</replaceable></option>"
+msgstr ""
+"<option>-o <replaceable "
+"class=\"parameter\">repertoire_de_sortie</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:143
+msgid ""
+"<option>--output=<replaceable "
+"class=\"parameter\">outputdir</replaceable></option>"
+msgstr ""
+"<option>--output=<replaceable "
+"class=\"parameter\">repertoire_de_sortie</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:146
+msgid ""
+"Specifies the output directory to which the synthetic full backup should be "
+"written. Currently, this argument is required."
+msgstr ""
+"Spécifie le répertoire de sortie dans lequel la sauvegarde complète "
+"synthétique doit être écrite. Pour le moment, cet argument est obligatoire."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:153
+msgid ""
+"<option>-T <replaceable class=\"parameter\">olddir</replaceable>=<replaceable"
+" class=\"parameter\">newdir</replaceable></option>"
+msgstr ""
+"<option>-T <replaceable "
+"class=\"parameter\">ancien_repertoire</replaceable>=<replaceable "
+"class=\"parameter\">nouveau_repertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:154
+msgid ""
+"<option>--tablespace-mapping=<replaceable "
+"class=\"parameter\">olddir</replaceable>=<replaceable "
+"class=\"parameter\">newdir</replaceable></option>"
+msgstr ""
+"<option>--tablespace-mapping=<replaceable "
+"class=\"parameter\">ancien_repertoire</replaceable>=<replaceable "
+"class=\"parameter\">nouveau_repertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:157
+msgid ""
+"Relocates the tablespace in directory <replaceable>olddir</replaceable> to "
+"<replaceable>newdir</replaceable> during the backup. "
+"<replaceable>olddir</replaceable> is the absolute path of the tablespace as "
+"it exists in the final backup specified on the command line, and "
+"<replaceable>newdir</replaceable> is the absolute path to use for the "
+"tablespace in the reconstructed backup. If either path needs to contain an "
+"equal sign (<literal>=</literal>), precede that with a backslash. This option"
+" can be specified multiple times for multiple tablespaces."
+msgstr ""
+"Déplace le tablespace du répertoire "
+"<replaceable>ancien_repertoire</replaceable> vers le répertoire "
+"<replaceable>nouveau_repertoire</replaceable> pendant la sauvegarde. "
+"<replaceable>ancien_repertoire</replaceable> est le chemin absolu du "
+"tablespace tel qu'il est défini dans la sauvegarde finale spécifiée sur la "
+"ligne de commande, et <replaceable>nouveau_repertoire</replaceable> est le "
+"chemin absolu à utiliser pour le tablespace dans la sauvegarde reconstruite. "
+"Si l'un des chemin doit contenir un signe égal (<literal>=</literal>), "
+"échappez-le avec un anti-slash. Cette option peut être spécifiée plusieurs "
+"fois pour différents tablespaces."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:170
+msgid "<option>--clone</option>"
+msgstr "<option>--clone</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:173
+msgid ""
+"Use efficient file cloning (also known as <quote>reflinks</quote> on some "
+"systems) instead of copying files to the new data directory, which can result"
+" in near-instantaneous copying of the data files."
+msgstr ""
+"Utiliser le clonage de fichiers (également appelé <quote>reflinks</quote> sur"
+" certains systèmes), plus efficace que la copie des fichiers vers le nouveau "
+"répertoire de données&nbsp;; cela peut permettre une copie quasi instantanée "
+"des fichiers de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:179
+msgid ""
+"If a backup manifest is not available or does not contain checksum of the "
+"right type, file cloning will be used to copy the file, but the file will be "
+"also read block-by-block for the checksum calculation."
+msgstr ""
+"Si un manifeste de sauvegarde n'est pas disponible, ou ne contient pas de "
+"somme de contrôle du bon type, le clonage de fichiers sera utilisé pour "
+"copier le fichier, mais le fichier sera également lu bloc par bloc pour le "
+"calcul de la somme de contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:185
+msgid ""
+"File cloning is only supported on some operating systems and file systems. If"
+" it is selected but not supported, the "
+"<application>pg_combinebackup</application> run will error. At present, it is"
+" supported on Linux (kernel 4.5 or later) with Btrfs and XFS (on file systems"
+" created with reflink support), and on macOS with APFS."
+msgstr ""
+"Le clonage de fichiers est uniquement supporté sur certains systèmes "
+"d'exploitation et systèmes de fichiers. Si cette option est sélectionnée mais"
+" non supportée, <application>pg_combinebackup</application> se terminera avec"
+" une erreur. Actuellement, le clonage est supporté sur Linux (noyau 4.5 ou "
+"ultérieur) avec Btrfs et XFS (sur des systèmes de fichiers créés avec le "
+"support des reflinks), ainsi que sur macOS avec APFS."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:195
+msgid "<option>--copy</option>"
+msgstr "<option>--copy</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:198
+msgid ""
+"Perform regular file copy. This is the default. (See also <option>--copy-"
+"file-range</option>, <option>--clone</option>, and "
+"<option>-k</option>/<option>--link</option>.)"
+msgstr ""
+"Réalise une copie standard de fichier. C'est l'option par défaut. (Voir aussi"
+" <option>--copy-file-range</option>, <option>--clone</option> et "
+"<option>-k</option>/<option>--link</option>.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:206
+msgid "<option>--copy-file-range</option>"
+msgstr "<option>--copy-file-range</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:209
+msgid ""
+"Use the <function>copy_file_range</function> system call for efficient "
+"copying. On some file systems this gives results similar to "
+"<option>--clone</option>, sharing physical disk blocks, while on others it "
+"may still copy blocks, but do so via an optimized path. At present, it is "
+"supported on Linux and FreeBSD."
+msgstr ""
+"Utiliser l'appel système <function>copy_file_range</function> pour un clonage"
+" efficace. Sur certains systèmes de fichiers, cela donne des résultats "
+"similaires à <option>--clone</option> en partageant les blocs physiques du "
+"disque, tandis que sur d'autres, cet appel pourrait toujours copier les "
+"blocs, mais de manière optimisée. Actuellement, ceci est supporté sur Linux "
+"et FreeBSD."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:217
+msgid ""
+"If a backup manifest is not available or does not contain checksum of the "
+"right type, <function>copy_file_range</function> will be used to copy the "
+"file, but the file will be also read block-by-block for the checksum "
+"calculation."
+msgstr ""
+"Si un manifeste de sauvegarde n'est pas disponible ou ne contient pas de "
+"somme de contrôle du bon type, <function>copy_file_range</function> sera "
+"utilisé pour copier le fichier, mais le fichier sera également lu bloc par "
+"bloc pour le calcul de la somme de contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:226
+msgid ""
+"<option>--manifest-checksums=<replaceable "
+"class=\"parameter\">algorithm</replaceable></option>"
+msgstr ""
+"<option>--manifest-checksums=<replaceable "
+"class=\"parameter\">algorithm</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:229
+msgid ""
+"Like <xref linkend=\"app-pgbasebackup\"/>, "
+"<application>pg_combinebackup</application> writes a backup manifest in the "
+"output directory. This option specifies the checksum algorithm that should be"
+" applied to each file included in the backup manifest. Currently, the "
+"available algorithms are <literal>NONE</literal>, <literal>CRC32C</literal>, "
+"<literal>SHA224</literal>, <literal>SHA256</literal>, "
+"<literal>SHA384</literal>, and <literal>SHA512</literal>. The default is "
+"<literal>CRC32C</literal>."
+msgstr ""
+"Comme <xref linkend=\"app-pgbasebackup\"/>, "
+"<application>pg_combinebackup</application> écrit un manifeste de sauvegarde "
+"dans le répertoire de sortie. Cette option spécifie l'algorithme des sommes "
+"de contrôle appliqué à chaque fichier inclus dans le manifeste de la "
+"sauvegarde. Pour le moment, les algorithmes disponibles sont "
+"<literal>NONE</literal>, <literal>CRC32C</literal>, "
+"<literal>SHA224</literal>, <literal>SHA256</literal>, "
+"<literal>SHA384</literal>, et <literal>SHA512</literal>. Le défaut est "
+"<literal>CRC32C</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:242
+msgid "<option>--no-manifest</option>"
+msgstr "<option>--no-manifest</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:245
+msgid ""
+"Disables generation of a backup manifest. If this option is not specified, a "
+"backup manifest for the reconstructed backup will be written to the output "
+"directory."
+msgstr ""
+"Désactive la génération du manifeste de la sauvegarde. Si cette option n'est "
+"pas spécifiée, un manifeste pour la sauvegarde reconstruite sera écrit dans "
+"le répertoire de sortie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:253
+msgid ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+msgstr ""
+"<option>--sync-method=<replaceable "
+"class=\"parameter\">method</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:256
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, "
+"<command>pg_combinebackup</command> will recursively open and synchronize all"
+" files in the output directory. The search for files will follow symbolic "
+"links for the WAL directory and each configured tablespace."
+msgstr ""
+"Pour la valeur <literal>fsync</literal>, qui est celle par défaut, "
+"<command>pg_combinebackup</command> va ouvrir récursivement et synchroniser "
+"sur disque tous les fichiers présents dans le répertoire de la sauvegarde. "
+"Quand le format <foreignphrase>plain</foreignphrase> est utilisé, la "
+"recherche des fichiers suit les liens symboliques du répertoire des journaux "
+"de transactions et de chaque tablespace en place."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:262
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file system that contains the output "
+"directory. <command>pg_combinebackup</command> will also synchronize the file"
+" systems that contain the WAL files and each tablespace. See <xref "
+"linkend=\"guc-recovery-init-sync-method\"/> for information about the caveats"
+" to be aware of when using <literal>syncfs</literal>."
+msgstr ""
+"Sous Linux, <literal>syncfs</literal> peut remplacer une demande au système "
+"d'exploitation de synchroniser l'ensemble du système de fichiers du "
+"répertoire de sauvegarde. Lorsque le format "
+"<foreignphrase>plain</foreignphrase> est utilisé, "
+"<command>pg_combinebackup</command> synchronise également les systèmes de "
+"fichiers contenant les journaux de transactions et chaque tablespace. "
+"Consulter <xref linkend=\"guc-recovery-init-sync-method\"/> pour obtenir des "
+"informations sur les mises en garde à prendre en compte lors de l'utilisation"
+" de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:271
+msgid "This option has no effect when <option>--no-sync</option> is used."
+msgstr ""
+"Cette option n'a aucun effet quand <option>--no-sync</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:277
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:278
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:281
+msgid ""
+"Prints the <application>pg_combinebackup</application> version and exits."
+msgstr ""
+"Affiche la version de <application>pg_combinebackup</application>, puis "
+"quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_combinebackup.sgml:289
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_combinebackup.sgml:292
+msgid ""
+"Shows help about <application>pg_combinebackup</application> command line "
+"arguments, and exits."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_combinebackup</application>, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_combinebackup.sgml:304
+msgid "Limitations"
+msgstr "Limitations"
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:307
+msgid ""
+"<literal>pg_combinebackup</literal> does not recompute page checksums when "
+"writing the output directory. Therefore, if any of the backups used for "
+"reconstruction were taken with checksums disabled, but the final backup was "
+"taken with checksums enabled, the resulting directory may contain pages with "
+"invalid checksums."
+msgstr ""
+"<literal>pg_combinebackup</literal> ne recalcule pas les sommes de contrôle "
+"des blocs lors de l'écriture du répertoire de sortie. Par conséquent, si "
+"l'une des sauvegardes utilisées pour la reconstruction a été effectuée avec "
+"les sommes de contrôle désactivées, mais que la sauvegarde finale l'a été "
+"avec les sommes de contrôle activées, le répertoire final peut contenir des "
+"blocs avec des sommes de contrôle invalides."
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:315
+msgid ""
+"To avoid this problem, taking a new full backup after changing the checksum "
+"state of the cluster using <xref linkend=\"app-pgchecksums\"/> is "
+"recommended. Otherwise, you can disable and then optionally reenable "
+"checksums on the directory produced by <literal>pg_combinebackup</literal> in"
+" order to correct the problem."
+msgstr ""
+"Pour éviter ce problème, il est recommandé de prendre une nouvelle sauvegarde"
+" complète après avoir modifié l'état des sommes de contrôle de l'instance en "
+"utilisant <xref linkend=\"app-pgchecksums\"/>. Sinon, vous pouvez désactiver "
+"puis, si nécessaire, réactiver les sommes de contrôle sur le répertoire "
+"produit par <literal>pg_combinebackup</literal> pour corriger le problème."
+
+#. refentry/refsect1/title
+#: ref/pg_combinebackup.sgml:324
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pg_combinebackup.sgml:327
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_combinebackup.sgml:335
+msgid "See Also"
+msgstr "Voir aussi"

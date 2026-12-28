@@ -1,0 +1,850 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 14 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:174
+msgid ""
+"Marks the publication as one that replicates changes for all tables in the "
+"database, including tables created in the future. Tables listed in "
+"<literal>EXCEPT</literal> clause are excluded from the publication."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:190
+msgid ""
+"Only persistent sequences are included in the publication. Temporary "
+"sequences and unlogged sequences are excluded from the publication."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:197
+msgid "<literal>EXCEPT</literal>"
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:200
+msgid ""
+"This clause specifies a list of tables to be excluded from the publication."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:204
+msgid ""
+"Once a table is excluded, the exclusion applies to that table regardless of "
+"its name or schema. Renaming the table or moving it to another schema using "
+"<command>ALTER TABLE ... SET SCHEMA</command> does not remove the exclusion."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:210
+msgid ""
+"For inherited tables, if <literal>ONLY</literal> is specified before the "
+"table name, only that table is excluded from the publication. If "
+"<literal>ONLY</literal> is not specified, the table and all its descendant "
+"tables (if any) are excluded. Optionally, <literal>*</literal> can be "
+"specified after the table name to explicitly indicate that descendant tables "
+"are excluded."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:218
+msgid ""
+"For partitioned tables, only the root partitioned table may be specified in "
+"<literal>EXCEPT</literal>. Doing so excludes the root table and all of its "
+"partitions from replication. The optional <literal>ONLY</literal> and "
+"<literal>*</literal> has no effect for partitioned tables."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:225
+msgid ""
+"There can be a case where a subscription includes multiple publications. In "
+"such a case, a table or partition that is included in one publication but "
+"excluded (explicitly or implicitly) by the <literal>EXCEPT</literal> clause "
+"of another is considered included for replication."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:237
+msgid ""
+"This clause specifies optional parameters for a publication when publishing "
+"tables. This clause is not applicable to sequences. The following parameters "
+"are supported:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:354
+msgid ""
+"If <literal>FOR TABLE</literal>, <literal>FOR TABLES IN SCHEMA</literal>, "
+"<literal>FOR ALL TABLES</literal> or <literal>FOR ALL SEQUENCES</literal> are"
+" not specified, then the publication starts out with an empty set of tables. "
+"That is useful if tables or schemas are to be added later."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:372
+msgid ""
+"To add a table to a publication, the invoking user must have ownership rights"
+" on the table. The <literal>FOR TABLES IN SCHEMA</literal>, <literal>FOR ALL "
+"TABLES</literal> and <literal>FOR ALL SEQUENCES</literal> clauses require the"
+" invoking user to be a superuser."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:527
+msgid "Create a publication that publishes all sequences for synchronization:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:534
+msgid ""
+"Create a publication that publishes all changes in all tables, and all "
+"sequences for synchronization:"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:550
+msgid ""
+"Create a publication that publishes all sequences for synchronization, and "
+"all changes in all tables except <structname>users</structname> and "
+"<structname>departments</structname>:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:182
+#, fuzzy
+#| msgid "<literal>FOR ALL TABLES</literal>"
+msgid "<literal>FOR ALL SEQUENCES</literal>"
+msgstr "<literal>FOR ALL TABLES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:185
+#, fuzzy
+#| msgid ""
+#| "Marks the publication as one that replicates changes for all tables in the "
+#| "database, including tables created in the future."
+msgid ""
+"Marks the publication as one that synchronizes changes for all sequences in "
+"the database, including sequences created in the future."
+msgstr ""
+"Marque la publication comme publication qui réplique les changement pour "
+"toutes les tables de la base, en incluant les tables qui seront crées dans le"
+" futur."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:542
+#, fuzzy
+#| msgid ""
+#| "Create a publication that publishes all changes for all the tables present in"
+#| " the schemas <structname>marketing</structname> and "
+#| "<structname>sales</structname>:"
+msgid ""
+"Create a publication that publishes all changes in all tables except "
+"<structname>users</structname> and <structname>departments</structname>:"
+msgstr ""
+"Créer une publication qui publie tous les changements pour toutes les tables "
+"présentes dans les schémas <structname>marketing</structname> et "
+"<structname>sales</structname>&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 65 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_publication.sgml:8 ref/create_publication.sgml:12
+msgid "CREATE PUBLICATION"
+msgstr "CREATE PUBLICATION"
+
+#. refentry/refmeta
+#: ref/create_publication.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_publication.sgml:18
+msgid "<refname>CREATE PUBLICATION</refname>"
+msgstr "<refname>CREATE PUBLICATION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_publication.sgml:19
+msgid "define a new publication"
+msgstr "définir une nouvelle publication"
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:53
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:56
+msgid ""
+"<command>CREATE PUBLICATION</command> adds a new publication into the current"
+" database. The publication name must be distinct from the name of any "
+"existing publication in the current database."
+msgstr ""
+"<command>CREATE PUBLICATION</command> ajoute une nouvelle publication dans la"
+" base courante. Le nom de la publication doit être différent du nom de toutes"
+" les autres publications existante au sein de la base courante."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:62
+msgid ""
+"A publication is essentially a group of tables whose data changes are "
+"intended to be replicated through logical replication. See <xref "
+"linkend=\"logical-replication-publication\"/> for details about how "
+"publications fit into the logical replication setup."
+msgstr ""
+"Une publication est essentiellement un groupe de table dont les changement de"
+" données sont destinés à être répliqué grâce à la réplication logique. Voir "
+"<xref linkend=\"logical-replication-publication\"/> pour les détails de "
+"comment les publications participent à la mise en place de la réplication "
+"logique."
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:70
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:74
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:77
+msgid "The name of the new publication."
+msgstr "Le nom de la nouvelle publication."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:83
+msgid "<literal>FOR TABLE</literal>"
+msgstr "<literal>FOR TABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:86
+msgid ""
+"Specifies a list of tables to add to the publication. If "
+"<literal>ONLY</literal> is specified before the table name, only that table "
+"is added to the publication. If <literal>ONLY</literal> is not specified, the"
+" table and all its descendant tables (if any) are added. Optionally, "
+"<literal>*</literal> can be specified after the table name to explicitly "
+"indicate that descendant tables are included. This does not apply to a "
+"partitioned table, however. The partitions of a partitioned table are always "
+"implicitly considered part of the publication, so they are never explicitly "
+"added to the publication."
+msgstr ""
+"Spécifie une liste de tables à ajouter à la publication. Si "
+"<literal>ONLY</literal> est spécifié avant le nom de la table, seul cette "
+"table est ajoutée à la publication. Si <literal>ONLY</literal> n'est pas "
+"spécifié, la table ainsi que toutes les tables descendantes (s'il y en a) est"
+" ajoutées. De manière facultative, <literal>*</literal> peut être spécifié "
+"après le nom de la table pour indiquer explicitement que les tables "
+"descendantes doivent être incluses. Néanmoins, ceci ne s'applique pas à une "
+"table partitionnée. Les partitions d'une table sont toujours considérées "
+"implicitement comme faisant partie de la publication, donc elles ne sont "
+"jamais ajoutées explicitement à la publication."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:98
+msgid ""
+"If the optional <literal>WHERE</literal> clause is specified, it defines a "
+"<firstterm>row filter</firstterm> expression. Rows for which the <replaceable"
+" class=\"parameter\">expression</replaceable> evaluates to false or null will"
+" not be published. Note that parentheses are required around the expression. "
+"It has no effect on <literal>TRUNCATE</literal> commands."
+msgstr ""
+"Si la clause <literal>WHERE</literal> optionnelle est indiquée, elle définit "
+"une expression de <firstterm>filtre de lignes</firstterm>. Les lignes pour "
+"lesquelles l'<replaceable class=\"parameter\">expression</replaceable> vaut "
+"false ou NULL ne seront pas publiées. Notez que les parenthèses sont requises"
+" autour de l'expression. Cette clause n'a pas d'effet sur les commandes "
+"<literal>TRUNCATE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:107
+msgid ""
+"When a column list is specified, only the named columns are replicated. The "
+"column list can contain stored generated columns as well. If the column list "
+"is omitted, the publication will replicate all non-generated columns "
+"(including any added in the future) by default. Stored generated columns can "
+"also be replicated if <literal>publish_generated_columns</literal> is set to "
+"<literal>stored</literal>. Specifying a column list has no effect on "
+"<literal>TRUNCATE</literal> commands. See <xref linkend=\"logical-"
+"replication-col-lists\"/> for details about column lists."
+msgstr ""
+"Quand une liste de colonnes est indiquée, seules les colonnes nommées sont "
+"répliquées. La liste de colonnes peut aussi contenir des colonnes générées "
+"stockées. Si la liste de colonnes est omise, la publication répliquera par "
+"défaut toutes les colonnes non générées (incluant celles ajoutées dans le "
+"futur). Les colonnes générées stockées peuvent aussi être répliquées si "
+"<literal>publish_generated_columns</literal> est configuré à "
+"<literal>stored</literal>. Indiquer une liste de colonnes n'a pas d'effet sur"
+" les commandes <literal>TRUNCATE</literal>. Voir <xref linkend=\"logical-"
+"replication-col-lists\"/> pour plus de détails sur les listes de colonnes."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:119
+msgid ""
+"Only persistent base tables and partitioned tables can be part of a "
+"publication. Temporary tables, unlogged tables, foreign tables, materialized "
+"views, and regular views cannot be part of a publication."
+msgstr ""
+"Seules les tables persistantes et les tables partitionnées peuvent faire "
+"partie d'une publication. Les tables temporaires, tables non journalisées, "
+"tables distantes, vues matérialisées et vues standard ne peuvent pas faire "
+"partie d'une publication. Pour répliquer une table partitionnée, il faut "
+"ajouter chaque partition individuellement à la publication."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:125
+msgid ""
+"Specifying a column list when the publication also publishes <literal>FOR "
+"TABLES IN SCHEMA</literal> is not supported."
+msgstr ""
+"Indiquer une liste de colonnes quand la publication publie aussi <literal>FOR"
+" TABLES IN SCHEMA</literal> n'est pas autorisé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:130
+msgid ""
+"When a partitioned table is added to a publication, all of its existing and "
+"future partitions are implicitly considered to be part of the publication. "
+"So, even operations that are performed directly on a partition are also "
+"published via publications that its ancestors are part of."
+msgstr ""
+"Quand une table partitionnée est ajoutée à une publication, toutes les "
+"partitions existantes et futures seront considérées implicitement comme "
+"faisant partie de la publication. Donc, même les opérations réalisées "
+"directement sur une partition seront publiées via les publications dont fait "
+"partie la table partitionnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:140
+msgid "<literal>FOR TABLES IN SCHEMA</literal>"
+msgstr "<literal>FOR TABLES IN SCHEMA</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:143
+msgid ""
+"Marks the publication as one that replicates changes for all tables in the "
+"specified list of schemas, including tables created in the future."
+msgstr ""
+"Marque la publication comme répliquant les changements de toutes les tables "
+"de la liste de schémas indiquée, incluant les tables créées plus tard."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:148
+msgid ""
+"Specifying a schema when the publication also publishes a table with a column"
+" list is not supported."
+msgstr ""
+"Indiquer un schéma quand la publication publie aussi une table avec une liste"
+" de colonnes n'est pas supporté."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:153
+msgid ""
+"Only persistent base tables and partitioned tables present in the schema will"
+" be included as part of the publication. Temporary tables, unlogged tables, "
+"foreign tables, materialized views, and regular views from the schema will "
+"not be part of the publication."
+msgstr ""
+"Seules les tables persistantes et les tables partitionnées présentes dans le "
+"schéma seront inclus dans la publication. Les tables temporaires, les tables "
+"non journalisées, les tables distantes, les vues matérialisées et les vues "
+"standards du schéma ne feront pas partie de la publication."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:160
+msgid ""
+"When a partitioned table is published via a schema-level publication, all of "
+"its existing and future partitions are implicitly considered to be part of "
+"the publication, regardless of whether they are from the publication schema "
+"or not. So, even operations that are performed directly on a partition are "
+"also published via publications that its ancestors are part of."
+msgstr ""
+"Quand une table partitionnée est publiée via la publication au niveau schéma,"
+" toutes les partitions existantes et futures sont implicitement considérées "
+"comme faisant partie de la publication, qu'elles soient dans le schéma de "
+"publication ou pas. Donc, même les opérations réalisées directement sur une "
+"partition sont aussi publiées via les publications auxquelles ont fait partie"
+" ses ancêtres."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:171
+msgid "<literal>FOR ALL TABLES</literal>"
+msgstr "<literal>FOR ALL TABLES</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_publication.sgml:234
+msgid ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">publication_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>WITH ( <replaceable "
+"class=\"parameter\">parametre_publication</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_publication.sgml:243
+msgid "<literal>publish</literal> (<type>string</type>)"
+msgstr "<literal>publish</literal> (<type>string</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:246
+msgid ""
+"This parameter determines which DML operations will be published by the new "
+"publication to the subscribers. The value is a comma-separated list of "
+"operations. The allowed operations are <literal>insert</literal>, "
+"<literal>update</literal>, <literal>delete</literal>, and "
+"<literal>truncate</literal>. The default is to publish all actions, and so "
+"the default value for this option is <literal>'insert, update, delete, "
+"truncate'</literal>."
+msgstr ""
+"Ce paramètre détermine quelles opération DML seront publiées par la nouvelle "
+"publication aux souscripteurs. Le contenu est une liste d'opération séparé "
+"par des virgules. Les opérations autorisées sont <literal>insert</literal>, "
+"<literal>update</literal>, <literal>delete</literal> et "
+"<literal>truncate</literal>. Par défaut toutes les actions sont publiées, et "
+"donc la valeur par défaut pour cette option est <literal>'insert, update, "
+"delete, truncate'</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:256
+msgid ""
+"This parameter only affects DML operations. In particular, the initial data "
+"synchronization (see <xref linkend=\"logical-replication-snapshot\"/>) for "
+"logical replication does not take this parameter into account when copying "
+"existing table data."
+msgstr ""
+"Ce paramètre affecte seulement les opérations DML. En particulier, la "
+"synchronisation initiale des données (voir <xref linkend=\"logical-"
+"replication-snapshot\"/>) pour la réplication logique ne prend pas en compte "
+"ce paramètre lors de la copie de données existantes de la table."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_publication.sgml:265
+msgid "<literal>publish_generated_columns</literal> (<type>enum</type>)"
+msgstr "<literal>publish_generated_columns</literal> (<type>enum</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:268
+msgid ""
+"Specifies whether the generated columns present in the tables associated with"
+" the publication should be replicated. Possible values are "
+"<literal>none</literal> and <literal>stored</literal>."
+msgstr ""
+"Indique si les colonnes générées présentes dans les tables associées à la "
+"publication doivent être répliquées. Les valeurs possibles sont "
+"<literal>none</literal> et <literal>stored</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:274
+msgid ""
+"The default is <literal>none</literal> meaning the generated columns present "
+"in the tables associated with publication will not be replicated."
+msgstr ""
+"La valeur par défaut est <literal>none</literal> signifiant que les colonnes "
+"générées présentes dans les tables associées à la publication ne seront pas "
+"répliquées."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:280
+msgid ""
+"If set to <literal>stored</literal>, the stored generated columns present in "
+"the tables associated with publication will be replicated."
+msgstr ""
+"Si configuré à <literal>stored</literal>, les colonnes générées stockées "
+"présentes dans les tables associées avec la publication seront répliquées."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/note/para
+#: ref/create_publication.sgml:286
+msgid ""
+"If the subscriber is from a release prior to 18, then initial table "
+"synchronization won't copy generated columns even if the parameter "
+"<literal>publish_generated_columns</literal> is <literal>stored</literal> in "
+"the publisher."
+msgstr ""
+"Si l'abonné est d'une version antérieure à la version 18, la synchronisation "
+"de table initiale ne copiera pas les colonnes générées, même si le paramètre "
+"<literal>publish_generated_columns</literal> vaut <literal>stored</literal> "
+"sur le publieur."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:294
+msgid ""
+"See <xref linkend=\"logical-replication-gencols\"/> for more details about "
+"logical replication of generated columns."
+msgstr ""
+"Voir <xref linkend=\"logical-replication-gencols\"/> pour plu de détails sur "
+"la réplication logique des colonnes générées."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/create_publication.sgml:301
+msgid "<literal>publish_via_partition_root</literal> (<type>boolean</type>)"
+msgstr "<literal>publish_via_partition_root</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:304
+msgid ""
+"This parameter controls how changes to a partitioned table (or any of its "
+"partitions) are published. When set to <literal>true</literal>, changes are "
+"published using the identity and schema of the root partitioned table. When "
+"set to <literal>false</literal> (the default), changes are published using "
+"the identity and schema of the individual partitions where the changes "
+"actually occurred. Enabling this option allows the changes to be replicated "
+"into a non-partitioned table or into a partitioned table whose partition "
+"structure differs from that of the publisher."
+msgstr ""
+"Ce paramètre contrôle comment les changements sur une table partitionnée (ou "
+"dans ses partitions) sont publiées. Quand configuré à "
+"<literal>true</literal>, les changements sont publiés en utilisant l'identité"
+" et le schéma de la table racine. Quand configuré à <literal>false</literal> "
+"(valeur par défaut), les changements sont publiés en utilisant l'identité et "
+"le schéma des partitions individuelles où les changements ont réellement "
+"survenu. Activer cette option permet la réplication des modifications dans "
+"une table non partitionnée ou dans une table partitionnée dont la structure "
+"de la partition diffère de celle du publieur."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:316
+msgid ""
+"There can be a case where a subscription combines multiple publications. If a"
+" partitioned table is published by any subscribed publications which set "
+"<literal>publish_via_partition_root = true</literal>, changes on this "
+"partitioned table (or on its partitions) will be published using the identity"
+" and schema of this partitioned table rather than that of the individual "
+"partitions."
+msgstr ""
+"Il peut exister un cas où une souscription combine plusieurs publications. Si"
+" une table partitionnée est publiée par une publication souscrite pour "
+"laquelle <literal>publish_via_partition_root = true</literal>, tout "
+"changement sur cette table partitionnée (ou ses partitions) sera publié en "
+"utilisant l'identité et le schéma de la table partitionnée plutôt que celles "
+"des partitions individuelles."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:326
+msgid ""
+"This parameter also affects how row filters and column lists are chosen for "
+"partitions; see below for details."
+msgstr ""
+"Ce paramètre affecte aussi comment les filtres de lignes et les listes de "
+"colonnes sont choisis pour les partitions&nbsp;; voir ci-dessous pour les "
+"détails."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/create_publication.sgml:331
+msgid ""
+"If this is enabled, <literal>TRUNCATE</literal> operations performed directly"
+" on partitions are not replicated."
+msgstr ""
+"Si ceci est activé, les opérations <literal>TRUNCATE</literal> réalisées "
+"directement sur les partitions ne sont pas répliquées."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:343
+msgid ""
+"When specifying a parameter of type <type>boolean</type>, the "
+"<literal>=</literal> <replaceable class=\"parameter\">value</replaceable> "
+"part can be omitted, which is equivalent to specifying "
+"<literal>TRUE</literal>."
+msgstr ""
+"Lors de l'utilisation d'un paramètre de type <type>boolean</type>, la partie "
+"<literal>=</literal> <replaceable class=\"parameter\">valeur</replaceable> "
+"peut être omise, ce qui est équivalent à indiquer <literal>TRUE</literal>."
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:351
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:361
+msgid ""
+"The creation of a publication does not start replication. It only defines a "
+"grouping and filtering logic for future subscribers."
+msgstr ""
+"La création d'une publication ne démarre pas la réplication. Cela définit "
+"uniquement un regroupement ainsi qu'un filtre logique pour les futurs "
+"souscripteurs."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:366
+msgid ""
+"To create a publication, the invoking user must have the "
+"<literal>CREATE</literal> privilege for the current database. (Of course, "
+"superusers bypass this check.)"
+msgstr ""
+"Pour créer une publication, l'utilisateur lançant la commande doit avec le "
+"droit <literal>CREATE</literal> pour la base de données courante. (Bien "
+"entendu, les superutilisateurs contournent cette vérification.)"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:380
+msgid ""
+"The tables added to a publication that publishes <command>UPDATE</command> "
+"and/or <command>DELETE</command> operations must have <literal>REPLICA "
+"IDENTITY</literal> defined. Otherwise those operations will be disallowed on "
+"those tables."
+msgstr ""
+"Les tables ajoutées à une publication qui publie les opérations "
+"<command>UPDATE</command> et/ou <command>DELETE</command> doivent avoir "
+"<literal>REPLICA IDENTITY</literal> défini. Autrement ces opérations seront "
+"interdites sur ces tables."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:387
+msgid ""
+"Any column list must include the <literal>REPLICA IDENTITY</literal> columns "
+"in order for <command>UPDATE</command> or <command>DELETE</command> "
+"operations to be published. There are no column list restrictions if the "
+"publication publishes only <command>INSERT</command> operations."
+msgstr ""
+"Toute liste de colonnes doit inclure les colonnes <literal>REPLICA "
+"IDENTITY</literal> dans l'ordre pour la publication d'opérations "
+"<command>UPDATE</command> ou <command>DELETE</command>. Il n'y a pas des "
+"restrictions de listes de colonnes si la publication publie seulement des "
+"opérations <command>INSERT</command>."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:394
+msgid ""
+"A row filter expression (i.e., the <literal>WHERE</literal> clause) must "
+"contain only columns that are covered by the <literal>REPLICA "
+"IDENTITY</literal>, in order for <command>UPDATE</command> and "
+"<command>DELETE</command> operations to be published. For publication of "
+"<command>INSERT</command> operations, any column may be used in the "
+"<literal>WHERE</literal> expression. The row filter allows simple expressions"
+" that don't have user-defined functions, user-defined operators, user-defined"
+" types, user-defined collations, non-immutable built-in functions, or "
+"references to system columns."
+msgstr ""
+"Une expression de filtre par lignes (par exemple la clause "
+"<literal>WHERE</literal>) doit uniquement contenir les colonnes couvertes par"
+" <literal>REPLICA IDENTITY</literal>, pour que les opérations "
+"<command>UPDATE</command> et <command>DELETE</command> soient publiées. Pour "
+"la publication des opérations <command>INSERT</command>, toute colonne peut "
+"être utilisée dans l'expression <literal>WHERE</literal>. Le filtre de lignes"
+" autorise des expressions simples qui n'ont pas de fonctions définies par "
+"l'utilisateur, d'opérateurs définis par l'utilisateur, de types définis par "
+"l'utilisateur, de collations définis par l'utilisateur, de fonctions internes"
+" non immutables, ou de références à des colonnes systèmes."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:406
+msgid ""
+"The generated columns that are part of <literal>REPLICA IDENTITY</literal> "
+"must be published explicitly either by listing them in the column list or by "
+"enabling the <literal>publish_generated_columns</literal> option, in order "
+"for <command>UPDATE</command> and <command>DELETE</command> operations to be "
+"published."
+msgstr ""
+"Les colonnes générées qui font partie d'un <literal>REPLICA "
+"IDENTITY</literal> doivent être publiées explicitement soit en les listant "
+"dans la liste de colonnes soit en activant l'option "
+"<literal>publish_generated_columns</literal>, pour que les opérations "
+"<command>UPDATE</command> et <command>DELETE</command> soient publiées."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:414
+msgid ""
+"The row filter on a table becomes redundant if <literal>FOR TABLES IN "
+"SCHEMA</literal> is specified and the table belongs to the referred schema."
+msgstr ""
+"Le filtre de lignes sur une table devient redondant si <literal>FOR TABLES IN"
+" SCHEMA</literal> est indiqué et que la table appartient au schéma référencé."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:420
+msgid ""
+"For published partitioned tables, the row filter for each partition is taken "
+"from the published partitioned table if the publication parameter "
+"<literal>publish_via_partition_root</literal> is true, or from the partition "
+"itself if it is false (the default). See <xref linkend=\"logical-replication-"
+"row-filter\"/> for details about row filters. Similarly, for published "
+"partitioned tables, the column list for each partition is taken from the "
+"published partitioned table if the publication parameter "
+"<literal>publish_via_partition_root</literal> is true, or from the partition "
+"itself if it is false."
+msgstr ""
+"Pour les tables partitionnées publiées, le filtre de lignes pour que "
+"partition est pris de la table partitionnée publiée si le paramètre de "
+"publication <literal>publish_via_partition_root</literal> vaut true ou à "
+"partir de la partition elle-même s'il vaut false (valeur par défaut). Voir "
+"<xref linkend=\"logical-replication-row-filter\"/> pour les détails sur les "
+"filtres de lignes. De façon similaire, pour les tables partitionnées "
+"publiées, la liste de colonnes pour chaque partition est prise de la table "
+"partitionnée publiée si le paramètre de publication "
+"<literal>publish_via_partition_root</literal> vaut true, ou à partir de la "
+"partition elle-même si le paramètre vaut false."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:433
+msgid ""
+"For an <command>INSERT ... ON CONFLICT</command> command, the publication "
+"will publish the operation that results from the command. Depending on the "
+"outcome, it may be published as either <command>INSERT</command> or "
+"<command>UPDATE</command>, or it may not be published at all."
+msgstr ""
+"Pour une commande <command>INSERT ... ON CONFLICT</command>, la publication "
+"publiera l'opération qui résulte de la commande. Ainsi, en fonction du "
+"résultat, cela pourrait être publiée comme un <command>INSERT</command> ou un"
+" <command>UPDATE</command>, ou cela pourrait ne pas être publié du tout."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:440
+msgid ""
+"For a <command>MERGE</command> command, the publication will publish an "
+"<command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> for each row inserted, updated, or deleted."
+msgstr ""
+"Pour une commande <command>MERGE</command>, la publication publiera un "
+"<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command> pour chaque ligne insérée, mise à jour ou "
+"supprimée."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:446
+msgid ""
+"<command>ATTACH</command>ing a table into a partition tree whose root is "
+"published using a publication with "
+"<literal>publish_via_partition_root</literal> set to <literal>true</literal> "
+"does not result in the table's existing contents being replicated."
+msgstr ""
+"<command>ATTACH</command>-er une table dans un arbre de partition dont la "
+"racine est publiée en utilisant une publication ayant "
+"<literal>publish_via_partition_root</literal> configuré to "
+"<literal>true</literal> ne résulte pas en la réplication du contenu existant "
+"de la table."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:453
+msgid ""
+"<command>COPY ... FROM</command> commands are published as "
+"<command>INSERT</command> operations."
+msgstr ""
+"Les commandes <command>COPY ... FROM</command> sont publiées comme des "
+"opérations <command>INSERT</command>."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:458
+msgid "<acronym>DDL</acronym> operations are not published."
+msgstr "Les opérations <acronym>DDL</acronym> ne sont pas publiées."
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:462
+msgid ""
+"The <literal>WHERE</literal> clause expression is executed with the role used"
+" for the replication connection."
+msgstr ""
+"L'expression de la clause <literal>WHERE</literal> est exécutée avec le rôle "
+"utilisé pour la connexion de réplication."
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:468
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:471
+msgid "Create a publication that publishes all changes in two tables:"
+msgstr ""
+"Créer une publication qui publie tous les changements sur deux tables :"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:478
+msgid ""
+"Create a publication that publishes all changes from active departments:"
+msgstr ""
+"Créer une publication qui publie tous les changements des départements "
+"actifs&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:485
+msgid "Create a publication that publishes all changes in all tables:"
+msgstr ""
+"Créer une publication qui publie tous les changements sur toutes les tables :"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:492
+msgid ""
+"Create a publication that only publishes <command>INSERT</command> operations"
+" in one table:"
+msgstr ""
+"Créer une publication qui ne publie que les opérations "
+"d'<command>INSERT</command> sur une table :"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:501
+msgid ""
+"Create a publication that publishes all changes for tables "
+"<structname>users</structname>, <structname>departments</structname> and all "
+"changes for all the tables present in the schema "
+"<structname>production</structname>:"
+msgstr ""
+"Créer une publication qui publie tous les changements des tables "
+"<structname>users</structname>, <structname>departments</structname> et tous "
+"les changements pour toutes les tables présentes dans le schéma "
+"<structname>production</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:511
+msgid ""
+"Create a publication that publishes all changes for all the tables present in"
+" the schemas <structname>marketing</structname> and "
+"<structname>sales</structname>:"
+msgstr ""
+"Créer une publication qui publie tous les changements pour toutes les tables "
+"présentes dans les schémas <structname>marketing</structname> et "
+"<structname>sales</structname>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:519
+msgid ""
+"Create a publication that publishes all changes for table "
+"<structname>users</structname>, but replicates only columns "
+"<structname>user_id</structname> and <structname>firstname</structname>:"
+msgstr ""
+"Créer une publication qui publie tous les changements pour la table "
+"<structname>users</structname>, mais réplique uniquement les colonnes "
+"<structname>user_id</structname> et <structname>firstname</structname>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:560
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_publication.sgml:563
+msgid ""
+"<command>CREATE PUBLICATION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>CREATE PUBLICATION</command> est une extension "
+"<productname>PostgreSQL</productname> au langage SQL."
+
+#. refentry/refsect1/title
+#: ref/create_publication.sgml:569
+msgid "See Also"
+msgstr "Voir aussi"

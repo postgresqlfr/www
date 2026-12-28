@@ -1,0 +1,4506 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 244 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:26
+msgid "Aggregate function (routine)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:29
+msgid ""
+"that combines (<firstterm>aggregates</firstterm>) multiple input values, for "
+"example by counting, averaging or adding, yielding a single output value."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:43
+msgid "Access Method"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:46
+msgid ""
+"Interfaces which <productname>PostgreSQL</productname> use in order to access"
+" data in tables and indexes. This abstraction allows for adding support for "
+"new types of data storage."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:51
+msgid ""
+"For more information, see <xref linkend=\"tableam\" /> and <xref "
+"linkend=\"indexam\" />."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:58
+msgid "Analytic function"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:85
+msgid "Application time"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:88 glossary.sgml:1886
+msgid "In a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:88
+msgid ""
+", the dimension of time that represents when the entity described by the "
+"table changed (as opposed to the table itself)."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:146
+msgid "The property of a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:147
+msgid ""
+"that either all its operations complete as a single unit or none do. In "
+"addition, if a system failure occurs during the execution of a transaction, "
+"no partial results are visible after recovery. This is one of the "
+"<acronym>ACID</acronym> properties."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:218
+msgid "client session"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:219
+msgid "and handles its requests."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:432
+msgid "Class (archaic)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:440
+msgid "Any process, possibly remote, that establishes a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:442
+msgid "by"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:444
+msgid "to interact with a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:453
+msgid "The operating system user that owns the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:454
+msgid "data directory"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:455
+msgid ""
+"and under which the <literal>postgres</literal> process is run. It is "
+"required that this user exist prior to creating a new"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:460
+msgid ""
+"On operating systems with a <literal>root</literal> user, said user is not "
+"allowed to be the cluster owner."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:470
+msgid "found in a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:481
+msgid "The act of finalizing a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:483
+msgid ", which makes it visible to other transactions and assures its"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:495
+msgid "Concurrency"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:498
+msgid "The concept that multiple independent operations happen within the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:499
+msgid ""
+"at the same time. In <productname>PostgreSQL</productname>, concurrency is "
+"controlled by the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:501
+msgid "multiversion concurrency control"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:502
+msgid "mechanism."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:511
+msgid "An established line of communication between a client process and a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:531
+msgid "integrity constraints"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:545
+msgid "A restriction on the values of data allowed within a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:546
+msgid ", or in attributes of a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:558
+msgid "Cumulative Statistics System"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:561
+msgid ""
+"A system which, if enabled, accumulates statistical information about the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:603
+msgid ""
+"In <productname>PostgreSQL</productname>, the term "
+"<firstterm>cluster</firstterm> is also sometimes used to refer to an "
+"instance. (Don't confuse this term with the SQL command "
+"<command>CLUSTER</command>.)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:608
+msgid "See also"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:608
+msgid ", the operating-system owner of a cluster, and"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:610
+msgid ", the <productname>PostgreSQL</productname> owner of a cluster."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:617
+msgid "Database server"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:625
+msgid ""
+"A role having <firstterm>superuser status</firstterm> (see <xref "
+"linkend=\"role-attributes\"/>)."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:629
+msgid "Frequently referred to as <firstterm>superuser</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:635
+msgid "Data directory"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:679
+msgid ""
+"The internal representation of one value of an <acronym>SQL</acronym> data "
+"type."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:689
+msgid "An <acronym>SQL</acronym> command which removes"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:690
+msgid "from a given"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:702
+msgid "Domain"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:705
+msgid ""
+"A user-defined data type that is based on another underlying data type. It "
+"acts the same as the underlying type except for possibly restricting the set "
+"of allowed values."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:719
+msgid "The assurance that once a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:720
+msgid "has been"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:721
+msgid "committed"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:721
+msgid ""
+", the changes remain even after a system failure or crash. This is one of the"
+" <acronym>ACID</acronym> properties."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:729
+msgid "Epoch"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:737
+msgid "A software add-on package that can be installed on an"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:738
+msgid "to get extra features."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:752
+msgid "A physical file which stores data for a given"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:753
+msgid ""
+". File segments are limited in size by a configuration value (typically 1 "
+"gigabyte), so if a relation exceeds that size, it is split into multiple "
+"segments."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:764 glossary.sgml:2313
+msgid "WAL segment"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:773
+msgid "A means of representing data that is not contained in the local"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:774
+msgid "so that it appears as if were in local"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:775
+msgid ". With a foreign data wrapper it is possible to define a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:791 glossary.sgml:793 glossary.sgml:824
+msgid "columns"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:792
+msgid "which requires the value(s) in those"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:793
+msgid "to identify zero or one"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:795
+msgid "in another (or, infrequently, the same)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:806
+msgid "which all use the same"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:809
+msgid "and have other configuration values in common."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:819
+msgid "Foreign table (relation)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:822
+msgid "which appears to have"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:824
+msgid "similar to a regular"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:825
+msgid ", but will forward requests for data through its"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:827
+msgid ", which will return"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:829
+msgid "structured according to the definition of the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:840
+msgid "Fork"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:843
+msgid ""
+"Each of the separate segmented file sets in which a relation is stored. The "
+"<firstterm>main fork</firstterm> is where the actual data resides. There also"
+" exist two secondary forks for metadata: the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:846
+msgid "free space map"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:847
+msgid "visibility map"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:848
+msgid "Unlogged relations"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:849
+msgid "also have an <firstterm>init fork</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:855
+msgid "Free space map (fork)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:858
+msgid ""
+"A storage structure that keeps metadata about each data page of a table's "
+"main fork. The free space map entry for each page stores the amount of free "
+"space that's available for future tuples, and is structured to be efficiently"
+" searched for available space for a new tuple of a given size."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:872
+msgid "Function (routine)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:875
+msgid ""
+"A type of routine that receives zero or more arguments, returns zero or more "
+"output values, and is constrained to run within one transaction. Functions "
+"are invoked as part of a query, for example via <command>SELECT</command>. "
+"Certain functions can return"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:880
+msgid "sets"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:880
+msgid "; those are called <firstterm>set-returning functions</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:884
+msgid "Functions can also be used for"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:885
+msgid "to invoke."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:916
+msgid "GUC"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:919
+msgid ""
+"Based on a short-hand for Grand Unified Configuration, the subsystem which "
+"controls server configuration, it is now a commonly used term for the "
+"individual configuration parameters themselves. Typically meant to refer to "
+"user settable parameters, it can also refer to internal or build-time "
+"parameters."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:926
+msgid ""
+"For information on working with configuration parameters, see <xref "
+"linkend=\"config-setting\"/>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1084
+msgid "by values contained within one or more"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1093
+msgid "Lock"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1096
+msgid ""
+"A mechanism that allows a process to limit or prevent simultaneous access to "
+"a resource."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1106
+msgid ""
+"Log files contain human-readable text lines about events. Examples include "
+"login failures, long-running queries, etc."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1149
+msgid "Logical replication cluster"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1152
+msgid ""
+"A set of publisher and subscriber instances with the publisher instance "
+"replicating changes to the subscriber instance."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1162
+msgid "Archaic term for a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1253
+msgid "Multi-version concurrency control (MVCC)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1270
+msgid "Null"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1288
+msgid "The ability to handle parts of executing a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1289
+msgid ""
+"to take advantage of parallel processes on servers with multiple "
+"<acronym>CPU</acronym>s."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1375
+msgid "Primary (server)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1378
+msgid "When two or more"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1379
+msgid "are linked via"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1381
+msgid ""
+"that is considered the authoritative source of information is called the "
+"<firstterm>primary</firstterm>, also known as a "
+"<firstterm>master</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1389
+msgid "Procedure (routine)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1392
+msgid ""
+"A type of routine. Their distinctive qualities are that they do not return "
+"values, and that they are allowed to make transactional statements such as "
+"<command>COMMIT</command> and <command>ROLLBACK</command>. They are invoked "
+"via the <command>CALL</command> command."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1409
+msgid "A request sent by a client to a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1409
+msgid ", usually to return results or to modify data on the database."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1419
+msgid ""
+"The part of <productname>PostgreSQL</productname> that is devoted to "
+"determining (<firstterm>planning</firstterm>) the most efficient way to "
+"execute"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1421
+msgid ""
+". Also known as <firstterm>query optimizer</firstterm>, "
+"<firstterm>optimizer</firstterm>, or simply <firstterm>planner</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1429
+msgid "Record"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1434
+msgid "Recycling"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1439
+msgid "Referential integrity"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1442
+msgid "A means of restricting data in one"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1443
+msgid "by a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1444
+msgid "so that it must have matching data in another"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1454
+msgid "Mathematically, a <firstterm>relation</firstterm> is a set of"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1455
+msgid "; this is the sense meant in the term \"relational database\"."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1460
+msgid ""
+"In <productname>PostgreSQL</productname>, \"relation\" is commonly used to "
+"mean an"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1462
+msgid "that has a name and a list of attributes defined in a specific order."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1467
+msgid ", composite types, and"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1469
+msgid ""
+"are all relations. A relation in this sense is a container or a descriptor "
+"for a set of tuples."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1474
+msgid ""
+"<firstterm>Class</firstterm> is an alternative but archaic term. The system "
+"catalog <link linkend=\"catalog-pg-"
+"class\"><structname>pg_class</structname></link> holds an entry for each "
+"<productname>PostgreSQL</productname> relation."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1483
+msgid "Replica (server)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1486
+msgid "that is paired with a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1487 glossary.sgml:1491
+msgid "primary"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1488
+msgid ""
+"database and is maintaining a copy of some or all of the primary database's "
+"data. The foremost reasons for doing this are to allow for greater access to "
+"that data, and to maintain availability of the data in the event that the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1492
+msgid "becomes unavailable."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1501
+msgid "The act of reproducing data on one"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1502
+msgid "onto another server called a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1503
+msgid ""
+". This can take the form of <firstterm>physical replication</firstterm>, "
+"where all file changes from one server are copied verbatim, or "
+"<firstterm>logical replication</firstterm> where a defined subset of data "
+"changes are conveyed using a higher-level representation."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1513
+msgid "Restartpoint"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1516
+msgid "A variant of a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1517
+msgid "performed on a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1532
+msgid ""
+"upon the completion of an <acronym>SQL</acronym> command, usually a "
+"<command>SELECT</command> but it can be an <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command> command if the <literal>RETURNING</literal> clause "
+"is specified."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1540
+msgid ""
+"The fact that a result set is a relation means that a query can be used in "
+"the definition of another query, becoming a <firstterm>subquery</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1555
+msgid "A command to prevent access to a named set of"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1556
+msgid "objects for a named list of"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1567
+msgid "Role"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1570
+msgid "A collection of access privileges to the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1571
+msgid ""
+". Roles are themselves a privilege that can be granted to other roles. This "
+"is often done for convenience or to ensure completeness when multiple"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1574
+msgid "need the same privileges."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1585
+msgid "Rollback"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1588
+msgid ""
+"A command to undo all of the operations performed since the beginning of a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1599
+msgid "Routine"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1602
+msgid ""
+"A defined set of instructions stored in the database system that can be "
+"invoked for execution. A routine can be written in a variety of programming "
+"languages. Routines can be"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1607
+msgid "(including set-returning functions and"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1608
+msgid "trigger functions"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1613
+msgid ""
+"Many routines are already defined within "
+"<productname>PostgreSQL</productname> itself, but user-defined ones can also "
+"be added."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1620
+msgid "Row"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1625
+msgid "Savepoint"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1628
+msgid "A special mark in the sequence of steps in a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1629
+msgid ""
+". Data modifications after this point in time may be reverted to the time of "
+"the savepoint."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1641
+msgid "Schema"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1644
+msgid "A schema is a namespace for"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1645
+msgid ", which all reside in the same"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1647
+msgid ". Each SQL object must reside in exactly one schema."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1651
+msgid ""
+"All system-defined SQL objects reside in schema "
+"<literal>pg_catalog</literal>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1656
+msgid ""
+"More generically, the term <firstterm>schema</firstterm> is used to mean all "
+"data descriptions ("
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1657
+msgid "definitions,"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1658
+msgid ", comments, etc.) for a given"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1659
+msgid "or subset thereof."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1670
+msgid "Segment"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1675
+msgid "Select"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1679
+msgid ""
+". Normally, <command>SELECT</command> commands are not expected to modify the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1681
+msgid "in any way, but it is possible that"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1683
+msgid "invoked within the query could have side effects that do modify data."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1694
+msgid "Sequence (relation)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1697
+msgid ""
+"A type of relation that is used to generate values. Typically the generated "
+"values are sequential non-repeating numbers. They are commonly used to "
+"generate surrogate"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1701
+msgid "values."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1725
+msgid "A computer on which <productname>PostgreSQL</productname>"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1726
+msgid ""
+"run. The term <firstterm>server</firstterm> denotes real hardware, a "
+"container, or a <firstterm>virtual machine</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1731
+msgid "This term is sometimes used to refer to an instance or to a host."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1740
+msgid ""
+"A state that allows a client and a backend to interact, communicating over a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1750
+msgid "<acronym>RAM</acronym> which is used by the processes common to an"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1751
+msgid ". It mirrors parts of"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1753
+msgid "files, provides a transient area for"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1754
+msgid ""
+", and stores additional common information. Note that shared memory belongs "
+"to the complete instance, not to a single database."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1760
+msgid ""
+"The largest part of shared memory is known as <firstterm>shared "
+"buffers</firstterm> and is used to mirror part of data files, organized into "
+"pages. When a page is modified, it is called a dirty page until it is written"
+" back to the file system."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1776
+msgid ""
+"Any object that can be created with a <command>CREATE</command> command. Most"
+" objects are specific to one database, and are commonly known as "
+"<firstterm>local objects</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1781
+msgid "Most local objects reside in a specific"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1782
+msgid "in their containing database, such as"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1784
+msgid "(all types),"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1785
+msgid "routines"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1785
+msgid ""
+"(all types), data types, etc. The names of such objects of the same type in "
+"the same schema are enforced to be unique."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1791
+msgid ""
+"There also exist local objects that do not reside in schemas; some examples "
+"are"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1793
+msgid "data type casts"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1794
+msgid ""
+". The names of such objects of the same type are enforced to be unique within"
+" the database."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1799
+msgid "Other object types, such as"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1801
+msgid ""
+", replication origins, subscriptions for logical replication, and databases "
+"themselves are not local SQL objects since they exist entirely outside of any"
+" specific database; they are called <firstterm>global objects</firstterm>. "
+"The names of such objects are enforced to be unique within the whole database"
+" cluster."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1820
+msgid "A series of documents that define the <acronym>SQL</acronym> language."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1826
+msgid "Standby (server)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1835
+msgid "that replays WAL during crash recovery and in a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1836
+msgid "physical replica"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1839
+msgid ""
+"(The name is historical: the startup process was named before replication was"
+" implemented; the name refers to its task as it relates to the server startup"
+" following a crash.)"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1847
+msgid "Superuser"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1850
+msgid "As used in this documentation, it is a synonym for"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1861
+msgid "which describe the structure of all"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1863
+msgid ""
+"of the instance. The system catalog resides in the schema "
+"<literal>pg_catalog</literal>. These tables contain data in internal "
+"representation and are not typically considered useful for user examination; "
+"a number of user-friendlier"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1867
+msgid ""
+", also in schema <literal>pg_catalog</literal>, offer more convenient access "
+"to some of that information, while additional tables and views exist in "
+"schema <literal>information_schema</literal> (see <xref "
+"linkend=\"information-schema\" />) that expose some of the same and "
+"additional information as mandated by the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1883
+msgid "System time"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1886
+msgid ""
+", the dimension of time that represents when the table itself was changed (as"
+" opposed to the entity the table describes). Often used for auditing, "
+"compliance, and debugging."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1941
+msgid "that track"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1941
+msgid "application time"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1942
+msgid "system time"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1942
+msgid "(or both). Not to be confused with"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1956
+msgid "that exist either for the lifetime of a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1958
+msgid "or a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1959
+msgid ""
+", as specified at the time of creation. The data in them is not visible to "
+"other sessions, and is not"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1962
+msgid ""
+". Temporary tables are often used to store intermediate data for a multi-step"
+" operation."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1995
+msgid ""
+"until the transaction is complete, and possibly even later, depending on the "
+"isolation level."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2085
+msgid ""
+"which restricts the values allowed in one or a combination of columns so that"
+" each value or combination of values can only appear once in the relation "
+"&mdash; that is, no other row in the relation contains values that are equal "
+"to those."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2091
+msgid "Because"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2091
+msgid "null values"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2091
+msgid ""
+"are not considered equal to each other, multiple rows with null values are "
+"allowed to exist without violating the unique constraint."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2102
+msgid "The property of certain"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2103
+msgid "that the changes to them are not reflected in the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2104
+msgid ". This disables replication and crash recovery for these relations."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2108
+msgid ""
+"The primary use of unlogged tables is for storing transient work data that "
+"must be shared across processes."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2113
+msgid "are always unlogged."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2124
+msgid "that may already exist in a specified"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2124
+msgid ". It cannot create or remove rows."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2135
+msgid "User"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2138
+msgid ""
+"that has the <firstterm>login privilege</firstterm> (see <xref "
+"linkend=\"role-attributes\"/>)."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2146
+msgid "User mapping"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2149
+msgid "The translation of login credentials in the local"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2250
+msgid ""
+"Also known as <firstterm>WAL segment</firstterm> or <firstterm>WAL segment "
+"file</firstterm>. Each of the sequentially-numbered files that provide "
+"storage space for"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2253
+msgid ""
+". The files are all of the same predefined size and are written in sequential"
+" order, interspersing changes as they occur in multiple simultaneous "
+"sessions. If the system crashes, the files are read in order, and each of the"
+" changes is replayed to restore the system to the state it was in before the "
+"crash."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2262
+msgid "Each WAL file can be released after a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2264
+msgid ""
+"writes all the changes in it to the corresponding data files. Releasing the "
+"file can be done either by deleting it, or by changing its name so that it "
+"will be used in the future, which is called <firstterm>recycling</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2280
+msgid ""
+"A low-level description of an individual data change. It contains sufficient "
+"information for the data change to be re-executed "
+"(<firstterm>replayed</firstterm>) in case a system failure causes the change "
+"to be lost. WAL records use a non-printable binary format."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2298
+msgid "that runs on a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2299
+msgid "to receive WAL from the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2300
+msgid "primary server"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2301
+msgid "for replay by the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2322
+msgid "that streams WAL over a network. The receiving end can be a"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2368
+msgid "; the function's result is based on values found in"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2370
+msgid "of the same partition or frame."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2373
+msgid "All"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2374
+msgid ""
+"can be used as window functions, but window functions can also be used to, "
+"for example, give ranks to each of the rows in the partition. Also known as "
+"<firstterm>analytic functions</firstterm>."
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2389
+msgid "The journal that keeps track of the changes in the"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2391
+msgid ""
+"as user- and system-invoked operations take place. It comprises many "
+"individual"
+msgstr ""
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2393
+msgid "written sequentially to"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 51 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:88 glossary.sgml:1886
+#, fuzzy
+#| msgid "Temporary table"
+msgid "temporal table"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:426
+#, fuzzy
+#| msgid "checkpointer"
+msgid "checkpoints"
+msgstr "checkpointer"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:437
+#, fuzzy
+#| msgid "client processes"
+msgid "Client (process)"
+msgstr "processus client"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:442
+#, fuzzy
+#| msgid "connections"
+msgid "connecting"
+msgstr "connexions"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:442
+#, fuzzy
+#| msgid "to a"
+msgid "to an"
+msgstr ", mais dont le stockage est distribué sur plusieurs"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:450
+#, fuzzy
+#| msgid "cluster owner"
+msgid "Cluster owner"
+msgstr "function"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:470
+#, fuzzy
+#| msgid "attributes"
+msgid "attribute"
+msgstr "client"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:485
+#, fuzzy
+#| msgid "Durability"
+msgid "durability"
+msgstr "Durabilité"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:508
+#, fuzzy
+#| msgid "connections"
+msgid "Connection"
+msgstr "connexions"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:622
+#, fuzzy
+#| msgid "database superuser"
+msgid "Database superuser"
+msgstr "superutilisateur de l'instance"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:676
+#, fuzzy
+#| msgid "datum"
+msgid "Datum"
+msgstr "transaction"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:734
+#, fuzzy
+#| msgid "Extensions"
+msgid "Extension"
+msgstr "extensions"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:749
+#, fuzzy
+#| msgid "file segments"
+msgid "File segment"
+msgstr "fichiers segments"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:763
+#, fuzzy
+#| msgid "(Don't confuse this term with the similar terms"
+msgid "(Don't confuse this term with the similar term"
+msgstr "Ne confondez pas ce terme avec les termes similaires"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:770
+#, fuzzy
+#| msgid "foreign data wrapper"
+msgid "Foreign data wrapper"
+msgstr "role"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:775
+#, fuzzy
+#| msgid "tables"
+msgid "table(s)"
+msgstr "tables"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:828
+#, fuzzy
+#| msgid "Result set"
+msgid "result sets"
+msgstr "Table partitionnée (relation)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:847
+#, fuzzy
+#| msgid "and other"
+msgid "and the"
+msgstr "et autres"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1087
+#, fuzzy
+#| msgid "in the relation's"
+msgid "in that relation."
+msgstr "dans le"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1103
+#, fuzzy
+#| msgid "log file"
+msgid "Log file"
+msgstr "fichier journal"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1159
+#, fuzzy
+#| msgid "WAL record"
+msgid "Log record"
+msgstr "enregistrement WAL"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1285
+#, fuzzy
+#| msgid "parallel queries"
+msgid "Parallel query"
+msgstr "requêtes parallélisées"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1406
+#, fuzzy
+#| msgid "query"
+msgid "Query"
+msgstr "requête"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1416
+#, fuzzy
+#| msgid "query planner"
+msgid "Query planner"
+msgstr "planificateur de requêtes"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1461 glossary.sgml:1773
+#, fuzzy
+#| msgid "SQL objects"
+msgid "SQL object"
+msgstr "objets SQL"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1463 glossary.sgml:1940 glossary.sgml:1956
+#, fuzzy
+#| msgid "tables"
+msgid "Tables"
+msgstr "tables"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1517 glossary.sgml:2263
+#, fuzzy
+#| msgid "checkpointer"
+msgid "checkpoint"
+msgstr "checkpointer"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1557 glossary.sgml:1800
+#, fuzzy
+#| msgid "role"
+msgid "roles"
+msgstr "rôle"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1574
+#, fuzzy
+#| msgid "user"
+msgid "users"
+msgstr "utilisateur"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1658
+#, fuzzy
+#| msgid "constraint"
+msgid "constraints"
+msgstr "relation"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1678
+#, fuzzy
+#| msgid "An <acronym>SQL</acronym> command used to add new data into a"
+msgid "The <acronym>SQL</acronym> command used to request data from a"
+msgstr ""
+"Une commande <acronym>SQL</acronym> utilisée pour ajouter de nouvelles "
+"données dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1726
+#, fuzzy
+#| msgid "instance"
+msgid "instances"
+msgstr "instance"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1737
+#, fuzzy
+#| msgid "session"
+msgid "Session"
+msgstr "checkpoint"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1741
+#, fuzzy
+#| msgid "connections"
+msgid "connection"
+msgstr "connexions"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1747
+#, fuzzy
+#| msgid "shared memory"
+msgid "Shared memory"
+msgstr "session"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1792
+#, fuzzy
+#| msgid "Extensions"
+msgid "extensions"
+msgstr "extensions"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1794
+#, fuzzy
+#| msgid "foreign data wrapper"
+msgid "foreign data wrappers"
+msgstr "role"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1831
+#, fuzzy
+#| msgid "startup process"
+msgid "Startup process"
+msgstr "startup process"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1857
+#, fuzzy
+#| msgid "system catalog"
+msgid "System catalog"
+msgstr "replica"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1899
+#, fuzzy
+#| msgid "table"
+msgid "Table"
+msgstr "table"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1937
+#, fuzzy
+#| msgid "Temporary table"
+msgid "Temporal table"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1943
+#, fuzzy
+#| msgid "Temporary table"
+msgid "temporary tables"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2007
+#, fuzzy
+#| msgid "Transaction"
+msgid "Transaction ID"
+msgstr "Transaction"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2099
+#, fuzzy
+#| msgid "unlogged"
+msgid "Unlogged"
+msgstr "non journalisée"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2112
+#, fuzzy
+#| msgid "Temporary table"
+msgid "Temporary tables"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2122
+#, fuzzy
+#| msgid "An <acronym>SQL</acronym> command that is used to allow a"
+msgid "An <acronym>SQL</acronym> command used to modify"
+msgstr ""
+"Une commande <acronym>SQL</acronym> qui est utilisée pour permettre à un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2240
+#, fuzzy
+#| msgid "For more information, see <xref linkend=\"routine-vacuuming\"/> ."
+msgid "For more information, see <xref linkend=\"continuous-archiving\"/>."
+msgstr ""
+"Un mécanisme qui assure à un processus de limiter ou prévenir des accès "
+"simultanés à une ressource."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2247
+#, fuzzy
+#| msgid "WAL files"
+msgid "WAL file"
+msgstr "fichiers WAL"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2294
+#, fuzzy
+#| msgid "WAL archiver (process)"
+msgid "WAL receiver (process)"
+msgstr "WAL archiver (processus)"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2318
+#, fuzzy
+#| msgid "WAL writer (process)"
+msgid "WAL sender (process)"
+msgstr "WAL writer (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2368
+#, fuzzy
+#| msgid "Result set"
+msgid "result set"
+msgstr "Table partitionnée (relation)"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 446 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: glossary.sgml:2
+msgid "Glossary"
+msgstr "Glossaire"
+
+#. appendix/para
+#: glossary.sgml:4
+msgid ""
+"This is a list of terms and their meaning in the context of "
+"<productname>PostgreSQL</productname> and relational database systems in "
+"general."
+msgstr ""
+"Ce chapitre est une liste de termes et leur signification dans le contexte de"
+" <productname>PostgreSQL</productname> et des systèmes de base de données "
+"relationnelles en général."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:11
+msgid "ACID"
+msgstr "ACID"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:14 glossary.sgml:143
+msgid "Atomicity"
+msgstr "Atomicité"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:15 glossary.sgml:525
+msgid "Consistency"
+msgstr "Cohérence"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:16 glossary.sgml:1052
+msgid "Isolation"
+msgstr "Isolation"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:16 glossary.sgml:1609 glossary.sgml:1793
+msgid ", and"
+msgstr "et"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:17 glossary.sgml:716
+msgid "Durability"
+msgstr "Durabilité"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:17
+msgid ""
+". This set of properties of database transactions is intended to guarantee "
+"validity in concurrent operation and even in event of errors, power failures,"
+" etc."
+msgstr ""
+". Cet ensemble de propriétés des transactions de base de données permet de "
+"garantir la validité lors des opérations concurrentes et même en cas "
+"d'événements d'erreurs, coupures de courant, ..."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:29 glossary.sgml:649 glossary.sgml:822 glossary.sgml:963
+#: glossary.sgml:1120 glossary.sgml:1220 glossary.sgml:1329 glossary.sgml:1486
+#: glossary.sgml:1530 glossary.sgml:2047 glossary.sgml:2138 glossary.sgml:2196
+msgid "A"
+msgstr "Toutes les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:29 glossary.sgml:2047 glossary.sgml:2365
+msgid "function"
+msgstr "fonction"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:35
+msgid "For more information, see <xref linkend=\"functions-aggregate\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"functions-aggregate\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:63
+msgid "Analyze (operation)"
+msgstr ""
+"Analyse (traitement) (<foreignphrase>Analysis (process)</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:66
+msgid "The act of collecting statistics from data in"
+msgstr "Le processus de collecter des statistiques des données en"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:67 glossary.sgml:1860
+msgid "tables"
+msgstr "tables"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:68
+msgid "and other"
+msgstr "et autres"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:68 glossary.sgml:1073 glossary.sgml:1784 glossary.sgml:2102
+msgid "relations"
+msgstr "relations"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:69
+msgid "to help the"
+msgstr "pour aider le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:69
+msgid "query planner"
+msgstr "planificateur de requêtes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:70
+msgid "to make decisions about how to execute"
+msgstr "à prendre les bonnes décisions sur l'exécution des"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:71 glossary.sgml:1071 glossary.sgml:1421
+msgid "queries"
+msgstr "requêtes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:74
+msgid ""
+"(Don't confuse this term with the <literal>ANALYZE</literal> option to the "
+"<xref linkend=\"sql-explain\"/> command.)"
+msgstr ""
+"(Ne confondez pas ce terme avec l'option <literal>ANALYZE</literal> de la "
+"commande <xref linkend=\"sql-explain\"/>.)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:78
+msgid "For more information, see <xref linkend=\"sql-analyze\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-analyze\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:93 glossary.sgml:1892 glossary.sgml:1946
+msgid "For more information, see <xref linkend=\"ddl-temporal-tables\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"ddl-temporal-tables\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:100 glossary.sgml:103
+msgid "Asynchronous <acronym>I/O</acronym>"
+msgstr "<acronym>I/O</acronym> asynchrone"
+
+#. appendix/glosslist/glossentry
+#: glossary.sgml:101
+msgid "<acronym>AIO</acronym>"
+msgstr "<acronym>AIO</acronym>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:107
+msgid ""
+"Asynchronous <acronym>I/O</acronym> (<acronym>AIO</acronym>) describes "
+"performing <acronym>I/O</acronym> in a non-blocking way (asynchronously), in "
+"contrast to synchronous <acronym>I/O</acronym>, which blocks for the entire "
+"duration of the <acronym>I/O</acronym>."
+msgstr ""
+"Les <acronym>I/O</acronym> asynchrones (<acronym>AIO</acronym>) décrivent la "
+"réalisation d'<acronym>I/O</acronym> (entrées/sorties disques) d'une façon "
+"non bloquante (asynchrone) en constraste aux <acronym>I/O</acronym> "
+"synchrones, qui bloque pendant la durée complète des <acronym>I/O</acronym>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:113
+msgid ""
+"With <acronym>AIO</acronym>, starting an <acronym>I/O</acronym> operation is "
+"separated from waiting for the result of the operation, allowing multiple "
+"<acronym>I/O</acronym> operations to be initiated concurrently, as well as "
+"performing <acronym>CPU</acronym> heavy operations concurrently with "
+"<acronym>I/O</acronym>. The price for that increased concurrency is increased"
+" complexity."
+msgstr ""
+"Avec <acronym>AIO</acronym>, commencer une opération <acronym>I/O</acronym> "
+"est séparé de l'attente du résultat de l'opération, permettant le lancement "
+"simultané de plusieurs opérations <acronym>I/O</acronym>, ainsi que la "
+"réalisation d'opérations lourdes sur les <acronym>CPU</acronym> en même temps"
+" que des opérations d'<acronym>I/O</acronym>. Le prix de cette "
+"parallélisation augmentée est une hausse de la complexité."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:125
+msgid "Atomic"
+msgstr "Atomicité (<foreignphrase>Atomicity</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:128 glossary.sgml:135 glossary.sgml:1304 glossary.sgml:1315
+msgid "In reference to a"
+msgstr "La propriété d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:128 glossary.sgml:344
+msgid "datum"
+msgstr "transaction"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:128
+msgid ""
+": the fact that its value cannot be broken down into smaller components."
+msgstr ""
+"qui assure que toutes ses opérations se terminent comme une seule unité au "
+"complet ou pas du tout. De plus, si une panne système se produit lors de "
+"l'exécution d'une transaction, aucun résultat partiel n'est visible après la "
+"restauration. C'est une des propriétés <acronym>ACID</acronym>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:136
+msgid "database transaction"
+msgstr "transaction de base de données"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:136
+msgid ": see"
+msgstr "&nbsp;: voir"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:137
+msgid "atomicity"
+msgstr "atomicité"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:146 glossary.sgml:482 glossary.sgml:720 glossary.sgml:1589
+#: glossary.sgml:1629 glossary.sgml:1959 glossary.sgml:2053
+msgid "transaction"
+msgstr "transaction"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:156
+msgid "Attribute"
+msgstr "Attribut"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:159
+msgid "An element with a certain name and data type found within a"
+msgstr ""
+"Un élément avec un certain nom et un certain type de données trouvé dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:160
+msgid "tuple"
+msgstr "ligne"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:166
+msgid "Autovacuum (process)"
+msgstr "Autovacuum"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:169
+msgid "A set of background processes that routinely perform"
+msgstr ""
+"Un ensemble de processus en tâche de fond qui effectuent régulièrement les "
+"opérations"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:170
+msgid "vacuum"
+msgstr "vacuum"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:171 glossary.sgml:237 glossary.sgml:776 glossary.sgml:823
+#: glossary.sgml:1030
+msgid "and"
+msgstr "et"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:171
+msgid "analyze"
+msgstr "analyze"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:171
+msgid "operations. The"
+msgstr ". Le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:172 glossary.sgml:253 glossary.sgml:424 glossary.sgml:1134
+#: glossary.sgml:1834 glossary.sgml:2233 glossary.sgml:2297 glossary.sgml:2335
+#: glossary.sgml:2349
+msgid "auxiliary process"
+msgstr "processus auxiliaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:173
+msgid ""
+"that coordinates the work and is always present (unless autovacuum is "
+"disabled) is known as the <firstterm>autovacuum launcher</firstterm>, and the"
+" processes that carry out the tasks are known as the <firstterm>autovacuum "
+"workers</firstterm>."
+msgstr ""
+"qui coordonne le travail est toujours présent (sauf si autovacuum est "
+"désactivé) est connu sous le nom de <firstterm>autovacuum "
+"launcher</firstterm>, et les processus qui font le boulot sont appelés "
+"<firstterm>autovacuum workers</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:179
+msgid "For more information, see <xref linkend=\"autovacuum\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"autovacuum\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:186
+msgid "Auxiliary process"
+msgstr "Processus auxiliaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:189
+msgid "A process within an"
+msgstr "Un processus à l'intérieur d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:189 glossary.sgml:217 glossary.sgml:233 glossary.sgml:443
+#: glossary.sgml:562 glossary.sgml:738 glossary.sgml:1341 glossary.sgml:1571
+#: glossary.sgml:1751
+msgid "instance"
+msgstr "instance"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:190
+msgid ""
+"that is in charge of some specific background task for the instance. The "
+"auxiliary processes consist of"
+msgstr ""
+"en charge d'une tâche de fond spécifique pour l'instance. Voici quelques "
+"processus auxiliaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:198
+msgid "the"
+msgstr "le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:198
+msgid "autovacuum launcher"
+msgstr "autovacuum launcher"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:199
+msgid "(but not the autovacuum workers), the"
+msgstr "(mais pas les workersworkers), le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:200
+msgid "background writer"
+msgstr "background writer"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:200 glossary.sgml:201 glossary.sgml:202 glossary.sgml:203
+#: glossary.sgml:204 glossary.sgml:1379
+msgid ", the"
+msgstr ", le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:201
+msgid "checkpointer"
+msgstr "checkpointer"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:202
+msgid "logger"
+msgstr "logger"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:203 glossary.sgml:2302
+msgid "startup process"
+msgstr "startup process"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:204
+msgid "WAL archiver"
+msgstr "WAL archiver"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:205 glossary.sgml:2323
+msgid "WAL receiver"
+msgstr "WAL receiver"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:206
+msgid "(but not the"
+msgstr "(mais par les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:206
+msgid "WAL senders"
+msgstr "WAL senders"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:206
+msgid "), the"
+msgstr "), le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:207
+msgid "WAL summarizer"
+msgstr "WAL summarizer"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:207
+msgid ", and the"
+msgstr ", et le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:208
+msgid "WAL writer"
+msgstr "WAL writer"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:214
+msgid "Backend (process)"
+msgstr "Backend (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:217
+msgid "Process of an"
+msgstr "Processus d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:218
+msgid "which acts on behalf of a"
+msgstr "agissant au nom du client et gérant ses requêtes."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:222
+msgid "(Don't confuse this term with the similar terms"
+msgstr "Ne confondez pas ce terme avec les termes similaires"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:223
+msgid "Background Worker"
+msgstr "Background Worker"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:223 glossary.sgml:471 glossary.sgml:692 glossary.sgml:904
+#: glossary.sgml:965 glossary.sgml:1942
+msgid "or"
+msgstr "ou&nbsp;:"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:224
+msgid "Background Writer"
+msgstr "Background Writer"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:230
+msgid "Background worker (process)"
+msgstr "Background worker (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:233
+msgid "Process within an"
+msgstr "Processus dans l'"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:233
+msgid ""
+", which runs system- or user-supplied code. Serves as infrastructure for "
+"several features in <productname>PostgreSQL</productname>, such as"
+msgstr ""
+", qui exécute le système - ou le code fourni par les utilisateurs. Sert comme"
+" infrastructure pour de nombreuses fonctionnalités dans "
+"<productname>PostgreSQL</productname>, telles que la"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:237
+msgid "logical replication"
+msgstr "réplication logique"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:238
+msgid "parallel queries"
+msgstr "requêtes parallélisées"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:238
+msgid ". In addition,"
+msgstr ". De plus, les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:239
+msgid "Extensions"
+msgstr "Extensions"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:239
+msgid "can add custom background worker processes."
+msgstr "peuvent ajouter des processus background workers personnalisés."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:243
+msgid "For more information, see <xref linkend=\"bgworker\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"bgworker\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:250
+msgid "Background writer (process)"
+msgstr "Background writer (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:253 glossary.sgml:424 glossary.sgml:470 glossary.sgml:1134
+#: glossary.sgml:1834 glossary.sgml:2233 glossary.sgml:2297 glossary.sgml:2335
+#: glossary.sgml:2349
+msgid "An"
+msgstr "Un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:254
+msgid "that writes dirty"
+msgstr "qui écrit les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:255
+msgid "data pages"
+msgstr "blocs de données"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:255 glossary.sgml:2351
+msgid "from"
+msgstr ""
+"modifiés sur le système de fichiers. Il se réveille périodiquement mais ne "
+"fonctionne que sur une courte période de temps dans le but de distribuer sa "
+"coûteuse activité <acronym>I/O</acronym> dans le temps pour éviter de larges "
+"pics d'<acronym>I/O</acronym> qui peuvent bloquer les autres processus."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:256 glossary.sgml:400 glossary.sgml:2351
+msgid "shared memory"
+msgstr "mémoire partagée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:256
+msgid ""
+"to the file system. It wakes up periodically, but works only for a short "
+"period in order to distribute its expensive <acronym>I/O</acronym> activity "
+"over time to avoid generating larger <acronym>I/O</acronym> peaks which could"
+" block other processes."
+msgstr ". Ce terme est parfois utilisé comme synonyme de session."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:263
+msgid ""
+"For more information, see <xref linkend=\"runtime-config-resource-background-"
+"writer\"/>."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"runtime-config-connection\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:270
+msgid "Base Backup"
+msgstr "Contrainte (<foreignphrase>Constraint</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:273
+msgid "A binary copy of all"
+msgstr "Une restriction sur les valeurs des données autorisées dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:274 glossary.sgml:297 glossary.sgml:457 glossary.sgml:641
+#: glossary.sgml:989 glossary.sgml:1035 glossary.sgml:2390
+msgid "database cluster"
+msgstr "table"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:275
+msgid ""
+"files. It is generated by the tool <xref linkend=\"app-pgbasebackup\"/>. In "
+"combination with WAL files it can be used as the starting point for recovery,"
+" log shipping, or streaming replication."
+msgstr ", ou sur les attributs d'un"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:283
+msgid "Bloat"
+msgstr ""
+"Contrainte de validation (<foreignphrase>Check constraint</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:286
+msgid ""
+"Space in data pages which does not contain current row versions, such as "
+"unused (free) space or outdated row versions."
+msgstr ""
+"dès qu'elles sont modifiées&nbsp;; une fois que toutes les transactions qui "
+"voient les vieilles versions sont terminées, ces vieilles versions peuvent "
+"être supprimées."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:293
+msgid "Bootstrap superuser"
+msgstr ""
+"Superutilisateur original (<foreignphrase>Bootstrap superuser</foreignphrase>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:296
+msgid "The first"
+msgstr "Le premier"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:296 glossary.sgml:904
+msgid "user"
+msgstr "user"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:296
+msgid "initialized in a"
+msgstr "initialisé dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:300
+msgid ""
+"This user owns all system catalog tables in each database. It is also the "
+"role from which all granted permissions originate. Because of these things, "
+"this role may not be dropped."
+msgstr ""
+"Cet utilisateur est le propriétaire de tous les catalogues systèmes dans "
+"chaque base de données. C'est aussi le rôle à l'origine de tous les droits "
+"donnés. De ceci découle le fait que ce rôle ne peut pas être supprimé."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:305
+msgid "This role also behaves as a normal"
+msgstr "Ce rôle se comporte aussi comme un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:306 glossary.sgml:1851
+msgid "database superuser"
+msgstr "superutilisateur de l'instance"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:306
+msgid ", and its superuser status cannot be removed."
+msgstr ", et son statut de superutilisateur ne peut pas être supprimé."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:313
+msgid "Buffer Access Strategy"
+msgstr "Buffer Access Strategy"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:316
+msgid "Some operations will access a large number of"
+msgstr "Certaines opérations auront accès à un grand nombre de"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:317
+msgid "pages"
+msgstr "blocs"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:317
+msgid ""
+". A <firstterm>Buffer Access Strategy</firstterm> helps to prevent these "
+"operations from evicting too many pages from"
+msgstr ""
+". Une stratégie d'accès aux buffers aide à empêcher que ces opérations "
+"évincent trop de blocs du cache disque de "
+"<application>PostgreSQL</application> (les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:320 glossary.sgml:324 glossary.sgml:666
+msgid "shared buffers"
+msgstr "cache disque"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:323
+msgid "A Buffer Access Strategy sets up references to a limited number of"
+msgstr ""
+"Une stratégie d'accès aux buffers configure des références à un nombre limité"
+" de"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:324
+msgid ""
+"and reuses them circularly. When the operation requires a new page, a victim "
+"buffer is chosen from the buffers in the strategy ring, which may require "
+"flushing the page's dirty data and possibly also unflushed"
+msgstr ""
+"et les ré-utilise cycliquement. Quand l'opération a besoin d'un nouveau bloc,"
+" un buffer victime est choisi parmi les buffers de la stratégie, ce qui peut "
+"nécessiter d'écrire les données modifiées du bloc sur disque et "
+"potentiellement aussi de placer les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:328 glossary.sgml:397 glossary.sgml:644 glossary.sgml:988
+#: glossary.sgml:1122 glossary.sgml:1172 glossary.sgml:2104 glossary.sgml:2225
+#: glossary.sgml:2253
+msgid "WAL"
+msgstr "WAL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:328
+msgid "to permanent storage."
+msgstr "sur un stockage permanent."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:331
+msgid ""
+"Buffer Access Strategies are used for various operations such as sequential "
+"scans of large tables, <command>VACUUM</command>, <command>COPY</command>, "
+"<command>CREATE TABLE AS SELECT</command>, <command>ALTER TABLE</command>, "
+"<command>CREATE DATABASE</command>, <command>CREATE INDEX</command>, and "
+"<command>CLUSTER</command>."
+msgstr ""
+"Les stratégies d'accès aux buffers sont utilisées pour différentes opérations"
+" comme les parcours séquentielles des tables volumineuses, "
+"<command>VACUUM</command>, <command>COPY</command>, <command>CREATE TABLE AS "
+"SELECT</command>, <command>ALTER TABLE</command>, <command>CREATE "
+"DATABASE</command>, <command>CREATE INDEX</command> et "
+"<command>CLUSTER</command>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:341
+msgid "Cast"
+msgstr "Conversion (<foreignphrase>Cast</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:344
+msgid "A conversion of a"
+msgstr "Une conversion d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:345
+msgid "from its current data type to another data type."
+msgstr "depuis son type actuel vers un autre type."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:348
+msgid "For more information, see <xref linkend=\"sql-createcast\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createcast\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:355
+msgid "Catalog"
+msgstr ""
+"Correspondance d'utilisateur (<foreignphrase>User mapping</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:358
+msgid ""
+"The <acronym>SQL</acronym> standard uses this term to indicate what is called"
+" a"
+msgstr "La traduction de l'utilisateur local à la"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:360 glossary.sgml:444 glossary.sgml:483 glossary.sgml:499
+#: glossary.sgml:529 glossary.sgml:774 glossary.sgml:906 glossary.sgml:1486
+#: glossary.sgml:1556 glossary.sgml:1647 glossary.sgml:1659 glossary.sgml:1679
+#: glossary.sgml:1681 glossary.sgml:1752 glossary.sgml:2150
+msgid "database"
+msgstr "base"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:360
+msgid "in <productname>PostgreSQL</productname>'s terminology."
+msgstr "en un utilisateur sur le système distant défini par un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:364
+msgid "(Don't confuse this term with"
+msgstr "réalisé sur un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:365 glossary.sgml:1924
+msgid "system catalog"
+msgstr "catalogue système"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:368 glossary.sgml:585 glossary.sgml:1810
+msgid "For more information, see <xref linkend=\"manage-ag-overview\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"wal-configuration\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:375
+msgid "Check constraint"
+msgstr "Ensemble de résultats (<foreignphrase>Result set</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:378 glossary.sgml:790 glossary.sgml:2083 glossary.sgml:2365
+msgid "A type of"
+msgstr "Une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:378 glossary.sgml:790 glossary.sgml:2083
+msgid "constraint"
+msgstr "contrainte"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:379 glossary.sgml:1360 glossary.sgml:2084
+msgid "defined on a"
+msgstr "transmise à partir d'un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:379 glossary.sgml:692 glossary.sgml:753 glossary.sgml:822
+#: glossary.sgml:938 glossary.sgml:963 glossary.sgml:1084 glossary.sgml:1220
+#: glossary.sgml:1243 glossary.sgml:1329 glossary.sgml:1362 glossary.sgml:1442
+#: glossary.sgml:1445 glossary.sgml:1530 glossary.sgml:1907 glossary.sgml:2051
+#: glossary.sgml:2071 glossary.sgml:2084 glossary.sgml:2196
+msgid "relation"
+msgstr "processus serveur"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:380
+msgid "which restricts the values allowed in one or more"
+msgstr "vers un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:381 glossary.sgml:1086 glossary.sgml:1364 glossary.sgml:1904
+#: glossary.sgml:2068
+msgid "attributes"
+msgstr "client"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:381
+msgid ""
+". The check constraint can make reference to any attribute of the same row in"
+" the relation, but cannot reference other rows of the same relation or other "
+"relations."
+msgstr ""
+"suite à l'exécution réussie d'une commande <acronym>SQL</acronym>, "
+"habituellement un <command>SELECT</command> mais cela pourrait aussi être une"
+" commande <command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command> ou <command>MERGE</command> si la clause "
+"<literal>RETURNING</literal> est spécifiée."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:387 glossary.sgml:551
+msgid "For more information, see <xref linkend=\"ddl-constraints\"/>."
+msgstr ""
+"Le fait qu'un ensemble de résultats est une relation signifie qu'une requête "
+"peut être utilisée dans la définition d'une autre requête, devenant ainsi une"
+" <firstterm>sous-requête</firstterm>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:394
+msgid "Checkpoint"
+msgstr "Epoque (<foreignphrase>Epoch</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:397
+msgid "A point in the"
+msgstr "Un module complémentaire qui peut être installé sur une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:397
+msgid ""
+"sequence at which it is guaranteed that the heap and index data files have "
+"been updated with all information from"
+msgstr "pour fournir des fonctionnalités supplémentaires."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:401
+msgid ""
+"modified before that checkpoint; a <firstterm>checkpoint record</firstterm> "
+"is written and flushed to WAL to mark that point."
+msgstr "Pour plus d'informations, voir <xref linkend=\"extend-extensions\" />."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:406
+msgid ""
+"A checkpoint is also the act of carrying out all the actions that are "
+"necessary to reach a checkpoint as defined above. This process is initiated "
+"when predefined conditions are met, such as a specified amount of time has "
+"passed, or a certain volume of records has been written; or it can be invoked"
+" by the user with the command <command>CHECKPOINT</command>."
+msgstr ""
+"Les fichiers journaux contiennent des lignes de texte sous forme lisible par "
+"un être humain sur les événements produits. Les exemples incluent les échecs "
+"de connexion, les requêtes longues, etc."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:414 glossary.sgml:1521
+msgid "For more information, see <xref linkend=\"wal-configuration\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"logfile-maintenance\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:421
+msgid "Checkpointer (process)"
+msgstr "Fichier WAL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:425
+msgid "that is responsible for executing"
+msgstr ""
+". Les fichiers sont tous de la même taille prédéfinie et sont écrits dans "
+"l'ordre séquentiel, entrecroisant les changements quand ils surviennent dans "
+"plusieurs sessions simultanées. Si le système s'arrête brutalement, les "
+"fichiers sont lus dans l'ordre et chacun des changements est rejoué pour "
+"restaurer le système dans l'état qu'il avait avant le crash."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:441 glossary.sgml:514 glossary.sgml:1958
+msgid "session"
+msgstr "checkpoint"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:467
+msgid "Column"
+msgstr "Colonne"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:471 glossary.sgml:546 glossary.sgml:691 glossary.sgml:792
+#: glossary.sgml:796 glossary.sgml:825 glossary.sgml:964 glossary.sgml:1017
+#: glossary.sgml:1083 glossary.sgml:1120 glossary.sgml:1224 glossary.sgml:1241
+#: glossary.sgml:1330 glossary.sgml:1361 glossary.sgml:1657 glossary.sgml:2070
+#: glossary.sgml:2124
+msgid "table"
+msgstr "table"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:472 glossary.sgml:1222
+msgid "view"
+msgstr "vue"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:478
+msgid "Commit"
+msgstr "Commit"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:482 glossary.sgml:1365
+msgid "within the"
+msgstr "régulière, mais qui transfèrent les requêtes de données à travers son"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:488
+msgid "For more information, see <xref linkend=\"sql-commit\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-commit\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:512 glossary.sgml:1030 glossary.sgml:1409
+msgid "backend"
+msgstr "backend"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:512
+msgid "process, usually over a network, supporting a"
+msgstr "Chaque fichier WAL peut être relâcher une fois qu'un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:514
+msgid ". This term is sometimes used as a synonym for session."
+msgstr ""
+"a écrit toutes les modifications que le fichier contenait dans les fichiers "
+"de données correspondant. Relâcher un fichier se fait soit en le supprimant "
+"soit en modifiant son nom pour qu'il soit réutilisé dans le futur, ce qui est"
+" appelé <firstterm>recycler</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:518
+msgid "For more information, see <xref linkend=\"runtime-config-connection\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"wal-internals\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:528
+msgid "The property that the data in the"
+msgstr ""
+"Un type de routine qui recoit zéro ou plusieurs arguments, retourne zéro ou "
+"plusieurs valeurs, et sont contraintes de s'exécuter dans une transaction. "
+"Les fonctions sont invoquées comme une partie de la requête, par exemple via "
+"<command>SELECT</command>. Certaines fonctions peuvent retourner des"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:530
+msgid "is always in compliance with"
+msgstr ""
+", elles sont appelées <firstterm>fonctions à retour d'ensemble</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:531
+msgid ""
+". Transactions may be allowed to violate some of the constraints transiently "
+"before it commits, but if such violations are not resolved by the time it "
+"commits, such a transaction is automatically"
+msgstr "Les fonctions peuvent être utilisées par les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:535
+msgid "rolled back"
+msgstr "triggers"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:535
+msgid ". This is one of the <acronym>ACID</acronym> properties."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createfunction\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:542
+msgid "Constraint"
+msgstr "Contrainte"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:548
+msgid "domain"
+msgstr "domaine"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:562
+msgid "'s activities."
+msgstr ""
+"Interfaces que <productname>PostgreSQL</productname> utilise pour accéder aux"
+" données des tables et des index. Cette abstraction permet l'ajout de "
+"nouveaux types de stockage de données."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:566
+msgid "For more information, see <xref linkend=\"monitoring-stats\"/>."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"tableam\" /> et <xref "
+"linkend=\"indexam\" />."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:573
+msgid "Data area"
+msgstr "Fonction analytique (<foreignphrase>Analytic function</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:578
+msgid "Database"
+msgstr ""
+"Fonction d'agrégation (routine) (<foreignphrase>aggregate function "
+"(routine)</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:581 glossary.sgml:805
+msgid "A named collection of"
+msgstr "Une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:582
+msgid "local SQL objects"
+msgstr "fonction"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:592
+msgid "Database cluster"
+msgstr ""
+"Fonctions (routine) de fenêtrage (<foreignphrase>Window "
+"Function</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:595
+msgid ""
+"A collection of databases and global SQL objects, and their common static and"
+" dynamic metadata. Sometimes referred to as a <firstterm>cluster</firstterm>."
+" A database cluster is created using the <xref linkend=\"app-initdb\" /> "
+"program."
+msgstr "Un genre de"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:608
+msgid "cluster owner"
+msgstr "function"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:610
+msgid "bootstrap superuser"
+msgstr ""
+"superutilisateur de démarrage (<foreignphrase>bootstrap</foreignphrase>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:638
+msgid "The base directory on the file system of a"
+msgstr "utilisé dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:639 glossary.sgml:952 glossary.sgml:1037 glossary.sgml:1380
+#: glossary.sgml:1502
+msgid "server"
+msgstr "requête"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:639
+msgid "that contains all data files and subdirectories associated with a"
+msgstr "qui s'applique à une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:642
+msgid "(with the exception of"
+msgstr "de l'"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:643 glossary.sgml:1801
+msgid "tablespaces"
+msgstr "tablespaces"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:643
+msgid ", and optionally"
+msgstr ""
+"de la requête&nbsp;; le résultat de la fonction est basé sur les valeurs "
+"trouvées dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:644
+msgid ""
+"). The environment variable <literal>PGDATA</literal> is commonly used to "
+"refer to the data directory."
+msgstr "de la même partition ou cadre."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:649
+msgid "cluster"
+msgstr "fonctions d'agrégat"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:649
+msgid ""
+"'s storage space comprises the data directory plus any additional "
+"tablespaces."
+msgstr ""
+"peuvent être utilisées comme fonctions de fenêtrage, mais les fonctions de "
+"fenêtrage peuvent aussi être utilisées pour donner des rangs à chaque ligne "
+"de la partition par exemple. Elles sont aussi connues sous le nom de "
+"<firstterm>fonctions analytiques</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:653 glossary.sgml:759
+msgid "For more information, see <xref linkend=\"storage-file-layout\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"tutorial-window\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:660
+msgid "Data page"
+msgstr "Fork"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:663
+msgid ""
+"The basic structure used to store relation data. All pages are of the same "
+"size. Data pages are typically stored on disk, each in a specific file, and "
+"can be read to"
+msgstr ""
+"Chacun des ensembles des fichiers séparés par segment dans lesquels une "
+"relation est stockée. Le <firstterm>fork principal (<foreignphrase>main "
+"fork</foreignphrase>)</firstterm> est le fichier où résident les données "
+"actuelles. Il existe aussi deux forks secondaires pour les métadonnées&nbsp;:"
+" la"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:667
+msgid ""
+"where they can be modified, becoming <firstterm>dirty</firstterm>. They "
+"become clean when written to disk. New pages, which initially exist in memory"
+" only, are also dirty until written."
+msgstr "et la"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:686
+msgid "Delete"
+msgstr "Delete"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:690 glossary.sgml:823 glossary.sgml:1240 glossary.sgml:1318
+#: glossary.sgml:2123 glossary.sgml:2370
+msgid "rows"
+msgstr "schéma"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:695
+msgid "For more information, see <xref linkend=\"sql-delete\"/>."
+msgstr ""
+"(tous types), les types de données, etc. Le nom des objets de même type dans "
+"le même schéma doit être unique."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:710
+msgid "For more information, see <xref linkend=\"domains\"/>."
+msgstr ""
+"Le fait qu'un ensemble de résultats est une relation signifie qu'une requête "
+"peut être utilisée dans la définition d'une autre requête, devenant ainsi une"
+" <firstterm>sous-requête</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:742
+msgid "For more information, see <xref linkend=\"extend-extensions\" />."
+msgstr "Pour plus d'informations, voir <xref linkend=\"extend-extensions\" />."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:776
+msgid "foreign server"
+msgstr "carte de visibilité"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:777 glossary.sgml:806 glossary.sgml:1466
+msgid "foreign tables"
+msgstr "relations non journalisées"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:780
+msgid "For more information, see <xref linkend=\"sql-createforeigndatawrapper\"/>."
+msgstr "ont aussi un <firstterm>fork initial</firstterm>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:787
+msgid "Foreign key"
+msgstr "Base Backup"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:791
+msgid "defined on one or more"
+msgstr ""
+". Elle est générée par l'outil <xref linkend=\"app-pgbasebackup\"/>. Avec les"
+" fichiers WAL, elle peut être utilisée comme point de départ pour une "
+"restauration et pour une réplication en <foreignphrase>log "
+"shipping</foreignphrase>(envoi des journaux entiers) ou en "
+"<foreignphrase>streaming</foreignphrase>(flux)."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:792 glossary.sgml:1316 glossary.sgml:2324
+msgid "in a"
+msgstr "dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:794 glossary.sgml:936 glossary.sgml:1082
+msgid "row"
+msgstr "ligne"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:802
+msgid "Foreign server"
+msgstr "Fragmentation (<foreignphrase>Bloat</foreignphrase>"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:808 glossary.sgml:827 glossary.sgml:2152
+msgid "foreign data wrapper"
+msgstr "wrapper de données distantes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:812
+msgid "For more information, see <xref linkend=\"sql-createserver\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createserver\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:830
+msgid "foreign table"
+msgstr "table distante"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:833
+msgid "For more information, see <xref linkend=\"sql-createforeigntable\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createforeigntable\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:865
+msgid "For more information, see <xref linkend=\"storage-fsm\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"storage-fsm\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:885
+msgid "triggers"
+msgstr "triggers"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:888
+msgid "For more information, see <xref linkend=\"sql-createfunction\"/>."
+msgstr ""
+"L'espace dans les pages de données qui ne contient pas de versions vivantes "
+"des enregistrements, donc un espace inutilisé (libre)."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:895
+msgid "GMT"
+msgstr "GMT"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:900
+msgid "Grant"
+msgstr "Grant"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:903
+msgid "An <acronym>SQL</acronym> command that is used to allow a"
+msgstr ""
+"Une commande <acronym>SQL</acronym> qui est utilisée pour permettre à un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:905 glossary.sgml:2138
+msgid "role"
+msgstr "rôle"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:905
+msgid "to access specific objects within the"
+msgstr "d'accéder à des objets spécifiques dans la"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:909
+msgid "For more information, see <xref linkend=\"sql-grant\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-grant\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:933
+msgid "Heap"
+msgstr "Heap"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:936
+msgid "Contains the values of"
+msgstr "Contient les valeurs des attributs des"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:937
+msgid "attributes (i.e., the data) for a"
+msgstr "(i.e. les données) pour une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:938
+msgid ". The heap is realized within one or more"
+msgstr ". La partie heap est structurée par un ou plusieurs"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:940
+msgid "file segments"
+msgstr "fichiers segments"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:941
+msgid "in the relation's"
+msgstr "dans le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:941
+msgid "main fork"
+msgstr "fork principal"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:947
+msgid "Host"
+msgstr "Hôte (<foreignphrase>Host</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:950
+msgid ""
+"A computer that communicates with other computers over a network. This is "
+"sometimes used as a synonym for"
+msgstr ""
+"Un ordinateur qui communique avec d'autres ordinateurs à travers un réseau. "
+"Ce terme est souvent synonyme de"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:952
+msgid ". It is also used to refer to a computer where"
+msgstr ". Il est aussi utilisé pour désigner l'ordinateur quand les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:954 glossary.sgml:1045
+msgid "client processes"
+msgstr "processus client"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:954
+msgid "run."
+msgstr "Pour plus d'informations, voir <xref linkend=\"datatype-oid\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:960
+msgid "Index (relation)"
+msgstr "Index (relation)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:963
+msgid "that contains data derived from a"
+msgstr "qui contient des données dérivées d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:965 glossary.sgml:1203
+msgid "materialized view"
+msgstr "vue matérialisée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:965
+msgid ""
+". Its internal structure supports fast retrieval of and access to the "
+"original data."
+msgstr ""
+". Sa structure interne permet une récupération rapide et un accès aux données"
+" originelles."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:970
+msgid "For more information, see <xref linkend=\"sql-createindex\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createindex\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:976
+msgid "Incremental backup"
+msgstr ""
+"Sauvegarde incrémentale (<foreignphrase>Incremental backup</foreignphrase>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:979 glossary.sgml:2321
+msgid "A special"
+msgstr "Une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:979
+msgid "base backup"
+msgstr "sauvegarde de base"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:980
+msgid ""
+"that for some files may contain only those pages that were modified since a "
+"previous backup, as opposed to the full contents of every file. Like base "
+"backups, it is generated by the tool <xref linkend=\"app-pgbasebackup\"/>."
+msgstr ""
+"spéciale dans le sens où certains fichiers peuvent contenur des blocs qui ont"
+" été modifiés depuis la dernière sauvegarde et non pas l'intégralité de "
+"chaque fichier. Comme la sauvegarde de base, elle est générée par l'outil "
+"<xref linkend=\"app-pgbasebackup\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:985
+msgid ""
+"To restore incremental backups the tool <xref linkend=\"app-"
+"pgcombinebackup\"/> is used, which combines incremental backups with a base "
+"backup. Afterwards, recovery can use"
+msgstr ""
+"Pour restaurer une sauvegarde de base, l'outil <xref linkend=\"app-"
+"pgcombinebackup\"/> est utilisé. Il combine les sauvegardes incrémentales "
+"avec une sauvegarde de base. Après cela, la restauration peut utiliser les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:988
+msgid "to bring the"
+msgstr "pour amener l'"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:989
+msgid "to a consistent state."
+msgstr "en un état cohérent."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:993
+msgid "For more information, see <xref linkend=\"backup-incremental-backup\"/>."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"backup-incremental-backup\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:999
+msgid "Input/Output"
+msgstr "Input/Output"
+
+#. appendix/glosslist/glossentry
+#: glossary.sgml:1000
+msgid "<acronym>I/O</acronym>"
+msgstr "<acronym>I/O</acronym>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1003
+msgid ""
+"Input/Output (<acronym>I/O</acronym>) describes the communication between a "
+"program and peripheral devices. In the context of database systems, "
+"<acronym>I/O</acronym> commonly, but not exclusively, refers to interaction "
+"with storage devices or the network."
+msgstr ""
+"Input/Output (<acronym>I/O</acronym>) décrit la communication entre un "
+"programme et les périphériques. Dans le contexte des systèmes de bases de "
+"données, <acronym>I/O</acronym> fat habituellement référence à l'interaction "
+"avec les périphériques de stockage ou le réseau. Cela peut faire référence à "
+"d'autres périphériques."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1013
+msgid "Insert"
+msgstr "Insert"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1016
+msgid "An <acronym>SQL</acronym> command used to add new data into a"
+msgstr ""
+"Une commande <acronym>SQL</acronym> utilisée pour ajouter de nouvelles "
+"données dans une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1020
+msgid "For more information, see <xref linkend=\"sql-insert\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-insert\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1027
+msgid "Instance"
+msgstr "Instance"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1030
+msgid "A group of"
+msgstr "Un groupe de processus"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1031 glossary.sgml:1343
+msgid "auxiliary processes"
+msgstr "processus auxiliaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1032
+msgid "that communicate using a common shared memory area. One"
+msgstr "qui communiquent en utilisant une zone de mémoire partagée commune. Un"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1033
+msgid "postmaster process"
+msgstr "processus postmaster"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1034
+msgid "manages the instance; one instance manages exactly one"
+msgstr "gère l'instance&nbsp;; une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1036
+msgid "with all its databases. Many instances can run on the same"
+msgstr ""
+"gère exactement toutes ses bases de données. Plusieurs instances peuvent "
+"s'exécuter sur le même"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1038
+msgid "as long as their <acronym>TCP</acronym> ports do not conflict."
+msgstr ""
+"aussi longtemps que leur ports <acronym>TCP</acronym> n'entrent pas en "
+"conflit."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1041
+msgid ""
+"The instance handles all key features of a <acronym>DBMS</acronym>: read and "
+"write access to files and shared memory, assurance of the "
+"<acronym>ACID</acronym> properties,"
+msgstr ""
+"L'instance supporte toutes les fonctionnalités clés d'un "
+"<acronym>SGBD</acronym>&nbsp;: accès en lecture et écriture aux fichiers et "
+"mémoire partagée, respect des propriétés <acronym>ACID</acronym>,"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1044
+msgid "connections"
+msgstr "connexions"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1044 glossary.sgml:2351
+msgid "to"
+msgstr "aux"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1045
+msgid ", privilege verification, crash recovery, replication, etc."
+msgstr ", vérification des droits, restauration après panne, réplication, etc."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1055
+msgid "The property that the effects of a transaction are not visible to"
+msgstr ""
+"Une collection de bases de données et d'objets SQL globaux, et leurs méta-"
+"données statiques et dynamiques communes. Parfois désigné sous le terme de "
+"<firstterm>cluster</firstterm>. Une instance de base de données est créée en "
+"utilisant le programme <xref linkend=\"app-initdb\" />."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1056
+msgid "concurrent transactions"
+msgstr "transactions concurrentes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1057
+msgid ""
+"before it commits. This is one of the <acronym>ACID</acronym> properties."
+msgstr ""
+"avant qu'elle ne soit validée par un <literal>COMMIT</literal>. C'est une des"
+" propriétés <acronym>ACID</acronym>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1061
+msgid "For more information, see <xref linkend=\"transaction-iso\" />."
+msgstr "Pour plus d'informations, voir <xref linkend=\"transaction-iso\" />."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1067
+msgid "Join"
+msgstr "Jointure (<foreignphrase>Join</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1070
+msgid "An operation and <acronym>SQL</acronym> keyword used in"
+msgstr ""
+"Une opération et un mot clé <acronym>SQL</acronym> (ce dernier pour le mot "
+"anglais évidemment) utilisés dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1072
+msgid "for combining data from multiple"
+msgstr "pour combiner les données de multiples"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1079
+msgid "Key"
+msgstr ""
+"Journal de transaction (<foreignphrase>Write-ahead log</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1082
+msgid "A means of identifying a"
+msgstr "Le journal qui conserve la trace des changements dans l'"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1082
+msgid "within a"
+msgstr ""
+"lorsque des opérations utilisateur et système surviennent. Il comprend de "
+"nombreux"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1083 glossary.sgml:1361
+msgid "or other"
+msgstr "écrits séquentiellement dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1110
+msgid "For more information, see <xref linkend=\"logfile-maintenance\"/>."
+msgstr ""
+"(tous types), les types de données, etc. Le nom des objets de même type dans "
+"le même schéma doit être unique."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1117
+msgid "Logged"
+msgstr "Journalisé (<foreignphrase>Logged</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1120
+msgid "is considered"
+msgstr "est considérée comme"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1121 glossary.sgml:1962
+msgid "logged"
+msgstr "journalisée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1121
+msgid "if changes to it are sent to the"
+msgstr "si ces changements sont envoyés dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1122
+msgid ""
+". By default, all regular tables are logged. A table can be specified as"
+msgstr ""
+". Par défaut, toutes les tables régulières sont journalisées. Une table peut "
+"être spécifiée comme"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1124
+msgid "unlogged"
+msgstr "non journalisée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1124
+msgid ""
+"either at creation time or via the <command>ALTER TABLE</command> command."
+msgstr "soit à sa création ou via la commande <command>ALTER TABLE</command>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1131
+msgid "Logger (process)"
+msgstr "Ligne"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1135
+msgid ""
+"which, if enabled, writes information about database events into the current"
+msgstr "écrit des informations sur les événements de base de données dans le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1136
+msgid "log file"
+msgstr "fichier journal"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1136
+msgid ""
+". When reaching certain time- or volume-dependent criteria, a new log file is"
+" created. Also called <firstterm>syslogger</firstterm>."
+msgstr ""
+"courant. Au bout d'un certain temps ou après un certain volume, un nouveau "
+"fichier journal est créé. Aussi appelé <firstterm>syslogger</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1142
+msgid "For more information, see <xref linkend=\"runtime-config-logging\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"runtime-config-logging\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1162 glossary.sgml:1174 glossary.sgml:2277
+msgid "WAL record"
+msgstr "enregistrement WAL"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1168
+msgid "Log sequence number"
+msgstr "Log sequence number"
+
+#. appendix/glosslist/glossentry
+#: glossary.sgml:1169
+msgid "<acronym>LSN</acronym>"
+msgstr "<acronym>LSN</acronym>"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1172
+msgid "Byte offset into the"
+msgstr "Décalage d'octets dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1172
+msgid ", increasing monotonically with each new"
+msgstr ", augmentant de façon monotone à chaque nouvel"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1177
+msgid ""
+"For more information, see <link linkend=\"datatype-pg-"
+"lsn\"><type>pg_lsn</type></link> and <xref linkend=\"wal-internals\"/>."
+msgstr ""
+"Pour plus d'informations, voir <link linkend=\"datatype-pg-"
+"lsn\"><type>pg_lsn</type></link> et <xref linkend=\"wal-internals\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1185
+msgid "LSN"
+msgstr "LSN"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1190
+msgid "Master (server)"
+msgstr "Maître (Serveur) (<foreignphrase>Master (server)</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1195
+msgid "Materialized"
+msgstr "Matérialisée (<foreignphrase>Materialized</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1198
+msgid ""
+"The property that some information has been pre-computed and stored for later"
+" use, rather than computing it on-the-fly."
+msgstr ""
+"La propriété que certaines informations ont été pré-calculées et stockées "
+"pour un usage ultérieur, plutôt que calculées à la volée."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1202
+msgid "This term is used in"
+msgstr "Ce terme est utilisé dans les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1203
+msgid ""
+", to mean that the data derived from the view's query is stored on disk "
+"separately from the sources of that data."
+msgstr ""
+", pour signifier que les données dérivées depuis la requête de la vue sont "
+"stockées sur disque séparément de la source de ces données."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1208
+msgid ""
+"This term is also used to refer to some multi-step queries to mean that the "
+"data resulting from executing a given step is stored in memory (with the "
+"possibility of spilling to disk), so that it can be read multiple times by "
+"another step."
+msgstr ""
+"Le terme peut aussi référer à des requêtes multi-étapes pour signifier que "
+"les données résultantes de l'exécution d'une étape donnée sont stockées en "
+"mémoire (avec possibilité d'être déversées sur le disque), et ainsi peuvent "
+"être lues plusieurs fois par une autre étape."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1217
+msgid "Materialized view (relation)"
+msgstr "Mémoire partagée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1220
+msgid "that is defined by a <command>SELECT</command> statement (just like a"
+msgstr ". Il contient des parties des fichiers de la"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1222
+msgid "), but stores data in the same way that a"
+msgstr ", fournit un espace temporaire pour les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1224
+msgid ""
+"does. It cannot be modified via <command>INSERT</command>, "
+"<command>UPDATE</command>, <command>DELETE</command>, or "
+"<command>MERGE</command> operations."
+msgstr ""
+"et stocke des informations communes supplémentaires. Notez que la mémoire "
+"partagée appartient à l'instance complète, pas à une seule base de données."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1229
+msgid "For more information, see <xref linkend=\"sql-creatematerializedview\"/>."
+msgstr ""
+"La partie la plus importante de la mémoire partagée est connue sous le nom "
+"anglais de <firstterm>shared buffers</firstterm> et est utilisé pour être le "
+"miroir des fichiers de données, organisés en blocs. Quand un bloc est "
+"modifié, il est appelé <firstterm>dirty</firstterm> jusqu'à ce qu'il soit "
+"écrit sur le système de fichiers."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1236
+msgid "Merge"
+msgstr "Non journalisé (<foreignphrase>Unlogged</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1239
+msgid ""
+"An <acronym>SQL</acronym> command used to conditionally add, modify, or "
+"remove"
+msgstr "La plupart des objets locaux appartiennent à un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1241
+msgid "in a given"
+msgstr "spécifique dans leur base, comme par exemple les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1241
+msgid ", using data from a source"
+msgstr "(tous types),"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1246
+msgid "For more information, see <xref linkend=\"sql-merge\"/>."
+msgstr ""
+"(tous types), les types de données, etc. Le nom des objets de même type dans "
+"le même schéma doit être unique."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1256
+msgid "A mechanism designed to allow several"
+msgstr ""
+"Il existe aussi des objets locaux n'appartenant pas aux schémas&nbsp;; pour "
+"exemple, les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1257
+msgid "transactions"
+msgstr "conversions de type de données"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1257
+msgid ""
+"to be reading and writing the same rows without one process causing other "
+"processes to stall. In <productname>PostgreSQL</productname>, MVCC is "
+"implemented by creating copies (<firstterm>versions</firstterm>) of"
+msgstr "et les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1262 glossary.sgml:1455 glossary.sgml:1902
+msgid "tuples"
+msgstr "wrappers de données distantes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1262
+msgid ""
+"as they are modified; after transactions that can see the old versions "
+"terminate, those old versions need to be removed."
+msgstr ""
+". Les noms des objets de même type doivent être uniques au sein de la même "
+"base de données."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1273
+msgid ""
+"A concept of non-existence that is a central tenet of relational database "
+"theory. It represents the absence of a definite value."
+msgstr "Pour plus d'informations, voir <xref linkend=\"manage-ag-overview\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1280
+msgid "Optimizer"
+msgstr "Optimiseur (<foreignphrase>Optimizer</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1289 glossary.sgml:1316 glossary.sgml:2366
+msgid "query"
+msgstr "requête"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1296
+msgid "Partition"
+msgstr "Partition"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1299
+msgid "One of several disjoint (not overlapping) subsets of a larger set."
+msgstr ""
+"Un ou plusieurs sous-ensembles disjoints (et non chevauchants) d'un plus "
+"large ensemble."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1305
+msgid "partitioned table"
+msgstr "table partitionnée"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1305
+msgid ""
+": One of the tables that each contain part of the data of the partitioned "
+"table, which is said to be the <firstterm>parent</firstterm>. The partition "
+"is itself a table, so it can also be queried directly; at the same time, a "
+"partition can sometimes be a partitioned table, allowing hierarchies to be "
+"created."
+msgstr ""
+"&nbsp;: une des tables qui contiennent chacune une partie des données de la "
+"table partitionnée, et qui est dite être le <firstterm>parent</firstterm>. La"
+" partition est elle-même une table, elle peut ainsi être requêtée "
+"directement&nbsp;; en même temps, une partition peut parfois être une table "
+"partitionnée, permettant ainsi de créer des hiérarchies."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1315
+msgid "window function"
+msgstr "fonction de fenêtrage"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1316
+msgid ""
+", a partition is a user-defined criterion that identifies which neighboring"
+msgstr ""
+", une partition est un critère défini par l'utilisateur qui identifie les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1319
+msgid "of the"
+msgstr "voisins de l'"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1319
+msgid "query's result set"
+msgstr "ensemble de résultats d'une requête"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1320
+msgid "can be considered by the function."
+msgstr "qui sont pris en compte par la fonction."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1326
+msgid "Partitioned table (relation)"
+msgstr ""
+"Planificateur de requête (<foreignphrase>Query planner</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1329
+msgid "that is in semantic terms the same as a"
+msgstr ""
+". Connu aussi sour le nom d'<firstterm>optimiseur de requêtes</firstterm>, "
+"<firstterm>optimiseur</firstterm> ou tout simplement "
+"<firstterm>planificateur</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1330
+msgid ", but whose storage is distributed across several"
+msgstr ". Il démarre et gère les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1332
+msgid "partitions"
+msgstr "processus auxiliaires"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1338
+msgid "Postmaster (process)"
+msgstr "Table"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1341
+msgid "The very first process of an"
+msgstr "Une collection d'"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1341
+msgid ". It starts and manages the"
+msgstr "ayant une structure de données communes (même nombre d'"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1344
+msgid "and creates"
+msgstr ""
+", dans le même ordre, ayant le même nom et le même type par position). Une "
+"table est la forme la plus commune de"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1344
+msgid "backend processes"
+msgstr "processus serveur"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1345
+msgid "on demand."
+msgstr "dans <productname>PostgreSQL</productname>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1348
+msgid "For more information, see <xref linkend=\"server-start\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createtable\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1355
+msgid "Primary key"
+msgstr ""
+"Table distante (relation) (<foreignphrase>Foreign table "
+"(relation)</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1358
+msgid "A special case of a"
+msgstr "Une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1359
+msgid "unique constraint"
+msgstr "contrainte d'unicité"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1362
+msgid "that also guarantees that all of the"
+msgstr "similaires à une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1365 glossary.sgml:1700
+msgid "primary key"
+msgstr "clé primaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1366
+msgid "do not have"
+msgstr ", qui retournera les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1366
+msgid "null"
+msgstr "ensembles de résultats"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1366
+msgid ""
+"values. As the name implies, there can be only one primary key per table, "
+"though it is possible to have multiple unique constraints that also have no "
+"null-capable attributes."
+msgstr "structurés selon la définition de la"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1378
+msgid "databases"
+msgstr "bases de données"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1379
+msgid "replication"
+msgstr "réplication"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1399
+msgid "For more information, see <xref linkend=\"sql-createprocedure\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createprocedure\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1443
+msgid "foreign key"
+msgstr "clé étrangère"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1451
+msgid "Relation"
+msgstr "Relation"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1464
+msgid "sequences"
+msgstr "séquences"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1465 glossary.sgml:1867
+msgid "views"
+msgstr "vues"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1467
+msgid "materialized views"
+msgstr "vues matérialisées"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1469
+msgid "indexes"
+msgstr "index"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1498
+msgid "Replication"
+msgstr "Réplication"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1503 glossary.sgml:1518 glossary.sgml:2298 glossary.sgml:2324
+msgid "replica"
+msgstr "table distante"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1527
+msgid "Result set"
+msgstr "Table partitionnée (relation)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1530
+msgid "transmitted from a"
+msgstr "qui est sémantiquement identique à une"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1531 glossary.sgml:2321
+msgid "backend process"
+msgstr "processus moteur"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1532
+msgid "to a"
+msgstr ", mais dont le stockage est distribué sur plusieurs"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1532
+msgid "client"
+msgstr "partitions"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1552
+msgid "Revoke"
+msgstr "Table temporaire"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1560
+msgid "For more information, see <xref linkend=\"sql-revoke\"/>."
+msgstr ""
+"(tous types), les types de données, etc. Le nom des objets de même type dans "
+"le même schéma doit être unique."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1578
+msgid "For more information, see <xref linkend=\"sql-createrole\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createrole\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1592
+msgid "For more information, see <xref linkend=\"sql-rollback\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-rollback\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1606 glossary.sgml:1683
+msgid "functions"
+msgstr "fonctions"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1609 glossary.sgml:2373
+msgid "aggregate functions"
+msgstr "fonctions d'agrégat"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1610
+msgid "procedures"
+msgstr "procedures"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1634
+msgid "For more information, see <xref linkend=\"sql-savepoint\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-savepoint\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1645 glossary.sgml:1862 glossary.sgml:1922
+msgid "SQL objects"
+msgstr "objets SQL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1663 glossary.sgml:1876
+msgid "For more information, see <xref linkend=\"ddl-schemas\"/>."
+msgstr ""
+"Le fait qu'un ensemble de résultats est une relation signifie qu'une requête "
+"peut être utilisée dans la définition d'une autre requête, devenant ainsi une"
+" <firstterm>sous-requête</firstterm>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1687
+msgid "For more information, see <xref linkend=\"sql-select\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-select\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1722
+msgid "Server"
+msgstr "Server"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1754 glossary.sgml:2350 glossary.sgml:2393
+msgid "WAL records"
+msgstr "enregistrements WAL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1766
+msgid ""
+"For more information, see <xref linkend=\"runtime-config-resource-memory\"/>."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"runtime-config-resource-"
+"memory\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1782
+msgid "schema"
+msgstr "schéma"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1817 glossary.sgml:1873
+msgid "SQL standard"
+msgstr "Standard SQL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1860 glossary.sgml:1902 glossary.sgml:2068
+msgid "A collection of"
+msgstr "qui existent soit pour la durée d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1902
+msgid "having a common data structure (the same number of"
+msgstr "soit pour la durée d'une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1904
+msgid ""
+", in the same order, having the same name and type per position). A table is "
+"the most common form of"
+msgstr ""
+", comme indiqué au moment de leur création. Les données de ces tables ne sont"
+" pas visibles des autres sessions et ne sont pas"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1907
+msgid "in <productname>PostgreSQL</productname>."
+msgstr ""
+". Les tables temporaires sont souvent utilisées pour enregistrer des données "
+"intermédiaires pour une opération en plusieurs étapes."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1911 glossary.sgml:1967
+msgid "For more information, see <xref linkend=\"sql-createtable\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createtable\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1918
+msgid "Tablespace"
+msgstr "Tablespace"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1921
+msgid "A named location on the server file system. All"
+msgstr "Un emplacement nommé sur le système de fichiers du serveur. Tous les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1923
+msgid "which require storage beyond their definition in the"
+msgstr "nécessitant du stockage en dehors de leur définition dans le"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1925
+msgid ""
+"must belong to a single tablespace. Initially, a database cluster contains a "
+"single usable tablespace which is used as the default for all SQL objects, "
+"called <literal>pg_default</literal>."
+msgstr ""
+"doivent appartenir à un seul tablespace. Au départ, l'instance contient un "
+"seul tablespace utilisable et qui est donc le tablespace par défaut pour tous"
+" les objets SQL. Ce tablespace est appelé <literal>pg_default</literal>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1930
+msgid "For more information, see <xref linkend=\"manage-ag-tablespaces\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"manage-ag-tablespaces\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1953
+msgid "Temporary table"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1974
+msgid "TOAST"
+msgstr "TOAST"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1977
+msgid ""
+"A mechanism by which large attributes of table rows are split and stored in a"
+" secondary table, called the <firstterm>TOAST table</firstterm>. Each "
+"relation with large attributes has its own TOAST table."
+msgstr ""
+"Un mécanisme permettant de diviser les valeurs volumineuses des colonnes "
+"d'une ligne d'une table et de les enregistrer dans une table secondaire, "
+"appelée <firstterm>table TOAST</firstterm>. Chaque relation comprenant des "
+"colonnes à taille variable (et donc potentiellement volumineuse) a sa propre "
+"table TOAST."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1982
+msgid "For more information, see <xref linkend=\"storage-toast\" />."
+msgstr "Pour plus d'informations, voir <xref linkend=\"storage-toast\" />."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:1989
+msgid "Transaction"
+msgstr "Transaction"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1992
+msgid "A combination of commands that must act as a single"
+msgstr "Une combinaison de commandes qui agissent comme une seule commande"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1993
+msgid "atomic"
+msgstr "atomique"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:1993
+msgid ""
+"command: they all succeed or all fail as a single unit, and their effects are"
+" not visible to other"
+msgstr ""
+"&nbsp;: elles réussissent toutes ou elles échouent toutes, comme une seule "
+"unité, et leurs effets ne sont pas visibles pour les autres"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:1995
+msgid "sessions"
+msgstr "sessions"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2000
+msgid "For more information, see <xref linkend=\"transaction-iso\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"transaction-iso\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2010
+msgid ""
+"The numerical, unique, sequentially-assigned identifier that each transaction"
+" receives when it first causes a database modification. Frequently "
+"abbreviated as <firstterm>xid</firstterm>. When stored on disk, xids are only"
+" 32-bits wide, so only approximately four billion write transaction IDs can "
+"be generated; to permit the system to run for longer than that, "
+"<firstterm>epochs</firstterm> are used, also 32 bits wide. When the counter "
+"reaches the maximum xid value, it starts over at <literal>3</literal> (values"
+" under that are reserved) and the epoch value is incremented by one. In some "
+"contexts, the epoch and xid values are considered together as a single 64-bit"
+" value; see <xref linkend=\"transaction-id\"/> for more details."
+msgstr ""
+"tant que la transaction n'est pas terminée, et même potentiellement après, "
+"suivant le niveau d'isolation."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2025
+msgid "For more information, see <xref linkend=\"datatype-oid\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"transaction-iso\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2032
+msgid "Transactions per second (TPS)"
+msgstr "Transactions par seconde (TPS)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2035
+msgid ""
+"Average number of transactions that are executed per second, totaled across "
+"all sessions active for a measured run. This is used as a measure of the "
+"performance characteristics of an instance."
+msgstr ""
+"Nombre moyen de transactions exécutées par seconde, totalisées sur toutes les"
+" sessions actives pendant un certain temps. C'est utilisé comme une mesure "
+"des performances d'une instance."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2044
+msgid "Trigger"
+msgstr "Trigger"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2047
+msgid ""
+"which can be defined to execute whenever a certain operation "
+"(<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, <command>TRUNCATE</command>) is applied to a"
+msgstr ""
+"qui peut être définie pour s'exécuter quand une certaine opération "
+"(<command>INSERT</command>, <command>UPDATE</command>, "
+"<command>DELETE</command>, <command>TRUNCATE</command>) est appliquée à une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2051
+msgid ". A trigger executes within the same"
+msgstr ". Un trigger s'exécute dans la même"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2053
+msgid ""
+"as the statement which invoked it, and if the function fails, then the "
+"invoking statement also fails."
+msgstr ""
+"que la requête qui l'a appelé et, si la fonction échoue, alors la requête "
+"appelante échoue aussi."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2058
+msgid "For more information, see <xref linkend=\"sql-createtrigger\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createtrigger\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2065
+msgid "Tuple"
+msgstr "Update"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2069
+msgid "in a fixed order. That order may be defined by the"
+msgstr "qui existeraient déjà dane une"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2071
+msgid "(or other"
+msgstr "spécifiée. Elle ne peut ni créer ni supprimer des lignes."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2071
+msgid ""
+") where the tuple is contained, in which case the tuple is often called a "
+"<firstterm>row</firstterm>. It may also be defined by the structure of a "
+"result set, in which case it is sometimes called a "
+"<firstterm>record</firstterm>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-update\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2080
+msgid "Unique constraint"
+msgstr "Utilisateur (<foreignphrase>User</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2119
+msgid "Update"
+msgstr "Update"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2128
+msgid "For more information, see <xref linkend=\"sql-update\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-update\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2150
+msgid "to credentials in a remote data system defined by a"
+msgstr "Un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2155
+msgid "For more information, see <xref linkend=\"sql-createusermapping\"/>."
+msgstr ""
+"doté de l'<firstterm>attribut de connexions</firstterm> (voir <xref "
+"linkend=\"role-attributes\"/>)."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2162
+msgid "UTC"
+msgstr "UTC"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2165
+msgid ""
+"Universal Coordinated Time, the primary global time reference, approximately "
+"the time prevailing at the zero meridian of longitude. Often but inaccurately"
+" referred to as GMT (Greenwich Mean Time)."
+msgstr ""
+"Universal Coordinated Time, la référence de temps principal, "
+"approximativement l'heure prévalant au méridien de longitude zéro. Souvent "
+"mais à tort appelé GMT."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2173
+msgid "Vacuum"
+msgstr "Vacuum"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2176
+msgid "The process of removing outdated"
+msgstr "Le processus permettant de supprimer les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2177
+msgid "tuple versions"
+msgstr "versions de lignes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2178
+msgid ""
+"from tables or materialized views, and other closely related processing "
+"required by <productname>PostgreSQL</productname>'s implementation of"
+msgstr ""
+"obsolètes des tables ou vues matérialisées, ainsi que d'autres processus en "
+"relation proche par l'implémentation <productname>PostgreSQL</productname> de"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2180
+msgid "MVCC"
+msgstr "MVCC"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2180
+msgid ""
+". This can be initiated through the use of the <command>VACUUM</command> "
+"command, but can also be handled automatically via"
+msgstr ""
+". Ce processus est déclenchable en utilisant la commande "
+"<command>VACUUM</command>, mais peut aussi être géré automatiquement via les "
+"processus"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2183
+msgid "autovacuum"
+msgstr "autovacuum"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2183
+msgid "processes."
+msgstr "Pour plus d'informations, <xref linkend=\"routine-vacuuming\"/> ."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2186
+msgid "For more information, see <xref linkend=\"routine-vacuuming\"/> ."
+msgstr ""
+"Un mécanisme qui assure à un processus de limiter ou prévenir des accès "
+"simultanés à une ressource."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2193
+msgid "View"
+msgstr "Vue"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2196
+msgid ""
+"that is defined by a <command>SELECT</command> statement, but has no storage "
+"of its own. Any time a query references a view, the definition of the view is"
+" substituted into the query as if the user had typed it as a subquery instead"
+" of the name of the view."
+msgstr ""
+"qui est définie par la requête <command>SELECT</command>, mais n'a pas de "
+"stockage propre. À chaque fois qu'une requête référence une vue, la "
+"définition de la vue est substituée dans la requête comme si l'utilisateur "
+"l'avait saisi comme une sous-requête à la place du nom de la vue."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2203
+msgid "For more information, see <xref linkend=\"sql-createview\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createview\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2210
+msgid "Visibility map (fork)"
+msgstr ""
+"Vue matérialisée (relation) (<foreignphrase>Materialized view "
+"(relation)</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2213
+msgid ""
+"A storage structure that keeps metadata about each data page of a table's "
+"main fork. The visibility map entry for each page stores two bits: the first "
+"one (<literal>all-visible</literal>) indicates that all tuples in the page "
+"are visible to all transactions. The second one (<literal>all-"
+"frozen</literal>) indicates that all tuples in the page are marked frozen."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"sql-"
+"creatematerializedview\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2230
+msgid "WAL archiver (process)"
+msgstr "WAL archiver (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2234
+msgid "which, if enabled, saves copies of"
+msgstr "qui, une fois activé, sauvegarde des copies des"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2235 glossary.sgml:2352 glossary.sgml:2394
+msgid "WAL files"
+msgstr "fichiers WAL"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2236
+msgid "for the purpose of creating backups or keeping"
+msgstr "dans le but de créer des sauvegardes ou conserver le"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2237
+msgid "replicas"
+msgstr "réplicas"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2237
+msgid "current."
+msgstr "actuel."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2270 glossary.sgml:2287
+msgid "For more information, see <xref linkend=\"wal-internals\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"wal-internals\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2306
+msgid "For more information, see <xref linkend=\"warm-standby\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"sql-createtable\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2324
+msgid ""
+", <xref linkend=\"app-pgreceivewal\"/>, or any other client program that "
+"speaks the replication protocol."
+msgstr "Pour plus d'informations, voir <xref linkend=\"continuous-archiving\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2332
+msgid "WAL summarizer (process)"
+msgstr "WAL summarizer (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2336
+msgid "that summarizes WAL data for"
+msgstr "qui résume les données des journaux de transactions pour les"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2337
+msgid "incremental backups"
+msgstr "sauvegardes incrémentales"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2340
+msgid ""
+"For more information, see <xref linkend=\"runtime-config-wal-"
+"summarization\"/>."
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"runtime-config-wal-"
+"summarization\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2346
+msgid "WAL writer (process)"
+msgstr "WAL writer (processus)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2350
+msgid "that writes"
+msgstr "qui écrit les"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2355
+msgid "For more information, see <xref linkend=\"runtime-config-wal\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"runtime-config-wal\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2362
+msgid "Window function (routine)"
+msgstr ""
+"Wrapper de données distantes (<foreignphrase>Foreign data "
+"wrapper</foreignphrase>)"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2366
+msgid "used in a"
+msgstr ""
+"locale de sorte qu'elles apparaissent comme si elles étaient locales. Avec un"
+" wrapper de données distantes, il est possible de définir un"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2367
+msgid "that applies to a"
+msgstr "et des"
+
+#. appendix/glosslist/glossentry/glossdef/para/glossterm
+#: glossary.sgml:2367
+msgid "partition"
+msgstr "tables distantes"
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2368
+msgid "of the query's"
+msgstr ""
+"Pour plus d'informations, voir <xref linkend=\"sql-"
+"createforeigndatawrapper\"/>."
+
+#. appendix/glosslist/glossentry/glossdef/para
+#: glossary.sgml:2379
+msgid "For more information, see <xref linkend=\"tutorial-window\"/>."
+msgstr "Pour plus d'informations, voir <xref linkend=\"tutorial-window\"/>."
+
+#. appendix/glosslist/glossentry/glossterm
+#: glossary.sgml:2386
+msgid "Write-ahead log"
+msgstr "Zone de données (<foreignphrase>Data area</foreignphrase>)"

@@ -1,0 +1,272 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-srf.sgml:2
+msgid "Set Returning Functions"
+msgstr "Fonctions renvoyant des ensembles"
+
+#. sect1/indexterm/primary
+#: func/func-srf.sgml:5
+msgid "set returning functions"
+msgstr "fonctions renvoyant des ensembles"
+
+#. sect1/indexterm/secondary
+#: func/func-srf.sgml:6
+msgid "functions"
+msgstr "fonctions"
+
+#. sect1/para
+#: func/func-srf.sgml:10
+msgid ""
+"This section describes functions that possibly return more than one row. The "
+"most widely used functions in this class are series generating functions, as "
+"detailed in <xref linkend=\"functions-srf-series\"/> and <xref "
+"linkend=\"functions-srf-subscripts\"/>. Other, more specialized set-returning"
+" functions are described elsewhere in this manual. See <xref "
+"linkend=\"queries-tablefunctions\"/> for ways to combine multiple set-"
+"returning functions."
+msgstr ""
+"Cette section décrit les fonctions qui renvoient potentiellement plus d'une "
+"ligne. Les fonctions les plus fréquemment utilisées de ce type sont celles "
+"générant des séries, comme détaillées dans <xref linkend=\"functions-srf-"
+"series\"/> et <xref linkend=\"functions-srf-subscripts\"/>. D'autres, plus "
+"spécialisées, sont décrites ailleurs dans ce manuel. Voir <xref "
+"linkend=\"queries-tablefunctions\"/> pour des façons de combiner plusieurs "
+"fonctions renvoyant des ensembles."
+
+#. sect1/table/title
+#: func/func-srf.sgml:20
+msgid "Series Generating Functions"
+msgstr "Fonctions générant des séries"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-srf.sgml:25 func/func-srf.sgml:170
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-srf.sgml:28 func/func-srf.sgml:173
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-srf.sgml:37
+msgid "generate_series"
+msgstr "generate_series"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:39
+msgid ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>integer</type>, <parameter>stop</parameter> <type>integer</type> "
+"<optional>, <parameter>step</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>setof integer</returnvalue>"
+msgstr ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>integer</type>, <parameter>stop</parameter> <type>integer</type> "
+"<optional>, <parameter>step</parameter> <type>integer</type> </optional> ) "
+"<returnvalue>setof integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:43
+msgid ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>bigint</type>, <parameter>stop</parameter> <type>bigint</type> "
+"<optional>, <parameter>step</parameter> <type>bigint</type> </optional> ) "
+"<returnvalue>setof bigint</returnvalue>"
+msgstr ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>bigint</type>, <parameter>stop</parameter> <type>bigint</type> "
+"<optional>, <parameter>step</parameter> <type>bigint</type> </optional> ) "
+"<returnvalue>setof bigint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:47
+msgid ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>numeric</type>, <parameter>stop</parameter> <type>numeric</type> "
+"<optional>, <parameter>step</parameter> <type>numeric</type> </optional> ) "
+"<returnvalue>setof numeric</returnvalue>"
+msgstr ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>numeric</type>, <parameter>stop</parameter> <type>numeric</type> "
+"<optional>, <parameter>step</parameter> <type>numeric</type> </optional> ) "
+"<returnvalue>setof numeric</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:51
+msgid ""
+"Generates a series of values from <parameter>start</parameter> to "
+"<parameter>stop</parameter>, with a step size of <parameter>step</parameter>."
+" <parameter>step</parameter> defaults to 1."
+msgstr ""
+"Génère une série de valeurs à partir de <parameter>start</parameter> jusqu'à "
+"<parameter>stop</parameter>, avec un pas de <parameter>step</parameter>. "
+"<parameter>step</parameter> a 1 pour valeur par défaut."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:60
+msgid ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>timestamp</type>, <parameter>stop</parameter> <type>timestamp</type>, "
+"<parameter>step</parameter> <type>interval</type> ) <returnvalue>setof "
+"timestamp</returnvalue>"
+msgstr ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>timestamp</type>, <parameter>stop</parameter> <type>timestamp</type>, "
+"<parameter>step</parameter> <type>interval</type> ) <returnvalue>setof "
+"timestamp</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:64
+msgid ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>timestamp with time zone</type>, <parameter>stop</parameter> "
+"<type>timestamp with time zone</type>, <parameter>step</parameter> "
+"<type>interval</type> <optional>, <parameter>timezone</parameter> "
+"<type>text</type> </optional> ) <returnvalue>setof timestamp with time "
+"zone</returnvalue>"
+msgstr ""
+"<function>generate_series</function> ( <parameter>start</parameter> "
+"<type>timestamp with time zone</type>, <parameter>stop</parameter> "
+"<type>timestamp with time zone</type>, <parameter>step</parameter> "
+"<type>interval</type> <optional>, <parameter>timezone</parameter> "
+"<type>text</type> </optional> ) <returnvalue>setof timestamp with time "
+"zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:68
+msgid ""
+"Generates a series of values from <parameter>start</parameter> to "
+"<parameter>stop</parameter>, with a step size of <parameter>step</parameter>."
+" In the timezone-aware form, times of day and daylight-savings adjustments "
+"are computed according to the time zone named by the "
+"<parameter>timezone</parameter> argument, or the current <xref linkend=\"guc-"
+"timezone\"/> setting if that is omitted."
+msgstr ""
+"Génère une série de valeurs à partir de <parameter>start</parameter> jusqu'à "
+"<parameter>stop</parameter>, avec un pas de <parameter>step</parameter>. Dans"
+" la syntaxe sensible aux fuseaux horaires, les heures du jour et les "
+"ajustements de changement d'heure sont calculés suivant le fuseau horaire "
+"nommé par l'argument <parameter>timezone</parameter> ou indiqué par le "
+"paramètre <xref linkend=\"guc-timezone\"/> si cet argument est omis."
+
+#. sect1/para
+#: func/func-srf.sgml:82
+msgid ""
+"When <parameter>step</parameter> is positive, zero rows are returned if "
+"<parameter>start</parameter> is greater than <parameter>stop</parameter>. "
+"Conversely, when <parameter>step</parameter> is negative, zero rows are "
+"returned if <parameter>start</parameter> is less than "
+"<parameter>stop</parameter>. Zero rows are also returned if any input is "
+"<literal>NULL</literal>. It is an error for <parameter>step</parameter> to be"
+" zero. Some examples follow:"
+msgstr ""
+"Quand <parameter>step</parameter> est positif, aucune ligne n'est renvoyée si"
+" <parameter>start</parameter> est supérieure à <parameter>stop</parameter>. "
+"Par contre, quand <parameter>step</parameter> est négatif negative, aucune "
+"ligne n'est renvoyée si <parameter>start</parameter> est inférieur à "
+"<parameter>stop</parameter>. Aucune ligne n'est renvoyé si au moins une "
+"entrée est <literal>NULL</literal>. Si <parameter>step</parameter> vaut zéro,"
+" c'est considéré comme une erreur. Voici quelques exemples&nbsp;:"
+
+#. sect1/table/title
+#: func/func-srf.sgml:165
+msgid "Subscript Generating Functions"
+msgstr "Fonctions générant des indices"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-srf.sgml:182
+msgid "generate_subscripts"
+msgstr "generate_subscripts"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:184
+msgid ""
+"<function>generate_subscripts</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>dim</parameter> <type>integer</type> ) "
+"<returnvalue>setof integer</returnvalue>"
+msgstr ""
+"<function>generate_subscripts</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>dim</parameter> <type>integer</type> ) "
+"<returnvalue>setof integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:188
+msgid ""
+"Generates a series comprising the valid subscripts of the "
+"<parameter>dim</parameter>'th dimension of the given array."
+msgstr ""
+"Génère une série comprenant les indices valides de la "
+"<parameter>dim</parameter>-ème dimension du tableau fourni."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:195
+msgid ""
+"<function>generate_subscripts</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>dim</parameter> <type>integer</type>, "
+"<parameter>reverse</parameter> <type>boolean</type> ) <returnvalue>setof "
+"integer</returnvalue>"
+msgstr ""
+"<function>generate_subscripts</function> ( <parameter>array</parameter> "
+"<type>anyarray</type>, <parameter>dim</parameter> <type>integer</type>, "
+"<parameter>reverse</parameter> <type>boolean</type> ) <returnvalue>setof "
+"integer</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-srf.sgml:199
+msgid ""
+"Generates a series comprising the valid subscripts of the "
+"<parameter>dim</parameter>'th dimension of the given array. When "
+"<parameter>reverse</parameter> is true, returns the series in reverse order."
+msgstr ""
+"Génère une série comprenant les indices valides de la "
+"<parameter>dim</parameter>-ième dimension du tableau fourni. Quand "
+"<parameter>reverse</parameter> vaut true, renvoie la série dans l'ordre "
+"inverse."
+
+#. sect1/para
+#: func/func-srf.sgml:210
+msgid ""
+"<function>generate_subscripts</function> is a convenience function that "
+"generates the set of valid subscripts for the specified dimension of the "
+"given array. Zero rows are returned for arrays that do not have the requested"
+" dimension, or if any input is <literal>NULL</literal>. Some examples follow:"
+msgstr ""
+"<function>generate_subscripts</function> est une fonction de facilité qui "
+"génère l'ensemble d'indices valides pour la dimension donnée pour le tableau."
+" Aucune ligne n'est renvoyée pour les tableaux qui n'ont pas la dimension "
+"demandée ou si une des lignes vaut <literal>NULL</literal>. Voici quelques "
+"exemples&nbsp;:"
+
+#. sect1/indexterm/primary
+#: func/func-srf.sgml:267
+msgid "ordinality"
+msgstr "ordinality"
+
+#. sect1/para
+#: func/func-srf.sgml:271
+msgid ""
+"When a function in the <literal>FROM</literal> clause is suffixed by "
+"<literal>WITH ORDINALITY</literal>, a <type>bigint</type> column is appended "
+"to the function's output column(s), which starts from 1 and increments by 1 "
+"for each row of the function's output. This is most useful in the case of set"
+" returning functions such as <function>unnest()</function>."
+msgstr ""
+"Quand une fonction dans la clause <literal>FROM</literal> a pour suffixe "
+"<literal>WITH ORDINALITY</literal>, une colonne <type>bigint</type> est "
+"ajoutée aux colonnes en sortie de la fonction, commençant à 1 et "
+"s'incrémentant de 1 pour chaque ligne de la sortie de la fonction. Ceci est "
+"plus utile dans le cas de fonctions renvoyant des ensembles comme "
+"<function>unnest()</function>."

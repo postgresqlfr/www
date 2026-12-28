@@ -1,0 +1,285 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 25 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgvisibility.sgml:4
+msgid "pg_visibility &mdash; visibility map information and utilities"
+msgstr ""
+"pg_visibility &mdash; informations et outils sur la carte de visibilité"
+
+#. sect1/indexterm/primary
+#: pgvisibility.sgml:7
+msgid "pg_visibility"
+msgstr "pg_visibility"
+
+#. sect1/para
+#: pgvisibility.sgml:11
+msgid ""
+"The <filename>pg_visibility</filename> module provides a means for examining "
+"the visibility map (VM) and page-level visibility information of a table. It "
+"also provides functions to check the integrity of a visibility map and to "
+"force it to be rebuilt."
+msgstr ""
+"Le module <filename>pg_visibility</filename> fournit la possibilité "
+"d'examiner la visibility map (VM) et les informations de visibilité au niveau"
+" bloc d'une table. Il fournit aussi des fonctions permettant de vérifier "
+"l'intégrité d'une visibility map et de forcer sa reconstruction."
+
+#. sect1/para
+#: pgvisibility.sgml:18
+msgid ""
+"Three different bits are used to store information about page-level "
+"visibility. The all-visible bit in the visibility map indicates that every "
+"tuple in the corresponding page of the relation is visible to every current "
+"and future transaction. The all-frozen bit in the visibility map indicates "
+"that every tuple in the page is frozen; that is, no future vacuum will need "
+"to modify the page until such time as a tuple is inserted, updated, deleted, "
+"or locked on that page. The page header's <literal>PD_ALL_VISIBLE</literal> "
+"bit has the same meaning as the all-visible bit in the visibility map, but is"
+" stored within the data page itself rather than in a separate data structure."
+" These two bits will normally agree, but the page's all-visible bit can "
+"sometimes be set while the visibility map bit is clear after a crash "
+"recovery. The reported values can also disagree because of a change that "
+"occurs after <literal>pg_visibility</literal> examines the visibility map and"
+" before it examines the data page. Any event that causes data corruption can "
+"also cause these bits to disagree."
+msgstr ""
+"Trois bits différents sont utilisés pour enregistrer des informations sur la "
+"visibilité au niveau des blocs. L'octet totalement-visible (all-visible) de "
+"la visibility map indique que chaque ligne d'un bloc donné d'une relation est"
+" visible pour toute transaction courante et future. L'octet totalement-figé "
+"(all- frozen) de la visibility map indique que chaque ligne du bloc est "
+"figée, c'est-à-dire qu'aucun vacuum n'aura besoin de modifier le bloc tant "
+"qu'une ligne n'est pas insérée, mise à jour, supprimée ou verrouillée dans ce"
+" bloc. Le bit <literal>PD_ALL_VISIBLE</literal> dans l'en-tête de page a la "
+"même signification que l'octet totalement-visible de la visibility map, mais "
+"il est stocké au sein du bloc plutôt que dans une structure de données "
+"séparée. Ces deux bits seront normalement identiques, mais le bit de niveau "
+"de bloc peut parfois rester défini pendant que la visibility map est purgée "
+"lors de la récupération suite à un crash&nbsp;; ou ils peuvent être "
+"différents suite à un changement survenant après que "
+"<literal>pg_visibility</literal> ait examiné la visibility map et avant qu'il"
+" ait examiné le bloc donné. Tout événement causant une corruption de données "
+"peut aussi un désaccord sur ces trois bits."
+
+#. sect1/para
+#: pgvisibility.sgml:37
+msgid ""
+"Functions that display information about <literal>PD_ALL_VISIBLE</literal> "
+"bits are much more costly than those that only consult the visibility map, "
+"because they must read the relation's data blocks rather than only the (much "
+"smaller) visibility map. Functions that check the relation's data blocks are "
+"similarly expensive."
+msgstr ""
+"Les fonctions qui affichent les informations concernant le bit "
+"<literal>PD_ALL_VISIBLE</literal> sont beaucoup plus coûteuses que celles qui"
+" consultent uniquement la visibility map. En effet, elles doivent lire les "
+"blocs de données des relations plutôt que de ne s'intéresser qu'à la "
+"visibility map (qui est bien plus petite). Les fonctions qui vérifient les "
+"blocs de données de la relation sont aussi très coûteuses."
+
+#. sect1/sect2/title
+#: pgvisibility.sgml:45
+msgid "Functions"
+msgstr "Fonctions"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:49
+msgid ""
+"<function>pg_visibility_map(relation regclass, blkno bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean) returns record</function>"
+msgstr ""
+"<function>pg_visibility_map(relation regclass, blkno bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean) renvoie un enregistrement </function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:52
+msgid ""
+"Returns the all-visible and all-frozen bits in the visibility map for the "
+"given block of the given relation."
+msgstr ""
+"Renvoie tous les octets complètement visibles et complètement figés de la "
+"visibility map pour un bloc donné pour une relation donnée."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:59
+msgid ""
+"<function>pg_visibility(relation regclass, blkno bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean, pd_all_visible OUT boolean) returns "
+"record</function>"
+msgstr ""
+"<function>pg_visibility(relation regclass, blkno bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean, pd_all_visible OUT boolean) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:62
+msgid ""
+"Returns the all-visible and all-frozen bits in the visibility map for the "
+"given block of the given relation, plus the <literal>PD_ALL_VISIBLE</literal>"
+" bit of that block."
+msgstr ""
+"Renvoie tous les octets complètement visibles et complètement figés de la "
+"visibility map pour un bloc donné pour une relation donnée ainsi que l'octet "
+"<literal>PD_ALL_VISIBLE</literal> pour le bloc."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:70
+msgid ""
+"<function>pg_visibility_map(relation regclass, blkno OUT bigint, all_visible "
+"OUT boolean, all_frozen OUT boolean) returns setof record</function>"
+msgstr ""
+"<function>pg_visibility_map(relation regclass, blkno OUT bigint, all_visible "
+"OUT boolean, all_frozen OUT boolean) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:73
+msgid ""
+"Returns the all-visible and all-frozen bits in the visibility map for each "
+"block of the given relation."
+msgstr ""
+"Renvoie tous les octets complètement visibles et complètement figés de la "
+"visibility map pour un bloc donné pour une relation donnée."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:80
+msgid ""
+"<function>pg_visibility(relation regclass, blkno OUT bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean, pd_all_visible OUT boolean) returns setof "
+"record</function>"
+msgstr ""
+"<function>pg_visibility(relation regclass, blkno OUT bigint, all_visible OUT "
+"boolean, all_frozen OUT boolean, pd_all_visible OUT boolean) returns setof "
+"record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:84
+msgid ""
+"Returns the all-visible and all-frozen bits in the visibility map for each "
+"block of the given relation, plus the <literal>PD_ALL_VISIBLE</literal> bit "
+"of each block."
+msgstr ""
+"Renvoie tous les octets complètement visibles et complètement figés de la "
+"visibility map pour un bloc donné pour une relation donnée, ainsi que l'octet"
+" <literal>PD_ALL_VISIBLE</literal> pour le bloc."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:92
+msgid ""
+"<function>pg_visibility_map_summary(relation regclass, all_visible OUT "
+"bigint, all_frozen OUT bigint) returns record</function>"
+msgstr ""
+"<function>pg_visibility_map_summary(relation regclass, all_visible OUT "
+"bigint, all_frozen OUT bigint) returns setof record</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:96
+msgid ""
+"Returns the number of all-visible pages and the number of all-frozen pages in"
+" the relation according to the visibility map."
+msgstr ""
+"Renvoie le nombre de pages complètement visibles ainsi que le nombre de pages"
+" complètement figées de la relation, en concordance avec la visibility map."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:103
+msgid ""
+"<function>pg_check_frozen(relation regclass, t_ctid OUT tid) returns setof "
+"tid</function>"
+msgstr ""
+"<function>pg_check_frozen(relation regclass, t_ctid OUT tid) returns setof "
+"tid</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:107
+msgid ""
+"Returns the TIDs of non-frozen tuples stored in pages marked all-frozen in "
+"the visibility map. If this function returns a non-empty set of TIDs, the "
+"visibility map is corrupt."
+msgstr ""
+"Renvoie le TID (identifiant de ligne) des lignes non gelées présentes dans "
+"les pages marquées complètement figés dans la visibility map. Si cette "
+"fonction renvoie un ensemble non vide de TID, la visibility map est "
+"corrompue."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:115
+msgid ""
+"<function>pg_check_visible(relation regclass, t_ctid OUT tid) returns setof "
+"tid</function>"
+msgstr ""
+"<function>pg_check_visible(relation regclass, t_ctid OUT tid) returns setof "
+"tid</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:119
+msgid ""
+"Returns the TIDs of non-all-visible tuples stored in pages marked all-visible"
+" in the visibility map. If this function returns a non-empty set of TIDs, the"
+" visibility map is corrupt."
+msgstr ""
+"Renvoie les TID (identifiants de lignes) de tous les enregistrements qui ne "
+"sont pas all-visible enregistrés dans des pages marquées all-visible dans la "
+"visibility map. Si cette fonction renvoie un ensemble non vide, la visibility"
+" map est corrompue."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgvisibility.sgml:127
+msgid ""
+"<function>pg_truncate_visibility_map(relation regclass) returns "
+"void</function>"
+msgstr ""
+"<function>pg_truncate_visibility_map(relation regclass) returns "
+"void</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgvisibility.sgml:131
+msgid ""
+"Truncates the visibility map for the given relation. This function is useful "
+"if you believe that the visibility map for the relation is corrupt and wish "
+"to force rebuilding it. The first <command>VACUUM</command> executed on the "
+"given relation after this function is executed will scan every page in the "
+"relation and rebuild the visibility map. (Until that is done, queries will "
+"treat the visibility map as containing all zeroes.)"
+msgstr ""
+"Tronque la visibility map de la relation indiquée. Cette fonction est utile "
+"si vous pensez que la visibility map de cette relation est corrompue et que "
+"vous souhaitez forcer sa reconstruction. Le premier <command>VACUUM</command>"
+" exécuté sur cette relation après l'exécution de cette fonction parcourera "
+"chaque bloc de la relation et reconstruiera la visibility map. (Tant que cela"
+" ne sera pas fait, les requêtes traiteront la visibility map comme ne "
+"contenant que des zéros.)"
+
+#. sect1/sect2/para
+#: pgvisibility.sgml:143
+msgid ""
+"By default, these functions are executable only by superusers and roles with "
+"privileges of the <literal>pg_stat_scan_tables</literal> role, with the "
+"exception of <function>pg_truncate_visibility_map(relation "
+"regclass)</function> which can only be executed by superusers."
+msgstr ""
+"Par défaut, ces fonctions ne sont exécutables que par des superutilisateurs "
+"et les rôles disposant des droits du rôle "
+"<literal>pg_stat_scan_tables</literal>, à l'exception de "
+"<function>pg_truncate_visibility_map(relation regclass)</function> qui ne "
+"peut être exécutée que par des superutilisateurs."
+
+#. sect1/sect2/title
+#: pgvisibility.sgml:151
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgvisibility.sgml:154
+msgid "Robert Haas <email>rhaas@postgresql.org</email>"
+msgstr "Robert Haas <email>rhaas@postgresql.org</email>"

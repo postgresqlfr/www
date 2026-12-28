@@ -688,3 +688,74 @@ html .md-footer-meta.md-typeset a:not(:focus, :hover) {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Documentation traduite (custom/scripts/trad.py) : passages pas encore
+   traduits, laissés en anglais */
+.md-typeset .untranslated {
+  color: #c62828;
+}
+
+/* Documentation : barre de navigation (scripts/build/gleu_html.py), à la
+   place du tableau des feuilles de style DocBook */
+.md-typeset .pg-nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  width: 100%;
+  margin: 0.4rem 0 1rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.75em;
+  line-height: 1.4;
+}
+.md-typeset .pg-nav a {
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.md-typeset .pg-nav a:hover {
+  color: var(--md-accent-fg-color);
+}
+.md-typeset .pg-nav .pg-nav-prev,
+.md-typeset .pg-nav .pg-nav-next {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-typeset .pg-nav .pg-nav-next {
+  text-align: right;
+}
+.md-typeset .pg-nav .pg-nav-middle {
+  display: flex;
+  gap: 1rem;
+  flex: 0 1 auto;
+}
+.md-typeset .pg-nav .twemoji svg {
+  width: 0.9em;
+  height: 0.9em;
+}
+/* Ligne des versions disponibles, sous le fil d'Ariane */
+.md-typeset .supported-versions {
+  margin-top: 0.4rem;
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--light);
+}
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .pg-nav {
+    flex-wrap: wrap;
+  }
+  .md-typeset .pg-nav .pg-nav-middle {
+    order: 3;
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+.md-typeset .pg-nav-bottom {
+  margin-top: 2rem;
+}
+.md-typeset .pg-correction-title {
+  margin-bottom: 0;
+  font-weight: 700;
+}

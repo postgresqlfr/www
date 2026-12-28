@@ -1,0 +1,143 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 14 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: dict-int.sgml:4
+msgid "dict_int &mdash; example full-text search dictionary for integers"
+msgstr "dict_int"
+
+#. sect1/indexterm/primary
+#: dict-int.sgml:8
+msgid "dict_int"
+msgstr ""
+"dict_int &mdash; dictionnaire d'exemple pour la recherche plein texte avec "
+"des entiers"
+
+#. sect1/para
+#: dict-int.sgml:12
+msgid ""
+"<filename>dict_int</filename> is an example of an add-on dictionary template "
+"for full-text search. The motivation for this example dictionary is to "
+"control the indexing of integers (signed and unsigned), allowing such numbers"
+" to be indexed while preventing excessive growth in the number of unique "
+"words, which greatly affects the performance of searching."
+msgstr ""
+"<filename>dict_int</filename> est un exemple de modèle de dictionnaire pour "
+"la recherche plein texte. La création de ce dictionnaire a été motivée par la"
+" volonté de pouvoir contrôler l'indexage d'entiers (signés et non signés), "
+"pour permettre à de tels nombres d'être indexés sans grossissement excessif "
+"du nombre de mots uniques, ce qui affecte grandement la performance de la "
+"recherche."
+
+#. sect1/para
+#: dict-int.sgml:20
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: dict-int.sgml:26
+msgid "Configuration"
+msgstr "Configuration"
+
+#. sect1/sect2/para
+#: dict-int.sgml:29
+msgid "The dictionary accepts three options:"
+msgstr "Le dictionnaire accepte trois options&nbsp;:"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-int.sgml:35
+msgid ""
+"The <literal>maxlen</literal> parameter specifies the maximum number of "
+"digits allowed in an integer word. The default value is 6."
+msgstr ""
+"le paramètre <literal>maxlen</literal> indique le nombre maximum de chiffres "
+"autorisés dans un mot de type entier. La valeur par défaut est 6&nbsp;;"
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-int.sgml:41
+msgid ""
+"The <literal>rejectlong</literal> parameter specifies whether an overlength "
+"integer should be truncated or ignored. If <literal>rejectlong</literal> is "
+"<literal>false</literal> (the default), the dictionary returns the first "
+"<literal>maxlen</literal> digits of the integer. If "
+"<literal>rejectlong</literal> is <literal>true</literal>, the dictionary "
+"treats an overlength integer as a stop word, so that it will not be indexed. "
+"Note that this also means that such an integer cannot be searched for."
+msgstr ""
+"Le paramètre <literal>rejectlong</literal> précise si un entier trop long "
+"doit être tronqué ou ignoré. Si <literal>rejectlong</literal> vaut "
+"<literal>false</literal> (valeur par défaut), le dictionnaire renvoie les "
+"<literal>maxlen</literal> premiers chiffres de l'entier. Si "
+"<literal>rejectlong</literal> vaut <literal>true</literal>, le dictionnaire "
+"traite l'entier comme un terme courant, l'entier n'est donc pas indexé. Cela "
+"signifie aussi qu'un tel nombre ne peut pas être recherché."
+
+#. sect1/sect2/itemizedlist/listitem/para
+#: dict-int.sgml:52
+msgid ""
+"The <literal>absval</literal> parameter specifies whether leading "
+"<quote><literal>+</literal></quote> or <quote><literal>-</literal></quote> "
+"signs should be removed from integer words. The default is "
+"<literal>false</literal>. When <literal>true</literal>, the sign is removed "
+"before <literal>maxlen</literal> is applied."
+msgstr ""
+"Le paramètre <literal>absval</literal> spécifie si les signes "
+"<quote><literal>+</literal></quote> ou <quote><literal>-</literal></quote> au"
+" début doivent être supprimés des entiers. Par défaut, la valeur est "
+"<literal>false</literal>. Quand la valeur vaut <literal>true</literal>, le "
+"signe est supprimé avant que <literal>maxlen</literal> soit appliquée."
+
+#. sect1/sect2/title
+#: dict-int.sgml:63
+msgid "Usage"
+msgstr "Usage"
+
+#. sect1/sect2/para
+#: dict-int.sgml:66
+msgid ""
+"Installing the <literal>dict_int</literal> extension creates a text search "
+"template <literal>intdict_template</literal> and a dictionary "
+"<literal>intdict</literal> based on it, with the default parameters. You can "
+"alter the parameters, for example"
+msgstr ""
+"Installer l'extension <literal>dict_int</literal> crée un modèle de recherche"
+" plein texte <literal>intdict_template</literal> et un dictionnaire "
+"<literal>intdict</literal> basé sur ce dernier avec les paramètres par "
+"défaut. Les paramètres peuvent être modifiés, par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: dict-int.sgml:76
+msgid "or create new dictionaries based on the template."
+msgstr "ou créez de nouveaux dictionnaires à partir du modèle."
+
+#. sect1/sect2/para
+#: dict-int.sgml:80
+msgid "To test the dictionary, you can try"
+msgstr "Pour tester le dictionnaire&nbsp;:"
+
+#. sect1/sect2/para
+#: dict-int.sgml:89
+msgid ""
+"but real-world usage will involve including it in a text search configuration"
+" as described in <xref linkend=\"textsearch\"/>. That might look like this:"
+msgstr ""
+"mais une utilisation réelle nécessite de l'inclure dans une configuration de "
+"recherche plein texte comme celle décrite dans <xref "
+"linkend=\"textsearch\"/>. Cela peut ressembler à ceci&nbsp;:"

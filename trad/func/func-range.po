@@ -1,0 +1,1758 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 5 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:849
+msgid "range_minus_multi"
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:855
+msgid ""
+"Returns the non-empty range(s) remaining after subtracting the second range "
+"from the first. One row is returned for each range, so if the second range "
+"splits the first into two parts, there will be two results. If the "
+"subtraction yields an empty range, no rows are returned."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:1071
+msgid "multirange_minus_multi"
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1077
+msgid ""
+"Returns the non-empty multirange(s) remaining after subtracting the second "
+"multirange from the first. If the subtraction yields an empty multirange, no "
+"rows are returned. Two rows are never returned, because a single multirange "
+"can always accommodate any result."
+msgstr ""
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1082
+msgid ""
+"<literal>multirange_minus_multi('{[0,10)}'::int4multirange, "
+"'{[3,4)}'::int4multirange)</literal> <returnvalue>{[0,3), "
+"[4,10)}</returnvalue>"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:851
+#, fuzzy
+#| msgid ""
+#| "<function>range_merge</function> ( <type>anyrange</type>, "
+#| "<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+msgid ""
+"<function>range_minus_multi</function> ( <type>anyrange</type>, "
+"<type>anyrange</type> ) <returnvalue>setof anyrange</returnvalue>"
+msgstr ""
+"<function>range_merge</function> ( <type>anyrange</type>, "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:860
+#, fuzzy
+#| msgid ""
+#| "<literal>range_merge('[1,2)'::int4range, '[3,4)'::int4range)</literal> "
+#| "<returnvalue>[1,4)</returnvalue>"
+msgid ""
+"<literal>range_minus_multi('[0,10)'::int4range, '[3,4)'::int4range)</literal>"
+" <returnvalue></returnvalue>"
+msgstr ""
+"<literal>range_merge('[1,2)'::int4range, '[3,4)'::int4range)</literal> "
+"<returnvalue>[1,4)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1073
+#, fuzzy
+#| msgid ""
+#| "<function>range_merge</function> ( <type>anyrange</type>, "
+#| "<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+msgid ""
+"<function>multirange_minus_multi</function> ( <type>anymultirange</type>, "
+"<type>anymultirange</type> ) <returnvalue>setof anymultirange</returnvalue>"
+msgstr ""
+"<function>range_merge</function> ( <type>anyrange</type>, "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 207 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-range.sgml:2
+msgid "Range/Multirange Functions and Operators"
+msgstr "Fonctions et opérateurs sur les intervalles simple/multiple"
+
+#. sect1/para
+#: func/func-range.sgml:5
+msgid "See <xref linkend=\"rangetypes\"/> for an overview of range types."
+msgstr "Voir <xref linkend=\"rangetypes\"/> pour un aperçu les types d'intervalle."
+
+#. sect1/para
+#: func/func-range.sgml:9
+msgid ""
+"<xref linkend=\"range-operators-table\"/> shows the specialized operators "
+"available for range types. <xref linkend=\"multirange-operators-table\"/> "
+"shows the specialized operators available for multirange types. In addition "
+"to those, the usual comparison operators shown in <xref linkend=\"functions-"
+"comparison-op-table\"/> are available for range and multirange types. The "
+"comparison operators order first by the range lower bounds, and only if those"
+" are equal do they compare the upper bounds. The multirange operators compare"
+" each range until one is unequal. This does not usually result in a useful "
+"overall ordering, but the operators are provided to allow unique indexes to "
+"be constructed on ranges."
+msgstr ""
+"<xref linkend=\"range-operators-table\"/> montre les opérateurs spécialisés "
+"disponibles pour les types d'intervalle simple. <xref linkend=\"multirange-"
+"operators-table\"/> montre les opérateurs spécialisés disponibles pour les "
+"types d'intervalle multiple. En plus de ces derniers, les opérateurs de "
+"comparaison habituels montrés dans <xref linkend=\"functions-comparison-op-"
+"table\"/> sont disponibles pour les types d'intervalle simple et multiple. "
+"Les opérateurs de comparaison trient d'abord par les limites basses de "
+"l'intervalle simple et seulement si ces dernières sont identiques, par les "
+"limites hautes. Les opérateurs de comparaison multiple comparent chaque "
+"intervalle jusqu'à ce qu'au moins un ne corresponde pas. Ceci ne donne "
+"généralement pas de résultat utile pour un tri, mais les opérateurs sont "
+"fournis pour autoriser la création d'index d'unicité sur des intervalles."
+
+#. sect1/table/title
+#: func/func-range.sgml:23
+msgid "Range Operators"
+msgstr "Opérateurs sur les intervalles simples"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-range.sgml:28 func/func-range.sgml:235
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-range.sgml:31 func/func-range.sgml:238 func/func-range.sgml:697
+#: func/func-range.sgml:881
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-range.sgml:34 func/func-range.sgml:241 func/func-range.sgml:700
+#: func/func-range.sgml:884
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:42
+msgid ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:46
+msgid "Does the first range contain the second?"
+msgstr "Est-ce que le premier intervalle contient le second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:49
+msgid ""
+"<literal>int4range(2,4) @&gt; int4range(2,3)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int4range(2,4) @&gt; int4range(2,3)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:56
+msgid ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anyelement</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anyelement</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:60
+msgid "Does the range contain the element?"
+msgstr "Est-ce que l'intervalle contient l'élément&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:63
+msgid ""
+"<literal>'[2011-01-01,2011-03-01)'::tsrange @&gt; "
+"'2011-01-10'::timestamp</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'[2011-01-01,2011-03-01)'::tsrange @&gt; "
+"'2011-01-10'::timestamp</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:70
+msgid ""
+"<type>anyrange</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:74
+msgid "Is the first range contained by the second?"
+msgstr "Est-ce que le premier intervalle est contenu par le second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:77
+msgid ""
+"<literal>int4range(2,4) &lt;@ int4range(1,7)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int4range(2,4) &lt;@ int4range(1,7)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:84
+msgid ""
+"<type>anyelement</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyelement</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:88
+msgid "Is the element contained in the range?"
+msgstr "Est-ce que l'élément est contenu dans l'intervalle&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:91
+msgid "<literal>42 &lt;@ int4range(1,7)</literal> <returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>42 &lt;@ int4range(1,7)</literal> <returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:98
+msgid ""
+"<type>anyrange</type> <literal>&amp;&amp;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&amp;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:102
+msgid "Do the ranges overlap, that is, have any elements in common?"
+msgstr ""
+"Est-ce que les intervalles se surchargent, c'est-à-dire ont-ils des éléments "
+"en commun&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:105
+msgid ""
+"<literal>int8range(3,7) &amp;&amp; int8range(4,12)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(3,7) &amp;&amp; int8range(4,12)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:112
+msgid ""
+"<type>anyrange</type> <literal>&lt;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&lt;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:116
+msgid "Is the first range strictly left of the second?"
+msgstr ""
+"Est-ce que le premier intervalle se trouve strictement à gauche du "
+"second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:119
+msgid ""
+"<literal>int8range(1,10) &lt;&lt; int8range(100,110)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(1,10) &lt;&lt; int8range(100,110)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:126
+msgid ""
+"<type>anyrange</type> <literal>&gt;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&gt;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:130
+msgid "Is the first range strictly right of the second?"
+msgstr ""
+"Est-ce que le premier intervalle est strictement à droite du second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:133
+msgid ""
+"<literal>int8range(50,60) &gt;&gt; int8range(20,30)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(50,60) &gt;&gt; int8range(20,30)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:140
+msgid ""
+"<type>anyrange</type> <literal>&amp;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:144
+msgid "Does the first range not extend to the right of the second?"
+msgstr ""
+"Est-ce que le premier intervalle ne s'étend pas à droite du second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:147
+msgid ""
+"<literal>int8range(1,20) &amp;&lt; int8range(18,20)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(1,20) &amp;&lt; int8range(18,20)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:154
+msgid ""
+"<type>anyrange</type> <literal>&amp;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:158
+msgid "Does the first range not extend to the left of the second?"
+msgstr ""
+"Est-ce que le premier intervalle ne s'étend pas à gauche du second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:161
+msgid ""
+"<literal>int8range(7,20) &amp;&gt; int8range(5,10)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(7,20) &amp;&gt; int8range(5,10)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:168
+msgid ""
+"<type>anyrange</type> <literal>-|-</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>-|-</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:172
+msgid "Are the ranges adjacent?"
+msgstr "Est-ce que les intervalles sont adjacents&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:175
+msgid ""
+"<literal>numrange(1.1,2.2) -|- numrange(2.2,3.3)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>numrange(1.1,2.2) -|- numrange(2.2,3.3)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:182
+msgid ""
+"<type>anyrange</type> <literal>+</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>+</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:186
+msgid ""
+"Computes the union of the ranges. The ranges must overlap or be adjacent, so "
+"that the union is a single range (but see "
+"<function>range_merge()</function>)."
+msgstr ""
+"Calcule l'union des intervalles. Les intervalles doivent se superposer ou "
+"être adjacents, pour que l'union résultante soit un intervalle simple (mais "
+"voir <function>range_merge()</function>)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:191
+msgid ""
+"<literal>numrange(5,15) + numrange(10,20)</literal> "
+"<returnvalue>[5,20)</returnvalue>"
+msgstr ""
+"<literal>numrange(5,15) + numrange(10,20)</literal> "
+"<returnvalue>[5,20)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:198
+msgid ""
+"<type>anyrange</type> <literal>*</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>*</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:202
+msgid "Computes the intersection of the ranges."
+msgstr "Calcule l'intersection des intervalles."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:205
+msgid ""
+"<literal>int8range(5,15) * int8range(10,20)</literal> "
+"<returnvalue>[10,15)</returnvalue>"
+msgstr ""
+"<literal>int8range(5,15) * int8range(10,20)</literal> "
+"<returnvalue>[10,15)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:212
+msgid ""
+"<type>anyrange</type> <literal>-</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>-</literal> <type>anyrange</type> "
+"<returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:216
+msgid ""
+"Computes the difference of the ranges. The second range must not be contained"
+" in the first in such a way that the difference would not be a single range."
+msgstr ""
+"Calcule la différence des intervalles. Le deuxième intervalle ne doit pas "
+"être contenu dans le premier de façon à ce que la différence ne soit pas un "
+"intervalle simple."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:221
+msgid ""
+"<literal>int8range(5,15) - int8range(10,20)</literal> "
+"<returnvalue>[5,10)</returnvalue>"
+msgstr ""
+"<literal>int8range(5,15) - int8range(10,20)</literal> "
+"<returnvalue>[5,10)</returnvalue>"
+
+#. sect1/table/title
+#: func/func-range.sgml:230
+msgid "Multirange Operators"
+msgstr "Opérateurs sur les intervalles multiples"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:249
+msgid ""
+"<type>anymultirange</type> <literal>@&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>@&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:253
+msgid "Does the first multirange contain the second?"
+msgstr "Est-ce que le premier intervalle multiple contient le second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:256
+msgid ""
+"<literal>'{[2,4)}'::int4multirange @&gt; '{[2,3)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[2,4)}'::int4multirange @&gt; '{[2,3)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:263
+msgid ""
+"<type>anymultirange</type> <literal>@&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>@&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:267
+msgid "Does the multirange contain the range?"
+msgstr "Est-ce que l'intervalle multiple contient l'intervalle simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:270
+msgid ""
+"<literal>'{[2,4)}'::int4multirange @&gt; int4range(2,3)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[2,4)}'::int4multirange @&gt; int4range(2,3)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:277
+msgid ""
+"<type>anymultirange</type> <literal>@&gt;</literal> <type>anyelement</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>@&gt;</literal> <type>anyelement</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:281
+msgid "Does the multirange contain the element?"
+msgstr "Est-ce que l'intervalle multiple contient l'élément&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:284
+msgid ""
+"<literal>'{[2011-01-01,2011-03-01)}'::tsmultirange @&gt; "
+"'2011-01-10'::timestamp</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[2011-01-01,2011-03-01)}'::tsmultirange @&gt; "
+"'2011-01-10'::timestamp</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:291
+msgid ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>@&gt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:295
+msgid "Does the range contain the multirange?"
+msgstr "Est-ce que l'intervalle simple contient l'intervalle multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:298
+msgid ""
+"<literal>'[2,4)'::int4range @&gt; '{[2,3)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'[2,4)'::int4range @&gt; '{[2,3)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:305
+msgid ""
+"<type>anymultirange</type> <literal>&lt;@</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&lt;@</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:309
+msgid "Is the first multirange contained by the second?"
+msgstr ""
+"Est-ce que le premier intervalle multiple est contenu par le second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:312
+msgid ""
+"<literal>'{[2,4)}'::int4multirange &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[2,4)}'::int4multirange &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:319
+msgid ""
+"<type>anymultirange</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&lt;@</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:323
+msgid "Is the multirange contained by the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple est contenu par l'intervalle simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:326
+msgid ""
+"<literal>'{[2,4)}'::int4multirange &lt;@ int4range(1,7)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[2,4)}'::int4multirange &lt;@ int4range(1,7)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:333
+msgid ""
+"<type>anyrange</type> <literal>&lt;@</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&lt;@</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:337
+msgid "Is the range contained by the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple est contenu par l'intervalle multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:340
+msgid ""
+"<literal>int4range(2,4) &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int4range(2,4) &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:347
+msgid ""
+"<type>anyelement</type> <literal>&lt;@</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyelement</type> <literal>&lt;@</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:351
+msgid "Is the element contained by the multirange?"
+msgstr "Est-ce que l'élément est contenu dans l'intervalle multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:354
+msgid ""
+"<literal>4 &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>4 &lt;@ '{[1,7)}'::int4multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:361
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&amp;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&amp;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:365
+msgid "Do the multiranges overlap, that is, have any elements in common?"
+msgstr ""
+"Est-ce que les intervalles multiples se recouvrent, c'est-à-dire, contiennent"
+" des éléments communs&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:368
+msgid ""
+"<literal>'{[3,7)}'::int8multirange &amp;&amp; "
+"'{[4,12)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[3,7)}'::int8multirange &amp;&amp; "
+"'{[4,12)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:375
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&amp;</literal> "
+"<type>anyrange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&amp;</literal> "
+"<type>anyrange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:379
+msgid "Does the multirange overlap the range?"
+msgstr "Est-ce que l'intervalle multiple recouvre l'intervalle simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:382
+msgid ""
+"<literal>'{[3,7)}'::int8multirange &amp;&amp; int8range(4,12)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[3,7)}'::int8multirange &amp;&amp; int8range(4,12)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:389
+msgid ""
+"<type>anyrange</type> <literal>&amp;&amp;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&amp;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:393
+msgid "Does the range overlap the multirange?"
+msgstr "Est-ce que l'intervalle simple recouvre l'intervalle multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:396
+msgid ""
+"<literal>int8range(3,7) &amp;&amp; '{[4,12)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(3,7) &amp;&amp; '{[4,12)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:403
+msgid ""
+"<type>anymultirange</type> <literal>&lt;&lt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&lt;&lt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:407
+msgid "Is the first multirange strictly left of the second?"
+msgstr ""
+"Est-ce que le premier intervalle multiple est strictement à gauche du "
+"second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:410
+msgid ""
+"<literal>'{[1,10)}'::int8multirange &lt;&lt; "
+"'{[100,110)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1,10)}'::int8multirange &lt;&lt; "
+"'{[100,110)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:417
+msgid ""
+"<type>anymultirange</type> <literal>&lt;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&lt;&lt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:421
+msgid "Is the multirange strictly left of the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple est strictement à gauche de l'intervalle "
+"simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:424
+msgid ""
+"<literal>'{[1,10)}'::int8multirange &lt;&lt; int8range(100,110)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1,10)}'::int8multirange &lt;&lt; int8range(100,110)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:431
+msgid ""
+"<type>anyrange</type> <literal>&lt;&lt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&lt;&lt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:435
+msgid "Is the range strictly left of the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple est strictement à gauche de l'intervalle "
+"multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:438
+msgid ""
+"<literal>int8range(1,10) &lt;&lt; '{[100,110)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(1,10) &lt;&lt; '{[100,110)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:445
+msgid ""
+"<type>anymultirange</type> <literal>&gt;&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&gt;&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:449
+msgid "Is the first multirange strictly right of the second?"
+msgstr ""
+"Est-ce que le premier intervalle multiple est strictement à droite du "
+"second&nbsp;? Is the first multirange strictly right of the second?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:452
+msgid ""
+"<literal>'{[50,60)}'::int8multirange &gt;&gt; "
+"'{[20,30)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[50,60)}'::int8multirange &gt;&gt; "
+"'{[20,30)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:459
+msgid ""
+"<type>anymultirange</type> <literal>&gt;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&gt;&gt;</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:463
+msgid "Is the multirange strictly right of the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple est strictement à droite de l'intervalle "
+"simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:466
+msgid ""
+"<literal>'{[50,60)}'::int8multirange &gt;&gt; int8range(20,30)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[50,60)}'::int8multirange &gt;&gt; int8range(20,30)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:473
+msgid ""
+"<type>anyrange</type> <literal>&gt;&gt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&gt;&gt;</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:477
+msgid "Is the range strictly right of the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple est strictement à droite de l'intervalle "
+"multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:480
+msgid ""
+"<literal>int8range(50,60) &gt;&gt; '{[20,30)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(50,60) &gt;&gt; '{[20,30)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:487
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&lt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&lt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:491
+msgid "Does the first multirange not extend to the right of the second?"
+msgstr ""
+"Est-ce que le premier intervalle multiple ne s'étend pas à droite du "
+"second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:494
+msgid ""
+"<literal>'{[1,20)}'::int8multirange &amp;&lt; "
+"'{[18,20)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1,20)}'::int8multirange &amp;&lt; "
+"'{[18,20)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:501
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&lt;</literal> <type>anyrange</type>"
+" <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&lt;</literal> <type>anyrange</type>"
+" <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:505
+msgid "Does the multirange not extend to the right of the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple ne s'étend pas à droite de l'intervalle "
+"simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:508
+msgid ""
+"<literal>'{[1,20)}'::int8multirange &amp;&lt; int8range(18,20)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1,20)}'::int8multirange &amp;&lt; int8range(18,20)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:515
+msgid ""
+"<type>anyrange</type> <literal>&amp;&lt;</literal> <type>anymultirange</type>"
+" <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&lt;</literal> <type>anymultirange</type>"
+" <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:519
+msgid "Does the range not extend to the right of the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple ne s'étend pas à droite de l'intervalle "
+"multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:522
+msgid ""
+"<literal>int8range(1,20) &amp;&lt; '{[18,20)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(1,20) &amp;&lt; '{[18,20)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:529
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&gt;</literal> "
+"<type>anymultirange</type> <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:533
+msgid "Does the first multirange not extend to the left of the second?"
+msgstr ""
+"Est-ce que l'intervalle multiple ne s'étend pas à gauche du second&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:536
+msgid ""
+"<literal>'{[7,20)}'::int8multirange &amp;&gt; "
+"'{[5,10)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[7,20)}'::int8multirange &amp;&gt; "
+"'{[5,10)}'::int8multirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:543
+msgid ""
+"<type>anymultirange</type> <literal>&amp;&gt;</literal> <type>anyrange</type>"
+" <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>&amp;&gt;</literal> <type>anyrange</type>"
+" <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:547
+msgid "Does the multirange not extend to the left of the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple ne s'étend pas à gauche de l'intervalle "
+"simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:550
+msgid ""
+"<literal>'{[7,20)}'::int8multirange &amp;&gt; int8range(5,10)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[7,20)}'::int8multirange &amp;&gt; int8range(5,10)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:557
+msgid ""
+"<type>anyrange</type> <literal>&amp;&gt;</literal> <type>anymultirange</type>"
+" <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>&amp;&gt;</literal> <type>anymultirange</type>"
+" <returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:561
+msgid "Does the range not extend to the left of the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple ne s'étend pas à gauche de l'intervalle "
+"multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:564
+msgid ""
+"<literal>int8range(7,20) &amp;&gt; '{[5,10)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>int8range(7,20) &amp;&gt; '{[5,10)}'::int8multirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:571
+msgid ""
+"<type>anymultirange</type> <literal>-|-</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>-|-</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:575
+msgid "Are the multiranges adjacent?"
+msgstr "Est-ce que les intervalles multiples sont adjacents&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:578
+msgid ""
+"<literal>'{[1.1,2.2)}'::nummultirange -|- "
+"'{[2.2,3.3)}'::nummultirange</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1.1,2.2)}'::nummultirange -|- "
+"'{[2.2,3.3)}'::nummultirange</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:585
+msgid ""
+"<type>anymultirange</type> <literal>-|-</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>-|-</literal> <type>anyrange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:589
+msgid "Is the multirange adjacent to the range?"
+msgstr ""
+"Est-ce que l'intervalle multiple est adjacent à l'intervalle simple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:592
+msgid ""
+"<literal>'{[1.1,2.2)}'::nummultirange -|- numrange(2.2,3.3)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>'{[1.1,2.2)}'::nummultirange -|- numrange(2.2,3.3)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:599
+msgid ""
+"<type>anyrange</type> <literal>-|-</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>anyrange</type> <literal>-|-</literal> <type>anymultirange</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:603
+msgid "Is the range adjacent to the multirange?"
+msgstr ""
+"Est-ce que l'intervalle simple est adjacent à l'intervalle multiple&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:606
+msgid ""
+"<literal>numrange(1.1,2.2) -|- '{[2.2,3.3)}'::nummultirange</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>numrange(1.1,2.2) -|- '{[2.2,3.3)}'::nummultirange</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:613
+msgid ""
+"<type>anymultirange</type> <literal>+</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>+</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:617
+msgid ""
+"Computes the union of the multiranges. The multiranges need not overlap or be"
+" adjacent."
+msgstr ""
+"Calcule l'union des intervalles multiples. Les intervalles multiples ne "
+"doivent pas se recouvrir, ni être adjacents."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:621
+msgid ""
+"<literal>'{[5,10)}'::nummultirange + '{[15,20)}'::nummultirange</literal> "
+"<returnvalue>{[5,10), [15,20)}</returnvalue>"
+msgstr ""
+"<literal>'{[5,10)}'::nummultirange + '{[15,20)}'::nummultirange</literal> "
+"<returnvalue>{[5,10), [15,20)}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:628
+msgid ""
+"<type>anymultirange</type> <literal>*</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>*</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:632
+msgid "Computes the intersection of the multiranges."
+msgstr "Calcule l'intersection des intervalles multiples."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:635
+msgid ""
+"<literal>'{[5,15)}'::int8multirange * '{[10,20)}'::int8multirange</literal> "
+"<returnvalue>{[10,15)}</returnvalue>"
+msgstr ""
+"<literal>'{[5,15)}'::int8multirange * '{[10,20)}'::int8multirange</literal> "
+"<returnvalue>{[10,15)}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:642
+msgid ""
+"<type>anymultirange</type> <literal>-</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<type>anymultirange</type> <literal>-</literal> <type>anymultirange</type> "
+"<returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:646
+msgid "Computes the difference of the multiranges."
+msgstr "Calcule la différence des intervalles multiples."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:649
+msgid ""
+"<literal>'{[5,20)}'::int8multirange - '{[10,15)}'::int8multirange</literal> "
+"<returnvalue>{[5,10), [15,20)}</returnvalue>"
+msgstr ""
+"<literal>'{[5,20)}'::int8multirange - '{[10,15)}'::int8multirange</literal> "
+"<returnvalue>{[5,10), [15,20)}</returnvalue>"
+
+#. sect1/para
+#: func/func-range.sgml:658
+msgid ""
+"The left-of/right-of/adjacent operators always return false when an empty "
+"range or multirange is involved; that is, an empty range is not considered to"
+" be either before or after any other range."
+msgstr ""
+"Les opérateurs à gauche/à droite/adjacent retournent toujours false quand un "
+"intervalle vide simple ou multiple est impliqué&nbsp;; c'est-à-dire qu'un "
+"intervalle vide n'est pas considéré comme étant avant ou après n'importe quel"
+" autre intervalle."
+
+#. sect1/para
+#: func/func-range.sgml:664
+msgid ""
+"Elsewhere empty ranges and multiranges are treated as the additive identity: "
+"anything unioned with an empty value is itself. Anything minus an empty value"
+" is itself. An empty multirange has exactly the same points as an empty "
+"range. Every range contains the empty range. Every multirange contains as "
+"many empty ranges as you like."
+msgstr ""
+"D'autre part, les intervalles vides simples et multiples sont traités comme "
+"l’identité additive&nbsp;: tout ce qui est uni à une valeur vide reste "
+"identique. Tout ce à quoi est soustrait une valeur vide reste identique. Un "
+"intervalle multiple vide a exactement les mêmes effets qu'un intervalle "
+"simple vide. Tout intervalle simple contient l'intervalle vide. Tout "
+"intervalle multiple contient autant d'intervalles vides que souhaité."
+
+#. sect1/para
+#: func/func-range.sgml:672
+msgid ""
+"The range union and difference operators will fail if the resulting range "
+"would need to contain two disjoint sub-ranges, as such a range cannot be "
+"represented. There are separate operators for union and difference that take "
+"multirange parameters and return a multirange, and they do not fail even if "
+"their arguments are disjoint. So if you need a union or difference operation "
+"for ranges that may be disjoint, you can avoid errors by first casting your "
+"ranges to multiranges."
+msgstr ""
+"Les opérateurs d'union et de différence d'intervalle échoueront si la plage "
+"résultante doit contenir deux sous-plages disjointes, car un tel intervalle "
+"ne peut pas être représenté. Il y a des opérateurs séparés pour union et "
+"différence qui prennent des paramètres intervalles multiples et retournent un"
+" intervalle multiple, et qui n’échouent pas même si leurs arguments sont "
+"disjoints. Donc, si vous avez besoin d’une opération d’union ou de différence"
+" pour des intervalles qui peuvent être disjoints, vous pouvez éviter les "
+"erreurs en transformant d’abord vos intervalles simples en multiples."
+
+#. sect1/para
+#: func/func-range.sgml:682
+msgid ""
+"<xref linkend=\"range-functions-table\"/> shows the functions available for "
+"use with range types. <xref linkend=\"multirange-functions-table\"/> shows "
+"the functions available for use with multirange types."
+msgstr ""
+"<xref linkend=\"range-functions-table\"/> montre les fonctions utilisables "
+"avec des intervalles simples. <xref linkend=\"multirange-functions-table\"/> "
+"montre les fonctions utilisables avec des intervalles multiples."
+
+#. sect1/table/title
+#: func/func-range.sgml:689
+msgid "Range Functions"
+msgstr "Fonctions sur intervalles simples"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-range.sgml:694 func/func-range.sgml:878
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:709 func/func-range.sgml:892
+msgid "lower"
+msgstr "lower"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:711
+msgid ""
+"<function>lower</function> ( <type>anyrange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>lower</function> ( <type>anyrange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:715
+msgid ""
+"Extracts the lower bound of the range (<literal>NULL</literal> if the range "
+"is empty or has no lower bound)."
+msgstr ""
+"Extrait la limite inférieure de l'intervalle (<literal>NULL</literal> si "
+"l'intervalle est vide ou qu'il n'y a pas de limite inférieure)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:719
+msgid ""
+"<literal>lower(numrange(1.1,2.2))</literal> <returnvalue>1.1</returnvalue>"
+msgstr ""
+"<literal>lower(numrange(1.1,2.2))</literal> <returnvalue>1.1</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:727 func/func-range.sgml:910
+msgid "upper"
+msgstr "upper"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:729
+msgid ""
+"<function>upper</function> ( <type>anyrange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>upper</function> ( <type>anyrange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:733
+msgid ""
+"Extracts the upper bound of the range (<literal>NULL</literal> if the range "
+"is empty or has no upper bound)."
+msgstr ""
+"Extrait la limite supérieure de l'intervalle (<literal>NULL</literal> si "
+"l'intervalle est vide ou qu'il n'y a pas de limite supérieure)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:737
+msgid ""
+"<literal>upper(numrange(1.1,2.2))</literal> <returnvalue>2.2</returnvalue>"
+msgstr ""
+"<literal>upper(numrange(1.1,2.2))</literal> <returnvalue>2.2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:745 func/func-range.sgml:928
+msgid "isempty"
+msgstr "isempty"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:747
+msgid ""
+"<function>isempty</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isempty</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:751
+msgid "Is the range empty?"
+msgstr "Est-ce que l'intervalle est vide&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:754
+msgid ""
+"<literal>isempty(numrange(1.1,2.2))</literal> <returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>isempty(numrange(1.1,2.2))</literal> <returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:762 func/func-range.sgml:945
+msgid "lower_inc"
+msgstr "lower_inc"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:764
+msgid ""
+"<function>lower_inc</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>lower_inc</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:768
+msgid "Is the range's lower bound inclusive?"
+msgstr "Est-ce que la limite inférieure de l'intervalle est inclusive&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:771
+msgid ""
+"<literal>lower_inc(numrange(1.1,2.2))</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lower_inc(numrange(1.1,2.2))</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:779 func/func-range.sgml:962
+msgid "upper_inc"
+msgstr "upper_inc"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:781
+msgid ""
+"<function>upper_inc</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>upper_inc</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:785
+msgid "Is the range's upper bound inclusive?"
+msgstr "Est-ce que la limite supérieure de l'intervalle est inclusive&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:788
+msgid ""
+"<literal>upper_inc(numrange(1.1,2.2))</literal> <returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>upper_inc(numrange(1.1,2.2))</literal> <returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:796 func/func-range.sgml:979
+msgid "lower_inf"
+msgstr "lower_inf"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:798
+msgid ""
+"<function>lower_inf</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>lower_inf</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:802
+msgid ""
+"Does the range have no lower bound? (A lower bound of "
+"<literal>-Infinity</literal> returns false.)"
+msgstr ""
+"Est-ce que l'intervalle n'a pas de limite inférieure&nbsp;? (Une limite "
+"inférieure de <literal>-Infinity</literal> renvoie false.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:806
+msgid ""
+"<literal>lower_inf('(,)'::daterange)</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lower_inf('(,)'::daterange)</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:814 func/func-range.sgml:997
+msgid "upper_inf"
+msgstr "upper_inf"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:816
+msgid ""
+"<function>upper_inf</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>upper_inf</function> ( <type>anyrange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:820
+msgid ""
+"Does the range have no upper bound? (An upper bound of "
+"<literal>Infinity</literal> returns false.)"
+msgstr ""
+"Est-ce que l'intervalle n'a pas de limite supérieure&nbsp;? (Une limite "
+"supérieure de <literal>Infinity</literal> renvoie false.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:824
+msgid ""
+"<literal>upper_inf('(,)'::daterange)</literal> <returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>upper_inf('(,)'::daterange)</literal> <returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:832 func/func-range.sgml:1015
+msgid "range_merge"
+msgstr "range_merge"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:834
+msgid ""
+"<function>range_merge</function> ( <type>anyrange</type>, "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<function>range_merge</function> ( <type>anyrange</type>, "
+"<type>anyrange</type> ) <returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:838
+msgid "Computes the smallest range that includes both of the given ranges."
+msgstr ""
+"Calcule le plus petit intervalle qui inclut les deux intervalles fournis."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:841
+msgid ""
+"<literal>range_merge('[1,2)'::int4range, '[3,4)'::int4range)</literal> "
+"<returnvalue>[1,4)</returnvalue>"
+msgstr ""
+"<literal>range_merge('[1,2)'::int4range, '[3,4)'::int4range)</literal> "
+"<returnvalue>[1,4)</returnvalue>"
+
+#. sect1/table/title
+#: func/func-range.sgml:873
+msgid "Multirange Functions"
+msgstr "Fonctions sur intervalles multiples"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:894
+msgid ""
+"<function>lower</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>lower</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:898
+msgid ""
+"Extracts the lower bound of the multirange (<literal>NULL</literal> if the "
+"multirange is empty or has no lower bound)."
+msgstr ""
+"Extrait la limite inférieure de l'intervalle multiple "
+"(<literal>NULL</literal> si l'intervalle multiple est vide ou n'a pas de "
+"limite inférieure)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:902
+msgid ""
+"<literal>lower('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>1.1</returnvalue>"
+msgstr ""
+"<literal>lower('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>1.1</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:912
+msgid ""
+"<function>upper</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+msgstr ""
+"<function>upper</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyelement</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:916
+msgid ""
+"Extracts the upper bound of the multirange (<literal>NULL</literal> if the "
+"multirange is empty or has no upper bound)."
+msgstr ""
+"Extrait la limite supérieur de l'intervalle multiple (<literal>NULL</literal>"
+" si l'intervalle multiple est vide ou n'a pas de limite supérieure)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:920
+msgid ""
+"<literal>upper('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>2.2</returnvalue>"
+msgstr ""
+"<literal>upper('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>2.2</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:930
+msgid ""
+"<function>isempty</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>isempty</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:934
+msgid "Is the multirange empty?"
+msgstr "Est-ce que l'intervalle multiple est vide&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:937
+msgid ""
+"<literal>isempty('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>isempty('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:947
+msgid ""
+"<function>lower_inc</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>lower_inc</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:951
+msgid "Is the multirange's lower bound inclusive?"
+msgstr ""
+"Est-ce que la limite inférieure de l'intervalle multiple est inclusive&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:954
+msgid ""
+"<literal>lower_inc('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lower_inc('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:964
+msgid ""
+"<function>upper_inc</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>upper_inc</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:968
+msgid "Is the multirange's upper bound inclusive?"
+msgstr ""
+"Est-ce que la limite supérieure de l'intervalle multiple est inclusive&nbsp;?"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:971
+msgid ""
+"<literal>upper_inc('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>f</returnvalue>"
+msgstr ""
+"<literal>upper_inc('{[1.1,2.2)}'::nummultirange)</literal> "
+"<returnvalue>f</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:981
+msgid ""
+"<function>lower_inf</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>lower_inf</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:985
+msgid ""
+"Does the multirange have no lower bound? (A lower bound of "
+"<literal>-Infinity</literal> returns false.)"
+msgstr ""
+"Est-ce que l'intervalle n'a pas de limite inférieure&nbsp;? (Une limite "
+"inférieure de <literal>-Infinity</literal> renvoie false.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:989
+msgid ""
+"<literal>lower_inf('{(,)}'::datemultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>lower_inf('{(,)}'::datemultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:999
+msgid ""
+"<function>upper_inf</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>upper_inf</function> ( <type>anymultirange</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1003
+msgid ""
+"Does the multirange have no upper bound? (An upper bound of "
+"<literal>Infinity</literal> returns false.)"
+msgstr ""
+"Est-ce que l'intervalle n'a pas de limite supérieure&nbsp;? (Une limite "
+"supérieure de <literal>Infinity</literal> renvoie false.)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1007
+msgid ""
+"<literal>upper_inf('{(,)}'::datemultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+msgstr ""
+"<literal>upper_inf('{(,)}'::datemultirange)</literal> "
+"<returnvalue>t</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1017
+msgid ""
+"<function>range_merge</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyrange</returnvalue>"
+msgstr ""
+"<function>range_merge</function> ( <type>anymultirange</type> ) "
+"<returnvalue>anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1021
+msgid "Computes the smallest range that includes the entire multirange."
+msgstr ""
+"Calcule le plus petit intervalle simple qui inclut entièrement l'intervalle "
+"multiple."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1024
+msgid ""
+"<literal>range_merge('{[1,2), [3,4)}'::int4multirange)</literal> "
+"<returnvalue>[1,4)</returnvalue>"
+msgstr ""
+"<literal>range_merge('{[1,2), [3,4)}'::int4multirange)</literal> "
+"<returnvalue>[1,4)</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:1032
+msgid "multirange (function)"
+msgstr "multirange (function)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1034
+msgid ""
+"<function>multirange</function> ( <type>anyrange</type> ) "
+"<returnvalue>anymultirange</returnvalue>"
+msgstr ""
+"<function>multirange</function> ( <type>anyrange</type> ) "
+"<returnvalue>anymultirange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1038
+msgid "Returns a multirange containing just the given range."
+msgstr ""
+"Retourne un intervalle multiple contenant seulement l'intervalle simple "
+"fourni."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1041
+msgid ""
+"<literal>multirange('[1,2)'::int4range)</literal> "
+"<returnvalue>{[1,2)}</returnvalue>"
+msgstr ""
+"<literal>multirange('[1,2)'::int4range)</literal> "
+"<returnvalue>{[1,2)}</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: func/func-range.sgml:1049
+msgid "unnest"
+msgstr "unnest"
+
+#. sect1/table/tgroup/tbody/row/entry/para/indexterm/secondary
+#: func/func-range.sgml:1050
+msgid "for multirange"
+msgstr "for multirange"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1052
+msgid ""
+"<function>unnest</function> ( <type>anymultirange</type> ) <returnvalue>setof"
+" anyrange</returnvalue>"
+msgstr ""
+"<function>unnest</function> ( <type>anymultirange</type> ) <returnvalue>setof"
+" anyrange</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1056
+msgid "Expands a multirange into a set of ranges in ascending order."
+msgstr ""
+"Étend un intervalle multiple en un ensemble d'intervalles simples en ordre "
+"croissant."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-range.sgml:1059
+msgid ""
+"<literal>unnest('{[1,2), [3,4)}'::int4multirange)</literal> "
+"<returnvalue></returnvalue>"
+msgstr ""
+"<literal>unnest('{[1,2), [3,4)}'::int4multirange)</literal> "
+"<returnvalue></returnvalue>"
+
+#. sect1/para
+#: func/func-range.sgml:1091
+msgid ""
+"The <function>lower_inc</function>, <function>upper_inc</function>, "
+"<function>lower_inf</function>, and <function>upper_inf</function> functions "
+"all return false for an empty range or multirange."
+msgstr ""
+"Les fonctions <function>lower_inc</function>, <function>upper_inc</function>,"
+" <function>lower_inf</function> et <function>upper_inf</function> renvoient "
+"toutes false pour un intervalle simple ou multiple vide."

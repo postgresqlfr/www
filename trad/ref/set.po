@@ -1,0 +1,498 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/set.sgml:290
+msgid "Note that this is not the same as"
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/set.sgml:294
+msgid ""
+"which would have the effect of setting <varname>search_path</varname> to "
+"contain a single, probably-nonexistent schema name."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/set.sgml:299
+msgid "Set the list of temporary tablespace names to be empty:"
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:126
+#, fuzzy
+#| msgid ""
+#| "Name of a settable run-time parameter. Available parameters are documented in"
+#| " <xref linkend=\"runtime-config\"/> and below."
+msgid ""
+"Name of a settable configuration parameter. Available parameters are "
+"documented in <xref linkend=\"runtime-config\"/> and below."
+msgstr ""
+"Nom d'un paramètre ajustable pendant l'exécution. La liste des paramètres "
+"disponibles est documentée dans <xref linkend=\"runtime-config\"/> et ci-"
+"dessous."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:136
+#, fuzzy
+#| msgid ""
+#| "New value of parameter. Values can be specified as string constants, "
+#| "identifiers, numbers, or comma-separated lists of these, as appropriate for "
+#| "the particular parameter. <literal>DEFAULT</literal> can be written to "
+#| "specify resetting the parameter to its default value (that is, whatever value"
+#| " it would have had if no <command>SET</command> had been executed in the "
+#| "current session)."
+msgid ""
+"New value of the parameter. Values can be specified as string constants, "
+"identifiers, numbers, or comma-separated lists of these, as appropriate for "
+"the particular parameter. Values that are neither numbers nor valid "
+"identifiers must be quoted. If the parameter accepts a list of values, "
+"<literal>NULL</literal> can be written to specify an empty list. "
+"<literal>DEFAULT</literal> can be written to specify resetting the parameter "
+"to its default value (that is, whatever value it would have had if no "
+"<command>SET</command> had been executed in the current session)."
+msgstr ""
+"Nouvelle valeur du paramètre. Les valeurs peuvent être indiquées sous forme "
+"de constantes de chaîne, d'identifiants, de nombres ou de listes de ceux-ci, "
+"séparées par des virgules, de façon approprié pour ce paramètre. "
+"<literal>DEFAULT</literal> peut être utilisé pour repositionner le paramètre "
+"à sa valeur par défaut (c'est-à-dire quelque soit la valeur qu'il aurait eu "
+"si aucun <command>SET</command> n'avait été exécuté lors de cette session)."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 49 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/set.sgml:8 ref/set.sgml:12
+msgid "SET"
+msgstr "SET"
+
+#. refentry/refmeta
+#: ref/set.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/set.sgml:18
+msgid "<refname>SET</refname>"
+msgstr "<refname>SET</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/set.sgml:19
+msgid "change a run-time parameter"
+msgstr "change un paramètre d'exécution"
+
+#. refentry/refsect1/title
+#: ref/set.sgml:30
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:33
+msgid ""
+"The <command>SET</command> command changes run-time configuration parameters."
+" Many of the run-time parameters listed in <xref linkend=\"runtime-config\"/>"
+" can be changed on-the-fly with <command>SET</command>. (Some parameters can "
+"only be changed by superusers and users who have been granted "
+"<literal>SET</literal> privilege on that parameter. There are also parameters"
+" that cannot be changed after server or session start.) "
+"<command>SET</command> only affects the value used by the current session."
+msgstr ""
+"Certains paramètres ne peuvent être modifiés que par le superutilisateur, "
+"d'autres ne peuvent plus être changés après le démarrage du serveur ou de la "
+"session."
+
+#. refentry/refsect1/para
+#: ref/set.sgml:46
+msgid ""
+"If <command>SET</command> (or equivalently <command>SET SESSION</command>) is"
+" issued within a transaction that is later aborted, the effects of the "
+"<command>SET</command> command disappear when the transaction is rolled back."
+" Once the surrounding transaction is committed, the effects will persist "
+"until the end of the session, unless overridden by another "
+"<command>SET</command>."
+msgstr ""
+"Si <command>SET</command> ou <command>SET SESSION</command> sont utilisés "
+"dans une transaction abandonnée par la suite, les effets de la commande "
+"<command>SET</command> disparaissent dès l'annulation de la transaction. "
+"Lorsque la transaction englobant la commande est validée, les effets de la "
+"commande persistent jusqu'à la fin de la session, à moins qu'ils ne soient "
+"annulés par une autre commande <command>SET</command>."
+
+#. refentry/refsect1/para
+#: ref/set.sgml:55
+msgid ""
+"The effects of <command>SET LOCAL</command> last only till the end of the "
+"current transaction, whether committed or not. A special case is "
+"<command>SET</command> followed by <command>SET LOCAL</command> within a "
+"single transaction: the <command>SET LOCAL</command> value will be seen until"
+" the end of the transaction, but afterwards (if the transaction is committed)"
+" the <command>SET</command> value will take effect."
+msgstr ""
+"Les effets de <command>SET LOCAL</command> ne durent que jusqu'à la fin de la"
+" transaction en cours, qu'elle soit validée ou non. Dans le cas particulier "
+"d'une commande <command>SET</command> suivie par <command>SET LOCAL</command>"
+" dans une même transaction, la valeur de <command>SET LOCAL</command> est "
+"utilisée jusqu'à la fin de la transaction, et celle de <command>SET</command>"
+" prend effet ensuite (si la transaction est validée)."
+
+#. refentry/refsect1/para
+#: ref/set.sgml:64
+msgid ""
+"The effects of <command>SET</command> or <command>SET LOCAL</command> are "
+"also canceled by rolling back to a savepoint that is earlier than the "
+"command."
+msgstr ""
+"Les effets de <command>SET</command> et <command>SET LOCAL</command> sont "
+"aussi annulés par le retour à un point de sauvegarde précédant la commande."
+
+#. refentry/refsect1/para
+#: ref/set.sgml:70
+msgid ""
+"If <command>SET LOCAL</command> is used within a function that has a "
+"<literal>SET</literal> option for the same variable (see <xref linkend=\"sql-"
+"createfunction\"/>), the effects of the <command>SET LOCAL</command> command "
+"disappear at function exit; that is, the value in effect when the function "
+"was called is restored anyway. This allows <command>SET LOCAL</command> to be"
+" used for dynamic or repeated changes of a parameter within a function, while"
+" still having the convenience of using the <literal>SET</literal> option to "
+"save and restore the caller's value. However, a regular "
+"<command>SET</command> command overrides any surrounding function's "
+"<literal>SET</literal> option; its effects will persist unless rolled back."
+msgstr ""
+"Si <command>SET LOCAL</command> est utilisé à l'intérieur d'une fonction qui "
+"comprend l'option <literal>SET</literal> pour la même variable (voir <xref "
+"linkend=\"sql-createfunction\"/>), les effets de la commande <command>SET "
+"LOCAL</command> disparaîtront à la sortie de la fonction&nbsp;; en fait, la "
+"valeur disponible lors de l'appel de la fonction est restaurée de toute "
+"façon. Ceci permet l'utilisation de <command>SET LOCAL</command> pour des "
+"modifications dynamiques et répétées d'un paramètre à l'intérieur d'une "
+"fonction, avec l'intérêt d'utiliser l'option <literal>SET</literal> pour "
+"sauvegarder et restaurer la valeur de l'appelant. Néanmoins, une commande "
+"<command>SET</command> standard surcharge toute option <literal>SET</literal>"
+" de la fonction&nbsp;; son effet persistera sauf en cas d'annulation."
+
+#. refentry/refsect1/note/para
+#: ref/set.sgml:85
+msgid ""
+"In <productname>PostgreSQL</productname> versions 8.0 through 8.2, the "
+"effects of a <command>SET LOCAL</command> would be canceled by releasing an "
+"earlier savepoint, or by successful exit from a "
+"<application>PL/pgSQL</application> exception block. This behavior has been "
+"changed because it was deemed unintuitive."
+msgstr ""
+"De <productname>PostgreSQL</productname> version 8.0 à 8.2, les effets de "
+"<command>SET LOCAL</command> sont annulés suite au relachement d'un point de "
+"sauvegarde précédent, ou par une sortie avec succès d'un bloc d'exception "
+"<application>PL/pgSQL</application>. Ce comportement a été modifié car il "
+"n'était pas du tout intuitif."
+
+#. refentry/refsect1/title
+#: ref/set.sgml:95
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/set.sgml:99
+msgid "<literal>SESSION</literal>"
+msgstr "<literal>SESSION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:102
+msgid ""
+"Specifies that the command takes effect for the current session. (This is the"
+" default if neither <literal>SESSION</literal> nor <literal>LOCAL</literal> "
+"appears.)"
+msgstr ""
+"Indique que la commande prend effet pour la session courante. C'est la valeur"
+" par défaut lorsque <literal>SESSION</literal> et <literal>LOCAL</literal> "
+"sont omis."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/set.sgml:110 ref/set.sgml:240
+msgid "<literal>LOCAL</literal>"
+msgstr "<literal>LOCAL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:113
+msgid ""
+"Specifies that the command takes effect for only the current transaction. "
+"After <command>COMMIT</command> or <command>ROLLBACK</command>, the session-"
+"level setting takes effect again. Issuing this outside of a transaction block"
+" emits a warning and otherwise has no effect."
+msgstr ""
+"Indique que la commande n'est effective que pour la transaction courante. "
+"Utiliser cette option en dehors d'une transaction émet un avertissement et "
+"n'a aucun autre effet."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/set.sgml:123
+msgid "<replaceable class=\"parameter\">configuration_parameter</replaceable>"
+msgstr "<replaceable class=\"parameter\">paramètre_configuration</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/set.sgml:133
+msgid "<replaceable class=\"parameter\">value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur</replaceable>"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:152
+msgid ""
+"Besides the configuration parameters documented in <xref linkend=\"runtime-"
+"config\"/>, there are a few that can only be adjusted using the "
+"<command>SET</command> command or that have a special syntax:"
+msgstr ""
+"En plus des paramètres de configuration documentés dans <xref "
+"linkend=\"runtime-config\"/>, il y en a quelques autres qui ne peuvent être "
+"initialisés qu'avec la commande <command>SET</command> ou ont une syntaxe "
+"spéciale."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/set.sgml:159
+msgid "<literal>SCHEMA</literal>"
+msgstr "<literal>SCHEMA</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:161
+msgid ""
+"<literal>SET SCHEMA '<replaceable>value</replaceable>'</literal> is an alias "
+"for <literal>SET search_path TO <replaceable>value</replaceable></literal>. "
+"Only one schema can be specified using this syntax."
+msgstr ""
+"<literal>SET SCHEMA '<replaceable>valeur</replaceable>'</literal> est un "
+"alias pour <literal>SET search_path TO "
+"<replaceable>valeur</replaceable></literal>. Seul un schéma peut être précisé"
+" en utilisant cette syntaxe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/set.sgml:169
+msgid "<literal>NAMES</literal>"
+msgstr "<literal>NAMES</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:171
+msgid ""
+"<literal>SET NAMES '<replaceable>value</replaceable>'</literal> is an alias "
+"for <literal>SET client_encoding TO "
+"<replaceable>value</replaceable></literal>."
+msgstr ""
+"<literal>SET NAMES '<replaceable>valeur</replaceable>'</literal> est un "
+"équivalent de <literal>SET client_encoding TO "
+"<replaceable>valeur</replaceable></literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/set.sgml:178
+msgid "<literal>SEED</literal>"
+msgstr "<literal>SEED</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:181
+msgid ""
+"Sets the internal seed for the random number generator (the function "
+"<function>random</function>). Allowed values are floating-point numbers "
+"between -1 and 1 inclusive."
+msgstr ""
+"Précise la valeur interne du générateur de nombres aléatoires (la fonction "
+"<function>random</function>). Les valeurs autorisées sont des nombres à "
+"virgule flottante entre -1 et 1."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:187
+msgid ""
+"The seed can also be set by invoking the function "
+"<function>setseed</function>:"
+msgstr ""
+"Le générateur de nombres aléatoires peut aussi être initialisé en appelant la"
+" fonction <function>setseed</function>&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/set.sgml:196
+msgid "<literal>TIME ZONE</literal>"
+msgstr "<literal>TIME ZONE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:198
+msgid ""
+"<literal>SET TIME ZONE '<replaceable>value</replaceable>'</literal> is an "
+"alias for <literal>SET timezone TO "
+"'<replaceable>value</replaceable>'</literal>. The syntax <literal>SET TIME "
+"ZONE</literal> allows special syntax for the time zone specification. Here "
+"are examples of valid values:"
+msgstr ""
+"<literal>SET TIME ZONE '<replaceable>valeur</replaceable>'</literal> est "
+"équivalent à <literal>SET timezone TO "
+"'<replaceable>valeur</replaceable>'</literal>. La syntaxe <literal>SET TIME "
+"ZONE</literal> permet d'utiliser une syntaxe spéciale pour indiquer le fuseau"
+" horaire. Quelques exemples de valeurs valides&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/set.sgml:206
+msgid "<literal>'America/Los_Angeles'</literal>"
+msgstr "<literal>'America/Los_Angeles'</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:209
+msgid "The time zone for Berkeley, California."
+msgstr "Le fuseau horaire de Berkeley, Californie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/set.sgml:214
+msgid "<literal>'Europe/Rome'</literal>"
+msgstr "<literal>'Europe/Rome'</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:217
+msgid "The time zone for Italy."
+msgstr "Le fuseau horaire de l'Italie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:225
+msgid ""
+"The time zone 7 hours west from UTC (equivalent to PDT). Positive values are "
+"east from UTC."
+msgstr ""
+"Le fuseau horaire situé 7 heures à l'ouest de l'UTC (équivalent à PDT). Les "
+"valeurs positives sont à l'est de l'UTC."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/set.sgml:231
+msgid "<literal>INTERVAL '-08:00' HOUR TO MINUTE</literal>"
+msgstr "<literal>INTERVAL '-08:00' HOUR TO MINUTE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:234
+msgid "The time zone 8 hours west from UTC (equivalent to PST)."
+msgstr ""
+"Le fuseau horaire situé 8 heures à l'ouest de l'UTC (équivalent à PST)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/set.sgml:241
+msgid "<literal>DEFAULT</literal>"
+msgstr "<literal>DEFAULT</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:244
+msgid ""
+"Set the time zone to your local time zone (that is, the server's default "
+"value of <varname>timezone</varname>)."
+msgstr ""
+"Utilise le fuseau horaire local (c'est-à-dire la valeur "
+"<varname>timezone</varname> par défaut du serveur)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:253
+msgid ""
+"Timezone settings given as numbers or intervals are internally translated to "
+"POSIX timezone syntax. For example, after <literal>SET TIME ZONE "
+"-7</literal>, <command>SHOW TIME ZONE</command> would report "
+"<literal>&lt;-07&gt;+07</literal>."
+msgstr ""
+"Les réglages du fuseau horaire fournis en nombre ou intervalles sont "
+"convertis en interne en syntaxe de fuseau horaire POSIX. Par exemple, après "
+"avoir effectué <literal>SET TIME ZONE -7</literal>, <command> SHOW TIME "
+"ZONE</command> afficherait <literal>&lt;-07&gt;+07</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/set.sgml:260
+msgid ""
+"Time zone abbreviations are not supported by <command>SET</command>; see "
+"<xref linkend=\"datatype-timezones\"/> for more information about time zones."
+msgstr ""
+"Les abréviations de fuseaux horaires ne sont pas acceptées par "
+"<command>SET</command>&nbsp;; voir <xref linkend=\"datatype-timezones\"/> "
+"pour de plus amples informations sur les fuseaux horaires."
+
+#. refentry/refsect1/title
+#: ref/set.sgml:271
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:274
+msgid ""
+"The function <function>set_config</function> provides equivalent "
+"functionality; see <xref linkend=\"functions-admin-set\"/>. Also, it is "
+"possible to UPDATE the <link linkend=\"view-pg-"
+"settings\"><structname>pg_settings</structname></link> system view to perform"
+" the equivalent of <command>SET</command>."
+msgstr ""
+"La fonction <function>set_config</function> propose des fonctionnalités "
+"équivalentes. Voir <xref linkend=\"functions-admin-set\"/>. De plus, il est "
+"possible de mettre à jour (via UPDATE) la vue système <link linkend=\"view-"
+"pg-settings\"><structname>pg_settings</structname></link> pour réaliser "
+"l'équivalent de <command>SET</command>."
+
+#. refentry/refsect1/title
+#: ref/set.sgml:283
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:286
+msgid "Set the schema search path:"
+msgstr "Mettre à jour le chemin de recherche&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:306
+msgid ""
+"Set the style of date to traditional <productname>POSTGRES</productname> with"
+" <quote>day before month</quote> input convention:"
+msgstr ""
+"Utiliser le style de date traditionnel <productname>POSTGRES</productname> "
+"avec comme convention de saisie <quote>les jours avant les "
+"mois</quote>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:315
+msgid "Set the time zone for Berkeley, California:"
+msgstr "Utiliser le fuseau horaire de Berkeley, Californie&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:322
+msgid "Set the time zone for Italy:"
+msgstr "Utiliser le fuseau horaire de l'Italie&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/set.sgml:329
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/set.sgml:332
+msgid ""
+"<literal>SET TIME ZONE</literal> extends syntax defined in the SQL standard. "
+"The standard allows only numeric time zone offsets while "
+"<productname>PostgreSQL</productname> allows more flexible time-zone "
+"specifications. All other <literal>SET</literal> features are "
+"<productname>PostgreSQL</productname> extensions."
+msgstr ""
+"<literal>SET TIME ZONE</literal> étend la syntaxe définie dans le standard "
+"SQL. Le standard ne permet que des fuseaux horaires numériques alors que "
+"<productname>PostgreSQL</productname> est plus souple dans les syntaxes "
+"acceptées. Toutes les autres fonctionnalités de <literal>SET</literal> sont "
+"des extensions de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/set.sgml:341
+msgid "See Also"
+msgstr "Voir aussi"

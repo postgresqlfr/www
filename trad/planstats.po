@@ -1,0 +1,937 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 67 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: planstats.sgml:4
+msgid "How the Planner Uses Statistics"
+msgstr "Comment le planificateur utilise les statistiques"
+
+#. chapter/para
+#: planstats.sgml:7
+msgid ""
+"This chapter builds on the material covered in <xref linkend=\"using-"
+"explain\"/> and <xref linkend=\"planner-stats\"/> to show some additional "
+"details about how the planner uses the system statistics to estimate the "
+"number of rows each part of a query might return. This is a significant part "
+"of the planning process, providing much of the raw material for cost "
+"calculation."
+msgstr ""
+"Ce chapitre est construit sur les informations fournies dans <xref "
+"linkend=\"using-explain\"/> et <xref linkend=\"planner-stats\"/> pour montrer"
+" certains détails supplémentaires sur la façon dont le planificateur utilise "
+"les statistiques système pour estimer le nombre de lignes que chaque partie "
+"d'une requête pourrait renvoyer. C'est une partie importante du processus de "
+"planification, fournissant une bonne partie des informations pour le calcul "
+"des coûts."
+
+#. chapter/para
+#: planstats.sgml:16
+msgid ""
+"The intent of this chapter is not to document the code in detail, but to "
+"present an overview of how it works. This will perhaps ease the learning "
+"curve for someone who subsequently wishes to read the code."
+msgstr ""
+"Le but de ce chapitre n'est pas de documenter le code en détail mais plutôt "
+"de présenter un aperçu du fonctionnement. Ceci aidera peut-être la phase "
+"d'apprentissage pour quelqu'un souhaitant lire le code."
+
+#. chapter/sect1/title
+#: planstats.sgml:23
+msgid "Row Estimation Examples"
+msgstr "Exemples d'estimation des lignes"
+
+#. chapter/sect1/indexterm/primary
+#: planstats.sgml:26 planstats.sgml:454
+msgid "row estimation"
+msgstr "estimation de lignes"
+
+#. chapter/sect1/indexterm/secondary
+#: planstats.sgml:27
+msgid "planner"
+msgstr "planificateur"
+
+#. chapter/sect1/para
+#: planstats.sgml:31
+msgid ""
+"The examples shown below use tables in the "
+"<productname>PostgreSQL</productname> regression test database. Note also "
+"that since <command>ANALYZE</command> uses random sampling while producing "
+"statistics, the results will change slightly after any new "
+"<command>ANALYZE</command>."
+msgstr ""
+"Les exemples montrés ci-dessous utilisent les tables de la base de tests de "
+"régression de <productname>PostgreSQL</productname>. Notez aussi que, comme "
+"<command>ANALYZE</command> utilise un échantillonnage statistique lors de la "
+"réalisation des statistiques, les résultats peuvent changer légèrement après "
+"toute exécution d'<command>ANALYZE</command>."
+
+#. chapter/sect1/para
+#: planstats.sgml:39
+msgid "Let's start with a very simple query:"
+msgstr "Commençons avec une requête simple&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:49
+msgid ""
+"How the planner determines the cardinality of <structname>tenk1</structname> "
+"is covered in <xref linkend=\"planner-stats\"/>, but is repeated here for "
+"completeness. The number of pages and rows is looked up in "
+"<structname>pg_class</structname>:"
+msgstr ""
+"Comment le planificateur détermine la cardinalité de "
+"<structname>tenk1</structname> est couvert dans <xref linkend=\"planner-"
+"stats\"/> mais est répété ici pour être complet. Le nombre de pages et de "
+"lignes est trouvé dans <structname>pg_class</structname>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:62
+msgid ""
+"These numbers are current as of the last <command>VACUUM</command> or "
+"<command>ANALYZE</command> on the table. The planner then fetches the actual "
+"current number of pages in the table (this is a cheap operation, not "
+"requiring a table scan). If that is different from "
+"<structfield>relpages</structfield> then <structfield>reltuples</structfield>"
+" is scaled accordingly to arrive at a current number-of-rows estimate. In the"
+" example above, the value of <structfield>relpages</structfield> is up-to-"
+"date so the rows estimate is the same as "
+"<structfield>reltuples</structfield>."
+msgstr ""
+"Ces nombres sont corrects à partir du dernier <command>VACUUM</command> ou "
+"<command>ANALYZE</command> sur la table. Le planificateur récupère ensuite le"
+" nombre de pages actuel dans la table (c'est une opération peu coûteuse, ne "
+"nécessitant pas un parcours de table). Si c'est différent de "
+"<structfield>relpages</structfield>, alors "
+"<structfield>reltuples</structfield> est modifié en accord pour arriver à une"
+" estimation actuelle du nombre de lignes. Dans cet exemple, la valeur de "
+"<structfield>relpages</structfield> est mise à jour, donc l'estimation du "
+"nombre de lignes est identique à <structfield>reltuples</structfield>."
+
+#. chapter/sect1/para
+#: planstats.sgml:74
+msgid ""
+"Let's move on to an example with a range condition in its "
+"<literal>WHERE</literal> clause:"
+msgstr ""
+"Passons à un exemple avec une condition dans sa clause "
+"<literal>WHERE</literal>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:88
+msgid ""
+"The planner examines the <literal>WHERE</literal> clause condition and looks "
+"up the selectivity function for the operator <literal>&lt;</literal> in "
+"<structname>pg_operator</structname>. This is held in the column "
+"<structfield>oprrest</structfield>, and the entry in this case is "
+"<function>scalarltsel</function>. The <function>scalarltsel</function> "
+"function retrieves the histogram for <structfield>unique1</structfield> from "
+"<structname>pg_statistic</structname>. For manual queries it is more "
+"convenient to look in the simpler <structname>pg_stats</structname> view:"
+msgstr ""
+"Le planificateur examine la condition de la clause <literal>WHERE</literal> "
+"et cherche la fonction de sélectivité à partir de l'opérateur "
+"<literal>&lt;</literal> dans <structname>pg_operator</structname>. C'est "
+"contenu dans la colonne <structfield>oprrest</structfield> et le résultat, "
+"dans ce cas, est <function>scalarltsel</function>. La fonction "
+"<function>scalarltsel</function> récupère l'histogramme pour "
+"<structfield>unique1</structfield> à partir de "
+"<classname>pg_statistic</classname>. Pour les requêtes manuelles, il est plus"
+" simple de regarder dans la vue <structname>pg_stats</structname>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:108
+msgid ""
+"Next the fraction of the histogram occupied by <quote>&lt; 1000</quote> is "
+"worked out. This is the selectivity. The histogram divides the range into "
+"equal frequency buckets, so all we have to do is locate the bucket that our "
+"value is in and count <emphasis>part</emphasis> of it and "
+"<emphasis>all</emphasis> of the ones before. The value 1000 is clearly in the"
+" second bucket (993&ndash;1997). Assuming a linear distribution of values "
+"inside each bucket, we can calculate the selectivity as:"
+msgstr ""
+"Ensuite, la fraction de l'histogramme occupée par <quote>&lt; 1000</quote> "
+"est traitée. C'est la sélectivité. L'histogramme divise l'ensemble en plus "
+"petites parties d'égales fréquences, donc tout ce que nous devons faire est "
+"de localiser la partie où se trouve notre valeur et compter une "
+"<emphasis>partie</emphasis> d'elle et <emphasis>toutes</emphasis> celles qui "
+"la précèdent. La valeur 1000 est clairement dans la seconde partie "
+"(993&ndash;1997), donc en supposant une distribution linéaire des valeurs à "
+"l'intérieur de chaque partie, nous pouvons calculer la sélectivité comme "
+"étant&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:122
+msgid ""
+"that is, one whole bucket plus a linear fraction of the second, divided by "
+"the number of buckets. The estimated number of rows can now be calculated as "
+"the product of the selectivity and the cardinality of "
+"<structname>tenk1</structname>:"
+msgstr ""
+"c'est-à-dire une partie complète plus une fraction linéaire de la seconde, "
+"divisée par le nombre de parties. Le nombre de lignes estimées peut "
+"maintenant être calculé comme le produit de la sélectivité et de la "
+"cardinalité de <structname>tenk1</structname>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:135
+msgid ""
+"Next let's consider an example with an equality condition in its "
+"<literal>WHERE</literal> clause:"
+msgstr ""
+"Maintenant, considérons un exemple avec une condition d'égalité dans sa "
+"clause <literal>WHERE</literal>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:147
+msgid ""
+"Again the planner examines the <literal>WHERE</literal> clause condition and "
+"looks up the selectivity function for <literal>=</literal>, which is "
+"<function>eqsel</function>. For equality estimation the histogram is not "
+"useful; instead the list of <firstterm>most common values</firstterm> "
+"(<acronym>MCV</acronym>s) is used to determine the selectivity. Let's have a "
+"look at the MCVs, with some additional columns that will be useful later:"
+msgstr ""
+"De nouveau, le planificateur examine la condition de la clause "
+"<literal>WHERE</literal> et cherche la fonction de sélectivité pour "
+"<literal>=</literal>, qui est <function>eqsel</function>. Pour une estimation"
+" d'égalité, l'histogramme n'est pas utile&nbsp;; à la place, la liste des "
+"valeurs les plus communes (<firstterm>most common values</firstterm>, d'où "
+"l'acronyme <acronym>MCV</acronym> fréquemment utilisé) est utilisé pour "
+"déterminer la sélectivité. Regardons-les avec quelques colonnes "
+"supplémentaires qui nous seront utiles plus tard&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:166
+msgid ""
+"Since <literal>CRAAAA</literal> appears in the list of MCVs, the selectivity "
+"is merely the corresponding entry in the list of most common frequencies "
+"(<acronym>MCF</acronym>s):"
+msgstr ""
+"Comme <literal>CRAAAA</literal> apparaît dans la liste des MCV, la "
+"sélectivité est tout simplement l'entrée correspondante dans la liste des "
+"fréquences les plus courantes (<acronym>MCF</acronym>, acronyme de "
+"<foreignphrase>Most Common Frequencies</foreignphrase>)&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:175
+msgid ""
+"As before, the estimated number of rows is just the product of this with the "
+"cardinality of <structname>tenk1</structname>:"
+msgstr ""
+"Comme auparavant, le nombre estimé de lignes est seulement le produit de ceci"
+" avec la cardinalité de <structname>tenk1</structname> comme "
+"précédemment&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:185
+msgid ""
+"Now consider the same query, but with a constant that is not in the "
+"<acronym>MCV</acronym> list:"
+msgstr ""
+"Maintenant, considérez la même requête mais avec une constante qui n'est pas "
+"dans la liste <acronym>MCV</acronym>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:197
+msgid ""
+"This is quite a different problem: how to estimate the selectivity when the "
+"value is <emphasis>not</emphasis> in the <acronym>MCV</acronym> list. The "
+"approach is to use the fact that the value is not in the list, combined with "
+"the knowledge of the frequencies for all of the <acronym>MCV</acronym>s:"
+msgstr ""
+"C'est un problème assez différent, comment estimer la sélectivité quand la "
+"valeur n'est <emphasis>pas</emphasis> dans la liste <acronym>MCV</acronym>. "
+"L'approche est d'utiliser le fait que la valeur n'est pas dans la liste, "
+"combinée avec la connaissance des fréquences pour tout les "
+"<acronym>MCV</acronym>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:210
+msgid ""
+"That is, add up all the frequencies for the <acronym>MCV</acronym>s and "
+"subtract them from one, then divide by the number of "
+"<emphasis>other</emphasis> distinct values. This amounts to assuming that the"
+" fraction of the column that is not any of the MCVs is evenly distributed "
+"among all the other distinct values. Notice that there are no null values so "
+"we don't have to worry about those (otherwise we'd subtract the null fraction"
+" from the numerator as well). The estimated number of rows is then calculated"
+" as usual:"
+msgstr ""
+"C'est-à-dire ajouter toutes les fréquences pour les <acronym>MCV</acronym> et"
+" les soustraire d'un, puis les diviser par le nombre des "
+"<emphasis>autres</emphasis> valeurs distinctes. Notez qu'il n'y a pas de "
+"valeurs NULL, donc vous n'avez pas à vous en inquiéter (sinon nous pourrions "
+"soustraire la fraction NULL à partir du numérateur). Le nombre estimé de "
+"lignes est ensuite calculé comme d'habitude&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:226
+msgid ""
+"The previous example with <literal>unique1 &lt; 1000</literal> was an "
+"oversimplification of what <function>scalarltsel</function> really does; now "
+"that we have seen an example of the use of MCVs, we can fill in some more "
+"detail. The example was correct as far as it went, because since "
+"<structfield>unique1</structfield> is a unique column it has no MCVs "
+"(obviously, no value is any more common than any other value). For a non-"
+"unique column, there will normally be both a histogram and an MCV list, and "
+"<emphasis>the histogram does not include the portion of the column population"
+" represented by the MCVs</emphasis>. We do things this way because it allows "
+"more precise estimation. In this situation <function>scalarltsel</function> "
+"directly applies the condition (e.g., <quote>&lt; 1000</quote>) to each value"
+" of the MCV list, and adds up the frequencies of the MCVs for which the "
+"condition is true. This gives an exact estimate of the selectivity within the"
+" portion of the table that is MCVs. The histogram is then used in the same "
+"way as above to estimate the selectivity in the portion of the table that is "
+"not MCVs, and then the two numbers are combined to estimate the overall "
+"selectivity. For example, consider"
+msgstr ""
+"L'exemple précédent avec <literal>unique1 &lt; 1000</literal> était une "
+"sursimplification de ce que <function>scalarltsel</function> faisait "
+"réellement&nbsp;; maintenant que nous avons vu un exemple de l'utilisation "
+"des MCV, nous pouvons ajouter quelques détails supplémentaires. L'exemple "
+"était correct aussi loin qu'il a été car, comme "
+"<structfield>unique1</structfield> est une colonne unique, elle n'a pas de "
+"MCV (évidemment, n'avoir aucune valeur n'est pas plus courant que toute autre"
+" valeur). Pour une colonne non unique, il y a normalement un histogramme et "
+"une liste MCV, et <emphasis>l'histogramme n'inclut pas la portion de la "
+"population de colonne représentée par les MCV</emphasis>. Nous le faisons "
+"ainsi parce que cela permet une estimation plus précise. Dans cette "
+"situation, <function>scalarltsel</function> s'applique directement à la "
+"condition (c'est-à-dire <quote>&lt; 1000</quote>) pour chaque valeur de la "
+"liste MCV, et ajoute les fréquence des MCV pour lesquelles la condition est "
+"vérifiée. Ceci donne une estimation exacte de la sélectivité dans la portion "
+"de la table qui est MCV. L'histogramme est ensuite utilisée de la même façon "
+"que ci-dessus pour estimer la sélectivité dans la portion de la table qui "
+"n'est pas MCV, et ensuite les deux nombres sont combinés pour estimer la "
+"sélectivité. Par exemple, considérez"
+
+#. chapter/sect1/para
+#: planstats.sgml:254
+msgid ""
+"We already saw the MCV information for <structfield>stringu1</structfield>, "
+"and here is its histogram:"
+msgstr ""
+"Nous voyons déjà l'information MCV pour <structfield>stringu1</structfield>, "
+"et voici son histogramme&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:266
+msgid ""
+"Checking the MCV list, we find that the condition <literal>stringu1 &lt; "
+"'IAAAAA'</literal> is satisfied by the first six entries and not the last "
+"four, so the selectivity within the MCV part of the population is"
+msgstr ""
+"En vérifiant la liste MCV, nous trouvons que la condition <literal>stringu1 "
+"&lt; 'IAAAAA'</literal> est satisfaite par les six premières entrées et non "
+"pas les quatre dernières, donc la sélectivité dans la partie MCV de la "
+"population est&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:276
+msgid ""
+"Summing all the MCFs also tells us that the total fraction of the population "
+"represented by MCVs is 0.03033333, and therefore the fraction represented by "
+"the histogram is 0.96966667 (again, there are no nulls, else we'd have to "
+"exclude them here). We can see that the value <literal>IAAAAA</literal> falls"
+" nearly at the end of the third histogram bucket. Using some rather cheesy "
+"assumptions about the frequency of different characters, the planner arrives "
+"at the estimate 0.298387 for the portion of the histogram population that is "
+"less than <literal>IAAAAA</literal>. We then combine the estimates for the "
+"MCV and non-MCV populations:"
+msgstr ""
+"Additionner toutes les MFC nous indique aussi que la fraction totale de la "
+"population représentée par les MCV est de 0.03033333, et du coup la fraction "
+"représentée par l'histogramme est de 0.96966667 (encore une fois, il n'y a "
+"pas de NULL, sinon nous devrions les exclure ici). Nous pouvons voir que la "
+"valeur <literal>IAAAAA</literal> tombe près de la fin du troisième jeton "
+"d'histogramme. En utilisant un peu de suggestions sur la fréquence des "
+"caractères différents, le planificateur arrive à l'estimation 0.298387 pour "
+"la portion de la population de l'histogramme qui est moindre que "
+"<literal>IAAAAA</literal>. Ensuite nous combinons les estimations pour les "
+"populations MCV et non MCV&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:296
+msgid ""
+"In this particular example, the correction from the MCV list is fairly small,"
+" because the column distribution is actually quite flat (the statistics "
+"showing these particular values as being more common than others are mostly "
+"due to sampling error). In a more typical case where some values are "
+"significantly more common than others, this complicated process gives a "
+"useful improvement in accuracy because the selectivity for the most common "
+"values is found exactly."
+msgstr ""
+"Dans cet exemple particulier, la correction à partir de la liste MCV est très"
+" petit car la distribution de la colonne est réellement assez plat (les "
+"statistiques affichant ces valeurs particulières comme étant plus communes "
+"que les autres sont principalement dûes à une erreur d'échantillonnage). Dans"
+" un cas plus typique où certaines valeurs sont significativement plus "
+"communes que les autres, ce processus compliqué donne une amélioration utile "
+"dans la précision car la sélectivité pour les valeurs les plus communes est "
+"trouvée exactement."
+
+#. chapter/sect1/para
+#: planstats.sgml:306
+msgid ""
+"Now let's consider a case with more than one condition in the "
+"<literal>WHERE</literal> clause:"
+msgstr ""
+"Maintenant, considérons un cas avec plus d'une condition dans la clause "
+"<literal>WHERE</literal>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:321
+msgid ""
+"The planner assumes that the two conditions are independent, so that the "
+"individual selectivities of the clauses can be multiplied together:"
+msgstr ""
+"Le planificateur suppose que les deux conditions sont indépendantes, pour que"
+" les sélectivités individuelles des clauses puissent être multipliées "
+"ensemble&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:333
+msgid ""
+"Notice that the number of rows estimated to be returned from the bitmap index"
+" scan reflects only the condition used with the index; this is important "
+"since it affects the cost estimate for the subsequent heap fetches."
+msgstr ""
+"Notez que l'estimation du nombre de lignes renvoyées à partir du bitmap index"
+" scan reflète seulement la condition utilisée avec l'index&nbsp;; c'est "
+"important car cela affecte l'estimation du coût pour les récupérations "
+"suivantes sur la table."
+
+#. chapter/sect1/para
+#: planstats.sgml:340
+msgid "Finally we will examine a query that involves a join:"
+msgstr "Enfin, nous examinerons une requête qui implique une jointure&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:357
+msgid ""
+"The restriction on <structname>tenk1</structname>, <literal>unique1 &lt; "
+"50</literal>, is evaluated before the nested-loop join. This is handled "
+"analogously to the previous range example. This time the value 50 falls into "
+"the first bucket of the <structfield>unique1</structfield> histogram:"
+msgstr ""
+"La restriction sur <structname>tenk1</structname>, <literal>unique1 &lt; "
+"50</literal>, est évaluée avant la jointure de boucle imbriquée. Ceci est "
+"géré de façon analogue à l'exemple précédent. Cette fois, la valeur 50 est "
+"dans la première partie de l'histogramme "
+"<structfield>unique1</structfield>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:373
+msgid ""
+"The restriction for the join is <literal>t2.unique2 = t1.unique2</literal>. "
+"The operator is just our familiar <literal>=</literal>, however the "
+"selectivity function is obtained from the <structfield>oprjoin</structfield> "
+"column of <structname>pg_operator</structname>, and is "
+"<function>eqjoinsel</function>. <function>eqjoinsel</function> looks up the "
+"statistical information for both <structname>tenk2</structname> and "
+"<structname>tenk1</structname>:"
+msgstr ""
+"La restriction pour la jointure est <literal>t2.unique2 = "
+"t1.unique2</literal>. L'opérateur est tout simplement le "
+"<literal>=</literal>, néanmoins la fonction de sélectivité est obtenue à "
+"partir de la colonne <structfield>oprjoin</structfield> de "
+"<structname>pg_operator</structname>, et est <function>eqjoinsel</function>. "
+"<function>eqjoinsel</function> recherche l'information statistique de "
+"<structname>tenk2</structname> et <structname>tenk1</structname>&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:391
+msgid ""
+"In this case there is no <acronym>MCV</acronym> information for "
+"<structname>unique2</structname> and all the values appear to be unique "
+"(n_distinct = -1), so we use an algorithm that relies on the row count "
+"estimates for both relations (num_rows, not shown, but \"tenk\") together "
+"with the column null fractions (zero for both):"
+msgstr ""
+"Dans ce cas, il n'y a pas d'information <acronym>MCV</acronym> pour "
+"<structfield>unique2</structfield> et toutes les valeurs semblent être unique"
+" (n_distinct = -1), donc nous utilisons un algorithme qui se base sur les "
+"estimations de nombres de lignes pour les deux relations (num_rows, non "
+"affiché, mais \"tenk\") ensemble avec les ratios de NULL dans la colonne "
+"(zéro pour les deux&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:403
+msgid ""
+"This is, subtract the null fraction from one for each of the relations, and "
+"divide by the row count of the larger relation (this value does get scaled in"
+" the non-unique case). The number of rows that the join is likely to emit is "
+"calculated as the cardinality of the Cartesian product of the two inputs, "
+"multiplied by the selectivity:"
+msgstr ""
+"C'est-à-dire, soustraire le ratio de valeurs NULL pour chacune des relations,"
+" et diviser par le nombre de lignes de la relation la plus volumineuse (cette"
+" valeur a un facteur d'échelle dans le cas de non unicité). Le nombre de "
+"lignes que la jointure pourrait émettre est calculé comme la cardinalité du "
+"produit cartésien de deux inputs, multiplié par la sélectivité&nbsp;:"
+
+#. chapter/sect1/para
+#: planstats.sgml:419
+msgid ""
+"Had there been MCV lists for the two columns, <function>eqjoinsel</function> "
+"would have used direct comparison of the MCV lists to determine the join "
+"selectivity within the part of the column populations represented by the "
+"MCVs. The estimate for the remainder of the populations follows the same "
+"approach shown here."
+msgstr ""
+"S'il y avait eu des listes MCV pour les deux colonnes, "
+"<function>eqjoinsel</function> aurait utilisé une comparaison directe des "
+"listes MCV pour déterminer la sélectivité de jointure à l'intérieur de la "
+"aprtie des populations de colonne représentées par les MCV. L'estimation pour"
+" le reste des populations suit la même approche affichée ici."
+
+#. chapter/sect1/para
+#: planstats.sgml:427
+msgid ""
+"Notice that we showed <literal>inner_cardinality</literal> as 10000, that is,"
+" the unmodified size of <structname>tenk2</structname>. It might appear from "
+"inspection of the <command>EXPLAIN</command> output that the estimate of join"
+" rows comes from 50 * 1, that is, the number of outer rows times the "
+"estimated number of rows obtained by each inner index scan on "
+"<structname>tenk2</structname>. But this is not the case: the join relation "
+"size is estimated before any particular join plan has been considered. If "
+"everything is working well then the two ways of estimating the join size will"
+" produce about the same answer, but due to round-off error and other factors "
+"they sometimes diverge significantly."
+msgstr ""
+"Notez que nous affichons <literal>inner_cardinality</literal> à 10000, c'est-"
+"à-dire la taille non modifiée de <structname>tenk2</structname>. Il pourrait "
+"apparaître en inspectant l'affichage <command>EXPLAIN</command> que "
+"l'estimation des lignes jointes vient de 50 * 1, c'est-à-dire que le nombre "
+"de lignes externes multiplié par le nombre estimé de lignes obtenu par chaque"
+" parcours d'index interne sur <structname>tenk2</structname>. Mais ce n'est "
+"pas le cas&nbsp;: la taille de la relation jointe est estimée avant tout plan"
+" de jointure particulier considéré. Si tout fonctionne si bien, alors les "
+"deux façons d'estimer la taille de la jointure produiront la même réponse "
+"mais, à cause de l'erreur d'arrondi et d'autres facteurs, ils divergent "
+"quelque fois significativement."
+
+#. chapter/sect1/para
+#: planstats.sgml:440
+msgid ""
+"For those interested in further details, estimation of the size of a table "
+"(before any <literal>WHERE</literal> clauses) is done in "
+"<filename>src/backend/optimizer/util/plancat.c</filename>. The generic logic "
+"for clause selectivities is in "
+"<filename>src/backend/optimizer/path/clausesel.c</filename>. The operator-"
+"specific selectivity functions are mostly found in "
+"<filename>src/backend/utils/adt/selfuncs.c</filename>."
+msgstr ""
+"Pour les personnes intéressées par plus de détails, l'estimation de la taille"
+" d'une table (avant toute clause <literal>WHERE</literal>) se fait dans "
+"<filename>src/backend/optimizer/util/plancat.c</filename>. La logique "
+"générique pour les sélectivités de clause est dans "
+"<filename>src/backend/optimizer/path/clausesel.c</filename>. Les fonctions de"
+" sélectivité spécifiques aux opérateurs se trouvent principalement dans "
+"<filename>src/backend/utils/adt/selfuncs.c</filename>."
+
+#. chapter/sect1/title
+#: planstats.sgml:451
+msgid "Multivariate Statistics Examples"
+msgstr "Exemples de statistiques multivariées"
+
+#. chapter/sect1/indexterm/secondary
+#: planstats.sgml:455
+msgid "multivariate"
+msgstr "multivariée"
+
+#. chapter/sect1/sect2/title
+#: planstats.sgml:459
+msgid "Functional Dependencies"
+msgstr "Dépendances fonctionnelles"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:462
+msgid ""
+"Multivariate correlation can be demonstrated with a very simple data set "
+"&mdash; a table with two columns, both containing the same values:"
+msgstr ""
+"La corrélation multivariée peut être démontrée avec un jeu de test très "
+"simple &mdash; une table avec deux colonnes, chacune contenant les mêmes "
+"valeurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:471
+msgid ""
+"As explained in <xref linkend=\"planner-stats\"/>, the planner can determine "
+"cardinality of <structname>t</structname> using the number of pages and rows "
+"obtained from <structname>pg_class</structname>:"
+msgstr ""
+"Comme expliqué dans <xref linkend=\"planner-stats\"/>, l'optimiseur peut "
+"déterminer la cardinalité de <structname>t</structname> en utilisant le "
+"nombre de pages et de lignes obtenues dans "
+"<structname>pg_class</structname>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:483
+msgid ""
+"The data distribution is very simple; there are only 100 distinct values in "
+"each column, uniformly distributed."
+msgstr ""
+"La distribution des données est très simple; il n'y a que 100 valeurs "
+"différentes dans chaque colonne, distribuées de manière uniforme."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:488
+msgid ""
+"The following example shows the result of estimating a "
+"<literal>WHERE</literal> condition on the <structfield>a</structfield> "
+"column:"
+msgstr ""
+"L'exemple suivant montre le résultat de l'estimation d'une condition "
+"<literal>WHERE</literal> sur la colonne <structfield>a</structfield>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:500
+msgid ""
+"The planner examines the condition and determines the selectivity of this "
+"clause to be 1%. By comparing this estimate and the actual number of rows, we"
+" see that the estimate is very accurate (in fact exact, as the table is very "
+"small). Changing the <literal>WHERE</literal> condition to use the "
+"<structfield>b</structfield> column, an identical plan is generated. But "
+"observe what happens if we apply the same condition on both columns, "
+"combining them with <literal>AND</literal>:"
+msgstr ""
+"L'optimiseur examine la condition et détermine que la sélectivité de cette "
+"clause est de 1%. En comparant cette estimation avec le nombre de lignes "
+"réel, on voit que l'estimation est très précise (elle est en fait exacte car "
+"la table est très petite). En changeant la clause <literal>WHERE</literal> "
+"pour utiliser la colonne <structfield>b</structfield>, un plan identique est "
+"généré. Mais observons ce qui arrive si nous appliquons la même condition sur"
+" chacune des colonnes, en les combinant avec <literal>AND</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:517
+msgid ""
+"The planner estimates the selectivity for each condition individually, "
+"arriving at the same 1% estimates as above. Then it assumes that the "
+"conditions are independent, and so it multiplies their selectivities, "
+"producing a final selectivity estimate of just 0.01%. This is a significant "
+"underestimate, as the actual number of rows matching the conditions (100) is "
+"two orders of magnitude higher."
+msgstr ""
+"L'optimiseur estime la sélectivité pour chaque condition individuellement, en"
+" arrivant à la même estimation d'1% comme au dessus. Puis il part du principe"
+" que les conditions sont indépendantes, et multiplie donc leurs sélectivité, "
+"produisant une estimation de sélectivité finale d'uniquement 0.01%. C'est une"
+" sous estimation importante, puisque le nombre réel de lignes correspondant "
+"aux conditions (100) est d'un ordre de grandeur deux fois plus haut."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:526
+msgid ""
+"This problem can be fixed by creating a statistics object that directs "
+"<command>ANALYZE</command> to calculate functional-dependency multivariate "
+"statistics on the two columns:"
+msgstr ""
+"Ce problème peut être corrigé en créant un objet statistiques qui demandera à"
+" <command>ANALYZE</command> de calculer des statistiques multivariées de "
+"dépendances fonctionnelles sur les deux colonnes&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: planstats.sgml:544
+msgid "Multivariate N-Distinct Counts"
+msgstr "Nombre N-Distinct multivarié"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:547
+msgid ""
+"A similar problem occurs with estimation of the cardinality of sets of "
+"multiple columns, such as the number of groups that would be generated by a "
+"<command>GROUP BY</command> clause. When <command>GROUP BY</command> lists a "
+"single column, the n-distinct estimate (which is visible as the estimated "
+"number of rows returned by the HashAggregate node) is very accurate:"
+msgstr ""
+"Un problème similaire apparaît avec l'estimation de la cardinalité d'un "
+"ensemble de plusieurs colonnes, tel que le nombre de groupes qu'une clause "
+"<command>GROUP BY</command> générerait. Quand <command>GROUP BY</command> "
+"liste une seule colonne, l'estimation n-distinct (qui est visible comme le "
+"nombre de lignes estimé par le nœud HashAggregate) est très précis&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:561
+msgid ""
+"But without multivariate statistics, the estimate for the number of groups in"
+" a query with two columns in <command>GROUP BY</command>, as in the following"
+" example, is off by an order of magnitude:"
+msgstr ""
+"Mais sans statistiques multivariées, l'estimation du nombre de groupe dans "
+"une requête ayant deux colonnes dans le <command>GROUP BY</command>, comme "
+"dans l'exemple suivant, est faux d'un ordre de grandeur&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:572
+msgid ""
+"By redefining the statistics object to include n-distinct counts for the two "
+"columns, the estimate is much improved:"
+msgstr ""
+"En redéfinissant l'objet statistiques pour inclure un nombre n-distinct pour "
+"les deux colonnes, l'estimation est bien améliorée&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: planstats.sgml:590
+msgid "MCV Lists"
+msgstr "Listes MCV"
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:593
+msgid ""
+"As explained in <xref linkend=\"functional-dependencies\"/>, functional "
+"dependencies are very cheap and efficient type of statistics, but their main "
+"limitation is their global nature (only tracking dependencies at the column "
+"level, not between individual column values)."
+msgstr ""
+"Comme expliqué dans <xref linkend=\"functional-dependencies\"/>, les "
+"dépendances fonctionnelles sont un type de statistiques peu coûteux et très "
+"efficace, mais leur limitation principale est leur nature globale (traquer "
+"les dépendances uniquement au niveau de la colonne, pas entre les valeurs des"
+" colonnes individuelles)."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:600
+msgid ""
+"This section introduces multivariate variant of <acronym>MCV</acronym> (most-"
+"common values) lists, a straightforward extension of the per-column "
+"statistics described in <xref linkend=\"row-estimation-examples\"/>. These "
+"statistics address the limitation by storing individual values, but it is "
+"naturally more expensive, both in terms of building the statistics in "
+"<command>ANALYZE</command>, storage and planning time."
+msgstr ""
+"Cette section introduit la variante des listes <acronym>MCV</acronym> "
+"(valeurs les plus communes), une extension directe de la statistique par "
+"colonne décrite dans <xref linkend=\"row-estimation-examples\"/>. Ces "
+"statistiques adressent la limitation du stockage de valeurs individuelles "
+"mais elles sont naturellement plus coûteuses, à la fois pour la construction "
+"des statistiques lors du <command>ANALYZE</command>, pour le stockage et pour"
+" le temps de planification."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:609
+msgid ""
+"Let's look at the query from <xref linkend=\"functional-dependencies\"/> "
+"again, but this time with a <acronym>MCV</acronym> list created on the same "
+"set of columns (be sure to drop the functional dependencies, to make sure the"
+" planner uses the newly created statistics)."
+msgstr ""
+"Étudions cette requête à partir de <xref linkend=\"functional-"
+"dependencies\"/>, mais cette fois avec une liste <acronym>MCV</acronym> crée "
+"à partir du même ensemble de colonnes (assurez-vous de supprimer les "
+"dépendances fonctionnelles, pour s'assurer que le planificateur utilise les "
+"statistiques nouvellement créées)."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:626
+msgid ""
+"The estimate is as accurate as with the functional dependencies, mostly "
+"thanks to the table being fairly small and having a simple distribution with "
+"a low number of distinct values. Before looking at the second query, which "
+"was not handled by functional dependencies particularly well, let's inspect "
+"the <acronym>MCV</acronym> list a bit."
+msgstr ""
+"L'estimation est aussi précise qu'avec les dépendances fonctionnelles grâce à"
+" la petite volumétrie de la table et à une distribution simple avec un petit "
+"nombre de valeurs distinctes. Avant de regarder les deuxième requête, qui "
+"n'était pas géré particulièrement bien par les dépendances fonctionnelles, "
+"inspectons un peu la liste <acronym>MCV</acronym>."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:634
+msgid ""
+"Inspecting the <acronym>MCV</acronym> list is possible using "
+"<function>pg_mcv_list_items</function> set-returning function."
+msgstr ""
+"Inspecter la liste <acronym>MCV</acronym> est possible en utilisant la "
+"fonction <function>pg_mcv_list_items</function>."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:654
+msgid ""
+"This confirms there are 100 distinct combinations in the two columns, and all"
+" of them are about equally likely (1% frequency for each one). The base "
+"frequency is the frequency computed from per-column statistics, as if there "
+"were no multi-column statistics. Had there been any null values in either of "
+"the columns, this would be identified in the <structfield>nulls</structfield>"
+" column."
+msgstr ""
+"Ceci confirme qu'il y a 100 combinaisons distinctes dans les deux colonnes, "
+"et que leur fréquence est pratiquement identique (fréquence de 1% frequency "
+"pour les deux). La fréquence de base est la fréquence calculée par les "
+"statistiques par colonne, comme si il n'y avait pas de statistiques multi-"
+"colonnes. S'il y avait des valeurs NULL dans une des colonnes, cela se serait"
+" vu dans la colonne <structfield>nulls</structfield>."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:663
+msgid ""
+"When estimating the selectivity, the planner applies all the conditions on "
+"items in the <acronym>MCV</acronym> list, and then sums the frequencies of "
+"the matching ones. See <function>mcv_clauselist_selectivity</function> in "
+"<filename>src/backend/statistics/mcv.c</filename> for details."
+msgstr ""
+"Lors de l'estimation de la sélectivité, le planificateur applique toutes les "
+"conditions sur les éléments de la liste <acronym>MCV</acronym>, puis "
+"additionne les fréquences de celles qui correspondent. Voir "
+"<function>mcv_clauselist_selectivity</function> dans "
+"<filename>src/backend/statistics/mcv.c</filename> pour les détails."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:670
+msgid ""
+"Compared to functional dependencies, <acronym>MCV</acronym> lists have two "
+"major advantages. Firstly, the list stores actual values, making it possible "
+"to decide which combinations are compatible."
+msgstr ""
+"Comparé aux dépendances fonctionnelles, les listes <acronym>MCV</acronym> ont"
+" deux avantages majeurs. Tout d'abord, la liste enregistre les valeurs "
+"réelles, rendant possible la décision des combinaisons compatibles."
+
+#. chapter/sect1/sect2/para
+#: planstats.sgml:683
+msgid ""
+"Secondly, <acronym>MCV</acronym> lists handle a wider range of clause types, "
+"not just equality clauses like functional dependencies. For example, consider"
+" the following range query for the same table:"
+msgstr ""
+"Ensuite, les listes <acronym>MCV</acronym> gèrent un plus grand nombre de "
+"types de clause, pas uniquement les clauses d'égalité comme les dépendances "
+"fonctionnelles. Voir par exemple la requête d'intervalle, présentée "
+"précédemment&nbsp;:"
+
+#. chapter/sect1/title
+#: planstats.sgml:703
+msgid "Planner Statistics and Security"
+msgstr "Statistiques de l'optimiseur et sécurité"
+
+#. chapter/sect1/para
+#: planstats.sgml:706
+msgid ""
+"Access to the table <structname>pg_statistic</structname> is restricted to "
+"superusers, so that ordinary users cannot learn about the contents of the "
+"tables of other users from it. Some selectivity estimation functions will use"
+" a user-provided operator (either the operator appearing in the query or a "
+"related operator) to analyze the stored statistics. For example, in order to "
+"determine whether a stored most common value is applicable, the selectivity "
+"estimator will have to run the appropriate <literal>=</literal> operator to "
+"compare the constant in the query to the stored value. Thus the data in "
+"<structname>pg_statistic</structname> is potentially passed to user-defined "
+"operators. An appropriately crafted operator can intentionally leak the "
+"passed operands (for example, by logging them or writing them to a different "
+"table), or accidentally leak them by showing their values in error messages, "
+"in either case possibly exposing data from "
+"<structname>pg_statistic</structname> to a user who should not be able to see"
+" it."
+msgstr ""
+"L'accès à la table <structname>pg_statistic</structname> est restreint aux "
+"superutilisateurs pour que les autres utilisateurs ne puissent apprendre le "
+"contenu des tables des autres utilisateurs. Certaines fonctions d'estimation "
+"de la sélectivité utiliseront un opérateur fourni par l'utilisateur (soit "
+"l'opérateur apparaissant dans la requête, soit un opérateur lié) pour "
+"analyser les statistiques enregistrées. Par exemple, pour déterminer si la "
+"valeur la plus commune est applicable, l'estimateur de sélectivité devra "
+"exécuter l'opérateur <literal>=</literal> approprié pour comparer la "
+"constante de la requête avec la valeur enregistrée. De ce fait, la donnée "
+"dans <structname>pg_statistic</structname> est potentielement fournie aux "
+"opérateurs définis par l'utilisateur. Un opérateur créé de façon approprié "
+"peut intentionnellement donner les opérandes fournis (par exemple en les "
+"enregistrant ou en les écrivant dans une table différente) ou en les exposant"
+" par erreur en affichant leur valeurs dans des messages d'erreur, auxquels "
+"cas il pourrait exposer les données provenant de "
+"<structname>pg_statistic</structname> à un utilisateur qui ne devrait pas "
+"être capable de les voir."
+
+#. chapter/sect1/para
+#: planstats.sgml:724
+msgid ""
+"In order to prevent this, the following applies to all built-in selectivity "
+"estimation functions. When planning a query, in order to be able to use "
+"stored statistics, the current user must either have "
+"<literal>SELECT</literal> privilege on the table or the involved columns, or "
+"the operator used must be <literal>LEAKPROOF</literal> (more accurately, the "
+"function that the operator is based on). If not, then the selectivity "
+"estimator will behave as if no statistics are available, and the planner will"
+" proceed with default or fall-back assumptions. The <xref linkend=\"app-"
+"psql\"/> program's <command><link linkend=\"app-psql-meta-command-do-"
+"lc\">\\do+</link></command> meta-command is useful to determine which "
+"operators are marked as leakproof."
+msgstr ""
+"Pour empêcher cela, ce qui suit s'applique à toute fonction interne "
+"d'estimation de la sélectivité. Lors de la planification d'une requête, pour "
+"pouvoir utiliser les statistiques enregistrées, soit l'utilisateur actuel "
+"doit avoir le droit <literal>SELECT</literal> sur la table ou les colonnes "
+"impliquées, columns, soit l'opérateur utilisé doit être "
+"<literal>LEAKPROOF</literal> (plus exactement, la fonction utilisée par cet "
+"opérateur). Dans le cas contraire, l'estimateur de la sélectivité se "
+"comportera comme si aucune statistique n'était disponible, et le "
+"planificateur procédera avec les informations par défaut. La méta-commande "
+"<command><link linkend=\"app-psql-meta-command-do-lc\">\\do+</link></command>"
+" de <xref linkend=\"app-psql\"/> est utile pour déterminer les opérateurs "
+"marqués comme <foreignphrase>leakproof</foreignphrase>."
+
+#. chapter/sect1/para
+#: planstats.sgml:738
+msgid ""
+"If a user does not have the required privilege on the table or columns, then "
+"in many cases the query will ultimately receive a permission-denied error, in"
+" which case this mechanism is invisible in practice. But if the user is "
+"reading from a security-barrier view, then the planner might wish to check "
+"the statistics of an underlying table that is otherwise inaccessible to the "
+"user. In that case, the operator should be leakproof or the statistics will "
+"not be used. There is no direct feedback about that, except that the plan "
+"might be suboptimal. If one suspects that this is the case, one could try "
+"running the query as a more privileged user, to see if a different plan "
+"results."
+msgstr ""
+"Si un utilisateur n'a pas le droit requis pour la table ou les colonnes, "
+"alors dans de nombreux cas, la requête renverra une erreur pour refus de "
+"droit, auquel cas ce mécanisme est invisible en pratique. Mais si "
+"l'utilisateur est en train de lire une vue avec une barrière de sécurité, "
+"alors le planificateur pourrait souhaiter de vérifier les statistiques de la "
+"table sous-jacente qui n'est normalement pas accessible par l'utilisateur. "
+"Dans ce cas, l'opérateur devra être sans fuite. Dans le cas contraire, les "
+"statistiques ne seront pas utilisées. Il n'y a pas de retour direct sur cela,"
+" en dehors du fait que le plan pourrait être non optimal. Si un utilisateur "
+"suspecte que cela lui arrive, il pourrait exécuter la requête avec un "
+"utilisateur disposant de plus de droits pour voir si cela cause la génération"
+" d'un autre plan."
+
+#. chapter/sect1/para
+#: planstats.sgml:751
+msgid ""
+"This restriction applies only to cases where the planner would need to "
+"execute a user-defined operator on one or more values from "
+"<structname>pg_statistic</structname>. Thus the planner is permitted to use "
+"generic statistical information, such as the fraction of null values or the "
+"number of distinct values in a column, regardless of access privileges."
+msgstr ""
+"Cette restriction s'applique seulement aux cas où le planificateur aurait "
+"besoin d'exécuter un opérateur défini par un utilisateur sur une ou plusieurs"
+" valeurs de <structname>pg_statistic</structname>. De ce fait, le "
+"planificateur a l'autorisation d'utiliser des informations statistiques "
+"génériques, telles que la fraction de valeurs nulles ou le nombre de valeurs "
+"distinctes dans une colonne, quelque soit les droits d'accès."
+
+#. chapter/sect1/para
+#: planstats.sgml:760
+msgid ""
+"Selectivity estimation functions contained in third-party extensions that "
+"potentially operate on statistics with user-defined operators should follow "
+"the same security rules. Consult the PostgreSQL source code for guidance."
+msgstr ""
+"Les fonctions d'estimation de la sélectivité contenues dans des extensions de"
+" tierces parties qui opèrent potentiellement sur des statistiques avec des "
+"opérateurs définis par les utilisateurs devraient suivre les mêmes règles de "
+"sécurité. Consultez le code source de PostgreSQL pour des exemples."

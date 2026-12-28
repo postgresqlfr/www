@@ -1,0 +1,1428 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 4 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/para/indexterm/secondary
+#: trigger.sgml:379
+msgid "arguments for trigger functions"
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:815
+msgid ""
+"For <literal>UPDATE</literal> triggers, a bitmap set indicating the columns "
+"that were updated by the triggering command. Generic trigger functions can "
+"use this to optimize actions by not having to deal with columns that were not"
+" changed."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:822
+msgid ""
+"As an example, to determine whether a column with attribute number "
+"<varname>attnum</varname> (1-based) is a member of this bitmap set, call "
+"<literal>bms_is_member(attnum - FirstLowInvalidHeapAttributeNumber, "
+"trigdata->tg_updatedcols)</literal>."
+msgstr ""
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:830
+msgid ""
+"For triggers other than <literal>UPDATE</literal> triggers, this will be "
+"<symbol>NULL</symbol>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:812
+#, fuzzy
+#| msgid "<structfield>tg_relation</structfield>"
+msgid "<structfield>tg_updatedcols</structfield>"
+msgstr "<structfield>tg_relation</structfield>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 106 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: trigger.sgml:4
+msgid "Triggers"
+msgstr "Triggers (triggers)"
+
+#. chapter/indexterm/primary
+#: trigger.sgml:7 trigger.sgml:378 trigger.sgml:505
+msgid "trigger"
+msgstr "trigger"
+
+#. chapter/para
+#: trigger.sgml:11
+msgid ""
+"This chapter provides general information about writing trigger functions. "
+"Trigger functions can be written in most of the available procedural "
+"languages, including <application>PL/pgSQL</application> (<xref "
+"linkend=\"plpgsql\"/>), <application>PL/Tcl</application> (<xref "
+"linkend=\"pltcl\"/>), <application>PL/Perl</application> (<xref "
+"linkend=\"plperl\"/>), and <application>PL/Python</application> (<xref "
+"linkend=\"plpython\"/>). After reading this chapter, you should consult the "
+"chapter for your favorite procedural language to find out the language-"
+"specific details of writing a trigger in it."
+msgstr ""
+"Ce chapitre fournit des informations générales sur l'écriture des fonctions "
+"pour trigger. Ces fonctions peuvent être écrites dans la plupart des langages"
+" de procédure disponibles incluant <application>PL/pgSQL</application> (<xref"
+" linkend=\"plpgsql\"/>), <application>PL/Tcl</application> (<xref "
+"linkend=\"pltcl\"/>), <application>PL/Perl</application> (<xref "
+"linkend=\"plperl\"/>) et <application>PL/Python</application> (<xref "
+"linkend=\"plpython\"/>). Après avoir lu ce chapitre, vous devriez consulter "
+"le chapitre sur votre langage de procédure favori pour découvrir les "
+"spécificités de l'écriture de triggers dans ce langage."
+
+#. chapter/para
+#: trigger.sgml:24
+msgid ""
+"It is also possible to write a trigger function in C, although most people "
+"find it easier to use one of the procedural languages. It is not currently "
+"possible to write a trigger function in the plain SQL function language."
+msgstr ""
+"Il est aussi possible d'écrire une fonction trigger en C, bien que la plupart"
+" des gens trouvent plus facile d'utiliser un des langages de procédure. Il "
+"est actuellement impossible d'écrire une fonction trigger en simple SQL."
+
+#. chapter/sect1/title
+#: trigger.sgml:31
+msgid "Overview of Trigger Behavior"
+msgstr "Aperçu du comportement des triggers"
+
+#. chapter/sect1/para
+#: trigger.sgml:34
+msgid ""
+"A trigger is a specification that the database should automatically execute a"
+" particular function whenever a certain type of operation is performed. "
+"Triggers can be attached to tables (partitioned or not), views, and foreign "
+"tables."
+msgstr ""
+"Un trigger spécifie que la base de données doit exécuter automatiquement une "
+"fonction donnée chaque fois qu'un certain type d'opération est exécuté. Les "
+"fonctions trigger peuvent être attachées à une table (partitionnée ou non), "
+"une vue ou une table distante."
+
+#. chapter/sect1/para
+#: trigger.sgml:41
+msgid ""
+"On tables and foreign tables, triggers can be defined to execute either "
+"before or after any <command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> operation, either once per modified row, or once "
+"per <acronym>SQL</acronym> statement. <command>UPDATE</command> triggers can "
+"moreover be set to fire only if certain columns are mentioned in the "
+"<literal>SET</literal> clause of the <command>UPDATE</command> statement. "
+"Triggers can also fire for <command>TRUNCATE</command> statements. If a "
+"trigger event occurs, the trigger's function is called at the appropriate "
+"time to handle the event."
+msgstr ""
+"Sur des tables et tables distantes, les triggers peuvent être définies pour "
+"s'exécuter avant ou après une commande <command>INSERT</command>, "
+"<command>UPDATE</command> ou <command>DELETE</command>, soit une fois par "
+"ligne modifiée, soit une fois par expression <acronym>SQL</acronym>. Les "
+"triggers <command>UPDATE</command> peuvent en plus être configurées pour "
+"n'être déclenchés que si certaines colonnes sont mentionnées dans la clause "
+"<literal>SET</literal> de l'instruction <command>UPDATE</command>. Les "
+"triggers peuvent aussi se déclencher pour des instructions "
+"<command>TRUNCATE</command>. Si un événement d'un trigger intervient, la "
+"fonction du trigger est appelée au moment approprié pour gérer l'événement."
+
+#. chapter/sect1/para
+#: trigger.sgml:54
+msgid ""
+"On views, triggers can be defined to execute instead of "
+"<command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> operations. Such <literal>INSTEAD OF</literal> "
+"triggers are fired once for each row that needs to be modified in the view. "
+"It is the responsibility of the trigger's function to perform the necessary "
+"modifications to the view's underlying base table(s) and, where appropriate, "
+"return the modified row as it will appear in the view. Triggers on views can "
+"also be defined to execute once per <acronym>SQL</acronym> statement, before "
+"or after <command>INSERT</command>, <command>UPDATE</command>, or "
+"<command>DELETE</command> operations. However, such triggers are fired only "
+"if there is also an <literal>INSTEAD OF</literal> trigger on the view. "
+"Otherwise, any statement targeting the view must be rewritten into a "
+"statement affecting its underlying base table(s), and then the triggers that "
+"will be fired are the ones attached to the base table(s)."
+msgstr ""
+"Des triggers peuvent être définies sur des vues pour exécuter des opérations "
+"à la place des commandes <command>INSERT</command>, <command>UPDATE</command>"
+" ou <command>DELETE</command>. Les triggers <literal>INSTEAD OF</literal> "
+"sont déclenchés une fois par ligne devant être modifiée dans la vue. C'est de"
+" la responsabilité de la fonction trigger de réaliser les modifications "
+"nécessaires pour que les tables de base sous-jacentes d'une vue et, si "
+"approprié, de renvoyer la ligne modifiée comme elle apparaîtra dans la vue. "
+"Les triggers sur les vues peuvent aussi être définis pour s'exécuter une fois"
+" par requête <acronym>SQL</acronym> statement, avant ou après des opérations "
+"<command>INSERT</command>, <command>UPDATE</command> ou "
+"<command>DELETE</command>. Néanmoins, de tels triggers sont déclenchés "
+"seulement s'il existe aussi un trigger <literal>INSTEAD OF</literal> sur la "
+"vue. Dans le cas contraire, toute requête ciblant la vue doit être réécrite "
+"en une requête affectant sa (ou ses) table(s) de base. Les triggers "
+"déclenchés seront ceux de(s) table(s) de base."
+
+#. chapter/sect1/para
+#: trigger.sgml:74
+msgid ""
+"The trigger function must be defined before the trigger itself can be "
+"created. The trigger function must be declared as a function taking no "
+"arguments and returning type <literal>trigger</literal>. (The trigger "
+"function receives its input through a specially-passed "
+"<structname>TriggerData</structname> structure, not in the form of ordinary "
+"function arguments.)"
+msgstr ""
+"La fonction trigger doit être définie avant que le trigger lui-même puisse "
+"être créé. La fonction trigger doit être déclarée comme une fonction ne "
+"prenant aucun argument et retournant un type <literal>trigger</literal> (la "
+"fonction trigger reçoit ses entrées via une structure "
+"<structname>TriggerData</structname> passée spécifiquement, et non pas sous "
+"la forme d'arguments ordinaires de fonctions)."
+
+#. chapter/sect1/para
+#: trigger.sgml:83
+msgid ""
+"Once a suitable trigger function has been created, the trigger is established"
+" with <xref linkend=\"sql-createtrigger\"/>. The same trigger function can be"
+" used for multiple triggers."
+msgstr ""
+"Une fois qu'une fonction trigger est créée, le trigger est créé avec <xref "
+"linkend=\"sql-createtrigger\"/>. La même fonction trigger est utilisable par "
+"plusieurs triggers."
+
+#. chapter/sect1/para
+#: trigger.sgml:90
+msgid ""
+"<productname>PostgreSQL</productname> offers both <firstterm>per-"
+"row</firstterm> triggers and <firstterm>per-statement</firstterm> triggers. "
+"With a per-row trigger, the trigger function is invoked once for each row "
+"that is affected by the statement that fired the trigger. In contrast, a per-"
+"statement trigger is invoked only once when an appropriate statement is "
+"executed, regardless of the number of rows affected by that statement. In "
+"particular, a statement that affects zero rows will still result in the "
+"execution of any applicable per-statement triggers. These two types of "
+"triggers are sometimes called <firstterm>row-level</firstterm> triggers and "
+"<firstterm>statement-level</firstterm> triggers, respectively. Triggers on "
+"<command>TRUNCATE</command> may only be defined at statement level, not per-"
+"row."
+msgstr ""
+"<productname>PostgreSQL</productname> offre des triggers <firstterm>par "
+"ligne</firstterm> et <firstterm>par instruction</firstterm>. Avec un trigger "
+"en mode ligne, la fonction du trigger est appelée une fois pour chaque ligne "
+"affectée par l'instruction qui a lancé le trigger. Au contraire, un trigger "
+"en mode instruction n'est appelé qu'une seule fois lorsqu'une instruction "
+"appropriée est exécutée, quel que soit le nombre de lignes affectées par "
+"cette instruction. En particulier, une instruction n'affectant aucune ligne "
+"résultera toujours en l'exécution de tout trigger en mode instruction "
+"applicable. Ces deux types sont parfois appelés respectivement des "
+"<firstterm>triggers niveau ligne</firstterm> et des <firstterm>triggers "
+"niveau instruction</firstterm>. Les triggers sur <command>TRUNCATE</command> "
+"peuvent seulement être définis au niveau instruction, et non pas au niveau "
+"ligne."
+
+#. chapter/sect1/para
+#: trigger.sgml:106
+msgid ""
+"Triggers are also classified according to whether they fire "
+"<firstterm>before</firstterm>, <firstterm>after</firstterm>, or "
+"<firstterm>instead of</firstterm> the operation. These are referred to as "
+"<literal>BEFORE</literal> triggers, <literal>AFTER</literal> triggers, and "
+"<literal>INSTEAD OF</literal> triggers respectively. Statement-level "
+"<literal>BEFORE</literal> triggers naturally fire before the statement starts"
+" to do anything, while statement-level <literal>AFTER</literal> triggers fire"
+" at the very end of the statement. These types of triggers may be defined on "
+"tables, views, or foreign tables. Row-level <literal>BEFORE</literal> "
+"triggers fire immediately before a particular row is operated on, while row-"
+"level <literal>AFTER</literal> triggers fire at the end of the statement (but"
+" before any statement-level <literal>AFTER</literal> triggers). These types "
+"of triggers may only be defined on tables and foreign tables, not views. "
+"<literal>INSTEAD OF</literal> triggers may only be defined on views, and only"
+" at row level; they fire immediately as each row in the view is identified as"
+" needing to be operated on."
+msgstr ""
+"Les triggers sont aussi classifiées suivant qu'ils se déclenchent avant "
+"(<firstterm>before</firstterm>), après (<firstterm>after</firstterm>) ou à la"
+" place (<firstterm>instead of</firstterm>) de l'opération. Ils sont "
+"référencés respectivement comme des triggers <literal>BEFORE</literal>, "
+"<literal>AFTER</literal> et <literal>INSTEAD OF</literal>. Les triggers "
+"<literal>BEFORE</literal> au niveau requête se déclenchent avant que la "
+"requête ne commence quoi que ce soit alors que les triggers "
+"<literal>AFTER</literal> au niveau requête se déclenchent tout à la fin de la"
+" requête. Ces types de triggers peuvent être définis sur les tables, vues et "
+"tables externes. Les triggers <literal>BEFORE</literal> au niveau ligne se "
+"déclenchent immédiatement avant l'opération sur une ligne particulière alors "
+"que les triggers <literal>AFTER</literal> au niveau ligne se déclenchent à la"
+" fin de la requête (mais avant les triggers <literal>AFTER</literal> au "
+"niveau requête). Ces types de triggers peuvent seulement être définis sur les"
+" tables et sur les tables distantes, et non pas sur les vues. Les triggers "
+"<literal>INSTEAD OF</literal> peuvent seulement être définis sur des vues, et"
+" seulement au niveau ligne. Ils se déclenchent immédiatement pour chaque "
+"ligne de la vue identifiée comme nécessitant une action."
+
+#. chapter/sect1/para
+#: trigger.sgml:126
+msgid ""
+"The execution of an <literal>AFTER</literal> trigger can be deferred to the "
+"end of the transaction, rather than the end of the statement, if it was "
+"defined as a <firstterm>constraint trigger</firstterm>. In all cases, a "
+"trigger is executed as part of the same transaction as the statement that "
+"triggered it, so if either the statement or the trigger causes an error, the "
+"effects of both will be rolled back. Also, the trigger will always run as the"
+" role that queued the trigger event, unless the trigger function is marked as"
+" <literal>SECURITY DEFINER</literal>, in which case it will run as the "
+"function owner."
+msgstr ""
+"L'exécution d'un trigger <literal>AFTER</literal> peut être reporté à la fin "
+"de la transaction, plutôt qu'à la fin de la requête, s'il a été défini comme "
+"un <firstterm>trigger de contrainte</firstterm>. Dans tous les cas, un "
+"trigger est exécuté comme faisant partie de la même transaction que la "
+"requête qui l'a exécuté, donc si soit la requête soit le trigger renvoie une "
+"erreur, l'effet sera une annulation par ROLLBACK. De plus, le trigger "
+"s'exécutera toujours en tant que le rôle qui a déclenché l'événement du "
+"trigger, à moins que la fonction trigger soit marquée <literal>SECURITY "
+"DEFINER</literal>, auquel elle s'exécutera en tant que le propriétaire de la "
+"fonction."
+
+#. chapter/sect1/para
+#: trigger.sgml:138
+msgid ""
+"If an <command>INSERT</command> contains an <literal>ON CONFLICT DO "
+"UPDATE</literal> clause, it is possible for row-level "
+"<literal>BEFORE</literal> <command>INSERT</command> and then "
+"<literal>BEFORE</literal> <command>UPDATE</command> triggers to be executed "
+"on triggered rows. Such interactions can be complex if the triggers are not "
+"idempotent because change made by <literal>BEFORE</literal> "
+"<command>INSERT</command> triggers will be seen by <literal>BEFORE</literal> "
+"<command>UPDATE</command> triggers, including changes to "
+"<varname>EXCLUDED</varname> columns."
+msgstr ""
+"Si un <command>INSERT</command> contient une clause <literal>ON CONFLICT DO "
+"UPDATE</literal>, il est possible pour les triggers niveau ligne "
+"<literal>BEFORE</literal> <command>INSERT</command> puis "
+"<literal>BEFORE</literal> <command>UPDATE</command> d'être exécutés sur les "
+"lignes cibles. De telles interactions peuvent être complexes si les triggers "
+"ne sont pas idempotents parce que les modifications réalisées par les "
+"triggers <literal>BEFORE</literal> <command>INSERT</command> seront vus par "
+"les triggers <literal>BEFORE</literal> <command>UPDATE</command>, ceci inclut"
+" les modifications sur les colonnes <varname>EXCLUDED</varname>."
+
+#. chapter/sect1/para
+#: trigger.sgml:150
+msgid ""
+"Note that statement-level <command>UPDATE</command> triggers are executed "
+"when <literal>ON CONFLICT DO UPDATE</literal> is specified, regardless of "
+"whether or not any rows were affected by the <command>UPDATE</command> (and "
+"regardless of whether the alternative <command>UPDATE</command> path was ever"
+" taken). An <command>INSERT</command> with an <literal>ON CONFLICT DO "
+"UPDATE</literal> clause will execute statement-level "
+"<literal>BEFORE</literal> <command>INSERT</command> triggers first, then "
+"statement-level <literal>BEFORE</literal> <command>UPDATE</command> triggers,"
+" followed by statement-level <literal>AFTER</literal> "
+"<command>UPDATE</command> triggers and finally statement-level "
+"<literal>AFTER</literal> <command>INSERT</command> triggers."
+msgstr ""
+"Notez que les triggers <command>UPDATE</command> niveau instruction sont "
+"exécutés lorsque la clause <literal>ON CONFLICT DO UPDATE</literal> est "
+"spécifiée, quand bien même aucune ligne ne serait affectée par la commande "
+"<command>UPDATE</command> (et même si la commande <command>UPDATE</command> "
+"n'est pas exécutée). Une commande <command>INSERT</command> avec une clause "
+"<literal>ON CONFLICT DO UPDATE</literal> exécutera d'abord les triggers "
+"niveau instruction <literal>BEFORE</literal> <command>INSERT</command>, puis "
+"les triggers niveau instruction <literal>BEFORE</literal> "
+"<command>UPDATE</command>, suivis par les triggers niveau instruction "
+"<literal>AFTER</literal> <command>UPDATE</command>, puis finalement les "
+"triggers niveau instruction <literal>AFTER</literal> "
+"<command>INSERT</command>."
+
+#. chapter/sect1/para
+#: trigger.sgml:166
+msgid ""
+"A statement that targets a parent table in an inheritance or partitioning "
+"hierarchy does not cause the statement-level triggers of affected child "
+"tables to be fired; only the parent table's statement-level triggers are "
+"fired. However, row-level triggers of any affected child tables will be "
+"fired."
+msgstr ""
+"Une instruction qui cible une table parente dans une hiérarchie d'héritage ou"
+" de partitionnement ne cause pas le déclenchement des triggers niveau "
+"instruction des tables enfants affectées&nbsp;; seuls les triggers niveau "
+"instruction de la table parent sont déclenchés. Néanmoins, les triggers "
+"niveau ligne de toute table enfant affectée seront déclenchés."
+
+#. chapter/sect1/para
+#: trigger.sgml:174
+msgid ""
+"If an <command>UPDATE</command> on a partitioned table causes a row to move "
+"to another partition, it will be performed as a <command>DELETE</command> "
+"from the original partition followed by an <command>INSERT</command> into the"
+" new partition. In this case, all row-level <literal>BEFORE</literal> "
+"<command>UPDATE</command> triggers and all row-level "
+"<literal>BEFORE</literal> <command>DELETE</command> triggers are fired on the"
+" original partition. Then all row-level <literal>BEFORE</literal> "
+"<command>INSERT</command> triggers are fired on the destination partition. "
+"The possibility of surprising outcomes should be considered when all these "
+"triggers affect the row being moved. As far as <literal>AFTER ROW</literal> "
+"triggers are concerned, <literal>AFTER</literal> <command>DELETE</command> "
+"and <literal>AFTER</literal> <command>INSERT</command> triggers are applied; "
+"but <literal>AFTER</literal> <command>UPDATE</command> triggers are not "
+"applied because the <command>UPDATE</command> has been converted to a "
+"<command>DELETE</command> and an <command>INSERT</command>. As far as "
+"statement-level triggers are concerned, none of the <command>DELETE</command>"
+" or <command>INSERT</command> triggers are fired, even if row movement "
+"occurs; only the <command>UPDATE</command> triggers defined on the target "
+"table used in the <command>UPDATE</command> statement will be fired."
+msgstr ""
+"Si un <command>UPDATE</command> sur une table partitionnée implique le "
+"déplacement d'une ligne vers une autre partition, il sera réalisé comme un "
+"<command>DELETE</command> de la partition originale, suivi d'un "
+"<command>INSERT</command> dans la nouvelle partition. Dans ce cas, les "
+"triggers <literal>BEFORE</literal> <command>UPDATE</command> niveau ligne et "
+"tous les triggers <literal>BEFORE</literal> <command>DELETE</command> niveau "
+"ligne sont déclenchés sur la partition originale. Puis tous les triggers "
+"<literal>BEFORE</literal> <command>INSERT</command> niveau ligne sont "
+"déclenchés sur la partition destination. La possibilité de résultats "
+"surprenants doit être considéré quand tous les triggers affectent la ligne "
+"déplacée. En ce qui concerne les triggers <literal>AFTER ROW</literal>, les "
+"triggers <literal>AFTER</literal> <command>DELETE</command> et "
+"<literal>AFTER</literal> <command>INSERT</command> sont appliqués mais les "
+"triggers <literal>AFTER</literal> <command>UPDATE</command> ne le sont pas "
+"car <command>UPDATE</command> a été convertis en un <command>DELETE</command>"
+" et un <command>INSERT</command>. Quant aux triggers niveau instruction, "
+"aucun des triggers <command>DELETE</command> et <command>INSERT</command> ne "
+"sont déclenchés, y compris en cas de déplacement de lignes. Seuls les "
+"triggers <command>UPDATE</command> définis sur la table cible utilisée dans "
+"une instruction <command>UPDATE</command> seront déclenchés."
+
+#. chapter/sect1/para
+#: trigger.sgml:197
+msgid ""
+"No separate triggers are defined for <command>MERGE</command>. Instead, "
+"statement-level or row-level <command>UPDATE</command>, "
+"<command>DELETE</command>, and <command>INSERT</command> triggers are fired "
+"depending on (for statement-level triggers) what actions are specified in the"
+" <command>MERGE</command> query and (for row-level triggers) what actions are"
+" performed."
+msgstr ""
+"Aucun trigger spécifique n'est défini pour <command>MERGE</command>. À la "
+"place, des triggers niveau instruction ou niveau ligne sont déclenchés pour "
+"les instructions <command>UPDATE</command>, <command>DELETE</command> et "
+"<command>INSERT</command> suivant l'action indiquée dans la requête "
+"<command>MERGE</command> (pour les triggers niveau instruction) et suivant "
+"les actions réellement exécutées (pour les triggers niveau instruction)."
+
+#. chapter/sect1/para
+#: trigger.sgml:206
+msgid ""
+"While running a <command>MERGE</command> command, statement-level "
+"<literal>BEFORE</literal> and <literal>AFTER</literal> triggers are fired for"
+" events specified in the actions of the <command>MERGE</command> command, "
+"irrespective of whether or not the action is ultimately performed. This is "
+"the same as an <command>UPDATE</command> statement that updates no rows, yet "
+"statement-level triggers are fired. The row-level triggers are fired only "
+"when a row is actually updated, inserted or deleted. So it's perfectly legal "
+"that while statement-level triggers are fired for certain types of action, no"
+" row-level triggers are fired for the same kind of action."
+msgstr ""
+"Lors de l'exécution d'une commande <command>MERGE</command>, les triggers "
+"<literal>BEFORE</literal> and <literal>AFTER</literal> au niveau instruction "
+"sont déclenchées pour les événements spécifiés dans les actions de la "
+"commande <command>MERGE</command>, que l'action soit exécutée ou non au "
+"final. C'est identique à l'instruction <command>UPDATE</command> qui ne met à"
+" jour aucune ligne, mais pour laquelle, néanmoins, les triggers niveau "
+"instruction ont été exécutés. Les triggers niveau ligne sont déclenchés "
+"uniquement quand une ligne est réellement mise à jour, insérée ou supprimée. "
+"Donc il est parfaitement normal que, bien que les triggers niveau instruction"
+" soient déclenchés pour certains types d'action, les triggers niveau ligne ne"
+" le soient pas pour les mêmes actions."
+
+#. chapter/sect1/para
+#: trigger.sgml:219
+msgid ""
+"Trigger functions invoked by per-statement triggers should always return "
+"<symbol>NULL</symbol>. Trigger functions invoked by per-row triggers can "
+"return a table row (a value of type <structname>HeapTuple</structname>) to "
+"the calling executor, if they choose. A row-level trigger fired before an "
+"operation has the following choices:"
+msgstr ""
+"Les fonctions triggers appelées par des triggers niveau instruction devraient"
+" toujours renvoyer <symbol>NULL</symbol>. Les fonctions triggers appelées par"
+" des triggers niveau ligne peuvent renvoyer une ligne de la table (une valeur"
+" de type <structname>HeapTuple</structname>) vers l'exécuteur appelant, s'ils"
+" le veulent. Un trigger niveau ligne exécuté avant une opération a les choix "
+"suivants&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:229
+msgid ""
+"It can return <symbol>NULL</symbol> to skip the operation for the current "
+"row. This instructs the executor to not perform the row-level operation that "
+"invoked the trigger (the insertion, modification, or deletion of a particular"
+" table row)."
+msgstr ""
+"Il peut retourner un pointeur <symbol>NULL</symbol> pour sauter l'opération "
+"pour la ligne courante. Ceci donne comme instruction à l'exécuteur de ne pas "
+"exécuter l'opération niveau ligne qui a lancé le trigger (l'insertion, la "
+"modification ou la suppression d'une ligne particulière de la table)."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:238
+msgid ""
+"For row-level <command>INSERT</command> and <command>UPDATE</command> "
+"triggers only, the returned row becomes the row that will be inserted or will"
+" replace the row being updated. This allows the trigger function to modify "
+"the row being inserted or updated."
+msgstr ""
+"Pour les triggers <command>INSERT</command> et <command>UPDATE</command> de "
+"niveau ligne uniquement, la valeur de retour devient la ligne qui sera "
+"insérée ou remplacera la ligne en cours de mise à jour. Ceci permet à la "
+"fonction trigger de modifier la ligne en cours d'insertion ou de mise à jour."
+
+#. chapter/sect1/para
+#: trigger.sgml:247
+msgid ""
+"A row-level <literal>BEFORE</literal> trigger that does not intend to cause "
+"either of these behaviors must be careful to return as its result the same "
+"row that was passed in (that is, the <varname>NEW</varname> row for "
+"<command>INSERT</command> and <command>UPDATE</command> triggers, the "
+"<varname>OLD</varname> row for <command>DELETE</command> triggers)."
+msgstr ""
+"Un trigger <literal>BEFORE</literal> niveau ligne qui ne serait pas conçu "
+"pour avoir l'un de ces comportements doit prendre garde à retourner la même "
+"ligne que celle qui lui a été passée comme nouvelle ligne (c'est-à-"
+"dire&nbsp;: pour des triggers <command>INSERT</command> et "
+"<command>UPDATE</command> : la nouvelle (<varname>NEW</varname>) ligne, et "
+"pour les triggers <command>DELETE</command>)&nbsp;: l'ancienne "
+"(<varname>OLD</varname>) ligne ."
+
+#. chapter/sect1/para
+#: trigger.sgml:256
+msgid ""
+"A row-level <literal>INSTEAD OF</literal> trigger should either return "
+"<symbol>NULL</symbol> to indicate that it did not modify any data from the "
+"view's underlying base tables, or it should return the view row that was "
+"passed in (the <varname>NEW</varname> row for <command>INSERT</command> and "
+"<command>UPDATE</command> operations, or the <varname>OLD</varname> row for "
+"<command>DELETE</command> operations). A nonnull return value is used to "
+"signal that the trigger performed the necessary data modifications in the "
+"view. This will cause the count of the number of rows affected by the command"
+" to be incremented. For <command>INSERT</command> and "
+"<command>UPDATE</command> operations only, the trigger may modify the "
+"<varname>NEW</varname> row before returning it. This will change the data "
+"returned by <command>INSERT RETURNING</command> or <command>UPDATE "
+"RETURNING</command>, and is useful when the view will not show exactly the "
+"same data that was provided."
+msgstr ""
+"Un trigger <literal>INSTEAD OF</literal> niveau ligne devrait renvoyer soit "
+"<symbol>NULL</symbol> pour indiquer qu'il n'a pas modifié de données des "
+"tables de base sous-jacentes de la vue, soit la ligne de la vue qui lui a été"
+" passé (la ligne <varname>NEW</varname> pour les opérations "
+"<command>INSERT</command> et <command>UPDATE</command>, ou la ligne "
+"<varname>OLD</varname> pour l'opération <command>DELETE</command>). Une "
+"valeur de retour différent de NULL est utilisée comme signal indiquant que le"
+" trigger a réalisé les modifications de données nécessaires dans la vue. Ceci"
+" causera l'incrémentation du nombre de lignes affectées par la commande. Pour"
+" les opérations <command>INSERT</command> et <command>UPDATE</command> "
+"seulement, le trigger peut modifier la ligne <varname>NEW</varname> avant de "
+"la renvoyer. Ceci modifiera les données renvoyées par <command>INSERT "
+"RETURNING</command> ou <command>UPDATE RETURNING</command>, et est utile "
+"quand la vue n'affichera pas exactement les données fournies."
+
+#. chapter/sect1/para
+#: trigger.sgml:275
+msgid ""
+"The return value is ignored for row-level triggers fired after an operation, "
+"and so they can return <symbol>NULL</symbol>."
+msgstr ""
+"La valeur de retour est ignorée pour les triggers niveau ligne lancés après "
+"une opération. Ils peuvent donc renvoyer la valeur <symbol>NULL</symbol>."
+
+#. chapter/sect1/para
+#: trigger.sgml:280
+msgid "Some considerations apply for generated columns."
+msgstr "Certaines considérations s'appliquent pour les colonnes générées."
+
+#. chapter/sect1/para/indexterm/primary
+#: trigger.sgml:281
+msgid "generated column"
+msgstr "colonne générée"
+
+#. chapter/sect1/para/indexterm/secondary
+#: trigger.sgml:281
+msgid "in triggers"
+msgstr "dans les triggers"
+
+#. chapter/sect1/para
+#: trigger.sgml:282
+msgid ""
+"Stored generated columns are computed after <literal>BEFORE</literal> "
+"triggers and before <literal>AFTER</literal> triggers. Therefore, the "
+"generated value can be inspected in <literal>AFTER</literal> triggers. In "
+"<literal>BEFORE</literal> triggers, the <literal>OLD</literal> row contains "
+"the old generated value, as one would expect, but the <literal>NEW</literal> "
+"row does not yet contain the new generated value and should not be accessed. "
+"In the C language interface, the content of the column is undefined at this "
+"point; a higher-level programming language should prevent access to a stored "
+"generated column in the <literal>NEW</literal> row in a "
+"<literal>BEFORE</literal> trigger. Changes to the value of a generated column"
+" in a <literal>BEFORE</literal> trigger are ignored and will be overwritten. "
+"Virtual generated columns are never computed when triggers fire. In the C "
+"language interface, their content is undefined in a trigger function. Higher-"
+"level programming languages should prevent access to virtual generated "
+"columns in triggers."
+msgstr ""
+"Les colonnes générées sont calculées après les triggers "
+"<literal>BEFORE</literal> et avant les triggers <literal>AFTER</literal>. De "
+"ce fait, la valeur générée peut être inspectée dans les triggers "
+"<literal>AFTER</literal>. Dans les triggers <literal>BEFORE</literal>, la "
+"ligne <literal>OLD</literal> contient l'ancienne valeur générée, comme on "
+"pourrait s'y attendre, mais la ligne <literal>NEW</literal> ne contient pas "
+"encore la nouvelle valeur générée et ne doit pas être accédée. Dans "
+"l'interface en langage C, le contenu de la colonne est non défini à ce "
+"moment&nbsp;; un langage de programmation de plus haut niveau doit empêcher "
+"l'accès à une colonne générée dans la ligne <literal>NEW</literal> pour un "
+"trigger <literal>BEFORE</literal>. Les modifications de la valeur d'une "
+"colonne générée dans un trigger <literal>BEFORE</literal> sont ignorées et "
+"seront écrasées. Les colonnes virtuelles générées ne sont jamais calculées "
+"lors du déclenchement d'un trigger. Dans le langage C, leur contenu est "
+"indéfini dans une fonction trigger. Les langages de programmation de plus "
+"haut niveau devraient empêcher l'accès aux colonne virtuelles générés lors de"
+" l'exécution."
+
+#. chapter/sect1/para
+#: trigger.sgml:302
+msgid ""
+"If more than one trigger is defined for the same event on the same relation, "
+"the triggers will be fired in alphabetical order by trigger name. In the case"
+" of <literal>BEFORE</literal> and <literal>INSTEAD OF</literal> triggers, the"
+" possibly-modified row returned by each trigger becomes the input to the next"
+" trigger. If any <literal>BEFORE</literal> or <literal>INSTEAD OF</literal> "
+"trigger returns <symbol>NULL</symbol>, the operation is abandoned for that "
+"row and subsequent triggers are not fired (for that row)."
+msgstr ""
+"Si plus d'un trigger est défini pour le même événement sur la même relation, "
+"les triggers seront lancés dans l'ordre alphabétique de leur nom. Dans le cas"
+" de triggers <literal>BEFORE</literal> et <literal>INSTEAD OF</literal>, la "
+"ligne renvoyée par chaque trigger, qui a éventuellement été modifiée, devient"
+" l'argument du prochain trigger. Si un des triggers <literal>BEFORE</literal>"
+" ou <literal>INSTEAD OF</literal> renvoie un pointeur <symbol>NULL</symbol>, "
+"l'opération est abandonnée pour cette ligne et les triggers suivants ne sont "
+"pas lancés (pour cette ligne)."
+
+#. chapter/sect1/para
+#: trigger.sgml:313
+msgid ""
+"A trigger definition can also specify a Boolean <literal>WHEN</literal> "
+"condition, which will be tested to see whether the trigger should be fired. "
+"In row-level triggers the <literal>WHEN</literal> condition can examine the "
+"old and/or new values of columns of the row. (Statement-level triggers can "
+"also have <literal>WHEN</literal> conditions, although the feature is not so "
+"useful for them.) In a <literal>BEFORE</literal> trigger, the "
+"<literal>WHEN</literal> condition is evaluated just before the function is or"
+" would be executed, so using <literal>WHEN</literal> is not materially "
+"different from testing the same condition at the beginning of the trigger "
+"function. However, in an <literal>AFTER</literal> trigger, the "
+"<literal>WHEN</literal> condition is evaluated just after the row update "
+"occurs, and it determines whether an event is queued to fire the trigger at "
+"the end of statement. So when an <literal>AFTER</literal> trigger's "
+"<literal>WHEN</literal> condition does not return true, it is not necessary "
+"to queue an event nor to re-fetch the row at end of statement. This can "
+"result in significant speedups in statements that modify many rows, if the "
+"trigger only needs to be fired for a few of the rows. <literal>INSTEAD "
+"OF</literal> triggers do not support <literal>WHEN</literal> conditions."
+msgstr ""
+"Une définition de trigger peut aussi spécifier une condition booléenne "
+"<literal>WHEN</literal> qui sera testée pour savoir si le trigger doit bien "
+"être déclenché. Dans les triggers de niveau ligne, la condition "
+"<literal>WHEN</literal> peut examiner l'ancienne et la nouvelle valeur des "
+"colonnes de la ligne. (les triggers de niveau instruction peuvent aussi avoir"
+" des conditions <literal>WHEN</literal> mais cette fonctionnalité est moins "
+"intéressante pour elles). Dans un trigger <firstterm>avant</firstterm>, la "
+"condition <literal>WHEN</literal> est évaluée juste avant l'exécution de la "
+"fonction, donc l'utilisation de <literal>WHEN</literal> n'est pas réellement "
+"différente du test de la même condition au début de la fonction trigger. "
+"Néanmoins, dans un tigger <literal>AFTER</literal>, la condition "
+"<literal>WHEN</literal> est évaluée juste avant la mise à jour de la ligne et"
+" détermine si un événement va déclencher le trigger à la fin de "
+"l'instruction. Donc, quand la condition <literal>WHEN</literal> d'un trigger "
+"<literal>AFTER</literal> ne renvoie pas true, il n'est pas nécessaire de "
+"mettre en queue un événement ou de récupérer de nouveau la ligne à la fin de "
+"l'instruction. Ceci permet une amélioration conséquente des performances pour"
+" les instructions qui modifient un grand nombre de lignes si le trigger a "
+"seulement besoin d'être exécuté que sur quelques lignes. Les triggers "
+"<literal>INSTEAD OF</literal> n'acceptent pas les conditions "
+"<literal>WHEN</literal>."
+
+#. chapter/sect1/para
+#: trigger.sgml:336
+msgid ""
+"Typically, row-level <literal>BEFORE</literal> triggers are used for checking"
+" or modifying the data that will be inserted or updated. For example, a "
+"<literal>BEFORE</literal> trigger might be used to insert the current time "
+"into a <type>timestamp</type> column, or to check that two elements of the "
+"row are consistent. Row-level <literal>AFTER</literal> triggers are most "
+"sensibly used to propagate the updates to other tables, or make consistency "
+"checks against other tables. The reason for this division of labor is that an"
+" <literal>AFTER</literal> trigger can be certain it is seeing the final value"
+" of the row, while a <literal>BEFORE</literal> trigger cannot; there might be"
+" other <literal>BEFORE</literal> triggers firing after it. If you have no "
+"specific reason to make a trigger <literal>BEFORE</literal> or "
+"<literal>AFTER</literal>, the <literal>BEFORE</literal> case is more "
+"efficient, since the information about the operation doesn't have to be saved"
+" until end of statement."
+msgstr ""
+"Les triggers <literal>BEFORE</literal> en mode ligne sont typiquement "
+"utilisés pour vérifier ou modifier les données qui seront insérées ou mises à"
+" jour. Par exemple, un trigger <literal>BEFORE</literal> pourrait être "
+"utilisé pour insérer l'heure actuelle dans une colonne de type "
+"<type>timestamp</type> ou pour vérifier que deux éléments d'une ligne sont "
+"cohérents. Les triggers <literal>AFTER</literal> en mode ligne sont pour la "
+"plupart utilisés pour propager des mises à jour vers d'autres tables ou pour "
+"réaliser des tests de cohérence avec d'autres tables. La raison de cette "
+"division du travail est qu'un trigger <literal>AFTER</literal> peut être "
+"certain qu'il voit la valeur finale de la ligne alors qu'un trigger "
+"<literal>BEFORE</literal> ne l'est pas&nbsp;; il pourrait exister d'autres "
+"triggers <literal>BEFORE</literal> qui seront exécutés après lui. Si vous "
+"n'avez aucune raison spéciale pour le moment du déclenchement, le cas "
+"<literal>BEFORE</literal> est plus efficace car l'information sur l'opération"
+" n'a pas besoin d'être sauvegardée jusqu'à la fin du traitement."
+
+#. chapter/sect1/para
+#: trigger.sgml:353
+msgid ""
+"If a trigger function executes SQL commands then these commands might fire "
+"triggers again. This is known as cascading triggers. There is no direct "
+"limitation on the number of cascade levels. It is possible for cascades to "
+"cause a recursive invocation of the same trigger; for example, an "
+"<command>INSERT</command> trigger might execute a command that inserts an "
+"additional row into the same table, causing the <command>INSERT</command> "
+"trigger to be fired again. It is the trigger programmer's responsibility to "
+"avoid infinite recursion in such scenarios."
+msgstr ""
+"Si une fonction trigger exécute des commandes SQL, alors ces commandes "
+"peuvent lancer à leur tour des triggers. On appelle ceci un trigger en "
+"cascade. Il n'y a pas de limitation directe du nombre de niveaux de cascade. "
+"Il est possible que les cascades causent un appel récursif du même "
+"trigger&nbsp;; par exemple, un trigger <command>INSERT</command> pourrait "
+"exécuter une commande qui insère une ligne supplémentaire dans la même table,"
+" entraînant un nouveau lancement du trigger <command>INSERT</command>. Il est"
+" de la responsabilité du programmeur d'éviter les récursions infinies dans de"
+" tels scénarios."
+
+#. chapter/sect1/para
+#: trigger.sgml:365
+msgid ""
+"If a foreign key constraint specifies referential actions (that is, cascading"
+" updates or deletes), those actions are performed via ordinary SQL "
+"<command>UPDATE</command> or <command>DELETE</command> commands on the "
+"referencing table. In particular, any triggers that exist on the referencing "
+"table will be fired for those changes. If such a trigger modifies or blocks "
+"the effect of one of these commands, the end result could be to break "
+"referential integrity. It is the trigger programmer's responsibility to avoid"
+" that."
+msgstr ""
+"Si une clé étrangère indique des actions référentielles (autrement dit, des "
+"mises à jour ou des suppressions en cascade), ces actions seront réalisées "
+"via des commandes SQL ordinaires <command>UPDATE</command> et "
+"<command>DELETE</command> sur la table référençante. En particulier, tout "
+"trigger qui existe sur la table référençante sera déclenché pour ces "
+"modifications. Si un trigger modifie ou bloque l'effet d'une de ces "
+"commandes, le résultat final pourrait casser l'intégrité référentielle. C'est"
+" de la responsabilité du développeur du trigger d'éviter cela."
+
+#. chapter/sect1/para
+#: trigger.sgml:381
+msgid ""
+"When a trigger is being defined, arguments can be specified for it. The "
+"purpose of including arguments in the trigger definition is to allow "
+"different triggers with similar requirements to call the same function. As an"
+" example, there could be a generalized trigger function that takes as its "
+"arguments two column names and puts the current user in one and the current "
+"time stamp in the other. Properly written, this trigger function would be "
+"independent of the specific table it is triggering on. So the same function "
+"could be used for <command>INSERT</command> events on any table with suitable"
+" columns, to automatically track creation of records in a transaction table "
+"for example. It could also be used to track last-update events if defined as "
+"an <command>UPDATE</command> trigger."
+msgstr ""
+"Quand un trigger est défini, des arguments peuvent être spécifiés pour lui. "
+"L'objectif de l'inclusion d'arguments dans la définition du trigger est de "
+"permettre à différents triggers ayant des exigences similaires d'appeler la "
+"même fonction. Par exemple, il pourrait y avoir une fonction trigger "
+"généralisée qui prend comme arguments deux noms de colonnes et place "
+"l'utilisateur courant dans l'une et un horodatage dans l'autre. Correctement "
+"écrit, cette fonction trigger serait indépendante de la table particulière "
+"sur laquelle il se déclenche. Ainsi, la même fonction pourrait être utilisée "
+"pour des événements <command>INSERT</command> sur n'importe quelle table "
+"ayant des colonnes adéquates, pour automatiquement suivre les créations "
+"d'enregistrements dans une table de transactions par exemple. Elle pourrait "
+"aussi être utilisée pour suivre les dernières mises à jour si elle est "
+"définie comme un trigger <command>UPDATE</command>."
+
+#. chapter/sect1/para
+#: trigger.sgml:398
+msgid ""
+"Each programming language that supports triggers has its own method for "
+"making the trigger input data available to the trigger function. This input "
+"data includes the type of trigger event (e.g., <command>INSERT</command> or "
+"<command>UPDATE</command>) as well as any arguments that were listed in "
+"<command>CREATE TRIGGER</command>. For a row-level trigger, the input data "
+"also includes the <varname>NEW</varname> row for <command>INSERT</command> "
+"and <command>UPDATE</command> triggers, and/or the <varname>OLD</varname> row"
+" for <command>UPDATE</command> and <command>DELETE</command> triggers."
+msgstr ""
+"Chaque langage de programmation supportant les triggers à sa propre méthode "
+"pour rendre les données en entrée disponible à la fonction du trigger. Cette "
+"donnée en entrée inclut le type d'événement du trigger (c'est-à-dire "
+"<command>INSERT</command> ou <command>UPDATE</command>) ainsi que tous les "
+"arguments listés dans <command>CREATE TRIGGER</command>. Pour un trigger "
+"niveau ligne, la donnée en entrée inclut aussi la ligne "
+"<varname>NEW</varname> pour les triggers <command>INSERT</command> et "
+"<command>UPDATE</command> et/ou la ligne <varname>OLD</varname> pour les "
+"triggers <command>UPDATE</command> et <command>DELETE</command>."
+
+#. chapter/sect1/para
+#: trigger.sgml:410
+msgid ""
+"By default, statement-level triggers do not have any way to examine the "
+"individual row(s) modified by the statement. But an <literal>AFTER "
+"STATEMENT</literal> trigger can request that <firstterm>transition "
+"tables</firstterm> be created to make the sets of affected rows available to "
+"the trigger. <literal>AFTER ROW</literal> triggers can also request "
+"transition tables, so that they can see the total changes in the table as "
+"well as the change in the individual row they are currently being fired for. "
+"The method for examining the transition tables again depends on the "
+"programming language that is being used, but the typical approach is to make "
+"the transition tables act like read-only temporary tables that can be "
+"accessed by SQL commands issued within the trigger function."
+msgstr ""
+"Par défaut, les triggers niveau instruction n'ont aucun moyen d'examiner le "
+"ou les lignes individuelles modifiées par la requête. Mais un trigger "
+"<literal>AFTER STATEMENT</literal> peut demander que des <firstterm>tables de"
+" transition</firstterm> soient créées pour rendre disponible les ensembles de"
+" lignes affectées au trigger. <literal>AFTER ROW</literal> peut aussi "
+"demander les tables de transactions, pour accéder au changement global dans "
+"la table, ainsi qu'au changement de lignes individuelles pour lesquels ils "
+"ont été déclenchés. La méthode d'examen des tables de transition dépend là-"
+"aussi du langage de programmation utilisé mais l'approche typique est de "
+"transformer les tables de transition en tables temporaires en lecture seule "
+"pouvant être accédées par des commandes SQL lancées par la fonction trigger."
+
+#. chapter/sect1/title
+#: trigger.sgml:426
+msgid "Visibility of Data Changes"
+msgstr "Visibilité des modifications de données"
+
+#. chapter/sect1/para
+#: trigger.sgml:429
+msgid ""
+"If you execute SQL commands in your trigger function, and these commands "
+"access the table that the trigger is for, then you need to be aware of the "
+"data visibility rules, because they determine whether these SQL commands will"
+" see the data change that the trigger is fired for. Briefly:"
+msgstr ""
+"Si vous exécutez des commandes SQL dans votre fonction SQL et que ces "
+"commandes accèdent à la table pour laquelle vous créez ce trigger, alors vous"
+" avez besoin de connaître les règles de visibilité des données car elles "
+"déterminent si les commandes SQL voient les modifications de données pour "
+"lesquelles est exécuté le trigger. En bref&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:439
+msgid ""
+"Statement-level triggers follow simple visibility rules: none of the changes "
+"made by a statement are visible to statement-level <literal>BEFORE</literal> "
+"triggers, whereas all modifications are visible to statement-level "
+"<literal>AFTER</literal> triggers."
+msgstr ""
+"Les triggers niveau instruction suivent des règles de visibilité "
+"simples&nbsp;: aucune des modifications réalisées par une instruction n'est "
+"visible aux triggers niveau instruction appelés avant l'instruction alors que"
+" toutes les modifications sont visibles aux triggers <literal>AFTER</literal>"
+" niveau instruction."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:449
+msgid ""
+"The data change (insertion, update, or deletion) causing the trigger to fire "
+"is naturally <emphasis>not</emphasis> visible to SQL commands executed in a "
+"row-level <literal>BEFORE</literal> trigger, because it hasn't happened yet."
+msgstr ""
+"Les modifications de données (insertion, mise à jour ou suppression) lançant "
+"le trigger ne sont naturellement <emphasis>pas</emphasis> visibles aux "
+"commandes SQL exécutées dans un trigger <literal>BEFORE</literal> en mode "
+"ligne parce qu'elles ne sont pas encore survenues."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:458
+msgid ""
+"However, SQL commands executed in a row-level <literal>BEFORE</literal> "
+"trigger <emphasis>will</emphasis> see the effects of data changes for rows "
+"previously processed in the same outer command. This requires caution, since "
+"the ordering of these change events is not in general predictable; an SQL "
+"command that affects multiple rows can visit the rows in any order."
+msgstr ""
+"Néanmoins, les commandes SQL exécutées par un trigger "
+"<literal>BEFORE</literal> en mode ligne <emphasis>verront</emphasis> les "
+"effets des modifications de données pour les lignes précédemment traitées "
+"dans la même commande externe. Ceci requiert une grande attention car l'ordre"
+" des événements de modification n'est en général pas prévisible&nbsp;; une "
+"commande SQL affectant plusieurs lignes pourrait visiter les lignes dans "
+"n'importe quel ordre."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:469
+msgid ""
+"Similarly, a row-level <literal>INSTEAD OF</literal> trigger will see the "
+"effects of data changes made by previous firings of <literal>INSTEAD "
+"OF</literal> triggers in the same outer command."
+msgstr ""
+"De façon similaire, un trigger niveau ligne de type <literal>INSTEAD "
+"OF</literal> verra les effets des modifications de données réalisées par "
+"l'exécution des autres triggers <literal>INSTEAD OF</literal> dans la même "
+"commande."
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: trigger.sgml:477
+msgid ""
+"When a row-level <literal>AFTER</literal> trigger is fired, all data changes "
+"made by the outer command are already complete, and are visible to the "
+"invoked trigger function."
+msgstr ""
+"Quand un trigger <literal>AFTER</literal> en mode ligne est exécuté, toutes "
+"les modifications de données réalisées par la commande externe sont déjà "
+"terminées et sont visibles par la fonction appelée par le trigger."
+
+#. chapter/sect1/para
+#: trigger.sgml:487
+msgid ""
+"If your trigger function is written in any of the standard procedural "
+"languages, then the above statements apply only if the function is declared "
+"<literal>VOLATILE</literal>. Functions that are declared "
+"<literal>STABLE</literal> or <literal>IMMUTABLE</literal> will not see "
+"changes made by the calling command in any case."
+msgstr ""
+"Si votre fonction trigger est écrite dans un des langages de procédures "
+"standard, alors les instructions ci-desus s'appliquent seulement si la "
+"fonction est déclarée <literal>VOLATILE</literal>. Les fonctions déclarées "
+"<literal>STABLE</literal> ou <literal>IMMUTABLE</literal> ne verront pas les "
+"modifications réalisées par la commande appelante dans tous les cas."
+
+#. chapter/sect1/para
+#: trigger.sgml:495
+msgid ""
+"Further information about data visibility rules can be found in <xref "
+"linkend=\"spi-visibility\"/>. The example in <xref linkend=\"trigger-"
+"example\"/> contains a demonstration of these rules."
+msgstr ""
+"Il existe plus d'informations sur les règles de visibilité des données dans "
+"la <xref linkend=\"spi-visibility\"/>. L'exemple dans la <xref "
+"linkend=\"trigger-example\"/> contient une démonstration de ces règles."
+
+#. chapter/sect1/title
+#: trigger.sgml:502
+msgid "Writing Trigger Functions in C"
+msgstr "Écrire des fonctions triggers en C"
+
+#. chapter/sect1/indexterm/secondary
+#: trigger.sgml:506
+msgid "in C"
+msgstr "en C"
+
+#. chapter/sect1/indexterm/primary
+#: trigger.sgml:510
+msgid "transition tables"
+msgstr "tables de transition"
+
+#. chapter/sect1/indexterm/secondary
+#: trigger.sgml:511
+msgid "referencing from C trigger"
+msgstr "référencées à partir d'un trigger C"
+
+#. chapter/sect1/para
+#: trigger.sgml:515
+msgid ""
+"This section describes the low-level details of the interface to a trigger "
+"function. This information is only needed when writing trigger functions in "
+"C. If you are using a higher-level language then these details are handled "
+"for you. In most cases you should consider using a procedural language before"
+" writing your triggers in C. The documentation of each procedural language "
+"explains how to write a trigger in that language."
+msgstr ""
+"Cette section décrit les détails de bas niveau de l'interface d'une fonction "
+"trigger. Ces informations ne sont nécessaires que lors de l'écriture d'une "
+"fonction trigger en C. Si vous utilisez un langage de plus haut niveau, ces "
+"détails sont gérés pour vous. Dans la plupart des cas, vous devez considérer "
+"l'utilisation d'un langage de procédure avant d'écrire vos triggers en C. La "
+"documentation de chaque langage de procédures explique comment écrire un "
+"trigger dans ce langage."
+
+#. chapter/sect1/para
+#: trigger.sgml:525
+msgid ""
+"Trigger functions must use the <quote>version 1</quote> function manager "
+"interface."
+msgstr ""
+"Les fonctions triggers doivent utiliser la <quote>version 1</quote> de "
+"l'interface du gestionnaire de fonctions."
+
+#. chapter/sect1/para
+#: trigger.sgml:530
+msgid ""
+"When a function is called by the trigger manager, it is not passed any normal"
+" arguments, but it is passed a <quote>context</quote> pointer pointing to a "
+"<structname>TriggerData</structname> structure. C functions can check whether"
+" they were called from the trigger manager or not by executing the macro:"
+msgstr ""
+"Quand une fonction est appelée par le gestionnaire de trigger, elle ne reçoit"
+" aucun argument classique, mais un pointeur de <quote>contexte</quote> "
+"pointant sur une structure <structname>TriggerData</structname>. Les "
+"fonctions C peuvent vérifier si elles sont appelées par le gestionnaire de "
+"triggers ou pas en exécutant la macro&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:538
+msgid "which expands to:"
+msgstr "qui vaut en fait&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:542
+msgid ""
+"If this returns true, then it is safe to cast "
+"<literal>fcinfo-&gt;context</literal> to type <literal>TriggerData "
+"*</literal> and make use of the pointed-to "
+"<structname>TriggerData</structname> structure. The function must "
+"<emphasis>not</emphasis> alter the <structname>TriggerData</structname> "
+"structure or any of the data it points to."
+msgstr ""
+"Si elle retourne la valeur vraie, alors il est bon de convertir "
+"<literal>fcinfo-&gt;context</literal> en type <literal>TriggerData "
+"*</literal> et de faire usage de la structure pointée "
+"<structname>TriggerData</structname>. La fonction <emphasis>ne</emphasis> "
+"doit <emphasis>pas</emphasis> modifier la structure "
+"<structname>TriggerData</structname> ou une donnée quelconque vers laquelle "
+"elle pointe."
+
+#. chapter/sect1/para
+#: trigger.sgml:551
+msgid ""
+"<structname>struct TriggerData</structname> is defined in "
+"<filename>commands/trigger.h</filename>:"
+msgstr ""
+"<structname>struct TriggerData</structname> est définie dans "
+"<filename>commands/trigger.h</filename>&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:571
+msgid "where the members are defined as follows:"
+msgstr "dont les membres sont définis ainsi&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:575
+msgid "<structfield>type</structfield>"
+msgstr "<structfield>type</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:578
+msgid "Always <literal>T_TriggerData</literal>."
+msgstr "Toujours <literal>T_TriggerData</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:584
+msgid "<structfield>tg_event</structfield>"
+msgstr "<structfield>tg_event</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:587
+msgid ""
+"Describes the event for which the function is called. You can use the "
+"following macros to examine <literal>tg_event</literal>:"
+msgstr ""
+"Décrit l'événement pour lequel la fonction est appelée. Vous pouvez utiliser "
+"les macros suivantes pour examiner <literal>tg_event</literal>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:592
+msgid "<literal>TRIGGER_FIRED_BEFORE(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_BEFORE(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:595
+msgid "Returns true if the trigger fired before the operation."
+msgstr "Renvoie vrai si le trigger est lancé avant l'opération."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:601
+msgid "<literal>TRIGGER_FIRED_AFTER(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_AFTER(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:604
+msgid "Returns true if the trigger fired after the operation."
+msgstr "Renvoie vrai si le trigger est lancé après l'opération."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:610
+msgid "<literal>TRIGGER_FIRED_INSTEAD(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_INSTEAD(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:613
+msgid "Returns true if the trigger fired instead of the operation."
+msgstr "Renvoie vrai si le trigger a été lancé à la place de l'opération."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:619
+msgid "<literal>TRIGGER_FIRED_FOR_ROW(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_FOR_ROW(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:622
+msgid "Returns true if the trigger fired for a row-level event."
+msgstr "Renvoie vrai si le trigger est lancé pour un événement en mode ligne."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:628
+msgid "<literal>TRIGGER_FIRED_FOR_STATEMENT(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_FOR_STATEMENT(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:631
+msgid "Returns true if the trigger fired for a statement-level event."
+msgstr ""
+"Renvoie vrai si le trigger est lancé pour un événement en mode instruction."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:637
+msgid "<literal>TRIGGER_FIRED_BY_INSERT(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_BY_INSERT(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:640
+msgid ""
+"Returns true if the trigger was fired by an <command>INSERT</command> "
+"command."
+msgstr ""
+"Retourne vrai si le trigger est lancé par une commande "
+"<command>INSERT</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:646
+msgid "<literal>TRIGGER_FIRED_BY_UPDATE(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_BY_UPDATE(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:649
+msgid ""
+"Returns true if the trigger was fired by an <command>UPDATE</command> "
+"command."
+msgstr ""
+"Retourne vrai si le trigger est lancé par une commande "
+"<command>UPDATE</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:655
+msgid "<literal>TRIGGER_FIRED_BY_DELETE(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_BY_DELETE(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:658
+msgid ""
+"Returns true if the trigger was fired by a <command>DELETE</command> command."
+msgstr ""
+"Retourne vrai si le trigger est lancé par une commande "
+"<command>DELETE</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: trigger.sgml:664
+msgid "<literal>TRIGGER_FIRED_BY_TRUNCATE(tg_event)</literal>"
+msgstr "<literal>TRIGGER_FIRED_BY_TRUNCATE(tg_event)</literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:667
+msgid ""
+"Returns true if the trigger was fired by a <command>TRUNCATE</command> "
+"command."
+msgstr ""
+"Renvoie true si le trigger a été déclenché par une commande "
+"<command>TRUNCATE</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:677
+msgid "<structfield>tg_relation</structfield>"
+msgstr "<structfield>tg_relation</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:680
+msgid ""
+"A pointer to a structure describing the relation that the trigger fired for. "
+"Look at <filename>utils/rel.h</filename> for details about this structure. "
+"The most interesting things are <literal>tg_relation-&gt;rd_att</literal> "
+"(descriptor of the relation tuples) and "
+"<literal>tg_relation-&gt;rd_rel-&gt;relname</literal> (relation name; the "
+"type is not <type>char*</type> but <type>NameData</type>; use "
+"<literal>SPI_getrelname(tg_relation)</literal> to get a <type>char*</type> if"
+" you need a copy of the name)."
+msgstr ""
+"Un pointeur vers une structure décrivant la relation pour laquelle le trigger"
+" est lancé. Voir <filename>utils/reltrigger.h</filename> pour les détails de "
+"cette structure. Les choses les plus intéressantes sont "
+"<literal>tg_relation-&gt;rd_att</literal> (descripteur de nuplets de la "
+"relation) et <literal>tg_relation-&gt;rd_rel-&gt;relname</literal> (nom de la"
+" relation&nbsp;; le type n'est pas <type>char*</type> mais "
+"<type>NameData</type>&nbsp;; utilisez "
+"<literal>SPI_getrelname(tg_relation)</literal> pour obtenir un "
+"<type>char*</type> si vous avez besoin d'une copie du nom)."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:694
+msgid "<structfield>tg_trigtuple</structfield>"
+msgstr "<structfield>tg_trigtuple</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:697
+msgid ""
+"A pointer to the row for which the trigger was fired. This is the row being "
+"inserted, updated, or deleted. If this trigger was fired for an "
+"<command>INSERT</command> or <command>DELETE</command> then this is what you "
+"should return from the function if you don't want to replace the row with a "
+"different one (in the case of <command>INSERT</command>) or skip the "
+"operation. For triggers on foreign tables, values of system columns herein "
+"are unspecified."
+msgstr ""
+"Un pointeur vers la ligne pour laquelle le trigger a été lancé. Il s'agit de "
+"la ligne étant insérée, mise à jour ou effacée. Si ce trigger a été lancé "
+"pour une commande <command>INSERT</command> ou <command>DELETE</command>, "
+"c'est cette valeur que la fonction doit retourner si vous ne voulez pas "
+"remplacer la ligne par une ligne différente (dans le cas d'un "
+"<command>INSERT</command>) ou sauter l'opération. Dans le cas de triggers sur"
+" tables distantes, les valeurs des colonnes systèmes ne sont pas spécifiées "
+"ici."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:710
+msgid "<structfield>tg_newtuple</structfield>"
+msgstr "<structfield>tg_newtuple</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:713
+msgid ""
+"A pointer to the new version of the row, if the trigger was fired for an "
+"<command>UPDATE</command>, and <symbol>NULL</symbol> if it is for an "
+"<command>INSERT</command> or a <command>DELETE</command>. This is what you "
+"have to return from the function if the event is an <command>UPDATE</command>"
+" and you don't want to replace this row by a different one or skip the "
+"operation. For triggers on foreign tables, values of system columns herein "
+"are unspecified."
+msgstr ""
+"Un pointeur vers la nouvelle version de la ligne, si le trigger a été lancé "
+"pour un <command>UPDATE</command> et <symbol>NULL</symbol> si c'est pour un "
+"<command>INSERT</command> ou un <command>DELETE</command>. C'est ce que la "
+"fonction doit retourner si l'événement est un <command>UPDATE</command> et "
+"que vous ne voulez pas remplacer cette ligne par une ligne différente ou bien"
+" sauter l'opération. Dans le cas de triggers sur tables distantes, les "
+"valeurs des colonnes systèmes ne sont pas spécifiées ici."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:726
+msgid "<structfield>tg_trigger</structfield>"
+msgstr "<structfield>tg_trigger</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:729
+msgid ""
+"A pointer to a structure of type <structname>Trigger</structname>, defined in"
+" <filename>utils/reltrigger.h</filename>:"
+msgstr ""
+"Un pointeur vers une structure de type <structname>Trigger</structname>, "
+"définie dans <filename>utils/rel.h</filename>&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:757
+msgid ""
+"where <structfield>tgname</structfield> is the trigger's name, "
+"<structfield>tgnargs</structfield> is the number of arguments in "
+"<structfield>tgargs</structfield>, and <structfield>tgargs</structfield> is "
+"an array of pointers to the arguments specified in the <command>CREATE "
+"TRIGGER</command> statement. The other members are for internal use only."
+msgstr ""
+"où <structfield>tgname</structfield> est le nom du trigger, "
+"<structfield>tgnargs</structfield> est le nombre d'arguments dans "
+"<structfield>tgargs</structfield> et <structfield>tgargs</structfield> est un"
+" tableau de pointeurs vers les arguments spécifiés dans l'expression "
+"contenant la commande <command>CREATE TRIGGER</command>. Les autres membres "
+"ne sont destinés qu'à un usage interne."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:768
+msgid "<structfield>tg_trigslot</structfield>"
+msgstr "<structfield>tg_trigslot</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:771
+msgid ""
+"The slot containing <structfield>tg_trigtuple</structfield>, or a "
+"<symbol>NULL</symbol> pointer if there is no such tuple."
+msgstr ""
+"Le slot contenant <structfield>tg_trigtuple</structfield>, ou un pointeur "
+"<symbol>NULL</symbol> si cette ligne n'existe pas."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:778
+msgid "<structfield>tg_newslot</structfield>"
+msgstr "<structfield>tg_newslot</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:781
+msgid ""
+"The slot containing <structfield>tg_newtuple</structfield>, or a "
+"<symbol>NULL</symbol> pointer if there is no such tuple."
+msgstr ""
+"Le slot contenant <structfield>tg_newtuple</structfield>, ou un pointeur "
+"<symbol>NULL</symbol> si cette ligne n'existe pas."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:788
+msgid "<structfield>tg_oldtable</structfield>"
+msgstr "<structfield>tg_oldtable</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:791
+msgid ""
+"A pointer to a structure of type <structname>Tuplestorestate</structname> "
+"containing zero or more rows in the format specified by "
+"<structfield>tg_relation</structfield>, or a <symbol>NULL</symbol> pointer if"
+" there is no <literal>OLD TABLE</literal> transition relation."
+msgstr ""
+"Un pointeur vers une structure de type "
+"<structname>Tuplestorestate</structname> contenant zéro ou plusieurs lignes "
+"dans le format spécifié par <structfield>tg_relation</structfield>, ou un "
+"pointeur <symbol>NULL</symbol> s'il n'y a pas de relation de transition "
+"<literal>OLD TABLE</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: trigger.sgml:800
+msgid "<structfield>tg_newtable</structfield>"
+msgstr "<structfield>tg_newtable</structfield>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: trigger.sgml:803
+msgid ""
+"A pointer to a structure of type <structname>Tuplestorestate</structname> "
+"containing zero or more rows in the format specified by "
+"<structfield>tg_relation</structfield>, or a <symbol>NULL</symbol> pointer if"
+" there is no <literal>NEW TABLE</literal> transition relation."
+msgstr ""
+"Un pointeur vers une structure de type "
+"<structname>Tuplestorestate</structname> contenant zéro ou plusieurs lignes "
+"dans le format spécifié par <structfield>tg_relation</structfield>, ou un "
+"pointeur <symbol>NULL</symbol> s'il n'y a pas de relation de transition "
+"<literal>NEW TABLE</literal>."
+
+#. chapter/sect1/para
+#: trigger.sgml:839
+msgid ""
+"To allow queries issued through SPI to reference transition tables, see <xref"
+" linkend=\"spi-spi-register-trigger-data\"/>."
+msgstr ""
+"Pour permettre aux requêtes exécutées via SPI de référencer les tables de "
+"transition, voir <xref linkend=\"spi-spi-register-trigger-data\"/>."
+
+#. chapter/sect1/para
+#: trigger.sgml:844
+msgid ""
+"A trigger function must return either a <structname>HeapTuple</structname> "
+"pointer or a <symbol>NULL</symbol> pointer (<emphasis>not</emphasis> an SQL "
+"null value, that is, do not set <parameter>isNull</parameter> true). Be "
+"careful to return either <structfield>tg_trigtuple</structfield> or "
+"<structfield>tg_newtuple</structfield>, as appropriate, if you don't want to "
+"modify the row being operated on."
+msgstr ""
+"Une fonction trigger doit retourner soit un pointeur "
+"<structname>HeapTuple</structname> soit un pointeur <symbol>NULL</symbol> "
+"(<emphasis>pas</emphasis> une valeur SQL NULL, donc ne positionnez pas "
+"<parameter>isNull</parameter> à true). Faites attention de renvoyer soit un "
+"<structfield>tg_trigtuple</structfield> soit un "
+"<structfield>tg_newtuple</structfield>, comme approprié, si vous ne voulez "
+"pas changer la ligne en cours de modification."
+
+#. chapter/sect1/title
+#: trigger.sgml:854
+msgid "A Complete Trigger Example"
+msgstr "Un exemple complet de trigger"
+
+#. chapter/sect1/para
+#: trigger.sgml:857
+msgid ""
+"Here is a very simple example of a trigger function written in C. (Examples "
+"of triggers written in procedural languages can be found in the documentation"
+" of the procedural languages.)"
+msgstr ""
+"Voici un exemple très simple de fonction trigger écrite en C (les exemples de"
+" triggers écrits avec différents langages de procédures se trouvent dans la "
+"documentation de ceux-ci)."
+
+#. chapter/sect1/para
+#: trigger.sgml:863
+msgid ""
+"The function <function>trigf</function> reports the number of rows in the "
+"table <structname>ttest</structname> and skips the actual operation if the "
+"command attempts to insert a null value into the column "
+"<structfield>x</structfield>. (So the trigger acts as a not-null constraint "
+"but doesn't abort the transaction.)"
+msgstr ""
+"La fonction <function>trigf</function> indique le nombre de lignes de la "
+"table <structname>ttest</structname> et saute l'opération si la commande "
+"tente d'insérer une valeur NULL dans la colonne <structfield>x</structfield> "
+"(ainsi le trigger agit comme une contrainte non NULL mais n'annule pas la "
+"transaction)."
+
+#. chapter/sect1/para
+#: trigger.sgml:871
+msgid "First, the table definition:"
+msgstr "Tout d'abord, la définition des tables&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:880
+msgid "This is the source code of the trigger function:"
+msgstr "Voici le code source de la fonction trigger&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:958
+msgid ""
+"After you have compiled the source code (see <xref linkend=\"dfunc\"/>), "
+"declare the function and the triggers:"
+msgstr ""
+"Après avoir compilé le code source (voir <xref linkend=\"dfunc\"/>), déclarez"
+" la fonction et les triggers&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:974
+msgid "Now you can test the operation of the trigger:"
+msgstr "Maintenant vous pouvez tester le bon fonctionnement du trigger&nbsp;:"
+
+#. chapter/sect1/para
+#: trigger.sgml:1043
+msgid ""
+"There are more complex examples in "
+"<filename>src/test/regress/regress.c</filename> and in <xref "
+"linkend=\"contrib-spi\"/>."
+msgstr ""
+"Vous trouverez des exemples plus complexes dans "
+"<filename>src/test/regress/regress.c</filename> et dans <xref "
+"linkend=\"contrib-spi\"/>."

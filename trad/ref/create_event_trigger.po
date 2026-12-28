@@ -1,0 +1,218 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 26 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_event_trigger.sgml:8 ref/create_event_trigger.sgml:12
+msgid "CREATE EVENT TRIGGER"
+msgstr "CREATE EVENT TRIGGER"
+
+#. refentry/refmeta
+#: ref/create_event_trigger.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_event_trigger.sgml:18
+msgid "<refname>CREATE EVENT TRIGGER</refname>"
+msgstr "<refname>CREATE EVENT TRIGGER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_event_trigger.sgml:19
+msgid "define a new event trigger"
+msgstr "définir un nouveau trigger sur événement"
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_event_trigger.sgml:35
+msgid ""
+"<command>CREATE EVENT TRIGGER</command> creates a new event trigger. Whenever"
+" the designated event occurs and the <literal>WHEN</literal> condition "
+"associated with the trigger, if any, is satisfied, the trigger function will "
+"be executed. For a general introduction to event triggers, see <xref "
+"linkend=\"event-triggers\"/>. The user who creates an event trigger becomes "
+"its owner."
+msgstr ""
+"<command>CREATE EVENT TRIGGER</command> crée un nouveau trigger sur "
+"événement. À chaque fois que l'événement désigné intervient et que la "
+"condition <literal>WHEN</literal> associée au trigger est satisfaite, la "
+"fonction du trigger est exécutée. Pour une introduction générale aux triggers"
+" sur événement, voir <xref linkend=\"event-triggers\"/>. L'utilisateur qui "
+"crée un trigger sur événement devient son propriétaire."
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:45
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_event_trigger.sgml:49
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:52
+msgid ""
+"The name to give the new trigger. This name must be unique within the "
+"database."
+msgstr ""
+"Le nom à donner au nouveau trigger. Ce nom doit être unique sur la base de "
+"données."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_event_trigger.sgml:59
+msgid "<replaceable class=\"parameter\">event</replaceable>"
+msgstr "<replaceable class=\"parameter\">evenement</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:62
+msgid ""
+"The name of the event that triggers a call to the given function. See <xref "
+"linkend=\"event-trigger-definition\"/> for more information on event names."
+msgstr ""
+"Le nom de l'événement qui déclenche un appel à la fonction donnée. Voir <xref"
+" linkend=\"event-trigger-definition\"/> pour plus d'informations sur les noms"
+" d'événements."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_event_trigger.sgml:70
+msgid "<replaceable class=\"parameter\">filter_variable</replaceable>"
+msgstr "<replaceable class=\"parameter\">variable_filtre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:73
+msgid ""
+"The name of a variable used to filter events. This makes it possible to "
+"restrict the firing of the trigger to a subset of the cases in which it is "
+"supported. Currently the only supported <replaceable "
+"class=\"parameter\">filter_variable</replaceable> is <literal>TAG</literal>."
+msgstr ""
+"Le nom d'une variable utilisée pour filtrer les événements. Ceci rend "
+"possible de restreindre l'exécution du trigger sur un sous-ensemble des cas "
+"dans lesquels ceci est supporté. Actuellement la seule valeur autorisée pour "
+"<replaceable class=\"parameter\">variable_filtre</replaceable> est "
+"<literal>TAG</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_event_trigger.sgml:83
+msgid "<replaceable class=\"parameter\">filter_value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur_filtre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:86
+msgid ""
+"A list of values for the associated <replaceable "
+"class=\"parameter\">filter_variable</replaceable> for which the trigger "
+"should fire. For <literal>TAG</literal>, this means a list of command tags "
+"(e.g., <literal>'DROP FUNCTION'</literal>)."
+msgstr ""
+"Une liste de valeurs pour la <replaceable "
+"class=\"parameter\">variable_filtre</replaceable> associée, pour laquelle le "
+"trigger sera déclenché. Pour <literal>TAG</literal>, cela signifie une liste "
+"de balises de commande (par exemple <literal>'DROP FUNCTION'</literal>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_event_trigger.sgml:95
+msgid "<replaceable class=\"parameter\">function_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fonction</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:98
+msgid ""
+"A user-supplied function that is declared as taking no argument and returning"
+" type <literal>event_trigger</literal>."
+msgstr ""
+"Une fonction fournie par un utilisateur, déclarée ne prendre aucun argument "
+"et renvoyant le type de données <literal>event_trigger</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_event_trigger.sgml:103
+msgid ""
+"In the syntax of <literal>CREATE EVENT TRIGGER</literal>, the keywords "
+"<literal>FUNCTION</literal> and <literal>PROCEDURE</literal> are equivalent, "
+"but the referenced function must in any case be a function, not a procedure. "
+"The use of the keyword <literal>PROCEDURE</literal> here is historical and "
+"deprecated."
+msgstr ""
+"Dans la syntaxe de <literal>CREATE EVENT TRIGGER</literal>, les mots clés "
+"<literal>FUNCTION</literal> et <literal>PROCEDURE</literal> sont équivalents "
+"mais la fonction référencée doit dans tous les cas être une fonction, et non "
+"pas une procédure. L'utilisation du mot-clé <literal>PROCEDURE</literal> est "
+"ici historique et dépréciée."
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:116
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_event_trigger.sgml:119
+msgid "Only superusers can create event triggers."
+msgstr "Seuls les superutilisateurs peuvent créer des triggers sur événement."
+
+#. refentry/refsect1/para
+#: ref/create_event_trigger.sgml:123
+msgid ""
+"Event triggers are disabled in single-user mode (see <xref linkend=\"app-"
+"postgres\"/>) as well as when <xref linkend=\"guc-event-triggers\"/> is set "
+"to <literal>false</literal>. If an erroneous event trigger disables the "
+"database so much that you can't even drop the trigger, restart with <xref "
+"linkend=\"guc-event-triggers\"/> set to <literal>false</literal> to "
+"temporarily disable event triggers, or in single-user mode, and you'll be "
+"able to do that."
+msgstr ""
+"Les triggers sur événement sont désactivées en mode simple utilisateur (voir "
+"<xref linkend=\"app-postgres\"/>) ainsi que quand <xref linkend=\"guc-event-"
+"triggers\"/> est configuré à <literal>false</literal>. Si un trigger sur "
+"événement erroné désactive la base de données à tel point que vous ne pouvez "
+"même pas supprimer le trigger, redémarrez le serveur avec <xref "
+"linkend=\"guc-event-triggers\"/> configuré à <literal>false</literal> pour "
+"désactiver temporairement les triggers sur événement, ou redémarrez le "
+"serveur en mode simple utilisateur, et vous pourrez enfin supprimer le "
+"trigger."
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:134
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_event_trigger.sgml:137
+msgid "Forbid the execution of any <link linkend=\"ddl\">DDL</link> command:"
+msgstr ""
+"Empêche l'exécution de toute commande <link linkend=\"ddl\">DDL</link>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:155
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_event_trigger.sgml:158
+msgid ""
+"There is no <command>CREATE EVENT TRIGGER</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>CREATE EVENT TRIGGER</command> dans le"
+" standard SQL."
+
+#. refentry/refsect1/title
+#: ref/create_event_trigger.sgml:165
+msgid "See Also"
+msgstr "Voir aussi"

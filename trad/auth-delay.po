@@ -1,0 +1,93 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 11 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: auth-delay.sgml:4
+msgid "auth_delay &mdash; pause on authentication failure"
+msgstr "auth_delay"
+
+#. sect1/indexterm/primary
+#: auth-delay.sgml:7
+msgid "auth_delay"
+msgstr "auth_delay &mdash; pause sur un échec d'authentification"
+
+#. sect1/para
+#: auth-delay.sgml:11
+msgid ""
+"<filename>auth_delay</filename> causes the server to pause briefly before "
+"reporting authentication failure, to make brute-force attacks on database "
+"passwords more difficult. Note that it does nothing to prevent denial-of-"
+"service attacks, and may even exacerbate them, since processes that are "
+"waiting before reporting authentication failure will still consume connection"
+" slots."
+msgstr ""
+"<filename>auth_delay</filename> demande au serveur d'observer une brève pause"
+" avant de rapporter une erreur d'authentification. Cela rend les attaques par"
+" force brute plus difficiles. Notez que cela n'empêche en rien les attaques "
+"par déni de service et pourrait même les exacerber car les processus qui "
+"attendent de rapporter l'échec d'authentification consomment toujours des "
+"connexions."
+
+#. sect1/para
+#: auth-delay.sgml:20
+msgid ""
+"In order to function, this module must be loaded via <xref linkend=\"guc-"
+"shared-preload-libraries\"/> in <filename>postgresql.conf</filename>."
+msgstr ""
+"Pour fonctionner, ce module doit être chargé via le paramètre <xref "
+"linkend=\"guc-shared-preload-libraries\"/> dans "
+"<filename>postgresql.conf</filename>."
+
+#. sect1/sect2/title
+#: auth-delay.sgml:25
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auth-delay.sgml:30
+msgid "<varname>auth_delay.milliseconds</varname> (<type>integer</type>)"
+msgstr "<varname>auth_delay.milliseconds</varname> (<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auth-delay.sgml:32
+msgid "<varname>auth_delay.milliseconds</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auth_delay.milliseconds</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auth-delay.sgml:37
+msgid ""
+"The number of milliseconds to wait before reporting an authentication "
+"failure. The default is 0."
+msgstr ""
+"Le nombre de millisecondes à attendre avant de rapporter une erreur "
+"d'authentification. La valeur par défaut est 0."
+
+#. sect1/sect2/para
+#: auth-delay.sgml:45
+msgid ""
+"These parameters must be set in <filename>postgresql.conf</filename>. Typical"
+" usage might be:"
+msgstr ""
+"Ces paramètres doivent être configurés dans le fichier "
+"<filename>postgresql.conf</filename>. Voici un exemple typique "
+"d'utilisation&nbsp;:"
+
+#. sect1/sect2/title
+#: auth-delay.sgml:58
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: auth-delay.sgml:61
+msgid "KaiGai Kohei <email>kaigai@ak.jp.nec.com</email>"
+msgstr "KaiGai Kohei <email>kaigai@ak.jp.nec.com</email>"

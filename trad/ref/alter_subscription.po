@@ -1,0 +1,833 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 12 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:110
+msgid ""
+"This clause replaces the foreign server or connection string originally set "
+"by <xref linkend=\"sql-createsubscription\"/> with the foreign server "
+"<replaceable>server_name</replaceable>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:121
+msgid ""
+"This clause replaces the foreign server or connection string originally set "
+"by <xref linkend=\"sql-createsubscription\"/> with the connection string "
+"<replaceable>conninfo</replaceable>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:183
+msgid ""
+"The system catalog <link linkend=\"catalog-pg-subscription-"
+"rel\">pg_subscription_rel</link> is updated to record all tables and "
+"sequences known to the subscription, that are still part of the publication."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:206
+msgid ""
+"Previously subscribed sequences are not re-synchronized. To do that, use "
+"<link linkend=\"sql-altersubscription-params-refresh-sequences\"> "
+"<command>ALTER SUBSCRIPTION ... REFRESH SEQUENCES</command></link>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:211
+msgid ""
+"See <xref linkend=\"sequence-definition-mismatches\"/> for recommendations on"
+" how to handle any warnings about sequence definition differences between the"
+" publisher and the subscriber, which might occur when <literal>copy_data = "
+"true</literal>."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:235
+msgid "<literal>REFRESH SEQUENCES</literal>"
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:238
+msgid ""
+"Re-synchronize sequence data with the publisher. Unlike <link linkend=\"sql-"
+"altersubscription-params-refresh-publication\"> <command>ALTER SUBSCRIPTION "
+"... REFRESH PUBLICATION</command></link>, which synchronizes the "
+"subscription's set of sequences with the publication (adding new and removing"
+" dropped sequences), <literal>REFRESH SEQUENCES</literal> will re-synchronize"
+" the sequence data for all currently subscribed sequences without changing "
+"which sequences are subscribed. Run <literal>REFRESH PUBLICATION</literal> "
+"first if the publication's set of sequences has changed."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/alter_subscription.sgml:250
+msgid ""
+"Sequence replication requires the publisher to be running "
+"<productname>PostgreSQL</productname> 19 or later."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:255
+msgid ""
+"See <xref linkend=\"sequence-definition-mismatches\"/> for recommendations on"
+" how to handle any warnings about sequence definition differences between the"
+" publisher and the subscriber."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:260
+msgid ""
+"See <xref linkend=\"sequences-out-of-sync\"/> for recommendations on how to "
+"identify and handle out-of-sync sequences."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:343
+msgid ""
+"When altering <link linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> from <literal>true</literal> to "
+"<literal>false</literal>, the backend process reports an error if any "
+"prepared transactions done by the logical replication worker (from when "
+"<literal>two_phase</literal> parameter was still <literal>true</literal>) are"
+" found. You can resolve prepared transactions on the publisher node, or "
+"manually roll them back on the subscriber, and then try again. The "
+"transactions prepared by logical replication worker corresponding to a "
+"particular subscription have the following pattern: "
+"<quote><literal>pg_gid_%u_%u</literal></quote> (parameters: subscription "
+"<parameter>oid</parameter>, remote transaction id "
+"<parameter>xid</parameter>). To resolve such transactions manually, you need "
+"to roll back all the prepared transactions with corresponding subscription "
+"IDs in their names. Applications can check <link linkend=\"view-pg-prepared-"
+"xacts\"><structname>pg_prepared_xacts</structname></link> to find the "
+"required prepared transactions. After the <literal>two_phase</literal> option"
+" is changed from <literal>true</literal> to <literal>false</literal>, the "
+"publisher will replicate the transactions again when they are committed."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:363
+msgid ""
+"If the <link linkend=\"sql-createsubscription-params-with-retain-dead-"
+"tuples\"><literal>retain_dead_tuples</literal></link> option is altered to "
+"<literal>false</literal> and no other subscription has this option enabled, "
+"the replication slot named "
+"<quote><literal>pg_conflict_detection</literal></quote>, created to retain "
+"dead tuples for conflict detection, will be dropped."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 6 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:107
+#, fuzzy
+#| msgid ""
+#| "<literal>SET PUBLICATION <replaceable "
+#| "class=\"parameter\">publication_name</replaceable></literal>"
+msgid ""
+"<literal>SERVER <replaceable "
+"class=\"parameter\">server_name</replaceable></literal>"
+msgstr ""
+"<literal>SET PUBLICATION <replaceable "
+"class=\"parameter\">nom_publication</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:155
+#, fuzzy
+#| msgid ""
+#| "When false, the command will not try to refresh table information. "
+#| "<literal>REFRESH PUBLICATION</literal> should then be executed separately. "
+#| "The default is <literal>true</literal>."
+msgid ""
+"When <literal>false</literal>, the command will not try to refresh table and "
+"sequence information. <literal>REFRESH PUBLICATION</literal> should then be "
+"executed separately. The default is <literal>true</literal>."
+msgstr ""
+"Si false, la commande n'essaiera pas de rafraichir des informations des "
+"tables. <literal>REFRESH PUBLICATION</literal> devrait alors être exécutée "
+"séparément. La valeur par défaut est <literal>true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:175
+#, fuzzy
+#| msgid ""
+#| "Fetch missing table information from publisher. This will start replication "
+#| "of tables that were added to the subscribed-to publications since <link "
+#| "linkend=\"sql-createsubscription\"> <command>CREATE "
+#| "SUBSCRIPTION</command></link> or the last invocation of <command>REFRESH "
+#| "PUBLICATION</command>."
+msgid ""
+"Fetch missing table and sequence information from the publisher. This will "
+"start replication of tables that were added to the subscribed-to publications"
+" since <link linkend=\"sql-createsubscription\"> <command>CREATE "
+"SUBSCRIPTION</command></link> or the last invocation of <command>REFRESH "
+"PUBLICATION</command>."
+msgstr ""
+"Récupère les informations de table manquante depuis la publication. Cela "
+"commencera la réplication des tables qui avaient été ajoutées en tant que "
+"souscriptions aux publications depuis <link linkend=\"sql-"
+"createsubscription\"> <command>CREATE SUBSCRIPTION</command></link> ou depuis"
+" la dernière exécution de <command>REFRESH PUBLICATION</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:197
+#, fuzzy
+#| msgid ""
+#| "Specifies whether to copy pre-existing data in the publications that are "
+#| "being subscribed to when the replication starts. The default is "
+#| "<literal>true</literal>."
+msgid ""
+"Specifies whether to copy pre-existing data for tables and synchronize "
+"sequences in the publications that are being subscribed to when the "
+"replication starts. The default is <literal>true</literal>."
+msgstr ""
+"Indique de copier les données pré-existantes dans la publication en cours de "
+"souscription quand la réplication démarre. La valeur par défaut est "
+"<literal>true</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:290
+#, fuzzy
+#| msgid ""
+#| "This clause alters parameters originally set by <xref linkend=\"sql-"
+#| "createsubscription\"/>. See there for more information. The parameters that "
+#| "can be altered are <link linkend=\"sql-createsubscription-params-with-slot-"
+#| "name\"><literal>slot_name</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-synchronous-"
+#| "commit\"><literal>synchronous_commit</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-binary\"><literal>binary</literal></link>, "
+#| "<link linkend=\"sql-createsubscription-params-with-"
+#| "streaming\"><literal>streaming</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-disable-on-"
+#| "error\"><literal>disable_on_error</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-password-"
+#| "required\"><literal>password_required</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-run-as-"
+#| "owner\"><literal>run_as_owner</literal></link>, <link linkend=\"sql-"
+#| "createsubscription-params-with-origin\"><literal>origin</literal></link>, "
+#| "<link linkend=\"sql-createsubscription-params-with-"
+#| "failover\"><literal>failover</literal></link>, and <link linkend=\"sql-"
+#| "createsubscription-params-with-two-"
+#| "phase\"><literal>two_phase</literal></link>. Only a superuser can set "
+#| "<literal>password_required = false</literal>."
+msgid ""
+"This clause alters parameters originally set by <xref linkend=\"sql-"
+"createsubscription\"/>. See there for more information. The parameters that "
+"can be altered are <link linkend=\"sql-createsubscription-params-with-slot-"
+"name\"><literal>slot_name</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-synchronous-"
+"commit\"><literal>synchronous_commit</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-binary\"><literal>binary</literal></link>, "
+"<link linkend=\"sql-createsubscription-params-with-"
+"streaming\"><literal>streaming</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-disable-on-"
+"error\"><literal>disable_on_error</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-password-"
+"required\"><literal>password_required</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-run-as-"
+"owner\"><literal>run_as_owner</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-origin\"><literal>origin</literal></link>, "
+"<link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-retain-dead-"
+"tuples\"><literal>retain_dead_tuples</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-max-retention-"
+"duration\"><literal>max_retention_duration</literal></link>, and <link "
+"linkend=\"sql-createsubscription-params-with-wal-receiver-"
+"timeout\"><literal>wal_receiver_timeout</literal></link>. Only a superuser "
+"can set <literal>password_required = false</literal>."
+msgstr ""
+"Cette clause change les paramètres initialement positionnés par <xref "
+"linkend=\"sql-createsubscription\"/>. S'y référer pour plus d'informations. "
+"Les paramètres modifiables sont <link linkend=\"sql-createsubscription-"
+"params-with-slot-name\"><literal>slot_name</literal></link>, <link "
+"linkend=\"sql-createsubscription-params-with-synchronous-"
+"commit\"><literal>synchronous_commit</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-binary\"><literal>binary</literal></link>, "
+"<link linkend=\"sql-createsubscription-params-with-"
+"streaming\"><literal>streaming</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-disable-on-"
+"error\"><literal>disable_on_error</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-password-"
+"required\"><literal>password_required</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-run-as-"
+"owner\"><literal>run_as_owner</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-origin\"><literal>origin</literal></link>, "
+"<link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link>. <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link>. Seul un superutilisateur peut "
+"configurer <literal>password_required = false</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:336
+#, fuzzy
+#| msgid ""
+#| "The <link linkend=\"sql-createsubscription-params-with-"
+#| "failover\"><literal>failover</literal></link> and <link linkend=\"sql-"
+#| "createsubscription-params-with-two-"
+#| "phase\"><literal>two_phase</literal></link> parameters can only be altered "
+#| "when the subscription is disabled."
+msgid ""
+"The <link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link>, <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link>, and <link linkend=\"sql-"
+"createsubscription-params-with-retain-dead-"
+"tuples\"><literal>retain_dead_tuples</literal></link> parameters can only be "
+"altered when the subscription is disabled."
+msgstr ""
+"Lors du changement de <link linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> de <literal>true</literal> à "
+"<literal>false</literal>, le processus serveur renvoie une erreur si une "
+"transaction préparée réalisée par le <foreignphrase>logical replication "
+"worker</foreignphrase> (alors que le paramètre <literal>two_phase</literal> "
+"valait toujours <literal>true</literal>) est trouvée. Vous pouvez résoudre "
+"les transactions préparées sur le nœud publieur ou les annuler manuellement, "
+"puis les tenter de nouveau. Les transactions préparées par le processus de "
+"réplication logique correspondant à un abonnement particulier doivent suivre "
+"les motifs suivants&nbsp;: <quote><literal>pg_gid_%u_%u</literal></quote> "
+"(paramètres&nbsp;: souscription <parameter>oid</parameter>, identifiant de la"
+" transaction distante <parameter>xid</parameter>). Pour les résoudre "
+"manuellement, vous devez annuler toutes les transactions préparées avec "
+"l'identifiant d'abonnement correspond dans leur nom. Les applications peuvent"
+" vérifier <link linkend=\"view-pg-prepared-"
+"xacts\"><structname>pg_prepared_xacts</structname></link> pour trouver les "
+"transactions préparées requises. Une fois que l'option "
+"<literal>two_phase</literal> est changée de <literal>true</literal> à "
+"<literal>false</literal>, le publieur répliquera les transactions de nouveau "
+"une fois qu'elles sont validées."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 50 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_subscription.sgml:8 ref/alter_subscription.sgml:12
+msgid "ALTER SUBSCRIPTION"
+msgstr "ALTER SUBSCRIPTION"
+
+#. refentry/refmeta
+#: ref/alter_subscription.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_subscription.sgml:18
+msgid "<refname>ALTER SUBSCRIPTION</refname>"
+msgstr "<refname>ALTER SUBSCRIPTION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_subscription.sgml:19
+msgid "change the definition of a subscription"
+msgstr "modifier la définition d'une souscription"
+
+#. refentry/refsect1/title
+#: ref/alter_subscription.sgml:41
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:44
+msgid ""
+"<command>ALTER SUBSCRIPTION</command> can change most of the subscription "
+"properties that can be specified in <xref linkend=\"sql-"
+"createsubscription\"/>."
+msgstr ""
+"<command>ALTER SUBSCRIPTION</command> peut changer la plupart des propriétés "
+"d'une souscription pouvant être spécifiées dans <xref linkend=\"sql-"
+"createsubscription\"/>."
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:50
+msgid ""
+"You must own the subscription to use <command>ALTER SUBSCRIPTION</command>. "
+"To rename a subscription or alter the owner, you must have "
+"<literal>CREATE</literal> permission on the database. In addition, to alter "
+"the owner, you must be able to <literal>SET ROLE</literal> to the new owning "
+"role. If the subscription has <literal>password_required=false</literal>, "
+"only superusers can modify it."
+msgstr ""
+"Vous devez être le propriétaire de la souscription pour utiliser "
+"<command>ALTER SUBSCRIPTION</command>. Pour renommer une souscription ou "
+"modifier son propriétaire, vous devez avoir le droit "
+"<literal>CREATE</literal> sur la base de données. De plus, pour modifier le "
+"propriétaire, vous devez être capable d'utiliser <literal>SET ROLE</literal> "
+"vers le nouveau rôle propriétaire. Si la souscription a "
+"<literal>password_required=false</literal>, seuls les superutilisateurs "
+"peuvent la modifier."
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:59
+msgid ""
+"When refreshing a publication we remove the relations that are no longer part"
+" of the publication and we also remove the table synchronization slots if "
+"there are any. It is necessary to remove these slots so that the resources "
+"allocated for the subscription on the remote host are released. If due to "
+"network breakdown or some other error, <productname>PostgreSQL</productname> "
+"is unable to remove the slots, an error will be reported. To proceed in this "
+"situation, the user either needs to retry the operation or disassociate the "
+"slot from the subscription and drop the subscription as explained in <xref "
+"linkend=\"sql-dropsubscription\"/>."
+msgstr ""
+"Lors du rafraichissement d'une publication, nous supprimons les relations qui"
+" ne font plus partie de la publication, et nous supprimons aussi les slots de"
+" synchronisation de table s'il en existe. Il est nécessaire de supprimer ces "
+"slots pour que les ressources allouées à la souscription sur l'hôte distant "
+"soient rendues. Si à cause d'erreurs réseau ou autres, "
+"<productname>PostgreSQL</productname> est incapable de supprimer les slots, "
+"un message d'erreur sera renvoyé. Pour continuer, l'utilisateur doit soit "
+"tenter une nouvelle fois l'opération, soit dissocier le slot de la "
+"souscription et supprimer la souscription comme expliquée dans <xref "
+"linkend=\"sql-dropsubscription\"/>."
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:71
+msgid ""
+"Commands <command>ALTER SUBSCRIPTION ... REFRESH PUBLICATION</command>, "
+"<command>ALTER SUBSCRIPTION ... {SET|ADD|DROP} PUBLICATION ...</command> with"
+" <literal>refresh</literal> option as <literal>true</literal>, <command>ALTER"
+" SUBSCRIPTION ... SET (failover = true|false)</command> and <command>ALTER "
+"SUBSCRIPTION ... SET (two_phase = false)</command> cannot be executed inside "
+"a transaction block."
+msgstr ""
+"Les commandes <command>ALTER SUBSCRIPTION ... REFRESH PUBLICATION</command>, "
+"<command>ALTER SUBSCRIPTION ...{SET|ADD|DROP} PUBLICATION ...</command> avec "
+"l'option <literal>refresh</literal> à <literal>true</literal> et "
+"<command>ALTER SUBSCRIPTION ... SET (failover = true|false)</command> et "
+"<command>ALTER SUBSCRIPTION ... SET (two_phase = true|false)</command> ne "
+"peuvent pas être exécutées dans un bloc de transaction."
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:80
+msgid ""
+"Commands <command>ALTER SUBSCRIPTION ... REFRESH PUBLICATION</command> and "
+"<command>ALTER SUBSCRIPTION ... {SET|ADD|DROP} PUBLICATION ...</command> with"
+" <literal>refresh</literal> option as <literal>true</literal> also cannot be "
+"executed when the subscription has <link linkend=\"sql-createsubscription-"
+"params-with-two-phase\"><literal>two_phase</literal></link> commit enabled, "
+"unless <link linkend=\"sql-createsubscription-params-with-copy-"
+"data\"><literal>copy_data</literal></link> is <literal>false</literal>. See "
+"column <structfield>subtwophasestate</structfield> of <link "
+"linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> to know the "
+"actual two-phase state."
+msgstr ""
+"Les commandes <command>ALTER SUBSCRIPTION ... REFRESH PUBLICATION</command> "
+"et <command>ALTER SUBSCRIPTION ... {SET|ADD|DROP} PUBLICATION ...</command> "
+"avec l'option <literal>refresh</literal> à <literal>true</literal> ne peuvent"
+" pas non plus être exécutées quand la souscription a l'option <link "
+"linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> activée, sauf si <link "
+"linkend=\"sql-createsubscription-params-with-copy-"
+"data\"><literal>copy_data</literal></link> vaut <literal>false</literal>. "
+"Voir la colonne <structfield>subtwophasestate</structfield> de <link "
+"linkend=\"catalog-pg-"
+"subscription\"><structname>pg_subscription</structname></link> pour connaître"
+" l'état actuel de la validation en deux phases."
+
+#. refentry/refsect1/title
+#: ref/alter_subscription.sgml:94
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:98
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:101
+msgid "The name of a subscription whose properties are to be altered."
+msgstr "Le nom de la souscription dont la propriété doit être modifiée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:118
+msgid ""
+"<literal>CONNECTION '<replaceable "
+"class=\"parameter\">conninfo</replaceable>'</literal>"
+msgstr ""
+"<literal>CONNECTION '<replaceable "
+"class=\"parameter\">conninfo</replaceable>'</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:129
+msgid ""
+"<literal>SET PUBLICATION <replaceable "
+"class=\"parameter\">publication_name</replaceable></literal>"
+msgstr ""
+"<literal>SET PUBLICATION <replaceable "
+"class=\"parameter\">nom_publication</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:130
+msgid ""
+"<literal>ADD PUBLICATION <replaceable "
+"class=\"parameter\">publication_name</replaceable></literal>"
+msgstr ""
+"<literal>ADD PUBLICATION <replaceable "
+"class=\"parameter\">nom_publication</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:131
+msgid ""
+"<literal>DROP PUBLICATION <replaceable "
+"class=\"parameter\">publication_name</replaceable></literal>"
+msgstr ""
+"<literal>DROP PUBLICATION <replaceable "
+"class=\"parameter\">nom_publication</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:134
+msgid ""
+"These forms change the list of subscribed publications. "
+"<literal>SET</literal> replaces the entire list of publications with a new "
+"list, <literal>ADD</literal> adds additional publications to the list of "
+"publications, and <literal>DROP</literal> removes the publications from the "
+"list of publications. We allow non-existent publications to be specified in "
+"<literal>ADD</literal> and <literal>SET</literal> variants so that users can "
+"add those later. See <xref linkend=\"sql-createsubscription\"/> for more "
+"information. By default, this command will also act like <literal>REFRESH "
+"PUBLICATION</literal>."
+msgstr ""
+"Ces syntaxes changent la liste des publications souscrites. "
+"<literal>SET</literal> remplace la liste entière des publications avec une "
+"nouvelle liste, <literal>ADD</literal> ajoute des publications "
+"supplémentaires à la liste de publications, et <literal>DROP</literal> "
+"supprime des publications de la liste des publications. Nous permettons aux "
+"publications inexistantes d'être indiquées dans les variantes "
+"<literal>ADD</literal> et <literal>SET</literal> pour que les utilisateurs "
+"puissent les ajouter après. Voir <xref linkend=\"sql-createsubscription\"/> "
+"pour plus d'informations. Par défaut, cette commande agira aussi comme "
+"<literal>REFRESH PUBLICATION</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:147
+msgid ""
+"<replaceable>publication_option</replaceable> specifies additional options "
+"for this operation. The supported options are:"
+msgstr ""
+"<replaceable>option_publication</replaceable> indique des options "
+"supplémentaires pour cette opération. Les options supportées sont&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:152
+msgid "<literal>refresh</literal> (<type>boolean</type>)"
+msgstr "<literal>refresh</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:164
+msgid ""
+"Additionally, the options described under <literal>REFRESH "
+"PUBLICATION</literal> may be specified, to control the implicit refresh "
+"operation."
+msgstr ""
+"De plus, les options décrites sous <literal>REFRESH PUBLICATION</literal> "
+"peuvent être spécifiées pour contrôler l'opération implicite de "
+"rafraichissement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:172
+msgid "<literal>REFRESH PUBLICATION</literal>"
+msgstr "<literal>REFRESH PUBLICATION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:189
+msgid ""
+"<replaceable>refresh_option</replaceable> specifies additional options for "
+"the refresh operation. The supported options are:"
+msgstr ""
+"<replaceable>option_rafraichissement</replaceable> spécifie les options "
+"supplémentaires pour l'opération de rafraîchissement. Les options supportées "
+"sont&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:194
+msgid "<literal>copy_data</literal> (<type>boolean</type>)"
+msgstr "<literal>copy_data</literal> (<type>boolean</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:202
+msgid ""
+"Previously subscribed tables are not copied, even if a table's row filter "
+"<literal>WHERE</literal> clause has since been modified."
+msgstr ""
+"Les tables précédemment souscrites ne sont pas copiées, même si la clause "
+"<literal>WHERE</literal> de filtre de lignes d'une table a depuis été "
+"modifiée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:217
+msgid ""
+"See <xref linkend=\"sql-createsubscription-notes\"/> for details of how "
+"<literal>copy_data = true</literal> can interact with the <link "
+"linkend=\"sql-createsubscription-params-with-"
+"origin\"><literal>origin</literal></link> parameter."
+msgstr ""
+"Voir <xref linkend=\"sql-createsubscription-notes\"/> pour des détails sur "
+"comment <literal>copy_data = true</literal> peut interagir avec le paramètre "
+"<link linkend=\"sql-createsubscription-params-with-"
+"origin\"><literal>origin</literal></link>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:223
+msgid ""
+"See the <link linkend=\"sql-createsubscription-params-with-"
+"binary\"><literal>binary</literal></link> parameter of <command>CREATE "
+"SUBSCRIPTION</command> for details about copying pre-existing data in binary "
+"format."
+msgstr ""
+"Voir le paramètre <link linkend=\"sql-createsubscription-params-with-"
+"binary\"><literal>binary</literal></link> de <command>CREATE "
+"SUBSCRIPTION</command> pour des détails sur la copie de données pré-"
+"existantes dans un format binaire."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:267
+msgid "<literal>ENABLE</literal>"
+msgstr "<literal>ENABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:270
+msgid ""
+"Enables a previously disabled subscription, starting the logical replication "
+"worker at the end of the transaction."
+msgstr ""
+"Active une souscription précédemment désactivée, démarrant le worker de "
+"réplication logique à la fin de la transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:277
+msgid "<literal>DISABLE</literal>"
+msgstr "<literal>DISABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:280
+msgid ""
+"Disables a running subscription, stopping the logical replication worker at "
+"the end of the transaction."
+msgstr ""
+"Désactive une souscription en cours d'exécution, arrêtant le worker de "
+"réplication logique à la fin de la transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:287
+msgid ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">subscription_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">value</replaceable>] [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable "
+"class=\"parameter\">subscription_parameter</replaceable> [= <replaceable "
+"class=\"parameter\">valeur</replaceable>] [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:310
+msgid ""
+"When altering the <link linkend=\"sql-createsubscription-params-with-slot-"
+"name\"><literal>slot_name</literal></link>, the <literal>failover</literal> "
+"and <literal>two_phase</literal> property values of the named slot may differ"
+" from the counterpart <link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link> and <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> parameters specified in the "
+"subscription. When creating the slot, ensure the slot properties "
+"<literal>failover</literal> and <literal>two_phase</literal> match their "
+"counterpart parameters of the subscription. Otherwise, the slot on the "
+"publisher may behave differently from what these subscription options say: "
+"for example, the slot on the publisher could either be synced to the standbys"
+" even when the subscription's <link linkend=\"sql-createsubscription-params-"
+"with-failover\"><literal>failover</literal></link> option is disabled or "
+"could be disabled for sync even when the subscription's <link linkend=\"sql-"
+"createsubscription-params-with-failover\"><literal>failover</literal></link> "
+"option is enabled."
+msgstr ""
+"Lors de la modification de <link linkend=\"sql-createsubscription-params-"
+"with-slot-name\"><literal>slot_name</literal></link>, les valeurs des "
+"propriétés <literal>failover</literal> et <literal>two_phase</literal> du "
+"slot nommé pourraient être différente des paramètres <link linkend=\"sql-"
+"createsubscription-params-with-failover\"><literal>failover</literal></link> "
+"et <link linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> indiqués dans la souscription. "
+"Lors de la création du slot, assurez-vous que les propriétés "
+"<literal>failover</literal> et <literal>two_phase</literal> du slot "
+"correspondent aux valeurs des paramètres de la souscription. Sinon, le slot "
+"sur le publieur pourrait se comporter différemment de ce que disent les "
+"options de la souscriptions&nbsp;: par exemple, le slot sur le publieur "
+"pourrait soit être synchronisé sur les serveurs secondaires même si l'option "
+"<link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link> de la souscription est "
+"désactivée, soit être synchronisé même si l'option <link linkend=\"sql-"
+"createsubscription-params-with-failover\"><literal>failover</literal></link> "
+"de la souscription est activée."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:330
+msgid ""
+"The <literal>slot_name</literal> parameter cannot be specified together with "
+"<literal>failover</literal> or <literal>two_phase = false</literal> in the "
+"same command."
+msgstr ""
+"Les paramètres <link linkend=\"sql-createsubscription-params-with-"
+"failover\"><literal>failover</literal></link> et <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> peuvent seulement être modifiés "
+"quand la souscription est désactivée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:373
+msgid ""
+"<literal>SKIP ( <replaceable class=\"parameter\">skip_option</replaceable> = "
+"<replaceable class=\"parameter\">value</replaceable> )</literal>"
+msgstr ""
+"<literal>SKIP ( <replaceable class=\"parameter\">skip_option</replaceable> = "
+"<replaceable class=\"parameter\">valeur</replaceable> )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:376
+msgid ""
+"Skips applying all changes of the remote transaction. If incoming data "
+"violates any constraints, logical replication will stop until it is resolved."
+" By using the <command>ALTER SUBSCRIPTION ... SKIP</command> command, the "
+"logical replication worker skips all data modification changes within the "
+"transaction. This option has no effect on the transactions that are already "
+"prepared by enabling <link linkend=\"sql-createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> on the subscriber. After the "
+"logical replication worker successfully skips the transaction or finishes a "
+"transaction, the LSN (stored in "
+"<structname>pg_subscription</structname>.<structfield>subskiplsn</structfield>)"
+" is cleared. See <xref linkend=\"logical-replication-conflicts\"/> for the "
+"details of logical replication conflicts."
+msgstr ""
+"Ignore l'application de tous les changements de la transaction distante. Si "
+"des données entrantes violent des contraintes, la réplication logique "
+"s'arrêtera jusqu'à ce que le problème soit résolu. En utilisant la commande "
+"<command>ALTER SUBSCRIPTION ... SKIP</command>, le processus worker de "
+"réplication logique ignore tous les changements de modification de données "
+"dans la transaction. Cette option n'a pas d'effet sur les transactions qui "
+"sont déjà préparées en activant l'option <link linkend=\"sql-"
+"createsubscription-params-with-two-"
+"phase\"><literal>two_phase</literal></link> sur le souscripteur. Après que le"
+" processus worker de la réplication logique ait ignoré avec succès la "
+"transaction ou ait terminé une transaction, le LSN, enregistré dans "
+"<structname>pg_subscription</structname>.<structfield>subskiplsn</structfield>)"
+" est effacé. Voir <xref linkend=\"logical-replication-conflicts\"/> pour les "
+"détails des conflits sur la réplication logique."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:392
+msgid ""
+"<replaceable>skip_option</replaceable> specifies options for this operation. "
+"The supported option is:"
+msgstr ""
+"<replaceable>skip_option</replaceable> précise les options pour cette "
+"opération. La seule option acceptée est&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:397
+msgid "<literal>lsn</literal> (<type>pg_lsn</type>)"
+msgstr "<literal>lsn</literal> (<type>pg_lsn</type>)"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:400
+msgid ""
+"Specifies the finish LSN of the remote transaction whose changes are to be "
+"skipped by the logical replication worker. The finish LSN is the LSN at which"
+" the transaction is either committed or prepared. Skipping individual "
+"subtransactions is not supported. Setting <literal>NONE</literal> resets the "
+"LSN."
+msgstr ""
+"Indique le LSN de fin de la transaction distante dont les changements doivent"
+" être ignorés par le processus worker de réplication logique. Le LSN de fin "
+"est le LSN pour lequel la transaction est soit validée soit préparée. Ignorer"
+" les sous-transactions individuelles n'est pas supportée. Configurer à "
+"<literal>NONE</literal> réinitialise le LSN."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:413
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:416
+msgid "The user name of the new owner of the subscription."
+msgstr "Le nom d'utilisateur du nouveau propriétaire de la souscription."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_subscription.sgml:422
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_subscription.sgml:425
+msgid "The new name for the subscription."
+msgstr "Le nouveau nom de la souscription."
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:432
+msgid ""
+"When specifying a parameter of type <type>boolean</type>, the "
+"<literal>=</literal> <replaceable class=\"parameter\">value</replaceable> "
+"part can be omitted, which is equivalent to specifying "
+"<literal>TRUE</literal>."
+msgstr ""
+"Lors de l'utilisation d'un paramètre de type <type>boolean</type>, la partie "
+"<literal>=</literal> <replaceable class=\"parameter\">valeur</replaceable> "
+"peut être omise, ce qui est équivalent à indiquer <literal>TRUE</literal>."
+
+#. refentry/refsect1/title
+#: ref/alter_subscription.sgml:440
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:443
+msgid ""
+"Change the publication subscribed by a subscription to "
+"<literal>insert_only</literal>:"
+msgstr ""
+"Changer la publicatio souscrites par une publication en "
+"<literal>insert_only</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:451
+msgid "Disable (stop) the subscription:"
+msgstr "Désactive (stoppe) la souscription&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_subscription.sgml:458
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_subscription.sgml:461
+msgid ""
+"<command>ALTER SUBSCRIPTION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>ALTER SUBSCRIPTION</command> est une extension "
+"<productname>PostgreSQL</productname> au standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_subscription.sgml:467
+msgid "See Also"
+msgstr "Voir aussi"

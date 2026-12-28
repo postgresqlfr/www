@@ -1,0 +1,447 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 59 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_domain.sgml:8 ref/alter_domain.sgml:12
+msgid "ALTER DOMAIN"
+msgstr "ALTER DOMAIN"
+
+#. refentry/refmeta
+#: ref/alter_domain.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_domain.sgml:18
+msgid "<refname>ALTER DOMAIN</refname>"
+msgstr "<refname> ALTER DOMAIN </refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_domain.sgml:20
+msgid "change the definition of a domain"
+msgstr "Modifier la définition d'un domaine"
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:53
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:56
+msgid ""
+"<command>ALTER DOMAIN</command> changes the definition of an existing domain."
+" There are several sub-forms:"
+msgstr ""
+"<command>ALTER DOMAIN</command> modifie la définition d'un domaine. Il existe"
+" plusieurs sous-formes&nbsp;:"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:62
+msgid "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+msgstr "<literal>SET</literal>/<literal>DROP DEFAULT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:65
+msgid ""
+"These forms set or remove the default value for a domain. Note that defaults "
+"only apply to subsequent <command>INSERT</command> commands; they do not "
+"affect rows already in a table using the domain."
+msgstr ""
+"Ces formes positionnent ou suppriment la valeur par défaut d'un domaine. Les "
+"valeurs par défaut ne s'appliquent qu'aux commandes <command>INSERT</command>"
+" ultérieures&nbsp;; les colonnes d'une table qui utilisent déjà le domaine ne"
+" sont pas affectées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:73
+msgid "<literal>SET</literal>/<literal>DROP NOT NULL</literal>"
+msgstr "<literal>SET</literal>/<literal>DROP NOT NULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:76
+msgid ""
+"These forms change whether a domain is marked to allow NULL values or to "
+"reject NULL values. You can only <literal>SET NOT NULL</literal> when the "
+"columns using the domain contain no null values."
+msgstr ""
+"Ces formes agissent sur l'acceptation ou le rejet des valeurs NULL par un "
+"domaine. <literal>SET NOT NULL</literal> ne peut être utilisé que si les "
+"colonnes qui utilisent le domaine contiennent des valeurs non nulles."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:84
+msgid ""
+"<literal>ADD <replaceable class=\"parameter\">domain_constraint</replaceable>"
+" [ NOT VALID ]</literal>"
+msgstr ""
+"<literal>ADD <replaceable "
+"class=\"parameter\">contrainte_domaine</replaceable> [ NOT VALID ]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:87
+msgid ""
+"This form adds a new constraint to a domain. When a new constraint is added "
+"to a domain, all columns using that domain will be checked against the newly "
+"added constraint. These checks can be suppressed by adding the new constraint"
+" using the <literal>NOT VALID</literal> option; the constraint can later be "
+"made valid using <command>ALTER DOMAIN ... VALIDATE CONSTRAINT</command>. "
+"Newly inserted or updated rows are always checked against all constraints, "
+"even those marked <literal>NOT VALID</literal>. <literal>NOT VALID</literal> "
+"is only accepted for <literal>CHECK</literal> constraints."
+msgstr ""
+"Cette forme ajoute une nouvelle contrainte à un domaine. Lorsqu'une nouvelle "
+"contrainte est ajoutée à un domaine, toutes les colonnes utilisant ce domaine"
+" seront vérifiées avec cette nouvelle contrainte. Cette vérification initiale"
+" peut être annulée en ajoutant l'option <literal>NOT VALID</literal> lors de "
+"l'ajout de la nouvelle contrainte&nbsp;; la contrainte pourra à nouveau être "
+"activée en utilisant la commande <command>ALTER DOMAIN ... VALIDATE "
+"CONSTRAINT</command>. Les lignes nouvellement ajoutées ou modifiées sont "
+"toujours vérifiées pour l'ensemble des contraintes, y compris celles marquées"
+" <literal>NOT VALID</literal>. À noter enfin que l'option <literal>NOT "
+"VALID</literal> n'est acceptée que pour les contraintes de type "
+"<literal>CHECK</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:101
+msgid "<literal>DROP CONSTRAINT [ IF EXISTS ]</literal>"
+msgstr "<literal>DROP CONSTRAINT [ IF EXISTS ]</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:104
+msgid ""
+"This form drops constraints on a domain. If <literal>IF EXISTS</literal> is "
+"specified and the constraint does not exist, no error is thrown. In this case"
+" a notice is issued instead."
+msgstr ""
+"Cette forme supprime les contraintes sur un domaine. Si l'option <literal>IF "
+"EXISTS</literal> est spécifiée et que la contrainte n'existe pas, aucune "
+"erreur n'est retournée. Dans ce cas, un simple message d'avertissement est "
+"retourné."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:112
+msgid "<literal>RENAME CONSTRAINT</literal>"
+msgstr "<literal>RENAME CONSTRAINT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:115
+msgid "This form changes the name of a constraint on a domain."
+msgstr "Cette forme modifie le nom de la contrainte d'un domaine."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:121
+msgid "<literal>VALIDATE CONSTRAINT</literal>"
+msgstr "<literal>VALIDATE CONSTRAINT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:124
+msgid ""
+"This form validates a constraint previously added as <literal>NOT "
+"VALID</literal>, that is, it verifies that all values in table columns of the"
+" domain type satisfy the specified constraint."
+msgstr ""
+"Cette forme valide une contrainte ajoutée précédemment avec l'option "
+"<literal>NOT VALID</literal>, c'est-à-dire qu'elle vérifie que les valeurs de"
+" chaque colonne utilisant ce type domaine satisfont la contrainte spécifiée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:132
+msgid "<literal>OWNER</literal>"
+msgstr "<literal>OWNER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:135
+msgid "This form changes the owner of the domain to the specified user."
+msgstr "Cette forme change le propriétaire du domaine."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:141
+msgid "<literal>RENAME</literal>"
+msgstr "<literal>RENAME</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:144
+msgid "This form changes the name of the domain."
+msgstr "Cette forme modifie le nom du domaine."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:150
+msgid "<literal>SET SCHEMA</literal>"
+msgstr "<literal>SET SCHEMA</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:153
+msgid ""
+"This form changes the schema of the domain. Any constraints associated with "
+"the domain are moved into the new schema as well."
+msgstr ""
+"Cette forme change le schéma du domaine. Toute contrainte associée au domaine"
+" est déplacée dans le nouveau schéma."
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:161
+msgid ""
+"You must own the domain to use <command>ALTER DOMAIN</command>. To change the"
+" schema of a domain, you must also have <literal>CREATE</literal> privilege "
+"on the new schema. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the domain's schema. (These "
+"restrictions enforce that altering the owner doesn't do anything you couldn't"
+" do by dropping and recreating the domain. However, a superuser can alter "
+"ownership of any domain anyway.)"
+msgstr ""
+"Seul le propriétaire du domaine peut utiliser <command>ALTER "
+"DOMAIN</command>. Pour modifier le schéma d'un domaine, le droit "
+"<literal>CREATE</literal> sur le nouveau schéma est également requis. Pour "
+"modifier le propriétaire, vous devez être capable d'utiliser <literal>SET "
+"ROLE</literal> vers le nouveau rôle propriétaire, et ce rôle doit avoir le "
+"droit <literal>CREATE</literal> sur le schéma du domaine. Ces restrictions "
+"assurent que la modification du propriétaire n'agissent pas au-delà de ce qui"
+" est réalisable en supprimant et en re-créant le domaine. Toutefois, un "
+"superutilisateur peut modifier le propriétaire de n'importe quel domaine."
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:173
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:178
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:181
+msgid "The name (possibly schema-qualified) of an existing domain to alter."
+msgstr "Le nom du domaine à modifier."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:188
+msgid "<replaceable class=\"parameter\">domain_constraint</replaceable>"
+msgstr "<replaceable class=\"parameter\">contrainte_de_domaine</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:191
+msgid "New domain constraint for the domain."
+msgstr "Nouvelle contrainte de domaine pour le domaine."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:197
+msgid "<replaceable class=\"parameter\">constraint_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_de_contrainte</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:200
+msgid "Name of an existing constraint to drop or rename."
+msgstr "Le nom d'une contrainte à supprimer ou renommer."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:206
+msgid "<literal>NOT VALID</literal>"
+msgstr "<literal>NOT VALID</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:209
+msgid "Do not verify existing stored data for constraint validity."
+msgstr ""
+"Ne vérifie pas la validité de la contrainte appliquée aux valeurs des "
+"colonnes existantes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:216
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:219
+msgid ""
+"Automatically drop objects that depend on the constraint, and in turn all "
+"objects that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent de la contrainte sont automatiquement supprimés, "
+"ainsi que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:227
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:230
+msgid ""
+"Refuse to drop the constraint if there are any dependent objects. This is the"
+" default behavior."
+msgstr ""
+"La contrainte n'est pas supprimée si des objets en dépendent. C'est le "
+"comportement par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:237
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:240
+msgid "The new name for the domain."
+msgstr "Le nouveau nom du domaine."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:246
+msgid "<replaceable class=\"parameter\">new_constraint_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom_de_contrainte</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:249
+msgid "The new name for the constraint."
+msgstr "Le nouveau nom de la contrainte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:255
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:258
+msgid "The user name of the new owner of the domain."
+msgstr "Le nom de l'utilisateur nouveau propriétaire du domaine."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_domain.sgml:264
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_domain.sgml:267
+msgid "The new schema for the domain."
+msgstr "Le nouveau schéma du domaine."
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:277
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:280
+msgid ""
+"Although <command>ALTER DOMAIN ADD CONSTRAINT</command> attempts to verify "
+"that existing stored data satisfies the new constraint, this check is not "
+"bulletproof, because the command cannot <quote>see</quote> table rows that "
+"are newly inserted or updated and not yet committed. If there is a hazard "
+"that concurrent operations might insert bad data, the way to proceed is to "
+"add the constraint using the <literal>NOT VALID</literal> option, commit that"
+" command, wait until all transactions started before that commit have "
+"finished, and then issue <command>ALTER DOMAIN VALIDATE CONSTRAINT</command> "
+"to search for data violating the constraint. This method is reliable because "
+"once the constraint is committed, all new transactions are guaranteed to "
+"enforce it against new values of the domain type."
+msgstr ""
+"Bien que <command>ALTER DOMAIN ADD CONSTRAINT</command> essaie de vérifier "
+"que les données existantes satisfont la nouvelle contrainte, le test n'est "
+"pas absolu, parce que la commande ne peut pas <quote>voir</quote> les lignes "
+"de la table qui sont nouvellement insérées ou mises à jour et dont la "
+"transaction n'est pas encore validée. S'il y a un risque que des opérations "
+"concurrentes puissent insérer des données ne satisfaisant pas la contrainte, "
+"la manière de procéder consiste à ajouter la contrainte avec l'option "
+"<literal>NOT VALID</literal>, valider (commit) cette commande, attendre "
+"jusqu'à ce que toutes les transactions démarrées avant cette validation aient"
+" terminé, et alors exécuter <command>ALTER DOMAIN VALIDATE "
+"CONSTRAINT</command> pour chercher les données qui violeraient la contrainte."
+" Cette méthode est fiable parce qu'une fois que la création de contrainte a "
+"fait l'objet d'un commit, il est garanti que les nouvelles transactions sont "
+"soumises à cette contrainte pour toute nouvelle valeur du type domaine."
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:295
+msgid ""
+"Currently, <command>ALTER DOMAIN ADD CONSTRAINT</command>, <command>ALTER "
+"DOMAIN VALIDATE CONSTRAINT</command>, and <command>ALTER DOMAIN SET NOT "
+"NULL</command> will fail if the named domain or any derived domain is used "
+"within a container-type column (a composite, array, or range column) in any "
+"table in the database. They should eventually be improved to be able to "
+"verify the new constraint for such nested values."
+msgstr ""
+"Actuellement, <command>ALTER DOMAIN ADD CONSTRAINT</command>, <command>ALTER "
+"DOMAIN VALIDATE CONSTRAINT</command> et <command>ALTER DOMAIN SET NOT "
+"NULL</command> échoueront si le domaine nommé ou tout domaine dérivé est "
+"utilisé pour une colonne de type conteneur (type composé, tableau ou "
+"intervalle) dans toute table de la base de données. Il se pourrait que cela "
+"soit amélioré pour vérifier la nouvelle contrainte sur ce type de colonnes "
+"intégrées."
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:306
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:309
+msgid "To add a <literal>NOT NULL</literal> constraint to a domain:"
+msgstr "Ajouter une contrainte <literal>NOT NULL</literal> à un domaine&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:313
+msgid "To remove a <literal>NOT NULL</literal> constraint from a domain:"
+msgstr ""
+"Supprimer une contrainte <literal>NOT NULL</literal> d'un domaine&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:320
+msgid "To add a check constraint to a domain:"
+msgstr "Ajouter une contrainte de vérification à un domaine&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:327
+msgid "To remove a check constraint from a domain:"
+msgstr "Supprimer une contrainte de vérification d'un domaine&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:334
+msgid "To rename a check constraint on a domain:"
+msgstr "Pour renommer une contrainte de vérification d'un domaine&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:341
+msgid "To move the domain into a different schema:"
+msgstr "Déplacer le domaine dans un schéma différent&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:348
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_domain.sgml:351
+msgid ""
+"<command>ALTER DOMAIN</command> conforms to the <acronym>SQL</acronym> "
+"standard, except for the <literal>OWNER</literal>, <literal>RENAME</literal>,"
+" <literal>SET SCHEMA</literal>, and <literal>VALIDATE CONSTRAINT</literal> "
+"variants, which are <productname>PostgreSQL</productname> extensions. The "
+"<literal>NOT VALID</literal> clause of the <literal>ADD CONSTRAINT</literal> "
+"variant is also a <productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>ALTER DOMAIN</command> se conforme au standard "
+"<acronym>SQL</acronym>, à l'exception des variantes <literal>OWNER</literal>,"
+" <literal>RENAME</literal>, <literal>SET SCHEMA</literal> et "
+"<literal>VALIDATE CONSTRAINT</literal>, qui sont des extensions "
+"<productname>PostgreSQL</productname>. L'option <literal>NOT VALID</literal> "
+"de la variante <literal>ADD CONSTRAINT</literal> est elle-aussi une extension"
+" de <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_domain.sgml:361
+msgid "See Also"
+msgstr "Voir aussi"

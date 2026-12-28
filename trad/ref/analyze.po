@@ -1,0 +1,578 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 47 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/analyze.sgml:8 ref/analyze.sgml:12
+msgid "ANALYZE"
+msgstr "ANALYZE"
+
+#. refentry/refmeta
+#: ref/analyze.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/analyze.sgml:18
+msgid "<refname>ANALYZE</refname>"
+msgstr "<refname>ANALYZE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/analyze.sgml:19
+msgid "collect statistics about a database"
+msgstr "Collecter les statistiques d'une base de données"
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:39
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:42
+msgid ""
+"<command>ANALYZE</command> collects statistics about the contents of tables "
+"in the database, and stores the results in the <link linkend=\"catalog-pg-"
+"statistic\"><structname>pg_statistic</structname></link> system catalog. "
+"Subsequently, the query planner uses these statistics to help determine the "
+"most efficient execution plans for queries."
+msgstr ""
+"<command>ANALYZE</command> collecte des statistiques sur le contenu des "
+"tables de la base de données et stocke les résultats dans le catalogue "
+"système <link linkend=\"catalog-pg-"
+"statistic\"><structname>pg_statistic</structname></link>. L'optimiseur de "
+"requêtes les utilise pour déterminer les plans d'exécution les plus "
+"efficaces."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:51
+msgid ""
+"Without a <replaceable class=\"parameter\">table_and_columns</replaceable> "
+"list, <command>ANALYZE</command> processes every table and materialized view "
+"in the current database that the current user has permission to analyze. With"
+" a list, <command>ANALYZE</command> processes only those table(s). It is "
+"further possible to give a list of column names for a table, in which case "
+"only the statistics for those columns are collected."
+msgstr ""
+"Sans une liste de <replaceable "
+"class=\"parameter\">table_et_colonnes</replaceable>, "
+"<command>ANALYZE</command> examine chaque table et vue matérialisée de la "
+"base de données courante lisible par l'utilisateur courant. Avec cette liste,"
+" <command>ANALYZE</command> n'examine que les tables de cette liste. Il est "
+"également possible de donner une liste de noms de colonnes pour une table, "
+"auquel cas seules les statistiques concernant ces colonnes sont collectées."
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:61
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:65
+msgid "<literal>VERBOSE</literal>"
+msgstr "<literal>VERBOSE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:68
+msgid "Enables display of progress messages at <literal>INFO</literal> level."
+msgstr ""
+"L'affichage de messages de progression est activé au niveau "
+"<literal>INFO</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:74
+msgid "<literal>SKIP_LOCKED</literal>"
+msgstr "<literal>SKIP_LOCKED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:77
+msgid ""
+"Specifies that <command>ANALYZE</command> should not wait for any conflicting"
+" locks to be released when beginning work on a relation: if a relation cannot"
+" be locked immediately without waiting, the relation is skipped. Note that "
+"even with this option, <command>ANALYZE</command> may still block when "
+"opening the relation's indexes or when acquiring sample rows from partitions,"
+" table inheritance children, and some types of foreign tables. Also, while "
+"<command>ANALYZE</command> ordinarily processes all partitions of specified "
+"partitioned tables, this option will cause <command>ANALYZE</command> to skip"
+" all partitions if there is a conflicting lock on the partitioned table."
+msgstr ""
+"Précise qu'une commande <command>ANALYZE</command>, quand elle commence à "
+"travailler sur une relation, ne doit pas attendre la libération de verrous en"
+" conflit&nbsp;:si une relation ne peut être verrouillée immédiatement et sans"
+" attente, la relation est ignorée. Notez que même avec cette option, "
+"<command>ANALYZE</command> peut se retrouver bloqué en ouvrant les index "
+"d'une relation, ou en récupérant des échantillons de lignes de partitions, de"
+" tables héritant d'une autre, et de certains types de tables étrangères. "
+"Notez aussi que <command>ANALYZE</command> traite habituellement toutes les "
+"partitions des tables partitionnées demandées, mais il ignorera toutes les "
+"partitions s'il y a un verrou en conflit sur la table partitionnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:92
+msgid "<literal>BUFFER_USAGE_LIMIT</literal>"
+msgstr "<literal>BUFFER_USAGE_LIMIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:95
+msgid "Specifies the"
+msgstr "Précise la taille du cache ("
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/glossterm
+#: ref/analyze.sgml:96
+msgid "Buffer Access Strategy"
+msgstr "Buffer Access Strategy"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:97
+msgid ""
+"ring buffer size for <command>ANALYZE</command>. This size is used to "
+"calculate the number of shared buffers which will be reused as part of this "
+"strategy. <literal>0</literal> disables use of a <literal>Buffer Access "
+"Strategy</literal>. When this option is not specified, "
+"<command>ANALYZE</command> uses the value from <xref linkend=\"guc-vacuum-"
+"buffer-usage-limit\"/>. Higher settings can allow <command>ANALYZE</command> "
+"to run more quickly, but having too large a setting may cause too many other "
+"useful pages to be evicted from shared buffers. The minimum value is "
+"<literal>128 kB</literal> and the maximum value is <literal>16 GB</literal>."
+msgstr ""
+") utilisé par la commande <command>ANALYZE</command>. Cette taille est "
+"utilisée pour calculer le nombre de buffers du cache disque de PostgreSQL qui"
+" seront utilisés dans le cadre de cette stratégie. <literal>0</literal> "
+"désactive l'utilisation d'une <literal>stratégie d'accès aux "
+"buffers</literal>. Quand cette option n'est pas indiquée, "
+"<command>ANALYZE</command> utilise la valeur provenant de <xref "
+"linkend=\"guc-vacuum-buffer-usage-limit\"/>. Des configurations plus hautes "
+"peuvent permettre d'exécuter <command>ANALYZE</command> plus rapidement mais "
+"une configuration trop élevée pourraient causer l'éviction d'un trop grand "
+"nombre de blocs utiles. La valeur minimale est <literal>128 ko</literal> et "
+"la valeur maximale est <literal>16 Go</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:112
+msgid "<replaceable class=\"parameter\">boolean</replaceable>"
+msgstr "<replaceable class=\"parameter\">booléen</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:115
+msgid ""
+"Specifies whether the selected option should be turned on or off. You can "
+"write <literal>TRUE</literal>, <literal>ON</literal>, or <literal>1</literal>"
+" to enable the option, and <literal>FALSE</literal>, <literal>OFF</literal>, "
+"or <literal>0</literal> to disable it. The <replaceable "
+"class=\"parameter\">boolean</replaceable> value can also be omitted, in which"
+" case <literal>TRUE</literal> is assumed."
+msgstr ""
+"Indique si l'option sélectionnée doit être activée ou désactivée. Vous pouvez"
+" écrire <literal>TRUE</literal>, <literal>ON</literal> ou "
+"<literal>1</literal> pour activer l'option, et <literal>FALSE</literal>, "
+"<literal>OFF</literal> ou <literal>0</literal> pour la désactiver. La valeur "
+"<replaceable class=\"parameter\">booléen</replaceable> peut aussi être omise,"
+" auquel cas <literal>TRUE</literal> est supposé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:126
+msgid "<replaceable class=\"parameter\">size</replaceable>"
+msgstr "<replaceable class=\"parameter\">taille</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:129
+msgid ""
+"Specifies an amount of memory in kilobytes. Sizes may also be specified as a "
+"string containing the numerical size followed by any one of the following "
+"memory units: <literal>B</literal> (bytes), <literal>kB</literal> "
+"(kilobytes), <literal>MB</literal> (megabytes), <literal>GB</literal> "
+"(gigabytes), or <literal>TB</literal> (terabytes)."
+msgstr ""
+"Indique une quantité de mémoire en ko. Les tailles peuvent être indiquées "
+"sous la forme d'une chaîne de caractères contenant la taille numérique suivie"
+" d'une des unités de mémoire suivantes&nbsp;: <literal>B</literal> (octets), "
+"<literal>kB</literal> (kilo-octets), <literal>MB</literal> (méga-octets), "
+"<literal>GB</literal> (giga-octets) ou <literal>TB</literal> (tera-octets)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:139
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:142
+msgid ""
+"The name (possibly schema-qualified) of a specific table to analyze. If "
+"omitted, all regular tables, partitioned tables, and materialized views in "
+"the current database are analyzed (but not foreign tables). If "
+"<literal>ONLY</literal> is specified before the table name, only that table "
+"is analyzed. If <literal>ONLY</literal> is not specified, the table and all "
+"its inheritance child tables or partitions (if any) are analyzed. Optionally,"
+" <literal>*</literal> can be specified after the table name to explicitly "
+"indicate that inheritance child tables (or partitions) are to be analyzed."
+msgstr ""
+"Le nom (éventuellement qualifié du nom du schéma) de la table à analyser. "
+"S'il n'est pas spécifié, toutes les tables standards, les tables "
+"partitionnées et les vues matérialisées dans la base de données courante sont"
+" analysées (mais pas les tables distantes). foreign tables). Si "
+"<literal>ONLY</literal> est indiqué avant le nom de la table, seule cette "
+"table est analysée. Si <literal>ONLY</literal> n'est pas indiquée, la table "
+"et ses enfants (héritage) ou partitions sont analysées. En option, "
+"<literal>*</literal> peut être indiquée après le nom de la table pour "
+"indiquer explicitement que les tables enfants (ou les partitions) sont à "
+"analyser."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/analyze.sgml:156
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/analyze.sgml:159
+msgid "The name of a specific column to analyze. Defaults to all columns."
+msgstr ""
+"Le nom d'une colonne à analyser. Par défaut, toutes les colonnes le sont."
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:167
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:170
+msgid ""
+"When <literal>VERBOSE</literal> is specified, <command>ANALYZE</command> "
+"emits progress messages to indicate which table is currently being processed."
+" Various statistics about the tables are printed as well."
+msgstr ""
+"Quand <literal>VERBOSE</literal> est spécifié, <command>ANALYZE</command> "
+"affiche des messages de progression pour indiquer la table en cours de "
+"traitement. Diverses statistiques sur les tables sont aussi affichées."
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:177
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:180
+msgid ""
+"To analyze a table, one must ordinarily have the <literal>MAINTAIN</literal> "
+"privilege on the table. However, database owners are allowed to analyze all "
+"tables in their databases, except shared catalogs. <command>ANALYZE</command>"
+" will skip over any tables that the calling user does not have permission to "
+"analyze."
+msgstr ""
+"Pour analyser une table, l'utilisateur doit avoir le droit "
+"<literal>MAINTAIN</literal> sur la table. Néanmoins, les propriétaires des "
+"bases ont le droit d'analyser toutes les tables situées dans leur bases, sauf"
+" les catalogues partagés. <command>ANALYZE</command> ignorera toutes les "
+"tables pour lesquelles l'utilisateur n'a pas le droit d'analyse."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:188
+msgid ""
+"Foreign tables are analyzed only when explicitly selected. Not all foreign "
+"data wrappers support <command>ANALYZE</command>. If the table's wrapper does"
+" not support <command>ANALYZE</command>, the command prints a warning and "
+"does nothing."
+msgstr ""
+"Les tables distantes sont analysées seulement lorsqu'elles sont explicitement"
+" ciblées. Certains wrappers de données distantes ne supportent pas encore "
+"<command>ANALYZE</command>. Si le wrapper de la table distante ne supporte "
+"pas <command>ANALYZE</command>, la commande affiche un message "
+"d'avertissement et ne fait rien de plus."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:195
+msgid ""
+"In the default <productname>PostgreSQL</productname> configuration, the "
+"autovacuum daemon (see <xref linkend=\"autovacuum\"/>) takes care of "
+"automatic analyzing of tables when they are first loaded with data, and as "
+"they change throughout regular operation. When autovacuum is disabled, it is "
+"a good idea to run <command>ANALYZE</command> periodically, or just after "
+"making major changes in the contents of a table. Accurate statistics will "
+"help the planner to choose the most appropriate query plan, and thereby "
+"improve the speed of query processing. A common strategy for read-mostly "
+"databases is to run <link linkend=\"sql-"
+"vacuum\"><command>VACUUM</command></link> and <command>ANALYZE</command> once"
+" a day during a low-usage time of day. (This will not be sufficient if there "
+"is heavy update activity.)"
+msgstr ""
+"Dans la configuration par défaut de <productname>PostgreSQL</productname>, le"
+" démon autovacuum (voir <xref linkend=\"autovacuum\"/>) s'occupe de l'analyse"
+" automatique des tables lorsqu'elles sont chargées pour la première fois avec"
+" des données, puis à chaque fois qu'elles sont modifiées via les opérations "
+"habituelles. Quand l'autovacuum est désactivé, il est intéressant de lancer "
+"<command>ANALYZE</command> périodiquement ou juste après avoir effectué de "
+"grosses modifications sur le contenu d'une table. Des statistiques à jour "
+"aident l'optimiseur à choisir le plan de requête le plus approprié et "
+"améliorent ainsi la vitesse du traitement des requêtes. Une stratégie "
+"habituelle pour les bases de données principalement en lecture consiste à "
+"lancer <link linkend=\"sql-vacuum\"><command>VACUUM</command></link> et "
+"<command>ANALYZE</command> une fois par jour, au moment où le serveur est le "
+"moins sollicité. (Cela ne sera pas suffisant en cas de grosse activité en "
+"mise à jour.)"
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:210
+msgid ""
+"While <command>ANALYZE</command> is running, the <xref linkend=\"guc-search-"
+"path\"/> is temporarily changed to <literal>pg_catalog, pg_temp</literal>."
+msgstr ""
+"Lors de l'exécution d'<command>ANALYZE</command>, le paramètre <xref "
+"linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog, pg_temp</literal>."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:216
+msgid ""
+"<command>ANALYZE</command> requires only a read lock on the target table, so "
+"it can run in parallel with other non-DDL activity on the table."
+msgstr ""
+"<command>ANALYZE</command> ne requiert qu'un verrou en lecture sur la table "
+"cible. Il peut donc être lancé en parallèle à d'autres activités non DDL sur "
+"la table."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:222
+msgid ""
+"The statistics collected by <command>ANALYZE</command> usually include a list"
+" of some of the most common values in each column and a histogram showing the"
+" approximate data distribution in each column. One or both of these can be "
+"omitted if <command>ANALYZE</command> deems them uninteresting (for example, "
+"in a unique-key column, there are no common values) or if the column data "
+"type does not support the appropriate operators. There is more information "
+"about the statistics in <xref linkend=\"maintenance\"/>."
+msgstr ""
+"Les statistiques récupérées par <command>ANALYZE</command> incluent "
+"habituellement une liste des quelques valeurs les plus communes dans chaque "
+"colonne et un histogramme affichant une distribution approximative des "
+"données dans chaque colonne. L'un ou les deux peuvent être omis si "
+"<command>ANALYZE</command> les juge inintéressants (par exemple, dans une "
+"colonne à clé unique, il n'y a pas de valeurs communes) ou si le type de "
+"données de la colonne ne supporte pas les opérateurs appropriés. Il y a plus "
+"d'informations sur les statistiques dans le <xref linkend=\"maintenance\"/>."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:234
+msgid ""
+"For large tables, <command>ANALYZE</command> takes a random sample of the "
+"table contents, rather than examining every row. This allows even very large "
+"tables to be analyzed in a small amount of time. Note, however, that the "
+"statistics are only approximate, and will change slightly each time "
+"<command>ANALYZE</command> is run, even if the actual table contents did not "
+"change. This might result in small changes in the planner's estimated costs "
+"shown by <link linkend=\"sql-explain\"><command>EXPLAIN</command></link>. In "
+"rare situations, this non-determinism will cause the planner's choices of "
+"query plans to change after <command>ANALYZE</command> is run. To avoid this,"
+" raise the amount of statistics collected by <command>ANALYZE</command>, as "
+"described below."
+msgstr ""
+"Pour les grosses tables, <command>ANALYZE</command> prend aléatoirement "
+"plusieurs lignes de la table, au hasard, plutôt que d'examiner chaque ligne. "
+"Ceci permet à des tables très larges d'être examinées rapidement. Néanmoins, "
+"les statistiques ne sont qu'approximatives et changent légèrement à chaque "
+"fois qu'<command>ANALYZE</command> est lancé, même si le contenu réel de la "
+"table n'a pas changé. Cela peut résulter en de petites modifications dans les"
+" coûts estimés par l'optimiseur affichés par <link linkend=\"sql-"
+"explain\"><command>EXPLAIN</command></link>. Dans de rares situations, ce "
+"non-déterminisme entraîne le choix par l'optimiseur d'un plan de requête "
+"différent entre deux lancements d'<command>ANALYZE</command>. Afin d'éviter "
+"cela, le nombre de statistiques récupérées par <command>ANALYZE</command> "
+"peut être augmenté, comme cela est décrit ci-dessous."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:249
+msgid ""
+"The extent of analysis can be controlled by adjusting the <xref "
+"linkend=\"guc-default-statistics-target\"/> configuration variable, or on a "
+"column-by-column basis by setting the per-column statistics target with <link"
+" linkend=\"sql-altertable\"><command>ALTER TABLE ... ALTER COLUMN ... SET "
+"STATISTICS</command></link>. The target value sets the maximum number of "
+"entries in the most-common-value list and the maximum number of bins in the "
+"histogram. The default target value is 100, but this can be adjusted up or "
+"down to trade off accuracy of planner estimates against the time taken for "
+"<command>ANALYZE</command> and the amount of space occupied in "
+"<literal>pg_statistic</literal>. In particular, setting the statistics target"
+" to zero disables collection of statistics for that column. It might be "
+"useful to do that for columns that are never used as part of the "
+"<literal>WHERE</literal>, <literal>GROUP BY</literal>, or <literal>ORDER "
+"BY</literal> clauses of queries, since the planner will have no use for "
+"statistics on such columns."
+msgstr ""
+"L'étendue de l'analyse est contrôlée par l'ajustement de la variable de "
+"configuration <xref linkend=\"guc-default-statistics-target\"/> ou colonne "
+"par colonne en initialisant la cible des statistiques par colonne avec <link "
+"linkend=\"sql-altertable\"><command>ALTER TABLE ... ALTER COLUMN ... SET "
+"STATISTICS</command></link>. Cette valeur cible initialise le nombre maximum "
+"d'entrées dans la liste des valeurs les plus communes et le nombre maximum de"
+" points dans l'histogramme. La valeur cible par défaut est fixée à 100 mais "
+"elle peut être ajustée vers le haut ou vers le bas afin d'obtenir un bon "
+"compromis entre la précision des estimations de l'optimiseur, le temps pris "
+"par <command>ANALYZE</command> et l'espace total occupé dans "
+"<literal>pg_statistic</literal>. En particulier, initialiser la cible des "
+"statistiques à zéro désactive la collecte de statistiques pour cette colonne."
+" Cela peut s'avérer utile pour les colonnes qui ne sont jamais utilisées dans"
+" les clauses <literal>WHERE</literal>, <literal>GROUP BY</literal> ou "
+"<literal>ORDER BY</literal> des requêtes puisque l'optimiseur ne fait aucune "
+"utilisation des statistiques de ces colonnes."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:269
+msgid ""
+"The largest statistics target among the columns being analyzed determines the"
+" number of table rows sampled to prepare the statistics. Increasing the "
+"target causes a proportional increase in the time and space needed to do "
+"<command>ANALYZE</command>."
+msgstr ""
+"La plus grande cible de statistiques parmi les colonnes en cours d'analyse "
+"détermine le nombre de lignes testées pour préparer les statistiques de la "
+"table. Augmenter cette cible implique une augmentation proportionnelle du "
+"temps et de l'espace nécessaires à l'exécution d'<command>ANALYZE</command>."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:276
+msgid ""
+"One of the values estimated by <command>ANALYZE</command> is the number of "
+"distinct values that appear in each column. Because only a subset of the rows"
+" are examined, this estimate can sometimes be quite inaccurate, even with the"
+" largest possible statistics target. If this inaccuracy leads to bad query "
+"plans, a more accurate value can be determined manually and then installed "
+"with <link linkend=\"sql-altertable\"><command>ALTER TABLE ... ALTER COLUMN "
+"... SET (n_distinct = ...)</command></link>."
+msgstr ""
+"Une des valeurs estimées par <command>ANALYZE</command> est le nombre de "
+"valeurs distinctes qui apparaissent dans chaque colonne. Comme seul un sous-"
+"ensemble des lignes est examiné, cette estimation peut parfois être assez "
+"inexacte, même avec la cible statistique la plus large possible. Si cette "
+"inexactitude amène de mauvais plans de requêtes, une valeur plus précise peut"
+" être déterminée manuellement, puis configurée avec <link linkend=\"sql-"
+"altertable\"><command>ALTER TABLE ... ALTER COLUMN ... SET (n_distinct = "
+"...)</command></link>."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:286
+msgid ""
+"If the table being analyzed has inheritance children, "
+"<command>ANALYZE</command> gathers two sets of statistics: one on the rows of"
+" the parent table only, and a second including rows of both the parent table "
+"and all of its children. This second set of statistics is needed when "
+"planning queries that process the inheritance tree as a whole. The autovacuum"
+" daemon, however, will only consider inserts or updates on the parent table "
+"itself when deciding whether to trigger an automatic analyze for that table. "
+"If that table is rarely inserted into or updated, the inheritance statistics "
+"will not be up to date unless you run <command>ANALYZE</command> manually. By"
+" default, <command>ANALYZE</command> will also recursively collect and update"
+" the statistics for each inheritance child table. The <literal>ONLY</literal>"
+" keyword may be used to disable this."
+msgstr ""
+"Si la table en cours d'analyse a des enfants en héritage, "
+"<command>ANALYZE</command> récupère deux ensembles de statistiques&nbsp;: un "
+"sur les lignes de la table parent seule et un autre incluant les lignes du "
+"parent et de tous les enfants. Le deuxième ensemble de statistiques est "
+"nécessaire lors de l'optimisation de requêtes traitant l'arbre de tables "
+"comme un ensemble. Néanmoins, le processus autovacuum considérera les "
+"insertions et les mises à jour sur la table parent même quand il décicera de "
+"déclencher une analyse automatique pour cette table. Si cette table a peu "
+"d'insertion ou de mise à jour, les statistiques d'héritage ne seront pas à "
+"jour sauf si vous exécutez manuellement un <command>ANALYZE</command>. Par "
+"défaut, <command>ANALYZE</command> récupérera récursivement et mettra à jour "
+"les statistiques pour chaque table enfant (toujours dans le cas de "
+"l'héritage). Le mot clé <literal>ONLY</literal> peut être utilisé pour "
+"désactiver ce comportement."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:302
+msgid ""
+"For partitioned tables, <command>ANALYZE</command> gathers statistics by "
+"sampling rows from all partitions. By default, <command>ANALYZE</command> "
+"will also recursively collect and update the statistics for each partition. "
+"The <literal>ONLY</literal> keyword may be used to disable this."
+msgstr ""
+"Pour les tables partitionnées, <command>ANALYZE</command> récupère des "
+"statistiques en utilisant un échantillon des lignes de toutes les partitions."
+" Par défaut, <command>ANALYZE</command> récupérer récursivement et mettra à "
+"jour les statistiques pour chaque partition. Le mot clé "
+"<literal>ONLY</literal> peut être utilisé pour désactiver ce comportement."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:310
+msgid ""
+"The autovacuum daemon does not process partitioned tables, nor does it "
+"process inheritance parents if only the children are ever modified. It is "
+"usually necessary to periodically run a manual <command>ANALYZE</command> to "
+"keep the statistics of the table hierarchy up to date."
+msgstr ""
+"Le démon autovacuum ne traite pas les tables partitionnées, pas plus qu'il ne"
+" traite les parents en héritage si seules les tables filles sont modifiées. "
+"Il est généralement nécessaire d'exécuter périodiquement un "
+"<command>ANALYZE</command> manuel pour conserver des statistiques à jour sur "
+"la hiérarchie de tables."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:318
+msgid ""
+"If any child tables or partitions are foreign tables whose foreign data "
+"wrappers do not support <command>ANALYZE</command>, those tables are ignored "
+"while gathering inheritance statistics."
+msgstr ""
+"Si certaines tables filles ou partitions sont des tables externes dont les "
+"wrappers de données externes ne supportent pas <command>ANALYZE</command>, "
+"ces tables sont ignorées lors de la récupération de statistiques pour "
+"l'héritage."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:324
+msgid ""
+"If the table being analyzed is completely empty, <command>ANALYZE</command> "
+"will not record new statistics for that table. Any existing statistics will "
+"be retained."
+msgstr ""
+"Si la table en cours d'analyse est entièrement vide, "
+"<command>ANALYZE</command> n'enregistrera pas les nouvelles statistiques pour"
+" cette table. Toutes les statistiques existantes seront conservées."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:330
+msgid ""
+"Each backend running <command>ANALYZE</command> will report its progress in "
+"the <structname>pg_stat_progress_analyze</structname> view. See <xref "
+"linkend=\"analyze-progress-reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant <command>ANALYZE</command> indiquera sa "
+"progression dans la vue <structname>pg_stat_progress_analyze</structname>. "
+"Voir <xref linkend=\"analyze-progress-reporting\"/> pour les détails."
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:337
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:340
+msgid "There is no <command>ANALYZE</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>ANALYZE</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/para
+#: ref/analyze.sgml:344
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> "
+"version 11 and is still supported:"
+msgstr ""
+"La syntaxe suivante a été utilisée avant la version 11 de "
+"<productname>PostgreSQL</productname> et est toujours acceptée&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/analyze.sgml:353
+msgid "See Also"
+msgstr "Voir aussi"

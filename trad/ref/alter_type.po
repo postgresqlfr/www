@@ -1,0 +1,653 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 81 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_type.sgml:8 ref/alter_type.sgml:12
+msgid "ALTER TYPE"
+msgstr "ALTER TYPE"
+
+#. refentry/refmeta
+#: ref/alter_type.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_type.sgml:18
+msgid "<refname>ALTER TYPE</refname>"
+msgstr "<refname> ALTER TYPE </refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_type.sgml:20
+msgid "change the definition of a type"
+msgstr "Modifier la définition d'un type"
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:44
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:47
+msgid ""
+"<command>ALTER TYPE</command> changes the definition of an existing type. "
+"There are several subforms:"
+msgstr ""
+"<command>ALTER TYPE</command> modifie la définition d'un type existant. Les "
+"variantes suivantes existent&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:52
+msgid "<literal>OWNER</literal>"
+msgstr "<literal>OWNER</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:55
+msgid "This form changes the owner of the type."
+msgstr "Cette forme change le propriétaire du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:61
+msgid "<literal>RENAME</literal>"
+msgstr "<literal>RENAME</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:64
+msgid "This form changes the name of the type."
+msgstr "Cette forme change le nom du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:70
+msgid "<literal>SET SCHEMA</literal>"
+msgstr "<literal>SET SCHEMA</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:73
+msgid "This form moves the type into another schema."
+msgstr "Cette forme déplace le type dans un autre schéma."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:79
+msgid "<literal>RENAME ATTRIBUTE</literal>"
+msgstr "<literal>RENAME ATTRIBUTE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:82
+msgid ""
+"This form is only usable with composite types. It changes the name of an "
+"individual attribute of the type."
+msgstr ""
+"Cette forme n'est seulement utilisable que sur des types composites. Elle "
+"change le nom d'un attribut individuel du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:89
+msgid "<literal>ADD ATTRIBUTE</literal>"
+msgstr "<literal>ADD ATTRIBUTE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:92
+msgid ""
+"This form adds a new attribute to a composite type, using the same syntax as "
+"<link linkend=\"sql-createtype\"><command>CREATE TYPE</command></link>."
+msgstr ""
+"Cette forme ajoute un nouvel attribut à un type composite, en utilisant la "
+"même syntaxe que <link linkend=\"sql-createtype\"><command>CREATE "
+"TYPE</command></link>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:99
+msgid "<literal>DROP ATTRIBUTE [ IF EXISTS ]</literal>"
+msgstr "<literal>DROP ATTRIBUTE [ IF EXISTS ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:102
+msgid ""
+"This form drops an attribute from a composite type. If <literal>IF "
+"EXISTS</literal> is specified and the attribute does not exist, no error is "
+"thrown. In this case a notice is issued instead."
+msgstr ""
+"Cette forme supprime un attribut d'un type composite. Si <literal>IF "
+"EXISTS</literal> est précisé et que l'attribut n'existe pas, aucune erreur "
+"n'est renvoyée. Dans ce cas, un avertissement est affichée à la place."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:111
+msgid "<literal>ALTER ATTRIBUTE ... SET DATA TYPE</literal>"
+msgstr "<literal>ALTER ATTRIBUTE ... SET DATA TYPE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:114
+msgid "This form changes the type of an attribute of a composite type."
+msgstr "Cette forme change le type d'un attribut d'un type composite."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:120
+msgid "<literal>ADD VALUE [ IF NOT EXISTS ] [ BEFORE | AFTER ]</literal>"
+msgstr "<literal>ADD VALUE [ IF NOT EXISTS ] [ BEFORE | AFTER ]</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:123
+msgid ""
+"This form adds a new value to an enum type. The new value's place in the "
+"enum's ordering can be specified as being <literal>BEFORE</literal> or "
+"<literal>AFTER</literal> one of the existing values. Otherwise, the new item "
+"is added at the end of the list of values."
+msgstr ""
+"Cette forme ajoute une valeur à une énumération. L'emplacement de la nouvelle"
+" valeur dans l'énumération peut être spécifié comme étant avant "
+"(<literal>BEFORE</literal>) ou après (<literal>AFTER</literal>) une des "
+"valeurs existantes. Dans le cas contraire, le nouvel élément est ajouté à la "
+"fin de la liste de valeurs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:129
+msgid ""
+"If <literal>IF NOT EXISTS</literal> is specified, it is not an error if the "
+"type already contains the new value: a notice is issued but no other action "
+"is taken. Otherwise, an error will occur if the new value is already present."
+msgstr ""
+"Si <literal>IF NOT EXISTS</literal> est précisé, l'existence d'une valeur de "
+"même nom ne constitue par une erreur&nbsp;: un message d'avertissement sera "
+"envoyé mais aucune action ne sera prise. Dans le cas contraire, une erreur "
+"est renvoyée si la nouvelle valeur est déjà présente."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:138
+msgid "<literal>RENAME VALUE</literal>"
+msgstr "<literal>RENAME VALUE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:141
+msgid ""
+"This form renames a value of an enum type. The value's place in the enum's "
+"ordering is not affected. An error will occur if the specified value is not "
+"present or the new name is already present."
+msgstr ""
+"Renomme une valeur d'un type énumération. La place de la valeur dans l'ordre "
+"de l'énumération n'est pas affecté. Une erreur sera renvoyée si la valeur "
+"spécifiée n'est pas présente ou si le nouveau nom est déjà présent."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:151
+msgid ""
+"<literal>SET ( <replaceable class=\"parameter\">property</replaceable> = "
+"<replaceable class=\"parameter\">value</replaceable> [, ... ] )</literal>"
+msgstr ""
+"<literal>SET ( <replaceable class=\"parameter\">propriété</replaceable> = "
+"<replaceable class=\"parameter\">valeur</replaceable> [, ... ] )</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:155
+msgid ""
+"This form is only applicable to base types. It allows adjustment of a subset "
+"of the base-type properties that can be set in <command>CREATE "
+"TYPE</command>. Specifically, these properties can be changed:"
+msgstr ""
+"Cette forme est applicable seulement sur les types de base. Elle permet "
+"l'ajustement d'un sous-ensemble des propriétés de type de base qui peuvent "
+"être définies dans <command>CREATE TYPE</command>. Ces propriétés peuvent "
+"être modifiées spécifiquement&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:161
+msgid ""
+"<literal>RECEIVE</literal> can be set to the name of a binary input function,"
+" or <literal>NONE</literal> to remove the type's binary input function. Using"
+" this option requires superuser privilege."
+msgstr ""
+"<literal>RECEIVE</literal> peut se voir affecter le nom d'une fonction "
+"d'entrée binaire ou <literal>NONE</literal> pour supprimer la fonction "
+"d'entrée binaire du type. L'utilisation de cette option requiert l'attribut "
+"<literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:168
+msgid ""
+"<literal>SEND</literal> can be set to the name of a binary output function, "
+"or <literal>NONE</literal> to remove the type's binary output function. Using"
+" this option requires superuser privilege."
+msgstr ""
+"<literal>SEND</literal> peut se voir affecter le nom d'une fonction de sortie"
+" binaire ou <literal>NONE</literal> pour supprimer la fonction de sortie "
+"binaire du type. L'utilisation de cette option requiert l'attribut "
+"<literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:175
+msgid ""
+"<literal>TYPMOD_IN</literal> can be set to the name of a type modifier input "
+"function, or <literal>NONE</literal> to remove the type's type modifier input"
+" function. Using this option requires superuser privilege."
+msgstr ""
+"<literal>TYPMOD_IN</literal> peut se voir affecter le nom d'une fonction de "
+"modificateur d'entrée du type ou <literal>NONE</literal> pour supprimer la "
+"fonction de modificateur d'entrée du type. L'utilisation de cette option "
+"requiert l'attribut <literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:183
+msgid ""
+"<literal>TYPMOD_OUT</literal> can be set to the name of a type modifier "
+"output function, or <literal>NONE</literal> to remove the type's type "
+"modifier output function. Using this option requires superuser privilege."
+msgstr ""
+"<literal>TYPMOD_OUT</literal> peut se voir affecter le nom d'une fonction de "
+"modificateur de sortie du type ou <literal>NONE</literal> pour supprimer la "
+"fonction de modificateur de sortie du type. L'utilisation de cette option "
+"requiert l'attribut <literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:191
+msgid ""
+"<literal>ANALYZE</literal> can be set to the name of a type-specific "
+"statistics collection function, or <literal>NONE</literal> to remove the "
+"type's statistics collection function. Using this option requires superuser "
+"privilege."
+msgstr ""
+"<literal>ANALYZE</literal> peut se voir affecter le nom d'une fonction de "
+"récupération des statistique pour ce type ou <literal>NONE</literal> pour "
+"supprimer la fonction de récupération des statistiques L'utilisation de cette"
+" option requiert l'attribut <literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:199
+msgid ""
+"<literal>SUBSCRIPT</literal> can be set to the name of a type-specific "
+"subscripting handler function, or <literal>NONE</literal> to remove the "
+"type's subscripting handler function. Using this option requires superuser "
+"privilege."
+msgstr ""
+"<literal>SUBSCRIPT</literal> peut être initialisé avec le nom d'une fonction "
+"de gestion d'indices spécifique au type, ou <literal>NONE</literal> pour "
+"supprimer la fonction de gestion d'indices du type. Utiliser cette fonction "
+"nécessite l'attribut de <literal>SUPERUSER</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:207
+msgid "<literal>STORAGE</literal>"
+msgstr "<literal>STORAGE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para/indexterm/primary
+#: ref/alter_type.sgml:208
+msgid "TOAST"
+msgstr "TOAST"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para/indexterm/secondary
+#: ref/alter_type.sgml:209
+msgid "per-type storage settings"
+msgstr "paramètres de stockage par type"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/alter_type.sgml:211
+msgid ""
+"can be set to <literal>plain</literal>, <literal>extended</literal>, "
+"<literal>external</literal>, or <literal>main</literal> (see <xref "
+"linkend=\"storage-toast\"/> for more information about what these mean). "
+"However, changing from <literal>plain</literal> to another setting requires "
+"superuser privilege (because it requires that the type's C functions all be "
+"TOAST-ready), and changing to <literal>plain</literal> from another setting "
+"is not allowed at all (since the type may already have TOASTed values present"
+" in the database). Note that changing this option doesn't by itself change "
+"any stored data, it just sets the default TOAST strategy to be used for table"
+" columns created in the future. See <xref linkend=\"sql-altertable\"/> to "
+"change the TOAST strategy for existing table columns."
+msgstr ""
+"Peut être affecté à <literal>plain</literal>, <literal>extended</literal>, "
+"<literal>external</literal> ou <literal>main</literal> (voir <xref "
+"linkend=\"storage-toast\"/> pour plus d'informations sur ce que cela "
+"signifie). Cependant, passer de <literal>plain</literal> à un autre paramètre"
+" nécessite l'attribut <literal>SUPERUSER</literal> (car cela demande que "
+"toutes les fonctions de type C soient prêtes pour TOAST), et passer à "
+"<literal>plain</literal> depuis un autre paramétrage n'est pas autorisé du "
+"tout (car des valeurs de type TOAST peuvent déjà être contenues dans la base "
+"de données). Notez que modifier cette option ne modifie pas d'elle même les "
+"données stockées, elle permet juste de modifier la stratégie TOAST par défaut"
+" pour les colonnes de tables créées dans le futur. Voir <xref linkend=\"sql-"
+"altertable\"/> pour changer la stratégie TOAST pour des colonnes d'une table "
+"existante."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:227
+msgid ""
+"See <xref linkend=\"sql-createtype\"/> for more details about these type "
+"properties. Note that where appropriate, a change in these properties for a "
+"base type will be propagated automatically to domains based on that type."
+msgstr ""
+"Voir <xref linkend=\"sql-createtype\"/> pour plus de détail sur ces "
+"propriétés de type. Notez qu'une modification sur les propriétés de type de "
+"base sera propagée automatiquement sur les domaines basés sur ce type si cela"
+" s'avère nécessaire."
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:238
+msgid ""
+"The <literal>ADD ATTRIBUTE</literal>, <literal>DROP ATTRIBUTE</literal>, and "
+"<literal>ALTER ATTRIBUTE</literal> actions can be combined into a list of "
+"multiple alterations to apply in parallel. For example, it is possible to add"
+" several attributes and/or alter the type of several attributes in a single "
+"command."
+msgstr ""
+"Les actions <literal>ADD ATTRIBUTE</literal>, <literal>DROP "
+"ATTRIBUTE</literal>, et <literal>ALTER ATTRIBUTE</literal> peuvent être "
+"combinées dans une liste de modifications multiples à appliquer en parallèle."
+" Il est ainsi possible d'ajouter et/ou modifier plusieurs attributs par une "
+"seule et même commande."
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:246
+msgid ""
+"You must own the type to use <command>ALTER TYPE</command>. To change the "
+"schema of a type, you must also have <literal>CREATE</literal> privilege on "
+"the new schema. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the type's schema. (These restrictions"
+" enforce that altering the owner doesn't do anything you couldn't do by "
+"dropping and recreating the type. However, a superuser can alter ownership of"
+" any type anyway.) To add an attribute or alter an attribute type, you must "
+"also have <literal>USAGE</literal> privilege on the attribute's data type."
+msgstr ""
+"Seul le propriétaire du type peut utiliser <command>ALTER TYPE</command>. "
+"Pour modifier le schéma d'un type, le droit <literal>CREATE</literal> sur le "
+"nouveau schéma est requis. Pour modifier le propriétaire, vous devez être "
+"capable d'utiliser <literal>SET ROLE</literal> vers le nouveau rôle "
+"propriétaire et ce rôle doit avoir le droit <literal>CREATE</literal> sur le "
+"schéma du type (ces restrictions assurent que la modification du propriétaire"
+" ne va pas au-delà de ce qui est possible par la suppression et la recréation"
+" du type&nbsp;; toutefois, un superutilisateur peut modifier le propriétaire "
+"de n'importe quel type). Pour ajouter un attribut ou pour modifier le type "
+"d'un attribut, vous devez aussi avoir le droit <literal>USAGE</literal> sur "
+"le type de données de la colonne."
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:261
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:266
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:269
+msgid "The name (possibly schema-qualified) of an existing type to alter."
+msgstr "Le nom du type à modifier (éventuellement qualifié du nom du schéma)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:276
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:279
+msgid "The new name for the type."
+msgstr "Le nouveau nom du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:285
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:288
+msgid "The user name of the new owner of the type."
+msgstr "Le nom du nouveau propriétaire du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:294
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:297
+msgid "The new schema for the type."
+msgstr "Le nouveau schéma du type."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:303
+msgid "<replaceable class=\"parameter\">attribute_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_attribut</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:306
+msgid "The name of the attribute to add, alter, or drop."
+msgstr "Le nom de l'attribut à ajouter, modifier ou supprimer."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:312
+msgid "<replaceable class=\"parameter\">new_attribute_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom_attribute</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:315
+msgid "The new name of the attribute to be renamed."
+msgstr "Le nouveau nom de l'attribut à renommer."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:321
+msgid "<replaceable class=\"parameter\">data_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_données</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:324
+msgid ""
+"The data type of the attribute to add, or the new type of the attribute to "
+"alter."
+msgstr "Le type de donnée pour l'attribut à ajouter ou modifier."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:331
+msgid "<replaceable class=\"parameter\">new_enum_value</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouvelle_valeur_enumérée</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:334
+msgid ""
+"The new value to be added to an enum type's list of values, or the new name "
+"to be given to an existing value. Like all enum literals, it needs to be "
+"quoted."
+msgstr ""
+"La nouvelle valeur à ajouter à la liste d'un type, ou le nouveau nom à donner"
+" à une valeur existante. Comme pour tous les littéraux, la valeur devra être "
+"délimitée par des guillemets simples."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:342
+msgid "<replaceable class=\"parameter\">neighbor_enum_value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur_enumérée_voisine</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:345
+msgid ""
+"The existing enum value that the new value should be added immediately before"
+" or after in the enum type's sort ordering. Like all enum literals, it needs "
+"to be quoted."
+msgstr ""
+"La valeur existante d'une énumération par rapport à laquelle la nouvelle "
+"valeur doit être ajoutée (permet de déterminer l'ordre de tri du type "
+"énuméré). Comme pour tous les littéraux, la valeur existante devra être "
+"délimitée par des guillemets simples."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:353
+msgid "<replaceable class=\"parameter\">existing_enum_value</replaceable>"
+msgstr "<replaceable class=\"parameter\">valeur_enum_existante</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:356
+msgid ""
+"The existing enum value that should be renamed. Like all enum literals, it "
+"needs to be quoted."
+msgstr ""
+"La valeur existante de l'énumération qui doit être renommée. Comme toutes les"
+" littéraux d'énumération, elle doit être délimitée par des guillemets "
+"simples."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:363
+msgid "<replaceable class=\"parameter\">property</replaceable>"
+msgstr "<replaceable class=\"parameter\">property</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:366
+msgid ""
+"The name of a base-type property to be modified; see above for possible "
+"values."
+msgstr ""
+"Le nom de la propriété du type à modifier&nbsp;; voir ci-dessus pour les "
+"valeurs possibles."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:373
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:376
+msgid ""
+"Automatically propagate the operation to typed tables of the type being "
+"altered, and their descendants."
+msgstr ""
+"Propage automatiquement les opération sur les tables typées du type étant "
+"modifié, ainsi que leur descendants."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/alter_type.sgml:383
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/alter_type.sgml:386
+msgid ""
+"Refuse the operation if the type being altered is the type of a typed table. "
+"This is the default."
+msgstr ""
+"Refuse les opérations si le type étant modifié est le type d'une table typée."
+" C'est le comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:397
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:400
+msgid ""
+"If <command>ALTER TYPE ... ADD VALUE</command> (the form that adds a new "
+"value to an enum type) is executed inside a transaction block, the new value "
+"cannot be used until after the transaction has been committed."
+msgstr ""
+"Si <command>ALTER TYPE ... ADD VALUE</command> (la forme qui ajoute une "
+"nouvelle valeur à un type énuméré) est exécuté à l'intérieur d'un bloc "
+"transactionnel, la nouvelle valeur ne peut être utilisée qu'à partir d'après "
+"la validation de la transaction."
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:406
+msgid ""
+"Comparisons involving an added enum value will sometimes be slower than "
+"comparisons involving only original members of the enum type. This will "
+"usually only occur if <literal>BEFORE</literal> or <literal>AFTER</literal> "
+"is used to set the new value's sort position somewhere other than at the end "
+"of the list. However, sometimes it will happen even though the new value is "
+"added at the end (this occurs if the OID counter <quote>wrapped "
+"around</quote> since the original creation of the enum type). The slowdown is"
+" usually insignificant; but if it matters, optimal performance can be "
+"regained by dropping and recreating the enum type, or by dumping and "
+"restoring the database."
+msgstr ""
+"Les comparaisons faisant intervenir une valeur ajoutée à postériori peuvent "
+"quelquefois s'avérer plus lentes que celles portant uniquement sur les "
+"valeurs originales d'un type énuméré. Ce ralentissement ne devrait toutefois "
+"intervenir que si la position de la nouvelle valeur a été spécifiée en "
+"utilisant les options <literal>BEFORE</literal> ou <literal>AFTER</literal>, "
+"au lieu d'insérer la nouvelle valeur en fin de liste. Ce ralentissement peut "
+"également se produire, bien que la nouvelle valeur ait été insérée en fin "
+"d'énumération, en cas de <quote>bouclage</quote> du compteur des OID depuis "
+"la création du type énuméré. Le ralentissement est généralement peu "
+"significatif&nbsp;; mais s'il s'avère important, il est toujours possible de "
+"retrouver les performances optimales par une suppression / recréation du type"
+" énuméré, ou encore par sauvegarde et rechargement de la base."
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:420
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:423
+msgid "To rename a data type:"
+msgstr "Pour renommer un type de données&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:430
+msgid ""
+"To change the owner of the type <literal>email</literal> to "
+"<literal>joe</literal>:"
+msgstr ""
+"Donner la propriété du type <literal>courriel</literal> à "
+"<literal>joe</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:438
+msgid ""
+"To change the schema of the type <literal>email</literal> to "
+"<literal>customers</literal>:"
+msgstr ""
+"Changer le schéma du type <literal>courriel</literal> en "
+"<literal>clients</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:446
+msgid "To add a new attribute to a composite type:"
+msgstr "Ajouter un nouvel attribut à un type composite&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:453
+msgid "To add a new value to an enum type in a particular sort position:"
+msgstr ""
+"Ajouter une nouvelle valeur à une énumération, en spécifiant sa position de "
+"tri&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:460
+msgid "To rename an enum value:"
+msgstr "Pour renommer une valeur d'une énumération&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:467
+msgid "To create binary I/O functions for an existing base type:"
+msgstr "Créer une fonction I/O binaire pour un type existant&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:479
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_type.sgml:482
+msgid ""
+"The variants to add and drop attributes are part of the SQL standard; the "
+"other variants are PostgreSQL extensions."
+msgstr ""
+"Les variantes permettant d'ajouter et supprimer un attribut font partie du "
+"standard <acronym>SQL</acronym>&nbsp;; les autres variantes sont des "
+"extensions spécifiques à <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_type.sgml:488
+msgid "See Also"
+msgstr "Voir aussi"

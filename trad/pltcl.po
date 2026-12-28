@@ -1,0 +1,1630 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 139 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: pltcl.sgml:4
+msgid "PL/Tcl &mdash; Tcl Procedural Language"
+msgstr "PL/Tcl &mdash; Langage de procédures Tcl"
+
+#. chapter/indexterm/primary
+#: pltcl.sgml:7
+msgid "PL/Tcl"
+msgstr "PL/Tcl"
+
+#. chapter/indexterm/primary
+#: pltcl.sgml:11
+msgid "Tcl"
+msgstr "Tcl"
+
+#. chapter/para
+#: pltcl.sgml:15
+msgid ""
+"PL/Tcl is a loadable procedural language for the "
+"<productname>PostgreSQL</productname> database system that enables the <ulink"
+" url=\"https://www.tcl-lang.org/\"> Tcl language</ulink> to be used to write "
+"<productname>PostgreSQL</productname> functions and procedures."
+msgstr ""
+"PL/Tcl est un langage de procédures chargeable pour le système de bases de "
+"données <productname>PostgreSQL</productname>, activant l'utilisation du "
+"<ulink url=\"https://www.tcl.tk/\">langage Tcl</ulink> pour l'écriture de "
+"fonctions et de procédures <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/title
+#: pltcl.sgml:25
+msgid "Overview"
+msgstr "Aperçu"
+
+#. chapter/sect1/para
+#: pltcl.sgml:28
+msgid ""
+"PL/Tcl offers most of the capabilities a function writer has in the C "
+"language, with a few restrictions, and with the addition of the powerful "
+"string processing libraries that are available for Tcl."
+msgstr ""
+"PL/Tcl offre un grand nombre de fonctionnalités qu'un codeur de fonctions "
+"dispose avec le langage C, avec quelques restrictions et couplé à de "
+"puissantes bibliothèques de traitement de chaînes de caractères disponibles "
+"pour Tcl."
+
+#. chapter/sect1/para
+#: pltcl.sgml:34
+msgid ""
+"One compelling <emphasis>good</emphasis> restriction is that everything is "
+"executed from within the safety of the context of a Tcl interpreter. In "
+"addition to the limited command set of safe Tcl, only a few commands are "
+"available to access the database via SPI and to raise messages via "
+"<function>elog()</function>. PL/Tcl provides no way to access internals of "
+"the database server or to gain OS-level access under the permissions of the "
+"<productname>PostgreSQL</productname> server process, as a C function can do."
+" Thus, unprivileged database users can be trusted to use this language; it "
+"does not give them unlimited authority."
+msgstr ""
+"Une <emphasis>bonne</emphasis> restriction est que tout est exécuté dans le "
+"contexte de l'interpréteur Tcl. En plus de l'ensemble sûr de commandes "
+"limitées de Tcl, seules quelques commandes sont disponibles pour accéder à la"
+" base via SPI et pour envoyer des messages via <function>elog()</function>. "
+"PL/Tcl ne fournit aucun moyen pour accéder aux internes du serveur de bases "
+"ou pour gagner un accès au niveau système d'exploitation avec les droits du "
+"processus serveur <productname>PostgreSQL</productname> comme le fait une "
+"fonction C. Du coup, les utilisateurs de la base, sans droits, peuvent "
+"utiliser ce langage en toute confiance&nbsp;; il ne leur donne pas une "
+"autorité illimitée."
+
+#. chapter/sect1/para
+#: pltcl.sgml:46
+msgid ""
+"The other notable implementation restriction is that Tcl functions cannot be "
+"used to create input/output functions for new data types."
+msgstr ""
+"L'autre restriction d'implémentation est que les fonctions Tcl ne peuvent pas"
+" être utilisées pour créer des fonctions d'entrées/sorties pour les nouveaux "
+"types de données."
+
+#. chapter/sect1/para
+#: pltcl.sgml:51
+msgid ""
+"Sometimes it is desirable to write Tcl functions that are not restricted to "
+"safe Tcl. For example, one might want a Tcl function that sends email. To "
+"handle these cases, there is a variant of <application>PL/Tcl</application> "
+"called <literal>PL/TclU</literal> (for untrusted Tcl). This is exactly the "
+"same language except that a full Tcl interpreter is used. <emphasis>If "
+"<application>PL/TclU</application> is used, it must be installed as an "
+"untrusted procedural language</emphasis> so that only database superusers can"
+" create functions in it. The writer of a <application>PL/TclU</application> "
+"function must take care that the function cannot be used to do anything "
+"unwanted, since it will be able to do anything that could be done by a user "
+"logged in as the database administrator."
+msgstr ""
+"Quelques fois, il est préférable d'écrire des fonctions Tcl non restreintes "
+"par le Tcl sûr. Par exemple, vous pourriez vouloir une fonction Tcl pour "
+"envoyer un courrier électronique. Pour gérer ces cas, il existe une variante "
+"de <application>PL/Tcl</application> appelée <literal>PL/TclU</literal> (Tcl "
+"non accrédité). C'est exactement le même langage sauf qu'un interpréteur Tcl "
+"complet est utilisé. <emphasis>Si <application>PL/TclU</application> est "
+"utilisé, il doit être installé comme langage de procédures non "
+"accrédité</emphasis> de façon à ce que seuls les superutilisateurs de la base"
+" de données puissent créer des fonctions avec lui. Le codeur d'une fonction "
+"<application>PL/TclU</application> doit faire attention au fait que la "
+"fonction ne pourra pas être utilisé pour faire autre chose que son but "
+"initial, car il sera possible de faire tout ce qu'un administrateur de la "
+"base de données peut faire."
+
+#. chapter/sect1/para
+#: pltcl.sgml:63
+msgid ""
+"The shared object code for the <application>PL/Tcl</application> and "
+"<application>PL/TclU</application> call handlers is automatically built and "
+"installed in the <productname>PostgreSQL</productname> library directory if "
+"Tcl support is specified in the configuration step of the installation "
+"procedure. To install <application>PL/Tcl</application> and/or "
+"<application>PL/TclU</application> in a particular database, use the "
+"<command>CREATE EXTENSION</command> command, for example <literal>CREATE "
+"EXTENSION pltcl</literal> or <literal>CREATE EXTENSION pltclu</literal>."
+msgstr ""
+"Le code de l'objet partagé pour les gestionnaires d'appel "
+"<application>PL/Tcl</application> et <application>PL/TclU</application> est "
+"automatiquement construit et installé dans le répertoire des bibliothèques de"
+" <productname>PostgreSQL</productname> si le support de Tcl est spécifié dans"
+" l'étape de configuration de la procédure d'installation. Pour installer "
+"<application>PL/Tcl</application> et/ou <application>PL/TclU</application> "
+"dans une base de données particulière, utilisez la commande <command>CREATE "
+"EXTENSION</command>, par exemple <literal>CREATE EXTENSION pltcl</literal> ou"
+" <literal>CREATE EXTENSION pltclu</literal>."
+
+#. chapter/sect1/title
+#: pltcl.sgml:78
+msgid "PL/Tcl Functions and Arguments"
+msgstr "Fonctions et arguments PL/Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:81
+msgid ""
+"To create a function in the <application>PL/Tcl</application> language, use "
+"the standard <xref linkend=\"sql-createfunction\"/> syntax:"
+msgstr ""
+"Pour créer une fonction dans le langage <application>PL/Tcl</application>, "
+"utilisez la syntaxe standard de <xref linkend=\"sql-createfunction\"/>&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:90
+msgid ""
+"<application>PL/TclU</application> is the same, except that the language has "
+"to be specified as <literal>pltclu</literal>."
+msgstr ""
+"<application>PL/TclU</application> est identique sauf que le langage doit "
+"être <literal>pltclu</literal>."
+
+#. chapter/sect1/para
+#: pltcl.sgml:95
+msgid ""
+"The body of the function is simply a piece of Tcl script. When the function "
+"is called, the argument values are passed to the Tcl script as variables "
+"named <literal>1</literal> ... "
+"<literal><replaceable>n</replaceable></literal>. The result is returned from "
+"the Tcl code in the usual way, with a <literal>return</literal> statement. In"
+" a procedure, the return value from the Tcl code is ignored."
+msgstr ""
+"Le corps de la fonction est simplement un bout de script Tcl. Quand la "
+"fonction est appelée, les valeurs d'argument sont passées au script Tcl comme"
+" des variables nommées <literal>1</literal>... "
+"<literal><replaceable>n</replaceable></literal>. Le résultat est retournée "
+"depuis le code Tcl de la manière habituelle, avec un ordre "
+"<literal>return</literal>. Pour une procédure, la valeur de retour du code "
+"Tcl est ignorée."
+
+#. chapter/sect1/para
+#: pltcl.sgml:105
+msgid ""
+"For example, a function returning the greater of two integer values could be "
+"defined as:"
+msgstr ""
+"Par exemple, une fonction retournant le plus grand de deux entiers peut être "
+"définie comme suit&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:115
+msgid ""
+"Note the clause <literal>STRICT</literal>, which saves us from having to "
+"think about null input values: if a null value is passed, the function will "
+"not be called at all, but will just return a null result automatically."
+msgstr ""
+"Notez la clause <literal>STRICT</literal> qui nous permet d'éviter de penser "
+"aux valeurs NULL en entrées&nbsp;: si une valeur NULL est passée, la fonction"
+" ne sera pas appelée du tout mais renverra automatiquement un résultat nul."
+
+#. chapter/sect1/para
+#: pltcl.sgml:122
+msgid ""
+"In a nonstrict function, if the actual value of an argument is null, the "
+"corresponding <literal>$<replaceable>n</replaceable></literal> variable will "
+"be set to an empty string. To detect whether a particular argument is null, "
+"use the function <literal>argisnull</literal>. For example, suppose that we "
+"wanted <function>tcl_max</function> with one null and one nonnull argument to"
+" return the nonnull argument, rather than null:"
+msgstr ""
+"Dans une fonction non stricte, si la valeur réelle d'un argument est NULL, la"
+" variable <literal>$<replaceable>n</replaceable></literal> correspondante "
+"sera initialisée avec une chaîne vide. Pour détecter si un argument "
+"particulier est NULL, utilisez la fonction <literal>argisnull</literal>. Par "
+"exemple, supposez que nous voulons <function>tcl_max</function> avec un "
+"argument NULL et un non NULL pour renvoyer l'argument non NULL plutôt que "
+"NULL&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:144
+msgid ""
+"As shown above, to return a null value from a PL/Tcl function, execute "
+"<literal>return_null</literal>. This can be done whether the function is "
+"strict or not."
+msgstr ""
+"Comme indiqué ci-dessus, pour renvoyer une valeur NULL à partir d'une "
+"fonction PL/Tcl, exécutez <literal>return_null</literal>. Ceci peut être fait"
+" que la fonction soit stricte ou non."
+
+#. chapter/sect1/para
+#: pltcl.sgml:151
+msgid ""
+"Composite-type arguments are passed to the function as Tcl arrays. The "
+"element names of the array are the attribute names of the composite type. If "
+"an attribute in the passed row has the null value, it will not appear in the "
+"array. Here is an example:"
+msgstr ""
+"Les arguments de type composé sont passés à la fonction comme des tableaux "
+"Tcl. Les noms des éléments du tableau sont les noms d'attribut du type "
+"composite. Si un attribut dans la ligne passée a la valeur NULL, il "
+"n'apparaîtra pas dans le tableau. Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:176
+msgid ""
+"PL/Tcl functions can return composite-type results, too. To do this, the Tcl "
+"code must return a list of column name/value pairs matching the expected "
+"result type. Any column names omitted from the list are returned as nulls, "
+"and an error is raised if there are unexpected column names. Here is an "
+"example:"
+msgstr ""
+"Les fonctions PL/Tcl peuvent également retourner des résultats de type "
+"composite. Pour cela, le code Tcl doit retourner une liste de paires nom de "
+"colonnes / valeurs correspondant au type de résultat attendu. Tout nom de "
+"colonne omis de la liste sera retourné comme NULL, et une erreur est levée "
+"s'il y a un nom de colonne inattendu. Voici un exemple :"
+
+#. chapter/sect1/para
+#: pltcl.sgml:190
+msgid ""
+"Output arguments of procedures are returned in the same way, for example:"
+msgstr ""
+"Les arguments en sortie des procédures sont renvoyées de la même façon. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/tip/para
+#: pltcl.sgml:203
+msgid ""
+"The result list can be made from an array representation of the desired tuple"
+" with the <literal>array get</literal> Tcl command. For example:"
+msgstr ""
+"La liste résultat peut être faite à partir d'une représentation de tableau du"
+" tuple désiré avec la commande Tcl <literal>array get</literal>. Par exemple:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:216
+msgid ""
+"PL/Tcl functions can return sets. To do this, the Tcl code should call "
+"<function>return_next</function> once per row to be returned, passing either "
+"the appropriate value when returning a scalar type, or a list of column "
+"name/value pairs when returning a composite type. Here is an example "
+"returning a scalar type:"
+msgstr ""
+"Les fonctions PL/Tcl peuvent retourner des ensembles. Pour cela, le code Tcl "
+"devrait appeler <function>return_next</function> une fois par ligne à être "
+"retournée, passant soit la valeur appropriée quand un type scalaire est "
+"retourné, soit une liste de paires de nom de colonne / valeur quand un type "
+"composite est retourné. Voici un exemple retournant un type scalaire :"
+
+#. chapter/sect1/para
+#: pltcl.sgml:230
+msgid "and here is one returning a composite type:"
+msgstr "et voici un exemple retournant un type composite :"
+
+#. chapter/sect1/title
+#: pltcl.sgml:244
+msgid "Data Values in PL/Tcl"
+msgstr "Valeurs des données avec PL/Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:247
+msgid ""
+"The argument values supplied to a PL/Tcl function's code are simply the input"
+" arguments converted to text form (just as if they had been displayed by a "
+"<command>SELECT</command> statement). Conversely, the "
+"<literal>return</literal> and <literal>return_next</literal> commands will "
+"accept any string that is acceptable input format for the function's declared"
+" result type, or for the specified column of a composite result type."
+msgstr ""
+"Les valeurs des arguments fournies au code d'une fonction PL/Tcl sont "
+"simplement les arguments en entrée convertis au format texte (comme s'ils "
+"avaient été affichés par une instruction <command>SELECT</command>). Les "
+"commandes <literal>return</literal> et <literal>return_next</literal> "
+"accepteront toute chaîne qui est un format d'entrée acceptable pour le type "
+"de résultat déclaré pour la fonction, ou pour la colonne spécifiée d'un type "
+"de retour composite."
+
+#. chapter/sect1/title
+#: pltcl.sgml:258
+msgid "Global Data in PL/Tcl"
+msgstr "Données globales avec PL/Tcl"
+
+#. chapter/sect1/indexterm/primary
+#: pltcl.sgml:261
+msgid "global data"
+msgstr "données globales"
+
+#. chapter/sect1/indexterm/secondary
+#: pltcl.sgml:262 pltcl.sgml:405 pltcl.sgml:541 pltcl.sgml:580 pltcl.sgml:792
+#: pltcl.sgml:851 pltcl.sgml:926
+msgid "in PL/Tcl"
+msgstr "in PL/Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:266
+msgid ""
+"Sometimes it is useful to have some global data that is held between two "
+"calls to a function or is shared between different functions. This is easily "
+"done in PL/Tcl, but there are some restrictions that must be understood."
+msgstr ""
+"Quelque fois, il est utile d'avoir des données globales qui sont conservées "
+"entre deux appels à une fonction ou qui sont partagées entre plusieurs "
+"fonctions. Ceci peut être facilement obtenu car toutes les fonctions PL/Tcl "
+"exécutées dans une session partagent le même interpréteur Tcl sûr. Donc, "
+"toute variable globale Tcl est accessible aux appels de fonctions PL/Tcl et "
+"persisteront pour la durée de la session SQL (notez que les fonctions "
+"<application>PL/TclU</application> partagent de la même façon les données "
+"globales mais elles sont dans un interpréteur Tcl différent et ne peuvent pas"
+" communiquer avec les fonctions PL/Tcl). C'est facile à faire en PL/Tcl mais "
+"il existe quelques restrictions qui doivent être comprises."
+
+#. chapter/sect1/para
+#: pltcl.sgml:274
+msgid ""
+"For security reasons, PL/Tcl executes functions called by any one SQL role in"
+" a separate Tcl interpreter for that role. This prevents accidental or "
+"malicious interference by one user with the behavior of another user's PL/Tcl"
+" functions. Each such interpreter will have its own values for any "
+"<quote>global</quote> Tcl variables. Thus, two PL/Tcl functions will share "
+"the same global variables if and only if they are executed by the same SQL "
+"role. In an application wherein a single session executes code under multiple"
+" SQL roles (via <literal>SECURITY DEFINER</literal> functions, use of "
+"<command>SET ROLE</command>, etc.) you may need to take explicit steps to "
+"ensure that PL/Tcl functions can share data. To do that, make sure that "
+"functions that should communicate are owned by the same user, and mark them "
+"<literal>SECURITY DEFINER</literal>. You must of course take care that such "
+"functions can't be used to do anything unintended."
+msgstr ""
+"Pour des raisons de sécurité, PL/Tcl exécute les fonctions appelées par tout "
+"rôle SQL dans un interpréteur Tcl séparé pour ce rôle. Ceci empêche une "
+"interférence accidentelle ou malicieuse d'un utilisateur avec le comportement"
+" des fonctions PL/Tcl d'un autre utilisateur. Chaque interpréteur aura ses "
+"propres valeurs pour toutes les variables globales Tcl. Du coup, deux "
+"fonctions PL/Tcl partageront les mêmes variables globales si et seulement si "
+"elles sont exécutées par le même rôle SQL. Dans une application où une seule "
+"session exécute du code sous plusieurs rôles SQL(via des fonctions "
+"<literal>SECURITY DEFINER</literal>, l'utilisation de <command>SET "
+"ROLE</command>, etc), vous pouvez avoir besoin de mettre des étapes "
+"explicites pour vous assurer que les fonctions PL/Tcl peuvent partager des "
+"données. Pour cela, assurez-vous que les fonctions qui doivent communiques "
+"ont pour propriétaire le même utilisateur et marquez-les avec l'option "
+"<literal>SECURITY DEFINER</literal>. Bien sûr, vous devez faire attention à "
+"ce que de telles fonctions ne puissent pas être utilisées pour faire des "
+"choses non souhaitées."
+
+#. chapter/sect1/para
+#: pltcl.sgml:291
+msgid ""
+"All PL/TclU functions used in a session execute in the same Tcl interpreter, "
+"which of course is distinct from the interpreter(s) used for PL/Tcl "
+"functions. So global data is automatically shared between PL/TclU functions. "
+"This is not considered a security risk because all PL/TclU functions execute "
+"at the same trust level, namely that of a database superuser."
+msgstr ""
+"Toutes les fonctions PL/TclU utilisées dans une session s'exécutent avec le "
+"même interpréteur Tcl, qui est bien sûr différent des interpréteurs utilisées"
+" pour les fonctions PL/Tcl. Donc les données globales sont automatiquement "
+"partagées entre des fonctions PL/TclU. Ceci n'est pas considéré comme un "
+"risque de sécurité parce que toutes les fonctions PL/TclU s'exécutent dans le"
+" même niveau de confiance, celui d'un superutilisateur."
+
+#. chapter/sect1/para
+#: pltcl.sgml:300
+msgid ""
+"To help protect PL/Tcl functions from unintentionally interfering with each "
+"other, a global array is made available to each function via the "
+"<function>upvar</function> command. The global name of this variable is the "
+"function's internal name, and the local name is <literal>GD</literal>. It is "
+"recommended that <literal>GD</literal> be used for persistent private data of"
+" a function. Use regular Tcl global variables only for values that you "
+"specifically intend to be shared among multiple functions. (Note that the "
+"<literal>GD</literal> arrays are only global within a particular interpreter,"
+" so they do not bypass the security restrictions mentioned above.)"
+msgstr ""
+"Pour aider à la protection des fonctions PL/Tcl sur les interférences non "
+"intentionnelles, un tableau global est rendu disponible pour chaque fonction "
+"via la commande <function>upvar</function>. Le nom global de cette variable "
+"est le nom interne de la fonction alors que le nom local est "
+"<literal>GD</literal>. Il est recommandé d'utiliser <literal>GD</literal> "
+"pour les données privées persistantes d'une fonction. Utilisez les variables "
+"globales Tcl uniquement pour les valeurs que vous avez l'intention de "
+"partager avec les autres fonctions. (Notez que les tableaux "
+"<literal>GD</literal> sont seulement globaux à l'intérieur d'un interpréteur "
+"particulier, pour qu'ils ne franchissent pas les restrictions de sécurité "
+"mentionnées ci-dessus.)"
+
+#. chapter/sect1/para
+#: pltcl.sgml:314
+msgid ""
+"An example of using <literal>GD</literal> appears in the "
+"<function>spi_execp</function> example below."
+msgstr ""
+"Un exemple de l'utilisation de <literal>GD</literal> apparaît dans l'exemple "
+"<function>spi_execp</function> ci-dessous."
+
+#. chapter/sect1/title
+#: pltcl.sgml:320
+msgid "Database Access from PL/Tcl"
+msgstr "Accès à la base de données depuis PL/Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:323
+msgid ""
+"In this section, we follow the usual Tcl convention of using question marks, "
+"rather than brackets, to indicate an optional element in a syntax synopsis. "
+"The following commands are available to access the database from the body of "
+"a PL/Tcl function:"
+msgstr ""
+"Dans cette section, nous suivons la convention Tcl habituelle pour "
+"l'utilisation des points d'interrogation, plutôt que les crochets, pour "
+"indiquer un élément optionnel dans un synopsis de syntaxe. Les commandes "
+"suivantes sont disponibles pour accéder à la base de données depuis le corps "
+"d'une fonction PL/Tcl&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:331
+msgid ""
+"<literal><function>spi_exec</function> <optional role=\"tcl\">-count "
+"<replaceable>n</replaceable></optional> <optional role=\"tcl\">-array "
+"<replaceable>name</replaceable></optional> <replaceable>command</replaceable>"
+" <optional role=\"tcl\"><replaceable>loop-"
+"body</replaceable></optional></literal>"
+msgstr ""
+"<literal><function>spi_exec</function> <optional role=\"tcl\">-count "
+"<replaceable>n</replaceable></optional> <optional role=\"tcl\">-array "
+"<replaceable>name</replaceable></optional> <replaceable>command</replaceable>"
+" <optional role=\"tcl\"><replaceable>loop-"
+"body</replaceable></optional></literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:334
+msgid ""
+"Executes an SQL command given as a string. An error in the command causes an "
+"error to be raised. Otherwise, the return value of "
+"<function>spi_exec</function> is the number of rows processed (selected, "
+"inserted, updated, or deleted) by the command, or zero if the command is a "
+"utility statement. In addition, if the command is a <command>SELECT</command>"
+" statement, the values of the selected columns are placed in Tcl variables as"
+" described below."
+msgstr ""
+"Exécute une commande SQL donnée en tant que chaîne. Une erreur dans la "
+"commande lève une erreur. Sinon, la valeur de retour de "
+"<function>spi_exec</function> est le nombre de lignes intéressées dans le "
+"processus (sélection, insertion, mise à jour ou suppression) par la commande "
+"ou zéro si la commande est une instruction utilitaire. De plus, si la "
+"commande est une instruction <command>SELECT</command>, les valeurs des "
+"données sélectionnées sont placées dans des variables Tcl décrites ci-"
+"dessous."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:343
+msgid ""
+"The optional <literal>-count</literal> value tells "
+"<function>spi_exec</function> to stop once <replaceable>n</replaceable> rows "
+"have been retrieved, much as if the query included a <literal>LIMIT</literal>"
+" clause. If <replaceable>n</replaceable> is zero, the query is run to "
+"completion, the same as when <literal>-count</literal> is omitted."
+msgstr ""
+"La valeur optionnelle <literal>-count</literal> indique à "
+"<function>spi_exec</function> d'arrêter une fois que "
+"<replaceable>n</replaceable> lignes ont été récupérées, tout comme si la "
+"requête incluait une clause <literal>LIMIT</literal>. Si "
+"<replaceable>n</replaceable> vaut zéro, la requête est exécutée jusqu'à sa "
+"fin, tout comme si <literal>-count</literal> était omis."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:351
+msgid ""
+"If the command is a <command>SELECT</command> statement, the values of the "
+"result columns are placed into Tcl variables named after the columns. If the "
+"<literal>-array</literal> option is given, the column values are instead "
+"stored into elements of the named associative array, with the column names "
+"used as array indexes. In addition, the current row number within the result "
+"(counting from zero) is stored into the array element named "
+"<quote><literal>.tupno</literal></quote>, unless that name is in use as a "
+"column name in the result."
+msgstr ""
+"Si la commande est une instruction <command>SELECT</command>, les valeurs des"
+" colonnes de résultat sont placées dans les variables Tcl nommées d'après les"
+" colonnes. Si l'option <literal>-array</literal> est donnée, les valeurs de "
+"colonnes sont stockées à la place dans les éléments d'un tableau associatif "
+"nommé, les noms des colonnes étant utilisés comme index du tableau. De plus, "
+"le numéro de ligne courant dans le résultat (en commençant par zéro) est "
+"enregistré dans l'élément de tableau nommé "
+"<quote><literal>.tupno</literal></quote>, sauf si ce nom est utilisé comme "
+"nom de colonne dans le résultat."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:361
+msgid ""
+"If the command is a <command>SELECT</command> statement and no "
+"<replaceable>loop-body</replaceable> script is given, then only the first row"
+" of results are stored into Tcl variables or array elements; remaining rows, "
+"if any, are ignored. No storing occurs if the query returns no rows. (This "
+"case can be detected by checking the result of "
+"<function>spi_exec</function>.) For example:"
+msgstr ""
+"Si la commande est une instruction <command>SELECT</command> et qu'aucun "
+"script <replaceable>loop-body</replaceable> n'est donné, alors seule la "
+"première ligne de résultats est stockée dans des variables Tcl ou des "
+"éléments de tableau&nbsp;; les lignes suivantes sont ignorées. Aucun stockage"
+" n'intervient si la requête ne renvoie pas de ligne (ce cas est détectable "
+"avec le résultat de la fonction <function>spi_exec</function>). Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:370
+msgid ""
+"will set the Tcl variable <literal>$cnt</literal> to the number of rows in "
+"the <structname>pg_proc</structname> system catalog."
+msgstr ""
+"initialisera la variable Tcl <literal>$cnt</literal> avec le nombre de lignes"
+" dans le catalogue système <structname>pg_proc</structname>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:374
+msgid ""
+"If the optional <replaceable>loop-body</replaceable> argument is given, it is"
+" a piece of Tcl script that is executed once for each row in the query "
+"result. (<replaceable>loop-body</replaceable> is ignored if the given command"
+" is not a <command>SELECT</command>.) The values of the current row's columns"
+" are stored into Tcl variables or array elements before each iteration. For "
+"example:"
+msgstr ""
+"Si l'argument <replaceable>loop-body</replaceable> optionnel est donné, il "
+"existe un morceau de script Tcl qui est exécuté une fois pour chaque ligne du"
+" résultat de la requête (<replaceable>loop-body</replaceable> est ignoré si "
+"la commande donnée n'est pas un <command>SELECT</command>). Les valeurs des "
+"colonnes de la ligne actuelle sont stockées dans des variables Tcl avant "
+"chaque itération. Par exemple&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:386
+msgid ""
+"will print a log message for every row of <literal>pg_class</literal>. This "
+"feature works similarly to other Tcl looping constructs; in particular "
+"<literal>continue</literal> and <literal>break</literal> work in the usual "
+"way inside the loop body."
+msgstr ""
+"affichera un message de trace pour chaque ligne de "
+"<literal>pg_class</literal>. Cette fonctionnalité travaille de façon "
+"similaire aux autres constructions de boucles de Tcl&nbsp;; en particulier, "
+"<literal>continue</literal> et <literal>break</literal> fonctionnent de la "
+"même façon à l'intérieur de <replaceable>loop-body</replaceable>."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:392
+msgid ""
+"If a column of a query result is null, the target variable for it is "
+"<quote>unset</quote> rather than being set."
+msgstr ""
+"Si une colonne d'un résultat de la requête est NULL, la variable cible est "
+"<quote>dés-initialisée</quote> plutôt qu'initialisée."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:399
+msgid ""
+"<function>spi_prepare</function> <replaceable>query</replaceable> "
+"<replaceable>typelist</replaceable>"
+msgstr ""
+"<function>spi_prepare</function> <replaceable>query</replaceable> "
+"<replaceable>typelist</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:402
+msgid ""
+"Prepares and saves a query plan for later execution. The saved plan will be "
+"retained for the life of the current session."
+msgstr ""
+"Prépare et sauvegarde un plan de requête pour une exécution future. Le plan "
+"sauvegardé sera conservé pour la durée de la session actuelle."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para/indexterm/primary
+#: pltcl.sgml:404
+msgid "preparing a query"
+msgstr "préparer une requête"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:408
+msgid ""
+"The query can use parameters, that is, placeholders for values to be supplied"
+" whenever the plan is actually executed. In the query string, refer to "
+"parameters by the symbols <literal>$1</literal> ... "
+"<literal>$<replaceable>n</replaceable></literal>. If the query uses "
+"parameters, the names of the parameter types must be given as a Tcl list. "
+"(Write an empty list for <replaceable>typelist</replaceable> if no parameters"
+" are used.)"
+msgstr ""
+"La requête peut utiliser des paramètres, c'est-à-dire des emplacements pour "
+"des valeurs à fournir lorsque le plan sera réellement exécuté. Dans la chaîne"
+" de requête, faites référence aux paramètres avec les symboles "
+"<literal>$1</literal> ... <literal>$<replaceable>n</replaceable></literal>. "
+"Si la requête utilise les paramètres, les noms des types de paramètre doivent"
+" être donnés dans une liste Tcl (écrivez une liste vide pour "
+"<replaceable>typelist</replaceable> si aucun paramètre n'est utilisé)."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:417
+msgid ""
+"The return value from <function>spi_prepare</function> is a query ID to be "
+"used in subsequent calls to <function>spi_execp</function>. See "
+"<function>spi_execp</function> for an example."
+msgstr ""
+"La valeur de retour de <function>spi_prepare</function> est l'identifiant de "
+"la requête à utiliser dans les appels suivants à "
+"<function>spi_execp</function>. Voir <function>spi_execp</function> pour un "
+"exemple."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:425
+msgid ""
+"<literal><function>spi_execp</function> <optional role=\"tcl\">-count "
+"<replaceable>n</replaceable></optional> <optional role=\"tcl\">-array "
+"<replaceable>name</replaceable></optional> <optional role=\"tcl\">-nulls "
+"<replaceable>string</replaceable></optional> "
+"<replaceable>queryid</replaceable> <optional role=\"tcl\"><replaceable>value-"
+"list</replaceable></optional> <optional role=\"tcl\"><replaceable>loop-"
+"body</replaceable></optional></literal>"
+msgstr ""
+"<literal><function>spi_execp</function> <optional role=\"tcl\">-count "
+"<replaceable>n</replaceable></optional> <optional role=\"tcl\">-array "
+"<replaceable>name</replaceable></optional> <optional role=\"tcl\">-nulls "
+"<replaceable>string</replaceable></optional> "
+"<replaceable>queryid</replaceable> <optional role=\"tcl\"><replaceable>value-"
+"list</replaceable></optional> <optional role=\"tcl\"><replaceable>loop-"
+"body</replaceable></optional></literal>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:428
+msgid ""
+"Executes a query previously prepared with <function>spi_prepare</function>. "
+"<replaceable>queryid</replaceable> is the ID returned by "
+"<function>spi_prepare</function>. If the query references parameters, a "
+"<replaceable>value-list</replaceable> must be supplied. This is a Tcl list of"
+" actual values for the parameters. The list must be the same length as the "
+"parameter type list previously given to <function>spi_prepare</function>. "
+"Omit <replaceable>value-list</replaceable> if the query has no parameters."
+msgstr ""
+"Exécute une requête préparée précédemment avec "
+"<function>spi_prepare</function>. <replaceable>queryid</replaceable> est "
+"l'identifiant renvoyé par <function>spi_prepare</function>. Si la requête "
+"fait référence à des paramètres, une liste de valeurs (<replaceable>value-"
+"list</replaceable>) doit être fournie. C'est une liste Tcl des valeurs "
+"réelles des paramètres. La liste doit être de la même longueur que la liste "
+"de types de paramètres donnée précédemment lors de l'appel à "
+"<function>spi_prepare</function>. Oubliez-la si la requête n'a pas de "
+"paramètres."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:438
+msgid ""
+"The optional value for <literal>-nulls</literal> is a string of spaces and "
+"<literal>'n'</literal> characters telling <function>spi_execp</function> "
+"which of the parameters are null values. If given, it must have exactly the "
+"same length as the <replaceable>value-list</replaceable>. If it is not given,"
+" all the parameter values are nonnull."
+msgstr ""
+"La valeur optionnelle pour <literal>-nulls</literal> est une chaîne d'espaces"
+" et de caractères <literal>'n'</literal> indiquant à "
+"<function>spi_execp</function> les paramètres nuls. Si indiqué, elle doit "
+"avoir exactement la même longueur que <replaceable>value-list</replaceable>. "
+"Si elle est omise, toutes les valeurs de paramètres sont non NULL."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:445
+msgid ""
+"Except for the way in which the query and its parameters are specified, "
+"<function>spi_execp</function> works just like <function>spi_exec</function>."
+" The <literal>-count</literal>, <literal>-array</literal>, and "
+"<replaceable>loop-body</replaceable> options are the same, and so is the "
+"result value."
+msgstr ""
+"Sauf si la requête et ses paramètres sont spécifiés, "
+"<function>spi_execp</function> fonctionne de la même façon que "
+"<function>spi_exec</function>. Les options <literal>-count</literal>, "
+"<literal>-array</literal> et <replaceable>loop-body</replaceable> sont "
+"identiques. Du coup, la valeur du résultat l'est aussi."
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:452
+msgid "Here's an example of a PL/Tcl function using a prepared plan:"
+msgstr ""
+"Voici un exemple d'une fonction PL/Tcl utilisant un plan préparé&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:467
+msgid ""
+"We need backslashes inside the query string given to "
+"<function>spi_prepare</function> to ensure that the "
+"<literal>$<replaceable>n</replaceable></literal> markers will be passed "
+"through to <function>spi_prepare</function> as-is, and not replaced by Tcl "
+"variable substitution."
+msgstr ""
+"Nous avons besoin des antislashs à l'intérieur de la chaîne de la requête "
+"passée à <function>spi_prepare</function> pour s'assurer que les marqueurs "
+"<literal>$<replaceable>n</replaceable></literal> sont passés au travers de "
+"<function>spi_prepare</function> sans transformation et ne sont pas remplacés"
+" avec la substitution de variables de Tcl."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:478
+msgid "<function>subtransaction</function> <replaceable>command</replaceable>"
+msgstr "<function>subtransaction</function> <replaceable>command</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:481
+msgid ""
+"The Tcl script contained in <replaceable>command</replaceable> is executed "
+"within an SQL subtransaction. If the script returns an error, that entire "
+"subtransaction is rolled back before returning the error out to the "
+"surrounding Tcl code. See <xref linkend=\"pltcl-subtransactions\"/> for more "
+"details and an example."
+msgstr ""
+"Le script Tcl contenu dans <replaceable>command</replaceable> est exécuté à "
+"l'intérieur d'une sous-transaction SQL. Si le script renvoie une erreur, la "
+"sous-transaction entière est annulée avant de renvoyer une erreur au code Tcl"
+" appelant. Voir <xref linkend=\"pltcl-subtransactions\"/> pour plus de "
+"détails et un exemple."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:492
+msgid "<function>quote</function> <replaceable>string</replaceable>"
+msgstr "<function>quote</function> <replaceable>string</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:495
+msgid ""
+"Doubles all occurrences of single quote and backslash characters in the given"
+" string. This can be used to safely quote strings that are to be inserted "
+"into SQL commands given to <function>spi_exec</function> or "
+"<function>spi_prepare</function>. For example, think about an SQL command "
+"string like:"
+msgstr ""
+"Double toutes les occurrences de guillemet simple et d'antislash dans la "
+"chaîne donnée. Ceci peut être utilisé pour mettre entre guillemets des "
+"chaînes de façon sûr et pour qu'elles puissent être insérées dans des "
+"commandes SQL passées à <function>spi_exec</function> ou "
+"<function>spi_prepare</function>. Par exemple, pensez à une chaîne de "
+"commande SQL comme&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:506
+msgid ""
+"where the Tcl variable <literal>val</literal> actually contains "
+"<literal>doesn't</literal>. This would result in the final command string:"
+msgstr ""
+"où la variable Tcl <literal>val</literal> contient actuellement le mot "
+"<literal>doesn't</literal>. Ceci finirait avec la chaîne de commande&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:514
+msgid ""
+"which would cause a parse error during <function>spi_exec</function> or "
+"<function>spi_prepare</function>. To work properly, the submitted command "
+"should contain:"
+msgstr ""
+"qui va causer une erreur d'analyse lors de <function>spi_exec</function> ou "
+"de <function>spi_prepare</function>. Pour fonctionner correctement, la "
+"commande soumise devrait contenir&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:523
+msgid "which can be formed in PL/Tcl using:"
+msgstr "qui peut-être créé avec PL/Tcl en utilisant&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:529
+msgid ""
+"One advantage of <function>spi_execp</function> is that you don't have to "
+"quote parameter values like this, since the parameters are never parsed as "
+"part of an SQL command string."
+msgstr ""
+"Un avantage de <function>spi_execp</function> est que vous n'avez pas à "
+"mettre entre guillemets des valeurs de paramètres comme ceux-ci car les "
+"paramètres ne sont jamais analysés comme faisant partie de la chaîne de la "
+"commande SQL."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:538
+msgid ""
+"<function>elog</function> <replaceable>level</replaceable> "
+"<replaceable>msg</replaceable>"
+msgstr ""
+"<function>elog</function> <replaceable>level</replaceable> "
+"<replaceable>msg</replaceable>"
+
+#. chapter/sect1/para/variablelist/varlistentry/term/indexterm/primary
+#: pltcl.sgml:540
+msgid "elog"
+msgstr "elog"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:546
+msgid ""
+"Emits a log or error message. Possible levels are <literal>DEBUG</literal>, "
+"<literal>LOG</literal>, <literal>INFO</literal>, <literal>NOTICE</literal>, "
+"<literal>WARNING</literal>, <literal>ERROR</literal>, and "
+"<literal>FATAL</literal>. <literal>ERROR</literal> raises an error condition;"
+" if this is not trapped by the surrounding Tcl code, the error propagates out"
+" to the calling query, causing the current transaction or subtransaction to "
+"be aborted. This is effectively the same as the Tcl <literal>error</literal> "
+"command. <literal>FATAL</literal> aborts the transaction and causes the "
+"current session to shut down. (There is probably no good reason to use this "
+"error level in PL/Tcl functions, but it's provided for completeness.) The "
+"other levels only generate messages of different priority levels. Whether "
+"messages of a particular priority are reported to the client, written to the "
+"server log, or both is controlled by the <xref linkend=\"guc-log-min-"
+"messages\"/> and <xref linkend=\"guc-client-min-messages\"/> configuration "
+"variables. See <xref linkend=\"runtime-config\"/> and <xref linkend=\"pltcl-"
+"error-handling\"/> for more information."
+msgstr ""
+"Émet une trace ou un message d'erreur. Les niveaux possibles sont "
+"<literal>DEBUG</literal>, <literal>LOG</literal>, <literal>INFO</literal>, "
+"<literal>NOTICE</literal>, <literal>WARNING</literal>, "
+"<literal>ERROR</literal> et <literal>FATAL</literal>. "
+"<literal>ERROR</literal> élève une condition d'erreur&nbsp;; si elle n'est "
+"pas récupérée par le code Tcl, l'erreur est propagée à la requête appelante, "
+"causant l'annulation de la transaction ou sous-transaction en cours. Ceci est"
+" en fait identique à la commande <literal>error</literal>. "
+"<literal>FATAL</literal> annule la transaction et fait que la session "
+"courante s'arrête (il n'existe probablement aucune raison d'utiliser ce "
+"niveau d'erreur dans les fonctions PL/Tcl mais il est fourni pour que tous "
+"les messages soient tout de même disponibles). Les autres niveaux génèrent "
+"seulement des messages de niveaux de priorité différent. Le fait que les "
+"messages d'un niveau de priorité particulier sont reportés au client, écrit "
+"dans les journaux du serveur ou les deux à la fois, est contrôlé par les "
+"variables de configuration <xref linkend=\"guc-log-min-messages\"/> et <xref "
+"linkend=\"guc-client-min-messages\"/>. Voir le <xref linkend=\"runtime-"
+"config\"/> et <xref linkend=\"pltcl-error-handling\"/> pour plus "
+"d'informations."
+
+#. chapter/sect1/title
+#: pltcl.sgml:576
+msgid "Trigger Functions in PL/Tcl"
+msgstr "Fonctions triggers en PL/Tcl"
+
+#. chapter/sect1/indexterm/primary
+#: pltcl.sgml:579
+msgid "trigger"
+msgstr "trigger"
+
+#. chapter/sect1/para
+#: pltcl.sgml:584
+msgid ""
+"Trigger functions can be written in PL/Tcl. "
+"<productname>PostgreSQL</productname> requires that a function that is to be "
+"called as a trigger must be declared as a function with no arguments and a "
+"return type of <literal>trigger</literal>."
+msgstr ""
+"Les fonctions trigger peuvent être écrites en PL/Tcl. "
+"<productname>PostgreSQL</productname> requiert qu'une fonction appelée en "
+"tant que trigger doit être déclarée comme une fonction sans arguments et "
+"retourner une valeur de type <literal>trigger</literal>."
+
+#. chapter/sect1/para
+#: pltcl.sgml:590 pltcl.sgml:802
+msgid ""
+"The information from the trigger manager is passed to the function body in "
+"the following variables:"
+msgstr ""
+"L'information du gestionnaire du trigger est passée au corps de la fonction "
+"avec les variables suivantes&nbsp;:"
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:596
+msgid "<varname>$TG_name</varname>"
+msgstr "<varname>$TG_name</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:599
+msgid ""
+"The name of the trigger from the <command>CREATE TRIGGER</command> statement."
+msgstr ""
+"Nom du trigger provenant de l'instruction <command>CREATE TRIGGER</command>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:605
+msgid "<varname>$TG_relid</varname>"
+msgstr "<varname>$TG_relid</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:608
+msgid ""
+"The object ID of the table that caused the trigger function to be invoked."
+msgstr ""
+"L'identifiant objet de la table qui est à la cause du lancement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:615
+msgid "<varname>$TG_table_name</varname>"
+msgstr "<varname>$TG_table_name</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:618
+msgid "The name of the table that caused the trigger function to be invoked."
+msgstr "Le nom de la table qui est à la cause du lancement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:625
+msgid "<varname>$TG_table_schema</varname>"
+msgstr "<varname>$TG_table_schema</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:628
+msgid "The schema of the table that caused the trigger function to be invoked."
+msgstr "Le schéma de la table qui est à la cause du lancement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:635
+msgid "<varname>$TG_relatts</varname>"
+msgstr "<varname>$TG_relatts</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:638
+msgid ""
+"A Tcl list of the table column names, prefixed with an empty list element. So"
+" looking up a column name in the list with <application>Tcl</application>'s "
+"<function>lsearch</function> command returns the element's number starting "
+"with 1 for the first column, the same way the columns are customarily "
+"numbered in <productname>PostgreSQL</productname>. (Empty list elements also "
+"appear in the positions of columns that have been dropped, so that the "
+"attribute numbering is correct for columns to their right.)"
+msgstr ""
+"Une liste Tcl des noms des colonnes de la table, préfixée avec un élément de "
+"liste vide. Donc, rechercher un nom de colonne dans la liste avec la commande"
+" <function>lsearch</function> de <application>Tcl</application> renvoie le "
+"numéro de l'élément, en commençant à 1 pour la première colonne, de la même "
+"façon que les colonnes sont numérotées personnellement avec "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:651
+msgid "<varname>$TG_when</varname>"
+msgstr "<varname>$TG_when</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:654
+msgid ""
+"The string <literal>BEFORE</literal>, <literal>AFTER</literal>, or "
+"<literal>INSTEAD OF</literal>, depending on the type of trigger event."
+msgstr ""
+"La chaîne <literal>BEFORE</literal>, <literal>AFTER</literal> ou "
+"<literal>INSTEAD OF</literal> suivant le type de l'événement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:661
+msgid "<varname>$TG_level</varname>"
+msgstr "<varname>$TG_level</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:664
+msgid ""
+"The string <literal>ROW</literal> or <literal>STATEMENT</literal> depending "
+"on the type of trigger event."
+msgstr ""
+"La chaîne <literal>ROW</literal> ou <literal>STATEMENT</literal> suivant le "
+"type de l'événement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:671
+msgid "<varname>$TG_op</varname>"
+msgstr "<varname>$TG_op</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:674
+msgid ""
+"The string <literal>INSERT</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal>, or <literal>TRUNCATE</literal> depending on the "
+"type of trigger event."
+msgstr ""
+"La chaîne <literal>INSERT</literal>, <literal>UPDATE</literal>, "
+"<literal>DELETE</literal> ou <literal>TRUNCATE</literal> suivant le type de "
+"l'événement du trigger."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:682
+msgid "<varname>$NEW</varname>"
+msgstr "<varname>$NEW</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:685
+msgid ""
+"An associative array containing the values of the new table row for "
+"<command>INSERT</command> or <command>UPDATE</command> actions, or empty for "
+"<command>DELETE</command>. The array is indexed by column name. Columns that "
+"are null will not appear in the array. This is not set for statement-level "
+"triggers."
+msgstr ""
+"Un tableau associatif contenant les valeurs de la nouvelle ligne de la table "
+"pour les actions <command>INSERT</command> ou <command>UPDATE</command> ou "
+"vide pour <command>DELETE</command>. Le tableau est indexé par nom de "
+"colonne. Les colonnes NULL n'apparaissent pas dans le tableau. Ce paramètre "
+"n'est pas initialisé pour les triggers de niveau instruction."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:695
+msgid "<varname>$OLD</varname>"
+msgstr "<varname>$OLD</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:698
+msgid ""
+"An associative array containing the values of the old table row for "
+"<command>UPDATE</command> or <command>DELETE</command> actions, or empty for "
+"<command>INSERT</command>. The array is indexed by column name. Columns that "
+"are null will not appear in the array. This is not set for statement-level "
+"triggers."
+msgstr ""
+"Un tableau associatif contenant les valeurs de l'ancienne ligne de la table "
+"pour les actions <command>UPDATE</command> or <command>DELETE</command> ou "
+"vide pour <command>INSERT</command>. Le tableau est indexé par nom de "
+"colonne. Les colonnes NULL n'apparaissent pas dans le tableau. Ce paramètre "
+"n'est pas initialisé pour les triggers de niveau instruction."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:708
+msgid "<varname>$args</varname>"
+msgstr "<varname>$args</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:711
+msgid ""
+"A Tcl list of the arguments to the function as given in the <command>CREATE "
+"TRIGGER</command> statement. These arguments are also accessible as "
+"<literal>$1</literal> ... <literal>$<replaceable>n</replaceable></literal> in"
+" the function body."
+msgstr ""
+"Une liste Tcl des arguments de la fonction ainsi que l'instruction "
+"<command>CREATE TRIGGER</command>. Ces arguments sont aussi accessibles par "
+"<literal>$1</literal> ... <literal>$<replaceable>n</replaceable></literal> "
+"dans le corps de la fonction."
+
+#. chapter/sect1/para
+#: pltcl.sgml:722
+msgid ""
+"The return value from a trigger function can be one of the strings "
+"<literal>OK</literal> or <literal>SKIP</literal>, or a list of column "
+"name/value pairs. If the return value is <literal>OK</literal>, the operation"
+" "
+"(<command>INSERT</command>/<command>UPDATE</command>/<command>DELETE</command>)"
+" that fired the trigger will proceed normally. <literal>SKIP</literal> tells "
+"the trigger manager to silently suppress the operation for this row. If a "
+"list is returned, it tells PL/Tcl to return a modified row to the trigger "
+"manager; the contents of the modified row are specified by the column names "
+"and values in the list. Any columns not mentioned in the list are set to "
+"null. Returning a modified row is only meaningful for row-level "
+"<literal>BEFORE</literal> <command>INSERT</command> or "
+"<command>UPDATE</command> triggers, for which the modified row will be "
+"inserted instead of the one given in <varname>$NEW</varname>; or for row-"
+"level <literal>INSTEAD OF</literal> <command>INSERT</command> or "
+"<command>UPDATE</command> triggers where the returned row is used as the "
+"source data for <command>INSERT RETURNING</command> or <command>UPDATE "
+"RETURNING</command> clauses. In row-level <literal>BEFORE</literal> "
+"<command>DELETE</command> or <literal>INSTEAD OF</literal> "
+"<command>DELETE</command> triggers, returning a modified row has the same "
+"effect as returning <literal>OK</literal>, that is the operation proceeds. "
+"The trigger return value is ignored for all other types of triggers."
+msgstr ""
+"Le code de retour d'une fonction trigger peut être faite avec une des chaînes"
+" <literal>OK</literal> ou <literal>SKIP</literal> ou une liste de paires nom "
+"de colonne/valeur renvoyée par la commande Tcl <literal>array get</literal>. "
+"Si la valeur de retour est <literal>OK</literal>, l'opération "
+"(<command>INSERT</command>/<command>UP "
+"DATE</command>/<command>DELETE</command>) qui a lancé le trigger continuera "
+"normalement. <literal>SKIP</literal> indique au gestionnaire de triggers de "
+"supprimer silencieusement l'opération pour cette ligne. Si une liste est "
+"renvoyée, elle indique à PL/Tcl de renvoyer la ligne modifiée au gestionnaire"
+" de triggers&nbsp;; le contenu de la ligne modifiée est spécifié par les noms"
+" de colonne et par les valeurs dans la liste. Toute colonne non mentionné "
+"dans la liste est configuré à NULL. Renvoyer une ligne modifiée n'a un "
+"intérêt que pour les triggers niveau ligne pour <literal>BEFORE</literal>, "
+"<command>INSERT</command> ou <command>UPDATE</command> pour laquelle la ligne"
+" modifiée sera insérée au lieu de celle donnée dans "
+"<varname>$NEW</varname>&nbsp;; ou pour les triggers niveau ligne "
+"<literal>INSTEAD OF</literal>, <command>INSERT</command> ou "
+"<command>UPDATE</command> où la ligne renvoyée est utilisée comme données "
+"sources pour les clauses <command>INSERT RETURNING</command> ou "
+"<command>UPDATE RETURNING</command>. Dans les triggers "
+"<literal>BEFORE</literal> <command>DELETE</command> ou <literal>INSTEAD "
+"OF</literal> <command>DELETE</command> de niveau ligne, renvoyer une ligne "
+"modifiée a le même effet que renvoyer <literal>OK</literal>, autrement dit "
+"l'opération continue. La valeur de retour est ignorée pour les autres types "
+"de triggers."
+
+#. chapter/sect1/tip/para
+#: pltcl.sgml:747
+msgid ""
+"The result list can be made from an array representation of the modified "
+"tuple with the <literal>array get</literal> Tcl command."
+msgstr ""
+"La liste de résultats peut être réalisée à partir une représentation en "
+"tableau de la ligne modifiée avec la commande Tcl <literal>array "
+"get</literal>."
+
+#. chapter/sect1/para
+#: pltcl.sgml:753
+msgid ""
+"Here's a little example trigger function that forces an integer value in a "
+"table to keep track of the number of updates that are performed on the row. "
+"For new rows inserted, the value is initialized to 0 and then incremented on "
+"every update operation."
+msgstr ""
+"Voici un petit exemple de fonction trigger qui force une valeur entière dans "
+"une table pour garder trace du nombre de mises à jour réalisées sur la ligne."
+" Pour les nouvelles lignes insérées, la valeur est initialisée à 0 puis "
+"incrémentée à chaque opération de mise à jour."
+
+#. chapter/sect1/para
+#: pltcl.sgml:781
+msgid ""
+"Notice that the trigger function itself does not know the column name; that's"
+" supplied from the trigger arguments. This lets the trigger function be "
+"reused with different tables."
+msgstr ""
+"Notez que la fonction trigger elle-même ne connaît pas le nom de la "
+"colonne&nbsp;; c'est fourni avec les arguments du trigger. Ceci permet à la "
+"fonction trigger d'être ré-utilisée avec différentes tables."
+
+#. chapter/sect1/title
+#: pltcl.sgml:788
+msgid "Event Trigger Functions in PL/Tcl"
+msgstr "Fonctions trigger sur événement en PL/Tcl"
+
+#. chapter/sect1/indexterm/primary
+#: pltcl.sgml:791
+msgid "event trigger"
+msgstr "trigger sur événement"
+
+#. chapter/sect1/para
+#: pltcl.sgml:796
+msgid ""
+"Event trigger functions can be written in PL/Tcl. "
+"<productname>PostgreSQL</productname> requires that a function that is to be "
+"called as an event trigger must be declared as a function with no arguments "
+"and a return type of <literal>event_trigger</literal>."
+msgstr ""
+"Les fonctions triggers sur événement peuvent être écrites en PL/Tcl. "
+"<productname>PostgreSQL</productname> requiert qu'une fonction qui doit être "
+"appelée comme trigger sur événement doit être déclarée comme une fonction "
+"sans arguments et comme renvoyant le type <literal>event_trigger</literal>."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:808
+msgid "<varname>$TG_event</varname>"
+msgstr "<varname>$TG_event</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:811
+msgid "The name of the event the trigger is fired for."
+msgstr "Le nom de l'événement pour lequel le trigger a été déclenché."
+
+#. chapter/sect1/para/variablelist/varlistentry/term
+#: pltcl.sgml:817
+msgid "<varname>$TG_tag</varname>"
+msgstr "<varname>$TG_tag</varname>"
+
+#. chapter/sect1/para/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:820
+msgid "The command tag for which the trigger is fired."
+msgstr "La balise de la commande pour laquelle le trigger a été déclenché."
+
+#. chapter/sect1/para
+#: pltcl.sgml:828
+msgid "The return value of the trigger function is ignored."
+msgstr "Le code de retour de la fonction trigger est ignoré."
+
+#. chapter/sect1/para
+#: pltcl.sgml:832
+msgid ""
+"Here's a little example event trigger function that simply raises a "
+"<literal>NOTICE</literal> message each time a supported command is executed:"
+msgstr ""
+"Voici un petit exemple de fonction trigger sur événement qui lève un message "
+"<literal>NOTICE</literal> à chaque fois qu'une commande supportée est "
+"exécutée&nbsp;:"
+
+#. chapter/sect1/title
+#: pltcl.sgml:847
+msgid "Error Handling in PL/Tcl"
+msgstr "Gestion des erreurs avec PL/Tcl"
+
+#. chapter/sect1/indexterm/primary
+#: pltcl.sgml:850
+msgid "exceptions"
+msgstr "exceptions"
+
+#. chapter/sect1/para
+#: pltcl.sgml:855
+msgid ""
+"Tcl code within or called from a PL/Tcl function can raise an error, either "
+"by executing some invalid operation or by generating an error using the Tcl "
+"<function>error</function> command or PL/Tcl's <function>elog</function> "
+"command. Such errors can be caught within Tcl using the Tcl "
+"<function>catch</function> command. If an error is not caught but is allowed "
+"to propagate out to the top level of execution of the PL/Tcl function, it is "
+"reported as an SQL error in the function's calling query."
+msgstr ""
+"Le code Tcl contenu ou appelé à partir d'une fonction PL/Tcl peut lever une "
+"erreur, soit en exécutant des opérations invalides ou en générant une erreur "
+"en utilisant la commande Tcl <function>error</function> ou la commande PL/Tcl"
+" <function>elog</function>. Si une erreur n'est pas rattrapée mais est "
+"autorisée à être propagée en dehors du niveau racine de l'exécution de la "
+"fonction PL/Tcl, elle est rapportée comme une erreur SQL dans la requête "
+"appelant la fonction."
+
+#. chapter/sect1/para
+#: pltcl.sgml:866
+msgid ""
+"Conversely, SQL errors that occur within PL/Tcl's "
+"<function>spi_exec</function>, <function>spi_prepare</function>, and "
+"<function>spi_execp</function> commands are reported as Tcl errors, so they "
+"are catchable by Tcl's <function>catch</function> command. (Each of these "
+"PL/Tcl commands runs its SQL operation in a subtransaction, which is rolled "
+"back on error, so that any partially-completed operation is automatically "
+"cleaned up.) Again, if an error propagates out to the top level without being"
+" caught, it turns back into an SQL error."
+msgstr ""
+"Les erreurs SQL survenant dans les commandes PL/Tcl "
+"<function>spi_exec</function>, <function>spi_prepare</function> et "
+"<function>spi_execp</function> sont rapportées comme des erreurs Tcl, donc "
+"elles sont récupérables par la commande Tcl <function>catch</function>. "
+"(Chacune des ces commandes PL/Tcl exécutent leurs opérations SQL dans une "
+"sous transaction, qui est annulée en cas d'erreur, si bien que n'importe "
+"quelle opération partiellement terminée sera automatiquement nettoyée.) De la"
+" même façon, si une erreur se propage en dehors du niveau racine sans avoir "
+"été rattrapée, elle sera rapportée en erreur SQL."
+
+#. chapter/sect1/para
+#: pltcl.sgml:878
+msgid ""
+"Tcl provides an <varname>errorCode</varname> variable that can represent "
+"additional information about an error in a form that is easy for Tcl programs"
+" to interpret. The contents are in Tcl list format, and the first word "
+"identifies the subsystem or library reporting the error; beyond that the "
+"contents are left to the individual subsystem or library. For database errors"
+" reported by PL/Tcl commands, the first word is <literal>POSTGRES</literal>, "
+"the second word is the PostgreSQL version number, and additional words are "
+"field name/value pairs providing detailed information about the error. Fields"
+" <varname>SQLSTATE</varname>, <varname>condition</varname>, and "
+"<varname>message</varname> are always supplied (the first two represent the "
+"error code and condition name as shown in <xref linkend=\"errcodes-"
+"appendix\"/>). Fields that may be present include <varname>detail</varname>, "
+"<varname>hint</varname>, <varname>context</varname>, "
+"<varname>schema</varname>, <varname>table</varname>, "
+"<varname>column</varname>, <varname>datatype</varname>, "
+"<varname>constraint</varname>, <varname>statement</varname>, "
+"<varname>cursor_position</varname>, <varname>filename</varname>, "
+"<varname>lineno</varname>, and <varname>funcname</varname>."
+msgstr ""
+"Tcl fournit une variable <varname>errorCode</varname> pouvant représenter des"
+" informations supplémentaires sur une erreur dans un format qui est simple à "
+"interpréter pour les programmes Tcl. Le contenu est dans le format liste Tcl,"
+" et le premier mot identifie le sous-système ou la bibliothèque rapportant "
+"l'erreur&nbsp;; au-delà, le contenu est laissé au sous-système individuel ou "
+"à la bibliothèque. Pour les erreurs au niveau base rapportées par les "
+"commandes PL/Tcl commands, le premier mot est <literal>POSTGRES</literal>, le"
+" second est le numéro de version du serveur, et les mots supplémentaires sont"
+" les paires nom/valeur des champs fournissant des informations détaillées sur"
+" l'erreur. Les champs <varname>SQLSTATE</varname>, "
+"<varname>condition</varname> et <varname>message</varname> sont toujours "
+"fournies (les deux premiers représentent le code d'erreur et le nom de la "
+"condition comme indiqués dans <xref linkend=\"errcodes-appendix\"/>). Les "
+"champs potentiellement présents incluent <varname>detail</varname>, "
+"<varname>hint</varname>, <varname>context</varname>, "
+"<varname>schema</varname>, <varname>table</varname>, "
+"<varname>column</varname>, <varname>datatype</varname>, "
+"<varname>constraint</varname>, <varname>statement</varname>, "
+"<varname>cursor_position</varname>, <varname>filename</varname>, "
+"<varname>lineno</varname> et <varname>funcname</varname>."
+
+#. chapter/sect1/para
+#: pltcl.sgml:901
+msgid ""
+"A convenient way to work with PL/Tcl's <varname>errorCode</varname> "
+"information is to load it into an array, so that the field names become array"
+" subscripts. Code for doing that might look like"
+msgstr ""
+"Une façon agréable de travailler avec l'information "
+"<varname>errorCode</varname> de PL/Tcl est de la charger dans un tableau pour"
+" que les noms du champ deviennent des indices du tableau. Un code relatif "
+"ressemblerait à ceci&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:916
+msgid ""
+"(The double colons explicitly specify that <varname>errorCode</varname> is a "
+"global variable.)"
+msgstr ""
+"(Les symboles deux-points spécifient explicitement que "
+"<varname>errorCode</varname> est une variable globale.)"
+
+#. chapter/sect1/title
+#: pltcl.sgml:922
+msgid "Explicit Subtransactions in PL/Tcl"
+msgstr "Sous-transactions explicites dans PL/Tcl"
+
+#. chapter/sect1/indexterm/primary
+#: pltcl.sgml:925
+msgid "subtransactions"
+msgstr "sous-transactions"
+
+#. chapter/sect1/para
+#: pltcl.sgml:930
+msgid ""
+"Recovering from errors caused by database access as described in <xref "
+"linkend=\"pltcl-error-handling\"/> can lead to an undesirable situation where"
+" some operations succeed before one of them fails, and after recovering from "
+"that error the data is left in an inconsistent state. PL/Tcl offers a "
+"solution to this problem in the form of explicit subtransactions."
+msgstr ""
+"Récupérer des erreurs causées par des à la base de données comme décris dans "
+"<xref linkend=\"pltcl-error-handling\"/> peut mener à une situation "
+"indésirable où certaines opérations réussissent avant que l'une d'entre elles"
+" échoue, et après avoir récupéré cette erreur la donnée est laissé dans un "
+"état incohérent. PL/Tcl offre une solution à ce problème sous la forme de "
+"sous-transactions explicites :"
+
+#. chapter/sect1/para
+#: pltcl.sgml:939
+msgid "Consider a function that implements a transfer between two accounts:"
+msgstr ""
+"Prenez en considération une fonction qui implémente un transfert entre deux "
+"comptes&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:953
+msgid ""
+"If the second <command>UPDATE</command> statement results in an exception "
+"being raised, this function will log the failure, but the result of the first"
+" <command>UPDATE</command> will nevertheless be committed. In other words, "
+"the funds will be withdrawn from Joe's account, but will not be transferred "
+"to Mary's account. This happens because each <function>spi_exec</function> is"
+" a separate subtransaction, and only one of those subtransactions got rolled "
+"back."
+msgstr ""
+"Si le deuxième ordre <command>UPDATE</command> échoue en levant une "
+"exception, cette fonction tracera l'échec, mais le résultat du premier "
+"<command>UPDATE</command> sera néanmoins validé. Concrètement, le montant "
+"sera débité du compte de Joe, mais ne sera pas transféré sur le compte de "
+"Mary. C'est le cas car chaque appel à <function>spi_exec</function> est une "
+"sous-transaction séparé, et seule l'une de ces sous-transactions est annulée."
+
+#. chapter/sect1/para
+#: pltcl.sgml:964
+msgid ""
+"To handle such cases, you can wrap multiple database operations in an "
+"explicit subtransaction, which will succeed or roll back as a whole. PL/Tcl "
+"provides a <function>subtransaction</function> command to manage this. We can"
+" rewrite our function as:"
+msgstr ""
+"Pour gérer un cas comme ça, vous pouvez entourer vos opération sur la base "
+"d'une sous-transaction explicite, qui sera annulée ou validée comme un tour. "
+"PL/Tcl fournit une commande <function>subtransaction</function> pour gérer "
+"ça. Nous pouvons réécrire notre fonction ainsi :"
+
+#. chapter/sect1/para
+#: pltcl.sgml:983
+msgid ""
+"Note that use of <function>catch</function> is still required for this "
+"purpose. Otherwise the error would propagate to the top level of the "
+"function, preventing the desired insertion into the "
+"<structname>operations</structname> table. The "
+"<function>subtransaction</function> command does not trap errors, it only "
+"assures that all database operations executed inside its scope will be rolled"
+" back together when an error is reported."
+msgstr ""
+"Veuillez noter que l'utilisation de <function>catch</function> est toujours "
+"nécessaire pour gérer ce cas. Autrement l'erreur se propagerait jusqu'au "
+"niveau racine de la fonction, ce qui empêcherait l'insertion voulue dans la "
+"table <structname>operations</structname>. La commande "
+"<function>subtransaction</function> ne récupère pas les erreurs, elle "
+"s'assure seulement que tous les ordres sur la base exécutés dans sa portée "
+"seront annulés ensemble si une erreur survient."
+
+#. chapter/sect1/para
+#: pltcl.sgml:993
+msgid ""
+"A rollback of an explicit subtransaction occurs on any error reported by the "
+"contained Tcl code, not only errors originating from database access. Thus a "
+"regular Tcl exception raised inside a <function>subtransaction</function> "
+"command will also cause the subtransaction to be rolled back. However, non-"
+"error exits out of the contained Tcl code (for instance, due to "
+"<function>return</function>) do not cause a rollback."
+msgstr ""
+"L'annulation d'une sous-transaction explicite arrive lors de n'importe quelle"
+" erreur rapportée par le code Tcl contenu, pas uniquement pour celle en "
+"provenance de la base de données. Ainsi une exception standard Tcl levée dans"
+" une commande <function>subtransaction</function> aura également pour effet "
+"d'annuler la sous-transaction. Toutefois, les sortie du code Tcl contenu sans"
+" erreur (par exemple, du fait d'un <function>return</function>) ne "
+"déclencheront pas d'annulation."
+
+#. chapter/sect1/title
+#: pltcl.sgml:1004
+msgid "Transaction Management"
+msgstr "Gestion des transactions"
+
+#. chapter/sect1/para
+#: pltcl.sgml:1007
+msgid ""
+"In a procedure called from the top level or an anonymous code block "
+"(<command>DO</command> command) called from the top level it is possible to "
+"control transactions. To commit the current transaction, call the "
+"<literal>commit</literal> command. To roll back the current transaction, call"
+" the <literal>rollback</literal> command. (Note that it is not possible to "
+"run the SQL commands <command>COMMIT</command> or <command>ROLLBACK</command>"
+" via <function>spi_exec</function> or similar. It has to be done using these "
+"functions.) After a transaction is ended, a new transaction is automatically "
+"started, so there is no separate command for that."
+msgstr ""
+"Dans une procédure appelée au haut niveau ou dans un bloc de code anonyme "
+"(commande <command>DO</command>) appelé au haut niveau, il est possible de "
+"contrôler les transactions. Pour valider la transaction en cours, appelez la "
+"commande <literal>commit</literal> command. Pour annuler la transaction en "
+"cours, appelez la commande <literal>rollback</literal>. (Notez qu'il n'est "
+"pas possible d'exécuter les commandes SQL <command>COMMIT</command> ou "
+"<command>ROLLBACK</command> via <function>spi_exec</function> ou similaire. "
+"Cela doit se faire en utilisant ces fonctions.) À la fin d'une transaction, "
+"une nouvelle transaction est automatiquement démarrée, donc il n'existe pas "
+"de commande séparée pour ça."
+
+#. chapter/sect1/para
+#: pltcl.sgml:1020
+msgid "Here is an example:"
+msgstr "Voici un exemple&nbsp;:"
+
+#. chapter/sect1/para
+#: pltcl.sgml:1040
+msgid "Transactions cannot be ended when an explicit subtransaction is active."
+msgstr ""
+"Les transactions ne peuvent être terminées quand une sous-transaction "
+"explicite est active."
+
+#. chapter/sect1/title
+#: pltcl.sgml:1045
+msgid "PL/Tcl Configuration"
+msgstr "Configuration PL/Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:1048
+msgid ""
+"This section lists configuration parameters that affect "
+"<application>PL/Tcl</application>."
+msgstr ""
+"Cette section liste les paramètre de configuration qui affectent "
+"<application>PL/Tcl</application>."
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: pltcl.sgml:1056
+msgid "<varname>pltcl.start_proc</varname> (<type>string</type>)"
+msgstr "<varname>pltcl.start_proc</varname> (<type>string</type>)"
+
+#. chapter/sect1/variablelist/varlistentry/term/indexterm/primary
+#: pltcl.sgml:1058
+msgid "<varname>pltcl.start_proc</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>pltcl.start_proc</varname>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:1063
+msgid ""
+"This parameter, if set to a nonempty string, specifies the name (possibly "
+"schema-qualified) of a parameterless PL/Tcl function that is to be executed "
+"whenever a new Tcl interpreter is created for PL/Tcl. Such a function can "
+"perform per-session initialization, such as loading additional Tcl code. A "
+"new Tcl interpreter is created when a PL/Tcl function is first executed in a "
+"database session, or when an additional interpreter has to be created because"
+" a PL/Tcl function is called by a new SQL role."
+msgstr ""
+"Ce paramètre, s'il est positionné à autre chose qu'une chaîne vide, spécifie "
+"le nom (potentiellement qualifié du schéma) d'ue fonction PL/Tcl sans "
+"paramètre qui doit être exécutée chaque fois qu'un nouvel interpréteur Tcl "
+"est créé pour Pl/Tcl. Une telle fonction peut effectuer une initialisation "
+"pour la session, comme charger du code Tcl additionnel. Un nouvel "
+"interpréteur Tcl est créé wuen une fonction PL/Tcl est exécutée pour la "
+"première fois dans une session, ou quand un autre interpréteur doit être créé"
+" du fait de l'appel à une fonction PL/Tcl par un nouveau rôle SQL."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:1074
+msgid ""
+"The referenced function must be written in the <literal>pltcl</literal> "
+"language, and must not be marked <literal>SECURITY DEFINER</literal>. (These "
+"restrictions ensure that it runs in the interpreter it's supposed to "
+"initialize.) The current user must have permission to call it, too."
+msgstr ""
+"La fonction référencée doit être écrite dans le langage "
+"<literal>pltcl</literal>, et ne doit pas être marquée comme <literal>SECURITY"
+" DEFINER</literal>. (Ces restrictions s'assurent que la fonction est lancée "
+"dans l'interpréteur qu'elle est censée initialisée.) L'utilisateur courant "
+"doit avoir l'autorisation d'appeler cette fonction également."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:1082
+msgid ""
+"If the function fails with an error it will abort the function call that "
+"caused the new interpreter to be created and propagate out to the calling "
+"query, causing the current transaction or subtransaction to be aborted. Any "
+"actions already done within Tcl won't be undone; however, that interpreter "
+"won't be used again. If the language is used again the initialization will be"
+" attempted again within a fresh Tcl interpreter."
+msgstr ""
+"Si la fonction échoue avec une erreur cela annulera l'appel à la fonction qui"
+" a causée la création du nouvel interpréteur et l'erreur sera propagée "
+"jusqu'à la requête appelante, annulant de fait la transaction ou sous "
+"transaction courante. Toute action déjà effectuée au sein de Tcl ne sera pas "
+"annulée; toutefois, cette interpréteur ne sera jamais réutilisé. Si le "
+"langage est utilisé à nouveau l'initialisation sera de nouveau tentée avec "
+"une nouvel interpréteur Tcl."
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:1092
+msgid ""
+"Only superusers can change this setting. Although this setting can be changed"
+" within a session, such changes will not affect Tcl interpreters that have "
+"already been created."
+msgstr ""
+"Seuls les superutilisateurs peuvent modifier ce paramètre. Bien que ce "
+"paramètre puisse être changé au sein d'une session, un tel changement "
+"n'affectera pas les interpréteurs Tcl qui ont déjà été créés."
+
+#. chapter/sect1/variablelist/varlistentry/term
+#: pltcl.sgml:1101
+msgid "<varname>pltclu.start_proc</varname> (<type>string</type>)"
+msgstr "<varname>pltclu.start_proc</varname> (<type>string</type>)"
+
+#. chapter/sect1/variablelist/varlistentry/term/indexterm/primary
+#: pltcl.sgml:1103
+msgid "<varname>pltclu.start_proc</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>pltclu.start_proc</varname>"
+
+#. chapter/sect1/variablelist/varlistentry/listitem/para
+#: pltcl.sgml:1108
+msgid ""
+"This parameter is exactly like <varname>pltcl.start_proc</varname>, except "
+"that it applies to PL/TclU. The referenced function must be written in the "
+"<literal>pltclu</literal> language."
+msgstr ""
+"Ce paramètre est exactement comme <varname>pltcl.start_proc</varname>, sauf "
+"qu'il s'applique à PL/TclU. La fonction référencée doit être écrite dans le "
+"langage <literal>pltclu</literal>."
+
+#. chapter/sect1/title
+#: pltcl.sgml:1119
+msgid "Tcl Procedure Names"
+msgstr "Noms de procédure Tcl"
+
+#. chapter/sect1/para
+#: pltcl.sgml:1122
+msgid ""
+"In <productname>PostgreSQL</productname>, the same function name can be used "
+"for different function definitions if the functions are placed in different "
+"schemas, or if the number of arguments or their types differ. Tcl, however, "
+"requires all procedure names to be distinct. PL/Tcl deals with this by "
+"including the argument type names in the internal Tcl procedure name, and "
+"then appending the function's object ID (OID) to the internal Tcl procedure "
+"name if necessary to make it different from the names of all previously-"
+"loaded functions in the same Tcl interpreter. Thus, "
+"<productname>PostgreSQL</productname> functions with the same name and "
+"different argument types will be different Tcl procedures, too. This is not "
+"normally a concern for a PL/Tcl programmer, but it might be visible when "
+"debugging."
+msgstr ""
+"Avec <productname>PostgreSQL</productname>, le même nom de fonction peut être"
+" utilisé par plusieurs fonctions si les fonctions sont placées dans des "
+"schémas différents ou si le nombre d'arguments ou leurs types diffèrent. "
+"Néanmoins, Tcl requiert que les noms de procédure soient distincts. PL/Tcl "
+"gère ceci en incluant les noms des types des arguments dans le nom interne de"
+" la procédure Tcl, puis en y ajoutant l'identifiant de l'objet au nom. si "
+"nécessaire, pour le rendre différent des noms de toutes les fonctions déja "
+"chargées dans le même interpréteur Tcl. Du coup, les fonctions "
+"<productname>PostgreSQL</productname> avec un nom identique et des types "
+"d'arguments différents seront aussi des procédures Tcl différentes. Ceci ne "
+"concerne normalement pas le développeur PL/Tcl mais cela pourrait apparaître "
+"dans une session de débogage."
+
+#. chapter/sect1/para
+#: pltcl.sgml:1138
+msgid ""
+"For this reason among others, a PL/Tcl function cannot call another one "
+"directly (that is, within Tcl). If you need to do that, you must go through "
+"SQL, using <function>spi_exec</function> or a related command."
+msgstr ""
+"Pour cette raison mais aussi d'autres, une fonction PL/Tcl ne peut pas "
+"appeler une autre fonction directement (c'est-à-dire dans Tcl). Si vous avez "
+"besoin de le faire, vous devez passer par le SQL en utilisant une commande "
+"<function>spi_exec</function> ou une autre commande de ce type."

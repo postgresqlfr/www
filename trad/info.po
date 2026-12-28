@@ -1,0 +1,111 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 10 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: info.sgml:4
+msgid "Further Information"
+msgstr "Pour plus d'informations"
+
+#. sect1/para
+#: info.sgml:7
+msgid ""
+"Besides the documentation, that is, this book, there are other resources "
+"about <productname>PostgreSQL</productname>:"
+msgstr ""
+"En dehors de la documentation, il existe d'autres ressources concernant "
+"<productname>PostgreSQL</productname>&nbsp;:"
+
+#. sect1/para/variablelist/varlistentry/term
+#: info.sgml:13
+msgid "Wiki"
+msgstr "Wiki"
+
+#. sect1/para/variablelist/varlistentry/listitem/para
+#: info.sgml:16
+msgid ""
+"The <productname>PostgreSQL</productname> <ulink "
+"url=\"https://wiki.postgresql.org\">wiki</ulink> contains the project's "
+"<ulink "
+"url=\"https://wiki.postgresql.org/wiki/Frequently_Asked_Questions\">FAQ</ulink>"
+" (Frequently Asked Questions) list, <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Todo\">TODO</ulink> list, and detailed"
+" information about many more topics."
+msgstr ""
+"Le <ulink url=\"https://wiki.postgresql.org\">wiki</ulink> de "
+"<productname>PostgreSQL</productname> contient la <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Frequently_Asked_Questions\">FAQ</ulink>"
+" (liste des questions fréquemment posées), la liste <ulink "
+"url=\"https://wiki.postgresql.org/wiki/Todo\">TODO</ulink> et des "
+"informations détaillées sur de nombreux autres thèmes."
+
+#. sect1/para/variablelist/varlistentry/term
+#: info.sgml:27
+msgid "Web Site"
+msgstr "Site web"
+
+#. sect1/para/variablelist/varlistentry/listitem/para
+#: info.sgml:30
+msgid ""
+"The <productname>PostgreSQL</productname> <ulink "
+"url=\"https://www.postgresql.org\">web site</ulink> carries details on the "
+"latest release and other information to make your work or play with "
+"<productname>PostgreSQL</productname> more productive."
+msgstr ""
+"Le <ulink url=\"https://www.postgresql.org\">site web</ulink> de "
+"<productname>PostgreSQL</productname> contient des détails sur la dernière "
+"version, et bien d'autres informations pour rendre un travail ou un "
+"investissement personnel avec <productname>PostgreSQL</productname> plus "
+"productif."
+
+#. sect1/para/variablelist/varlistentry/term
+#: info.sgml:40
+msgid "Mailing Lists"
+msgstr "Listes de discussion"
+
+#. sect1/para/variablelist/varlistentry/listitem/para
+#: info.sgml:43
+msgid ""
+"The mailing lists are a good place to have your questions answered, to share "
+"experiences with other users, and to contact the developers. Consult the "
+"<productname>PostgreSQL</productname> web site for details."
+msgstr ""
+"Les listes de discussion constituent un bon endroit pour trouver des réponses"
+" à ses questions, pour partager ses expériences avec celles d'autres "
+"utilisateurs et pour contacter les développeurs. La consultation du site web "
+"de <productname>PostgreSQL</productname> fournit tous les détails."
+
+#. sect1/para/variablelist/varlistentry/term
+#: info.sgml:52
+msgid "Yourself!"
+msgstr "Soi-même&nbsp;!"
+
+#. sect1/para/variablelist/varlistentry/listitem/para
+#: info.sgml:55
+msgid ""
+"<productname>PostgreSQL</productname> is an open-source project. As such, it "
+"depends on the user community for ongoing support. As you begin to use "
+"<productname>PostgreSQL</productname>, you will rely on others for help, "
+"either through the documentation or through the mailing lists. Consider "
+"contributing your knowledge back. Read the mailing lists and answer "
+"questions. If you learn something which is not in the documentation, write it"
+" up and contribute it. If you add features to the code, contribute them."
+msgstr ""
+"<productname>PostgreSQL</productname> est un projet Open Source. En tant que "
+"tel, le support dépend de la communauté des utilisateurs. Lorsque l'on débute"
+" avec <productname>PostgreSQL</productname>, on est tributaire de l'aide des "
+"autres, soit au travers de la documentation, soit par les listes de "
+"discussion. Il est important de faire partager à son tour ses connaissances "
+"par la lecture des listes de discussion et les réponses aux questions. "
+"Lorsque quelque chose est découvert qui ne figurait pas dans la "
+"documentation, pourquoi ne pas en faire profiter les autres&nbsp;? De même "
+"lors d'ajout de fonctionnalités au code."

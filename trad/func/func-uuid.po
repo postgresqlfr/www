@@ -1,0 +1,283 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:164
+#, fuzzy
+#| msgid ""
+#| "<literal>uuid_extract_version('41db1265-8bc1-4ab3-992f-e85799a4af1d' :: "
+#| "uuid)</literal> <returnvalue>4</returnvalue>"
+msgid ""
+"<literal>uuid_extract_version('41db1265-8bc1-4ab3-992f-885799a4af1d' :: "
+"uuid)</literal> <returnvalue>4</returnvalue>"
+msgstr ""
+"<literal>uuid_extract_version('41db1265-8bc1-4ab3-992f-&zwsp;885799a4af1d'::uuid)</literal>"
+" <returnvalue>4</returnvalue>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 32 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: func/func-uuid.sgml:2
+msgid "UUID Functions"
+msgstr "Fonctions UUID"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:5
+msgid "UUID"
+msgstr "UUID"
+
+#. sect1/indexterm/secondary
+#: func/func-uuid.sgml:6
+msgid "generating"
+msgstr "génération"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:10
+msgid "gen_random_uuid"
+msgstr "gen_random_uuid"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:14
+msgid "uuidv4"
+msgstr "uuidv4"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:18
+msgid "uuidv7"
+msgstr "uuidv7"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:22
+msgid "uuid_extract_timestamp"
+msgstr "uuid_extract_timestamp"
+
+#. sect1/indexterm/primary
+#: func/func-uuid.sgml:26
+msgid "uuid_extract_version"
+msgstr "uuid_extract_version"
+
+#. sect1/para
+#: func/func-uuid.sgml:30
+msgid ""
+"<xref linkend=\"func_uuid_gen_table\"/> shows the "
+"<productname>PostgreSQL</productname> functions that can be used to generate "
+"UUIDs."
+msgstr ""
+"<xref linkend=\"func_uuid_gen_table\"/> montre les fonctions "
+"<productname>PostgreSQL</productname> qui peuvent être utilisées pour générer"
+" des UUID."
+
+#. sect1/table/title
+#: func/func-uuid.sgml:35
+msgid "<acronym>UUID</acronym> Generation Functions"
+msgstr "<acronym>UUID</acronym> Generation Functions"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-uuid.sgml:40 func/func-uuid.sgml:119
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-uuid.sgml:43 func/func-uuid.sgml:122
+msgid "Description"
+msgstr "Description"
+
+#. sect1/table/tgroup/thead/row/entry/para
+#: func/func-uuid.sgml:46 func/func-uuid.sgml:125
+msgid "Example(s)"
+msgstr "Exemple(s)"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:54
+msgid ""
+"<function>gen_random_uuid</function> ( ) <returnvalue>uuid</returnvalue>"
+msgstr "<type>gen_random_uuid</type> <returnvalue>uuid</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:58
+msgid "<function>uuidv4</function> ( ) <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuidv4</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:62
+msgid "Generates a version 4 (random) UUID"
+msgstr "Génère un UUID version 4 (aléatoire)."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:65
+msgid ""
+"<literal>gen_random_uuid()</literal> "
+"<returnvalue>5b30857f-0bfa-48b5-ac0b-5c64e28078d1</returnvalue>"
+msgstr ""
+"<literal>gen_random_uuid()</literal> "
+"<returnvalue>5b30857f-0bfa-48b5-ac0b-5c64e28078d1</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:69
+msgid ""
+"<literal>uuidv4()</literal> "
+"<returnvalue>b42410ee-132f-42ee-9e4f-09a6485c95b8</returnvalue>"
+msgstr ""
+"<literal>uuidv4()</literal> "
+"<returnvalue>b42410ee-132f-42ee-9e4f-09a6485c95b8</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:75
+msgid ""
+"<function>uuidv7</function> ( <optional> <parameter>shift</parameter> "
+"<type>interval</type> </optional> ) <returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuidv7</function> ( <optional> <parameter>shift</parameter> "
+"<type>interval</type> </optional> ) <returnvalue>uuid</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:80
+msgid ""
+"Generates a version 7 (time-ordered) UUID. The timestamp is computed using "
+"UNIX timestamp with millisecond precision + sub-millisecond timestamp + "
+"random. The optional parameter <parameter>shift</parameter> will shift the "
+"computed timestamp by the given <type>interval</type>. Infinite interval "
+"values are not accepted. The shifted timestamp must fall within the range "
+"supported by UUID version 7's 48-bit millisecond timestamp field: from "
+"1970-01-01 00:00:00 UTC to approximately year 10889. An error is raised if "
+"the resulting timestamp is outside this range."
+msgstr ""
+"Génère un UUID version 7 (trié par date). L'horodatage est calculé en "
+"utilisant l'horodatage UNIX avec une précision à la milliseconde + horodatage"
+" inférieur à la milliseconde + aléatoire. Le paramètre optionnel "
+"<parameter>shift</parameter> décalera l'horloge calculée en utilisant "
+"l'<type>interval</type>. Les valeurs infinies d'intervalle ne sont pas "
+"acceptées. L'horodatage décalé doit tomber dans l'intervalle supporté par le "
+"champ d'horodatage à la miliseconde de l'UUID version 7&nbsp;: de 1970-01-01 "
+"00:00:00 UTC à approximativement l'année 10889. Une erreur est levée si "
+"l'horodatage résultant est en dehors de cet intervalle. range."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:93
+msgid ""
+"<literal>uuidv7()</literal> "
+"<returnvalue>019535d9-3df7-79fb-b466-fa907fa17f9e</returnvalue>"
+msgstr ""
+"<literal>uuidv7()</literal> "
+"<returnvalue>019535d9-3df7-79fb-b466-fa907fa17f9e</returnvalue>"
+
+#. sect1/note/para
+#: func/func-uuid.sgml:103
+msgid ""
+"The <xref linkend=\"uuid-ossp\"/> module provides additional functions that "
+"implement other standard algorithms for generating UUIDs."
+msgstr ""
+"Le module <xref linkend=\"uuid-ossp\"/> fournit des fonctions supplémentaires"
+" qui implémentent d'autres algorithmes standards pour générer les UUID."
+
+#. sect1/para
+#: func/func-uuid.sgml:109
+msgid ""
+"<xref linkend=\"func_uuid_extract_table\"/> shows the "
+"<productname>PostgreSQL</productname> functions that can be used to extract "
+"information from UUIDs."
+msgstr ""
+"<xref linkend=\"func_uuid_extract_table\"/> montre les fonctions "
+"<productname>PostgreSQL</productname> qui peuvent être utilisées pour "
+"extraire des informations des UUID."
+
+#. sect1/table/title
+#: func/func-uuid.sgml:114
+msgid "<acronym>UUID</acronym> Extraction Functions"
+msgstr "Fonctions d'extraction des <acronym>UUID</acronym>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:133
+msgid ""
+"<function>uuid_extract_timestamp</function> ( <type>uuid</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+msgstr ""
+"<function>uuid_extract_timestamp</function> ( <type>uuid</type> ) "
+"<returnvalue>timestamp with time zone</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:138
+msgid ""
+"Extracts a <type>timestamp with time zone</type> from a UUID of version 1 or "
+"7. For other versions, this function returns null. Note that the extracted "
+"timestamp is not necessarily exactly equal to the time the UUID was "
+"generated; this depends on the implementation that generated the UUID."
+msgstr ""
+"Extrait un <type>timestamp with time zone</type> à partir des versions 1 et 7"
+" d'UUID. Pour les autres versions, cette fonction renvoit NULL. Notez que "
+"l'horodatage extrait n'est pas nécessairement identique à l'heure où l'UUID a"
+" été généré&nbsp;; ceci dépend de l'implémentation qui a généré l'UUID."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:145
+msgid ""
+"<literal>uuid_extract_timestamp('019535d9-3df7-79fb-b466-fa907fa17f9e' :: "
+"uuid)</literal> <returnvalue>2025-02-23 21:46:24.503-05</returnvalue>"
+msgstr ""
+"<literal>uuid_extract_timestamp('019535d9-3df7-79fb-b466-&zwsp;fa907fa17f9e'::uuid)</literal>"
+" <returnvalue>2025-02-23 21:46:24.503-05</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:151
+msgid ""
+"<function>uuid_extract_version</function> ( <type>uuid</type> ) "
+"<returnvalue>smallint</returnvalue>"
+msgstr ""
+"<type>uuid_extract_version</type> ( <type>uuid</type> ) "
+"<returnvalue>smallint</returnvalue>"
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:156
+msgid ""
+"Extracts the version from a UUID of one of the variants described by <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc9562\">RFC 9562</ulink>. For "
+"other variants, this function returns null. For example, for a UUID generated"
+" by <function>gen_random_uuid()</function>, this function will return 4."
+msgstr ""
+"Extrait la version d'un UUID d'une des variantes décrites dans <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc9562\">RFC 9562</ulink>. Pour "
+"les autres variantes, cette fonction renvoie NULL. Par exemple, pour un UUID "
+"généré par <function>gen_random_uuid</function>, cette fonction renverra 4."
+
+#. sect1/table/tgroup/tbody/row/entry/para
+#: func/func-uuid.sgml:168
+msgid ""
+"<literal>uuid_extract_version('019535d9-3df7-79fb-b466-fa907fa17f9e' :: "
+"uuid)</literal> <returnvalue>7</returnvalue>"
+msgstr ""
+"<literal>uuid_extract_version('019535d9-3df7-79fb-b466-&zwsp;fa907fa17f9e'::uuid)</literal>"
+" <returnvalue>7</returnvalue>"
+
+#. sect1/para
+#: func/func-uuid.sgml:177
+msgid ""
+"<productname>PostgreSQL</productname> also provides the usual comparison "
+"operators shown in <xref linkend=\"functions-comparison-op-table\"/> for "
+"UUIDs."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit aussi les opérateurs de "
+"comparaison habituels affichés dans <xref linkend=\"functions-comparison-op-"
+"table\"/> pour les UUID."
+
+#. sect1/para
+#: func/func-uuid.sgml:182
+msgid ""
+"See <xref linkend=\"datatype-uuid\"/> for details on the data type "
+"<type>uuid</type> in <productname>PostgreSQL</productname>."
+msgstr ""
+"Voir <xref linkend=\"datatype-uuid\"/> pour les détails sur les types de "
+"données <type>uuid</type> dans <productname>PostgreSQL</productname>."

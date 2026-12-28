@@ -1,0 +1,329 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 40 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_database.sgml:8 ref/alter_database.sgml:12
+msgid "ALTER DATABASE"
+msgstr "ALTER DATABASE"
+
+#. refentry/refmeta
+#: ref/alter_database.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_database.sgml:18
+msgid "<refname>ALTER DATABASE</refname>"
+msgstr "<refname>ALTER DATABASE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_database.sgml:19
+msgid "change a database"
+msgstr "Modifier une base de données"
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:48
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:51
+msgid "<command>ALTER DATABASE</command> changes the attributes of a database."
+msgstr ""
+"<command>ALTER DATABASE</command> modifie la définition d'une base de "
+"données."
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:56
+msgid ""
+"The first form changes certain per-database settings. (See below for "
+"details.) Only the database owner or a superuser can change these settings."
+msgstr ""
+"La première forme modifie certains paramètres d'une base de données (voir ci-"
+"dessous pour les détails). Seul le propriétaire de la base de données ou un "
+"superutilisateur peut modifier ces paramètres."
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:61
+msgid ""
+"The second form changes the name of the database. Only the database owner or "
+"a superuser can rename a database; non-superuser owners must also have the "
+"<literal>CREATEDB</literal> privilege. The current database cannot be "
+"renamed. (Connect to a different database if you need to do that.)"
+msgstr ""
+"La deuxième forme permet de renommer la base. Seul le propriétaire ou un "
+"superutilisateur peut renommer une base. Un propriétaire qui n'est pas "
+"superutilisateur doit en outre posséder le droit <literal>CREATEDB</literal>."
+" La base en cours d'utilisation ne peut pas être renommée (on se connectera à"
+" une autre base pour réaliser cette opération)."
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:70
+msgid ""
+"The third form changes the owner of the database. To alter the owner, you "
+"must be able to <literal>SET ROLE</literal> to the new owning role, and you "
+"must have the <literal>CREATEDB</literal> privilege. (Note that superusers "
+"have all these privileges automatically.)"
+msgstr ""
+"La troisième forme change le propriétaire de la base de données. Pour "
+"modifier le propriétaire, vous devez être capable d'utiliser <literal>SET "
+"ROLE</literal> vers le nouveau rôle propriétaire, et vous devez disposer de "
+"l'attribut <literal>CREATEDB</literal> (les superutilisateurs ont "
+"automatiquement tous ces droits)."
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:78
+msgid ""
+"The fourth form changes the default tablespace of the database. Only the "
+"database owner or a superuser can do this; you must also have create "
+"privilege for the new tablespace. This command physically moves any tables or"
+" indexes in the database's old default tablespace to the new tablespace. The "
+"new default tablespace must be empty for this database, and no one can be "
+"connected to the database. Tables and indexes in non-default tablespaces are "
+"unaffected. The method used to copy files to the new tablespace is affected "
+"by the <xref linkend=\"guc-file-copy-method\"/> setting."
+msgstr ""
+"La quatrième forme change le tablespace par défaut de la base de données. "
+"Seuls le propriétaire de la base de données et un superutilisateur peuvent le"
+" faire. Vous devez aussi avoir le droit <literal>CREATE</literal> pour le "
+"nouveau tablespace. Cette commande déplace physiquement toutes les tables et "
+"tous les index actuellement dans l'ancien tablespace par défaut de la base de"
+" données vers le nouveau tablespace. Le nouveau tablespace par défaut doit "
+"être vide pour cette base de données, et personne ne peut être connecté à la "
+"base de données. Les tables et index placés dans d'autres tablespaces ne sont"
+" pas affectés. La méthode utilisée pour copier les fichiers vers le nouveau "
+"tablespace est affectée par le paramètre <xref linkend=\"guc-file-copy-"
+"method\"/>."
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:90
+msgid ""
+"The remaining forms change the session default for a run-time configuration "
+"variable for a <productname>PostgreSQL</productname> database. Whenever a new"
+" session is subsequently started in that database, the specified value "
+"becomes the session default value. The database-specific default overrides "
+"whatever setting is present in <filename>postgresql.conf</filename> or has "
+"been received from the <command>postgres</command> command line. Only the "
+"database owner or a superuser can change the session defaults for a database."
+" Certain variables cannot be set this way, or can only be set by a superuser."
+msgstr ""
+"Les formes restantes modifient la valeur par défaut d'un paramètre de "
+"configuration pour une base <productname>PostgreSQL</productname>. Par la "
+"suite, à chaque fois qu'une nouvelle session est lancée, la valeur spécifique"
+" devient la valeur par défaut de la session. Les valeurs par défaut de la "
+"base deviennent les valeurs par défaut de la session. En fait, elles "
+"surchargent tout paramètre présent dans <filename>postgresql.conf</filename> "
+"ou indiqué sur la ligne de commande de <command>postgres</command>. Seul le "
+"propriétaire de la base de données ou un superutilisateur peut modifier les "
+"valeurs par défaut de la session pour une base. Certaines variables ne "
+"peuvent pas être configurées de cette façon pour une base de données ou "
+"peuvent seulement être configurées par un superutilisateur."
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:104
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:108
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:111
+msgid "The name of the database whose attributes are to be altered."
+msgstr "Le nom de la base dont les attributs sont à modifier."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:117
+msgid "<replaceable class=\"parameter\">allowconn</replaceable>"
+msgstr "<replaceable class=\"parameter\">connexions_autorisées</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:120
+msgid "If false then no one can connect to this database."
+msgstr ""
+"Personne ne peut se connecter à cette base de données lorsque cette option "
+"est à false."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:126
+msgid "<replaceable class=\"parameter\">connlimit</replaceable>"
+msgstr "<replaceable class=\"parameter\">limite_connexion</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:129
+msgid ""
+"How many concurrent connections can be made to this database. -1 means no "
+"limit."
+msgstr ""
+"Le nombre de connexions concurrentes sur la base de données. -1 signifie "
+"aucune limite."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:136
+msgid "<replaceable class=\"parameter\">istemplate</replaceable>"
+msgstr "<replaceable class=\"parameter\">est_modèle</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:139
+msgid ""
+"If true, then this database can be cloned by any user with "
+"<literal>CREATEDB</literal> privileges; if false, then only superusers or the"
+" owner of the database can clone it."
+msgstr ""
+"Si vrai, alors cette base de données peut être clonée par tout utilisateur "
+"ayant l'attribut <literal>CREATEDB</literal>&nbsp;; si faux, seuls les "
+"superutilisateurs et le propriétaire de la base de données peuvent la cloner."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:147
+msgid "<replaceable>new_name</replaceable>"
+msgstr "<replaceable>nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:150
+msgid "The new name of the database."
+msgstr "Le nouveau nom de la base."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:156
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:159
+msgid "The new owner of the database."
+msgstr "Le nouveau propriétaire de la base."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:165
+msgid "<replaceable class=\"parameter\">new_tablespace</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_tablespace</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:168
+msgid "The new default tablespace of the database."
+msgstr "Le nouveau tablespace par défaut de la base de données."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:172
+msgid "This form of the command cannot be executed inside a transaction block."
+msgstr "Cette clause ne peut pas être exécutée dans un bloc de transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:178
+msgid "<literal>REFRESH COLLATION VERSION</literal>"
+msgstr "<literal>REFRESH COLLATION VERSION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:181
+msgid ""
+"Update the database collation version. See <xref linkend=\"sql-"
+"altercollation-notes\"/> for background."
+msgstr ""
+"Met à jour la version de la collation de la base. Voir <xref linkend=\"sql-"
+"altercollation-notes\"/> pour l'historique."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:188
+msgid "<replaceable>configuration_parameter</replaceable>"
+msgstr "<replaceable>paramètre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_database.sgml:189
+msgid "<replaceable>value</replaceable>"
+msgstr "<replaceable>valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:192
+msgid ""
+"Set this database's session default for the specified configuration parameter"
+" to the given value. If <replaceable>value</replaceable> is "
+"<literal>DEFAULT</literal> or, equivalently, <literal>RESET</literal> is "
+"used, the database-specific setting is removed, so the system-wide default "
+"setting will be inherited in new sessions. Use <literal>RESET ALL</literal> "
+"to clear all database-specific settings. <literal>SET FROM CURRENT</literal> "
+"saves the session's current value of the parameter as the database-specific "
+"value."
+msgstr ""
+"Configure cette valeur comme valeur par défaut de la base pour le paramètre "
+"de configuration précisée. Si <replaceable>valeur</replaceable> indique "
+"<literal>DEFAULT</literal> ou, de façon équivalente, si "
+"<literal>RESET</literal> est utilisé, la configuration en cours pour cette "
+"base est supprimée, donc la valeur système est utilisée pour les nouvelles "
+"sessions. Utiliser <literal>RESET ALL</literal> permet de supprimer tous les "
+"paramètres spécifiques de cette base. <literal>SET FROM CURRENT</literal> "
+"sauvegarde la valeur actuelle du paramètre en tant que valeur spécifique de "
+"la base."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_database.sgml:204
+msgid ""
+"See <xref linkend=\"sql-set\"/> and <xref linkend=\"runtime-config\"/> for "
+"more information about allowed parameter names and values."
+msgstr ""
+"Voir <xref linkend=\"sql-set\"/> et <xref linkend=\"runtime-config\"/> pour "
+"plus d'informations sur les noms de paramètres et valeurs autorisées."
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:214
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:217
+msgid ""
+"It is also possible to tie a session default to a specific role rather than "
+"to a database; see <xref linkend=\"sql-alterrole\"/>. Role-specific settings "
+"override database-specific ones if there is a conflict."
+msgstr ""
+"Il est possible de lier une valeur de session par défaut à un rôle plutôt "
+"qu'à une base. Voir <xref linkend=\"sql-alterrole\"/> à ce propos. En cas de "
+"conflit, les configurations spécifiques au rôle l'emportent sur celles "
+"spécifiques à la base."
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:226
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:229
+msgid ""
+"To disable index scans by default in the database <literal>test</literal>:"
+msgstr ""
+"Désactiver les parcours d'index par défaut de la base "
+"<literal>test</literal>&nbsp;::"
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:238
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_database.sgml:241
+msgid ""
+"The <command>ALTER DATABASE</command> statement is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"La commande <command>ALTER DATABASE</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_database.sgml:247
+msgid "See Also"
+msgstr "Voir aussi"

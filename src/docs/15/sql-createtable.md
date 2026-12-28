@@ -2,7 +2,7 @@
 title: "CREATE TABLE"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TABLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtable.html">18</a> / <a href="../17/sql-createtable.html">17</a> / <a href="../16/sql-createtable.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="sql-commands.html" title="Commandes SQL">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="sql-createtableas.html" title="CREATE TABLE AS">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">CREATE SUBSCRIPTION </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> CREATE TABLE AS</td></tr></table></div><a id="SQL-CREATETABLE"></a><div class="titlepage"></div><a id="id-1.9.3.85.1" class="indexterm"></a></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="reference.html">Référence</a></span> » <span class="breadcrumb-link"><a href="sql-commands.html">Commandes SQL</a></span> » <span class="breadcrumb-node">CREATE TABLE</span><div class="supported-versions">Supported Versions: <a href="../18/sql-createtable.html">18</a> / <a href="../17/sql-createtable.html">17</a> / <a href="../16/sql-createtable.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> CREATE SUBSCRIPTION</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-createtable.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-createtableas.html" title="CREATE TABLE AS">CREATE TABLE AS <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><a id="SQL-CREATETABLE"></a><div class="titlepage"></div><a id="id-1.9.3.85.1" class="indexterm"></a></div>
 
 ## <span class="refentrytitle">CREATE TABLE</span>
 
@@ -1169,7 +1169,10 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
    Créer une table <code class="structname">films</code> et une table
    <code class="structname">distributeurs</code> :
 
-   </p><pre class="programlisting">CREATE TABLE films (
+   </p></div>
+
+```sql
+CREATE TABLE films (
     code        char(5) CONSTRAINT premierecle PRIMARY KEY,
     titre       varchar(40) NOT NULL,
     did         integer NOT NULL,
@@ -1180,22 +1183,34 @@ contrainte <code class="literal">EXCLUDE</code> peut valoir :</span>
 
 CREATE TABLE distributeurs (
      did    integer PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
-     nom    varchar(40) NOT NULL CHECK (nom &lt;&gt; '')
+     nom    varchar(40) NOT NULL CHECK (nom <> '')
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer une table contenant un tableau à deux dimensions :
 
-   </p><pre class="programlisting">CREATE TABLE array_int (
+   </p></div>
+
+```sql
+CREATE TABLE array_int (
     vecteur  int[][]
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte d'unicité pour la table
    <code class="literal">films</code>. Les contraintes d'unicité de table peuvent être
    définies sur une ou plusieurs colonnes de la table :
 
-   </p><pre class="programlisting">CREATE TABLE films (
+   </p></div>
+
+```sql
+CREATE TABLE films (
     code        char(5),
     titre       varchar(40),
     did         integer,
@@ -1204,28 +1219,46 @@ CREATE TABLE distributeurs (
     duree       interval hour to minute,
     CONSTRAINT production UNIQUE(date_prod)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte de vérification sur une colonne :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
-    did     integer CHECK (did &gt; 100),
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
+    did     integer CHECK (did > 100),
     nom    varchar(40)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte de vérification sur la table :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     did     integer,
     nom     varchar(40),
-    CONSTRAINT con1 CHECK (did &gt; 100 AND nom &lt;&gt; '')
+    CONSTRAINT con1 CHECK (did > 100 AND nom <> '')
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte de clé primaire sur la table <code class="structname">films</code>.
 
-   </p><pre class="programlisting">CREATE TABLE films (
+   </p></div>
+
+```sql
+CREATE TABLE films (
     code        char(5),
     titre       varchar(40),
     did         integer,
@@ -1234,14 +1267,20 @@ CREATE TABLE distributeurs (
     duree       interval hour to minute,
     CONSTRAINT code_titre PRIMARY KEY(code,titre)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte de clé primaire pour la table
    <code class="structname">distributeurs</code>. Les deux exemples suivants sont équivalents,
    le premier utilise la syntaxe de contrainte de table, le second la
    syntaxe de contrainte de colonne :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     did     integer,
     nom     varchar(40),
     PRIMARY KEY(did)
@@ -1251,7 +1290,10 @@ CREATE TABLE distributeurs (
     did     integer PRIMARY KEY,
     nom     varchar(40)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Affecter une valeur par défaut à la colonne <code class="literal">nom</code>,
    une valeur par défaut à la colonne <code class="literal">did</code>,
@@ -1259,124 +1301,196 @@ CREATE TABLE distributeurs (
    la colonne <code class="literal">modtime</code>, équivalente au moment où la ligne
    est insérée :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     name      varchar(40) DEFAULT 'Luso Films',
     did       integer DEFAULT nextval('distributeurs_serial'),
     modtime   timestamp DEFAULT current_timestamp
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir deux contraintes de colonnes <code class="literal">NOT NULL</code> sur la table
    <code class="classname">distributeurs</code>, dont l'une est explicitement nommée :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     did     integer CONSTRAINT no_null NOT NULL,
     nom     varchar(40) NOT NULL
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Définir une contrainte d'unicité sur la colonne <code class="literal">nom</code> :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     did     integer,
     nom     varchar(40) UNIQUE
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
 
    La même chose en utilisant une contrainte de table :
 
-   </p><pre class="programlisting">CREATE TABLE distributeurs (
+   </p></div>
+
+```sql
+CREATE TABLE distributeurs (
     did     integer,
     nom     varchar(40),
     UNIQUE(nom)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer la même table en spécifiant un facteur de remplissage de 70% pour la
    table et les index uniques :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE distributeurs (
     did     integer,
     nom     varchar(40),
     UNIQUE(nom) WITH (fillfactor=70)
 )
 WITH (fillfactor=70);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer une table <code class="structname">cercles</code> avec une contrainte
    d'exclusion qui empêche le croisement de deux cercles :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE cercles (
     c circle,
-    EXCLUDE USING gist (c WITH &amp;&amp;)
+    EXCLUDE USING gist (c WITH &&)
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer une table <code class="structname">cinemas</code> dans le tablespace
    <code class="structname">diskvol1</code> :
 
-   </p><pre class="programlisting">CREATE TABLE cinemas (
+   </p></div>
+
+```sql
+CREATE TABLE cinemas (
     id serial,
     nom text,
     emplacement text
 ) TABLESPACE diskvol1;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer un type composite et une table typée :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TYPE type_employe AS (nom text, salaire numeric);
 
 CREATE TABLE employes OF type_employe (
     PRIMARY KEY (nom),
     salaire WITH OPTIONS DEFAULT 1000
 );
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    Créer une table partitionée par intervalles :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE measurement (
     logdate         date not null,
     peaktemp        int,
     unitsales       int
 ) PARTITION BY RANGE (logdate);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une table partitionnée par intervalles avec plusieurs colonnes dans la
    clé de partitionnement :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE measurement_year_month (
     logdate         date not null,
     peaktemp        int,
     unitsales       int
 ) PARTITION BY RANGE (EXTRACT(YEAR FROM logdate), EXTRACT(MONTH FROM logdate));
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une table partitionnée par liste de valeurs :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE cities (
     city_id      bigserial not null,
     name         text not null,
     population   bigint
 ) PARTITION BY LIST (left(lower(name), 1));
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une table partitionnée par hachage :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE orders (
     order_id     bigint not null,
     cust_id      bigint not null,
     status       text
 ) PARTITION BY HASH (order_id);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une partition d'une table partitionnée par intervalles :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE measurement_y2016m07
     PARTITION OF measurement (
     unitsales DEFAULT 0
 ) FOR VALUES FROM ('2016-07-01') TO ('2016-08-01');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer quelques partitions d'une table partitionnée par intervalles avec
    plusieurs colonnes dans la clé de partitionnement :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE measurement_ym_older
     PARTITION OF measurement_year_month
     FOR VALUES FROM (MINVALUE, MINVALUE) TO (2016, 11);
@@ -1392,17 +1506,27 @@ CREATE TABLE measurement_ym_y2016m12
 CREATE TABLE measurement_ym_y2017m01
     PARTITION OF measurement_year_month
     FOR VALUES FROM (2017, 01) TO (2017, 02);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une partition d'une table partitionnée par liste de valeur :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE cities_ab
     PARTITION OF cities (
     CONSTRAINT city_id_nonzero CHECK (city_id != 0)
 ) FOR VALUES IN ('a', 'b');
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une partition d'une table partitionnée par liste e valeur qui est
    elle-même partitionnée, puis y ajouter une partition :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE cities_ab
     PARTITION OF cities (
     CONSTRAINT city_id_nonzero CHECK (city_id != 0)
@@ -1410,9 +1534,14 @@ CREATE TABLE cities_ab
 
 CREATE TABLE cities_ab_10000_to_100000
     PARTITION OF cities_ab FOR VALUES FROM (10000) TO (100000);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer des partitions d'une table partitionnée par hachage :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE orders_p1 PARTITION OF orders
     FOR VALUES WITH (MODULUS 4, REMAINDER 0);
 CREATE TABLE orders_p2 PARTITION OF orders
@@ -1421,12 +1550,18 @@ CREATE TABLE orders_p3 PARTITION OF orders
     FOR VALUES WITH (MODULUS 4, REMAINDER 2);
 CREATE TABLE orders_p4 PARTITION OF orders
     FOR VALUES WITH (MODULUS 4, REMAINDER 3);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Créer une partition par défaut :
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE cities_partdef
     PARTITION OF cities DEFAULT;
-   </pre></div>
+   
+```
 
 ## Compatibilité { id="SQL-CREATETABLE-COMPATIBILITY" }
 
@@ -1648,4 +1783,4 @@ CREATE TABLE cities_partdef
 
 ## Voir aussi { id="id-1.9.3.85.10" }
 
-<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a>, <a class="xref" href="sql-droptable.html" title="DROP TABLE"><span class="refentrytitle">DROP TABLE</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span></div>
+<div class="pgContent"><span class="simplelist"><a class="xref" href="sql-altertable.html" title="ALTER TABLE"><span class="refentrytitle">ALTER TABLE</span></a>, <a class="xref" href="sql-droptable.html" title="DROP TABLE"><span class="refentrytitle">DROP TABLE</span></a>, <a class="xref" href="sql-createtableas.html" title="CREATE TABLE AS"><span class="refentrytitle">CREATE TABLE AS</span></a>, <a class="xref" href="sql-createtablespace.html" title="CREATE TABLESPACE"><span class="refentrytitle">CREATE TABLESPACE</span></a></span><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="sql-createsubscription.html" title="CREATE SUBSCRIPTION"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> CREATE SUBSCRIPTION</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="sql-commands.html" title="Commandes SQL"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/sql-createtable.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="sql-createtableas.html" title="CREATE TABLE AS">CREATE TABLE AS <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/sql-createtable.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/ref/create_table.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

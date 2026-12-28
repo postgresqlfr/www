@@ -1,0 +1,347 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 39 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: uuid-ossp.sgml:4
+msgid "uuid-ossp &mdash; a UUID generator"
+msgstr "uuid-ossp &mdash; un générateur d'UUID"
+
+#. sect1/indexterm/primary
+#: uuid-ossp.sgml:7
+msgid "uuid-ossp"
+msgstr "uuid-ossp"
+
+#. sect1/para
+#: uuid-ossp.sgml:11
+msgid ""
+"The <filename>uuid-ossp</filename> module provides functions to generate "
+"universally unique identifiers (UUIDs) using one of several standard "
+"algorithms. There are also functions to produce certain special UUID "
+"constants. This module is only necessary for special requirements beyond what"
+" is available in core <productname>PostgreSQL</productname>. See <xref "
+"linkend=\"functions-uuid\"/> for built-in ways to generate UUIDs."
+msgstr ""
+"Le module <filename>uuid-ossp</filename> fournit des fonctions pour créer des"
+" identifiants uniques universels (UUID) à l'aide d'algorithmes standard. Il "
+"fournit aussi des fonctions pour produire certaines constantes UUID "
+"spéciales. Ce module est uniquement nécessaire pour des fonctionnalités "
+"supplémentaires qui vont au-delà de ce que fournit le moteur de "
+"<productname>PostgreSQL</productname>. Voir <xref linkend=\"functions-"
+"uuid\"/> pour les méthodes internes de génération d'UUID."
+
+#. sect1/para
+#: uuid-ossp.sgml:20
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: uuid-ossp.sgml:26
+msgid "<literal>uuid-ossp</literal> Functions"
+msgstr "Fonctions de <literal>uuid-ossp</literal>"
+
+#. sect1/sect2/para
+#: uuid-ossp.sgml:29
+msgid ""
+"<xref linkend=\"uuid-ossp-functions\"/> shows the functions available to "
+"generate UUIDs. The relevant standards ITU-T Rec. X.667, ISO/IEC 9834-8:2005,"
+" and <ulink url=\"https://datatracker.ietf.org/doc/html/rfc4122\">RFC "
+"4122</ulink> specify four algorithms for generating UUIDs, identified by the "
+"version numbers 1, 3, 4, and 5. (There is no version 2 algorithm.) Each of "
+"these algorithms could be suitable for a different set of applications."
+msgstr ""
+"<xref linkend=\"uuid-ossp-functions\"/> montre les fonctions disponibles pour"
+" générer des UUIDs. Les standards en question, ITU-T Rec. X.667, ISO/IEC "
+"9834-8:2005, et <ulink "
+"url=\"https://datatracker.ietf.org/doc/html/rfc4122\">RFC 4122</ulink>, "
+"spécifient quatre algorithmes pour produire des UUID, identifiés par les "
+"numéros de version 1, 3, 4 et 5. (Il n'existe pas d'algorithme version 2.) "
+"Chacun de ces algorithmes peut convenir pour un ensemble différent "
+"d'applications."
+
+#. sect1/sect2/table/title
+#: uuid-ossp.sgml:40
+msgid "Functions for UUID Generation"
+msgstr "Fonctions pour la génération d'UUID"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: uuid-ossp.sgml:45 uuid-ossp.sgml:141
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: uuid-ossp.sgml:48 uuid-ossp.sgml:144
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: uuid-ossp.sgml:56
+msgid "uuid_generate_v1"
+msgstr "uuid_generate_v1"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:57
+msgid ""
+"<function>uuid_generate_v1</function> () <returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuid_generate_v1</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:61
+msgid ""
+"Generates a version 1 UUID. This involves the MAC address of the computer and"
+" a time stamp. Note that UUIDs of this kind reveal the identity of the "
+"computer that created the identifier and the time at which it did so, which "
+"might make it unsuitable for certain security-sensitive applications."
+msgstr ""
+"Crée un UUID version 1. La fonction utilise l'adresse MAC de l'ordinateur et "
+"un horodatage. Les UUID de ce type révèlent l'identité de l'ordinateur qui "
+"les a générés et l'heure de création, ce qui peut être bloquant pour "
+"certaines applications sensibles à la sécurité."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: uuid-ossp.sgml:71
+msgid "uuid_generate_v1mc"
+msgstr "uuid_generate_v1mc"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:72
+msgid ""
+"<function>uuid_generate_v1mc</function> () <returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuid_generate_v1mc</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:76
+msgid ""
+"Generates a version 1 UUID, but uses a random multicast MAC address instead "
+"of the real MAC address of the computer."
+msgstr ""
+"Génère un UUID version 1, mais depuis une adresse MAC multicast aléatoire à "
+"la place de la vraie adresse MAC de l'ordinateur."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: uuid-ossp.sgml:83
+msgid "uuid_generate_v3"
+msgstr "uuid_generate_v3"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:84
+msgid ""
+"<function>uuid_generate_v3</function> ( <parameter>namespace</parameter> "
+"<type>uuid</type>, <parameter>name</parameter> <type>text</type> ) "
+"<returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuid_generate_v3</function> ( <parameter>namespace</parameter> "
+"<type>uuid</type>, <parameter>name</parameter> <type>text</type> ) "
+"<returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:88
+msgid ""
+"Generates a version 3 UUID in the given namespace using the specified input "
+"name. The namespace should be one of the special constants produced by the "
+"<function>uuid_ns_*()</function> functions shown in <xref linkend=\"uuid-"
+"ossp-constants\"/>. (It could be any UUID in theory.) The name is an "
+"identifier in the selected namespace."
+msgstr ""
+"Génère un UUID version 3 dans l'espace de nom indiqué en utilisant le nom "
+"spécifié en entrée. L'espace de nom doit être une des constantes spéciales "
+"produites par les fonctions <function>uuid_ns_*()</function> indiquées dans "
+"<xref linkend=\"uuid-ossp-constants\"/>. (En théorie, cela peut être tout "
+"UUID.) Le nom est un identifiant dans l'espace de nom sélectionné."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:95
+msgid "For example:"
+msgstr "Par exemple&nbsp;:"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:101
+msgid ""
+"The name parameter will be MD5-hashed, so the cleartext cannot be derived "
+"from the generated UUID. The generation of UUIDs by this method has no random"
+" or environment-dependent element and is therefore reproducible."
+msgstr ""
+"Le paramètre name sera haché avec MD5, donc la version claire ne peut pas "
+"être récupérée à partir de l'UUID généré. La génération des UUID par cette "
+"méthode ne comprend aucun élément dépendant du hasard ou de l'environnement, "
+"et est donc reproductible."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:110
+msgid ""
+"<function>uuid_generate_v4</function> () <returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuid_generate_v4</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:114
+msgid ""
+"Generates a version 4 UUID, which is derived entirely from random numbers."
+msgstr "Génère un UUID version 4, entièrement dérivé de nombres aléatoires."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:121
+msgid ""
+"<function>uuid_generate_v5</function> ( <parameter>namespace</parameter> "
+"<type>uuid</type>, <parameter>name</parameter> <type>text</type> ) "
+"<returnvalue>uuid</returnvalue>"
+msgstr ""
+"<function>uuid_generate_v5</function> ( <parameter>namespace</parameter> "
+"<type>uuid</type>, <parameter>name</parameter> <type>text</type> ) "
+"<returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:125
+msgid ""
+"Generates a version 5 UUID, which works like a version 3 UUID except that "
+"SHA-1 is used as a hashing method. Version 5 should be preferred over version"
+" 3 because SHA-1 is thought to be more secure than MD5."
+msgstr ""
+"Génère un UUID version 5, qui fonctionne comme un UUID version 3 sauf que "
+"SHA-1 est utilisé comme méthode de hachage. La version 5 devrait être "
+"préférée à la version 3, car SHA-1 est considéré plus sécurisé que MD5."
+
+#. sect1/sect2/table/title
+#: uuid-ossp.sgml:136
+msgid "Functions Returning UUID Constants"
+msgstr "Fonctions renvoyant des constantes UUID"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:152
+msgid "<function>uuid_nil</function> () <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuid_nil</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:156
+msgid ""
+"Returns a <quote>nil</quote> UUID constant, which does not occur as a real "
+"UUID."
+msgstr ""
+"Renvoie une constante UUID <quote>nil</quote>, qui ne correspond pas à un "
+"UUID réel."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:163
+msgid "<function>uuid_ns_dns</function> () <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuid_ns_dns</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:167
+msgid "Returns a constant designating the DNS namespace for UUIDs."
+msgstr "Renvoie une constante désignant l'espace de nom DNS pour les UUID."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:173
+msgid "<function>uuid_ns_url</function> () <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuid_ns_url</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:177
+msgid "Returns a constant designating the URL namespace for UUIDs."
+msgstr "Renvoie une constante désignant l'espace de nom URL pour les UUID."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:183
+msgid "<function>uuid_ns_oid</function> () <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuid_ns_oid</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:187
+msgid ""
+"Returns a constant designating the ISO object identifier (OID) namespace for "
+"UUIDs. (This pertains to ASN.1 OIDs, which are unrelated to the OIDs used in "
+"<productname>PostgreSQL</productname>.)"
+msgstr ""
+"Renvoie une constante désignant l'espace de nom des identifiants d'objets ISO"
+" pour les UUID. (Ceci concerne les OID ASN.1, qui n'ont pas de relation avec "
+"les OID de <productname>PostgreSQL</productname>.)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:195
+msgid "<function>uuid_ns_x500</function> () <returnvalue>uuid</returnvalue>"
+msgstr "<function>uuid_ns_x500</function> () <returnvalue>uuid</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: uuid-ossp.sgml:199
+msgid ""
+"Returns a constant designating the X.500 distinguished name (DN) namespace "
+"for UUIDs."
+msgstr ""
+"Renvoie une constante désignant l'espace de nom du DN "
+"(<foreignphrase>distinguished name</foreignphrase>) X.500 pour les UUID."
+
+#. sect1/sect2/title
+#: uuid-ossp.sgml:209
+msgid "Building <filename>uuid-ossp</filename>"
+msgstr "Construire <filename>uuid-ossp</filename>"
+
+#. sect1/sect2/para
+#: uuid-ossp.sgml:212
+msgid ""
+"Historically this module depended on the OSSP UUID library, which accounts "
+"for the module's name. While the OSSP UUID library can still be found at "
+"<ulink url=\"http://www.ossp.org/pkg/lib/uuid/\"></ulink>, it is not well "
+"maintained, and is becoming increasingly difficult to port to newer "
+"platforms. <filename>uuid-ossp</filename> can now be built without the OSSP "
+"library on some platforms. On FreeBSD and some other BSD-derived platforms, "
+"suitable UUID creation functions are included in the core "
+"<filename>libc</filename> library. On Linux, macOS, and some other platforms,"
+" suitable functions are provided in the <filename>libuuid</filename> library,"
+" which originally came from the <literal>e2fsprogs</literal> project (though "
+"on modern Linux it is considered part of <literal>util-linux-ng</literal>). "
+"When invoking <filename>configure</filename>, specify <option>--with-"
+"uuid=bsd</option> to use the BSD functions, or <option>--with-"
+"uuid=e2fs</option> to use <literal>e2fsprogs</literal>' "
+"<filename>libuuid</filename>, or <option>--with-uuid=ossp</option> to use the"
+" OSSP UUID library. More than one of these libraries might be available on a "
+"particular machine, so <filename>configure</filename> does not automatically "
+"choose one."
+msgstr ""
+"Historiquement, ce module dépendant de la bibliothèque OSSP UUID, d'où "
+"provient le nom de ce module. Bien que la bibliothèque OSSP UUID soit "
+"toujours disponible sur <ulink "
+"url=\"http://www.ossp.org/pkg/lib/uuid/\"></ulink>, elle n'est pas "
+"correctement maintenue, et devient de plus en plus difficile à porter vers de"
+" nouvelles plateformes. <filename>uuid-ossp</filename> peut maintenant être "
+"construit sans la bibliothèque OSSP sur certaines plateformes. Sur FreeBSD et"
+" certains dérivés BSD, les fonctions de création UUID sont incluses dans la "
+"bibliothèque <filename>libc</filename>. Sur Linux, macOS et quelques autres "
+"plateformes, des fonctions adéquates sont fournies par la bibliothèque "
+"<filename>libuuid</filename>, qui, à l'origine, provient du projet "
+"<literal>e2fsprogs</literal> (bien que, sur les Linux modernes, il soit "
+"considéré comme faisant partie de <literal>util-linux-ng</literal>). Lors de "
+"l'appel à <filename>configure</filename>, spécifiez <option>--with-"
+"uuid=bsd</option> pour utiliser les fonctions BSD ou <option>--with-"
+"uuid=e2fs</option> pour utiliser la <filename>libuuid</filename> de "
+"<literal>e2fsprogs</literal> ou encore <option>--with-uuid=ossp</option> pour"
+" utiliser la bibliothèque OSSP UUID. Il se peut que plusieurs versions de "
+"cette bibliothèque soient disponibles sur une même machine&nbsp;; de ce fait,"
+" <filename>configure</filename> n'en choisit pas une de façon automatique."
+
+#. sect1/sect2/title
+#: uuid-ossp.sgml:234
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: uuid-ossp.sgml:237
+msgid "Peter Eisentraut <email>peter_e@gmx.net</email>"
+msgstr "Peter Eisentraut <email>peter_e@gmx.net</email>"

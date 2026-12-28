@@ -3,8 +3,9 @@ title: "F.35. pg_trgm -- support de la similarité de texte en utilisant la corr
 ---
 
 <div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="appendixes.html">Annexes</a></span> » <span class="breadcrumb-link"><a href="contrib.html">Modules et extensions supplémentaires fournis</a></span> » <span class="breadcrumb-node">pg_trgm  -- 
-  support de la similarité de texte en utilisant la correspondance de trigrammes</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/pgtrgm.html">17</a> / <a href="../16/pgtrgm.html">16</a> / <a href="../15/pgtrgm.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données&#10;  des relations">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
-  des relations </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> F.36. pg_visibility  --  informations et outils sur la carte de visibilité</td></tr></table></div></div>
+  support de la similarité de texte en utilisant la correspondance de trigrammes</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/pgtrgm.html">17</a> / <a href="../16/pgtrgm.html">16</a> / <a href="../15/pgtrgm.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
+  des relations"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
+  des relations</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/pgtrgm.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">F.36. pg_visibility  --  informations et outils sur la carte de visibilité <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## F\.35\. pg\_trgm \-\- support de la similarité de texte en utilisant la correspondance de trigrammes { id="PGTRGM" }
 
@@ -299,14 +300,24 @@ title: "F.35. pg_trgm -- support de la similarité de texte en utilisant la corr
   </p><p>
    Exemple :
 
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE TABLE test_trgm (t text);
 CREATE INDEX trgm_idx ON test_trgm USING GIST (t gist_trgm_ops);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    ou
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 CREATE INDEX trgm_idx ON test_trgm USING GIN (t gin_trgm_ops);
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
   </p><p>
    L'opérateur de classe GiST <code class="literal">gist_trgm_ops</code>
    assimile un ensemble de trigrammes à une signature bitmap.
@@ -320,29 +331,44 @@ CREATE INDEX trgm_idx ON test_trgm USING GIN (t gin_trgm_ops);
   </p><p>
    Exemple de création d'un tel index avec une longueur de signature
    de 32 octets :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE INDEX trgm_idx ON test_trgm USING GIST (t gist_trgm_ops(siglen=32));
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    À ce point, vous aurez un index sur la colonne <code class="structfield">t</code>
    que vous pouvez utiliser pour une recherche de similarité. Une requête
    typique est :
-  </p><pre class="programlisting">
-SELECT t, similarity(t, '<em class="replaceable"><code>word</code></em>') AS sml
+  </p></div>
+
+```sql
+SELECT t, similarity(t, 'word') AS sml
   FROM test_trgm
-  WHERE t % '<em class="replaceable"><code>word</code></em>'
+  WHERE t % 'word'
   ORDER BY sml DESC, t;
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Ceci renverra toutes les valeurs dans la colonne texte suffisamment
    similaires à <em class="replaceable"><code>word</code></em>, triées de la meilleure
    correspondance à la pire. L'index sera utilisé pour accélérer l'opération
    même sur un grand ensemble de données.
   </p><p>
    Une variante de la requête ci-dessus est
-   </p><pre class="programlisting">
-SELECT t, t &lt;-&gt; '<em class="replaceable"><code>word</code></em>' AS dist
+   </p></div>
+
+```sql
+SELECT t, t <-> 'word' AS dist
   FROM test_trgm
   ORDER BY dist LIMIT 10;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Ceci peut être implémenté assez efficacement par des index GiST, mais pas
    par des index GIN. Cela battra généralement la première formulation quand
    on demande juste un petit nombre de correspondances proches.
@@ -350,19 +376,29 @@ SELECT t, t &lt;-&gt; '<em class="replaceable"><code>word</code></em>' AS dist
    De plus, vous pouvez utiliser un index sur la colonne
    <code class="structfield">t</code> pour la similarité, stricte ou pas, entre mots.
    Des requêtes typiques sont :
-   </p><pre class="programlisting">
-SELECT t, strict_word_similarity('<em class="replaceable"><code>word</code></em>', t) AS sml
+   </p></div>
+
+```sql
+SELECT t, strict_word_similarity('word', t) AS sml
   FROM test_trgm
-  WHERE '<em class="replaceable"><code>word</code></em>' &lt;&lt;% t
+  WHERE 'word' <<% t
   ORDER BY sml DESC, t;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    et
-   </p><pre class="programlisting">
-SELECT t, word_similarity('<em class="replaceable"><code>word</code></em>', t) AS sml
+   </p></div>
+
+```sql
+SELECT t, word_similarity('word', t) AS sml
   FROM test_trgm
-  WHERE '<em class="replaceable"><code>word</code></em>' &lt;% t
+  WHERE 'word' <% t
   ORDER BY sml DESC, t;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Ceci renverra toutes les valeurs dans la colonne texte pour lesquelles il
    existe une étendue continue de l'ensemble ordonné de trigrammes
    suffisamment similaire à l'ensemble de trigrammes de
@@ -371,26 +407,41 @@ SELECT t, word_similarity('<em class="replaceable"><code>word</code></em>', t) A
    très gros ensembles de données.
   </p><p>
    Les variations possibles des requêtes ci-dessus sont :
-   </p><pre class="programlisting">
-SELECT t, '<em class="replaceable"><code>word</code></em>' &lt;&lt;-&gt; t AS dist
+   </p></div>
+
+```sql
+SELECT t, 'word' <<-> t AS dist
   FROM test_trgm
   ORDER BY dist LIMIT 10;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    et
-   </p><pre class="programlisting">
-SELECT t, '<em class="replaceable"><code>word</code></em>' &lt;&lt;&lt;-&gt; t AS dist
+   </p></div>
+
+```sql
+SELECT t, 'word' <<<-> t AS dist
   FROM test_trgm
   ORDER BY dist LIMIT 10;
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    Ceci peut être implémenté assez efficacement par des index GiST, mais pas
    par des index GIN.
   </p><p>
    À partir de <span class="productname">PostgreSQL</span> 9.1, ces types d'index
    supportent aussi les recherches d'index pour <code class="literal">LIKE</code> et
    <code class="literal">ILIKE</code>, par exemple
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT * FROM test_trgm WHERE t LIKE '%foo%bar';
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    La recherche par index fonctionne par extraction des trigrammes à partir
    de la chaîne recherchée, puis en les recherchant dans l'index. Plus le
    nombre de trigrammes dans la recherche est important, plus efficace sera la
@@ -402,9 +453,14 @@ SELECT * FROM test_trgm WHERE t LIKE '%foo%bar';
    supportent aussi les recherches de correspondances
    d'expressions rationnelles (opérateurs <code class="literal">~</code> et
    <code class="literal">~*</code>). Par exemple
-   </p><pre class="programlisting">
+   </p></div>
+
+```sql
 SELECT * FROM test_trgm WHERE t ~ '(foo|bar)';
-   </pre><p>
+   
+```
+
+<div class="pgContent"><p>
    La recherche dans l'index fonctionne en extrayant les trigrammes de
    l'expression rationnelle, puis en les recherchant dans l'index. Plus il est
    possible d'extraire de trigrammes de l'expression rationnelle, plus la
@@ -431,10 +487,15 @@ SELECT * FROM test_trgm WHERE t ~ '(foo|bar)';
   </p><p>
    La première étape est la génération d'une table auxiliaire contenant tous
    les mots uniques dans les documents :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE TABLE words AS SELECT word FROM
         ts_stat('SELECT to_tsvector(''simple'', bodytext) FROM documents');
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    où <code class="structname">documents</code> est une table avec un champ texte
    <code class="structfield">bodytext</code>, où nous voulons faire nos recherches.
    La raison de l'utilisation de la configuration <code class="literal">simple</code>
@@ -443,9 +504,14 @@ CREATE TABLE words AS SELECT word FROM
    plutôt qu'une configuration spécifique à la langue.
   </p><p>
    Ensuite, nous créons un index trigramme sur la colonne word :
-  </p><pre class="programlisting">
+  </p></div>
+
+```sql
 CREATE INDEX words_idx ON words USING GIN(word gin_trgm_ops);
-  </pre><p>
+  
+```
+
+<div class="pgContent"><p>
    Maintenant, une requête <code class="command">SELECT</code>, similaire à l'exemple
    précédent, peut être utilisée pour suggérer des mots mal orthographiés
    dans la recherche de l'utilisateur.
@@ -484,4 +550,6 @@ CREATE INDEX words_idx ON words USING GIN(word gin_trgm_ops);
    Documentation : Christopher Kings-Lynne
   </p><p>
    Ce module est sponsorisé par Delta-Soft Ltd., Moscou, Russie.
-  </p></div>
+  </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="pgsurgery.html" title="F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
+  des relations"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> F.34. pg_surgery  --  réaliser des opérations bas niveau sur les données
+  des relations</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="contrib.html" title="Annexe F. Modules et extensions supplémentaires fournis"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/pgtrgm.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="pgvisibility.html" title="F.36. pg_visibility  --  informations et outils sur la carte de visibilité">F.36. pg_visibility  --  informations et outils sur la carte de visibilité <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/pgtrgm.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/pgtrgm.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

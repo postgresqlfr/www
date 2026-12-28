@@ -1,0 +1,116 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 12 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: appendix-obsolete-recovery-config.sgml:7
+msgid ""
+"<filename>recovery.conf</filename> file merged into "
+"<filename>postgresql.conf</filename>"
+msgstr ""
+"fichier <filename>recovery.conf</filename> intégré à "
+"<filename>postgresql.conf</filename>"
+
+#. sect1/indexterm/primary
+#: appendix-obsolete-recovery-config.sgml:10
+msgid "<filename>recovery.conf</filename>"
+msgstr "<filename>recovery.conf</filename>"
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:14
+msgid ""
+"PostgreSQL 11 and below used a configuration file named "
+"<filename>recovery.conf</filename>"
+msgstr ""
+"PostgreSQL 11 et les versions antérieures utilisaient un fichier de "
+"configuration nommé <filename>recovery.conf</filename>"
+
+#. sect1/para/indexterm/primary
+#: appendix-obsolete-recovery-config.sgml:16
+msgid "recovery.conf"
+msgstr "recovery.conf"
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:17
+msgid ""
+"to manage replicas and standbys. Support for this file was removed in "
+"PostgreSQL 12. See <link linkend=\"release-prior\">the release notes for "
+"PostgreSQL 12</link> for details on this change."
+msgstr ""
+"pour gérer les réplicas et standbys. Le support de ce fichier a été supprimé "
+"dans PostgreSQL 12. Voir les <link linkend=\"release-prior\">notes de version"
+" de PostgreSQL 12</link> pour les détails sur ce changement."
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:23
+msgid ""
+"On PostgreSQL 12 and above, <link linkend=\"continuous-archiving\">archive "
+"recovery, streaming replication, and PITR</link> are configured using <link "
+"linkend=\"runtime-config-replication-standby\">normal server configuration "
+"parameters</link>. These are set in <filename>postgresql.conf</filename> or "
+"via <link linkend=\"sql-altersystem\">ALTER SYSTEM</link> like any other "
+"parameter."
+msgstr ""
+"À partir de PostgreSQL 12, <link linkend=\"continuous-archiving\">la "
+"restauration d'archive, la réplication en flux et le PITR</link> sont "
+"configurés en utilisant <link linkend=\"runtime-config-replication-"
+"standby\">les paramètres de configuration normaux de serveur</link>. Ces "
+"paramètres sont configurés dans le fichier "
+"<filename>postgresql.conf</filename> ou via <link linkend=\"sql-"
+"altersystem\">ALTER SYSTEM</link> comme tout autre paramètre."
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:33
+msgid ""
+"The server will not start if a <filename>recovery.conf</filename> exists."
+msgstr ""
+"Le serveur ne démarrera pas si un fichier <filename>recovery.conf</filename> "
+"existe."
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:37
+msgid ""
+"PostgreSQL 15 and below had a setting "
+"<literal>promote_trigger_file</literal>, or <literal>trigger_file</literal> "
+"before 12. Use <command>pg_ctl promote</command> or call "
+"<function>pg_promote()</function> to promote a standby instead."
+msgstr ""
+"PostgreSQL 15 et les versions antérieures ont un paramètre "
+"<literal>promote_trigger_file</literal>, ou <literal>trigger_file</literal> "
+"avant la version 12. Utilisez <command>pg_ctl promote</command> ou appelez "
+"<function>pg_promote()</function> pour promouvoir un standby."
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:45
+msgid "The <literal>standby_mode</literal>"
+msgstr "Le paramètre <literal>standby_mode</literal>"
+
+#. sect1/para/indexterm/primary
+#: appendix-obsolete-recovery-config.sgml:48
+msgid "standby_mode"
+msgstr "standby_mode"
+
+#. sect1/para/indexterm/see
+#: appendix-obsolete-recovery-config.sgml:49
+msgid "standby.signal"
+msgstr "standby.signal"
+
+#. sect1/para
+#: appendix-obsolete-recovery-config.sgml:51
+msgid ""
+"setting has been removed. A <filename>standby.signal</filename> file in the "
+"data directory is used instead. See <xref linkend=\"standby-server-"
+"operation\"/> for details."
+msgstr ""
+"a été supprimé. Un fichier <filename>standby.signal</filename> est utilisé à "
+"la place dans le répertoire des données. Voir <xref linkend=\"standby-server-"
+"operation\"/> pour les détails."

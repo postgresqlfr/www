@@ -1,0 +1,842 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:269
+msgid ""
+"Specifies the maximum number of parallel workers that can be used for <xref "
+"linkend=\"parallel-vacuum\"/>, which is further limited by <xref "
+"linkend=\"guc-max-parallel-maintenance-workers\"/>. This option can't be used"
+" with the <literal>FULL</literal> option."
+msgstr ""
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:340
+msgid ""
+"This option, which is deprecated, makes <command>VACUUM</command> behave like"
+" <command>REPACK</command> without a <literal>USING INDEX</literal> clause. "
+"This method of compacting the table takes much longer than "
+"<command>VACUUM</command> and exclusively locks the table. This method also "
+"requires extra disk space, since it writes a new copy of the table and "
+"doesn't release the old copy until the operation is complete. Usually this "
+"should only be used when a significant amount of space needs to be reclaimed "
+"from within the table."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:480
+msgid ""
+"<command>VACUUM</command> causes a substantial increase in I/O traffic, which"
+" might cause poor performance for other active sessions. Therefore, it is "
+"sometimes advisable to use the cost-based vacuum delay feature. For parallel "
+"vacuum, the leader and its parallel workers use the same cost delay but share"
+" the cost limit. Each of them sleeps in proportion to the work it has done, "
+"and sleeps longer when more of them are working at the same time. See <xref "
+"linkend=\"runtime-config-resource-vacuum-cost\"/> for details."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:77
+#, fuzzy
+#| msgid ""
+#| "Plain <command>VACUUM</command> (without <literal>FULL</literal>) simply "
+#| "reclaims space and makes it available for re-use. This form of the command "
+#| "can operate in parallel with normal reading and writing of the table, as an "
+#| "exclusive lock is not obtained. However, extra space is not returned to the "
+#| "operating system (in most cases); it's just kept available for re-use within "
+#| "the same table. It also allows us to leverage multiple CPUs in order to "
+#| "process indexes. This feature is known as <firstterm>parallel "
+#| "vacuum</firstterm>. To disable this feature, one can use "
+#| "<literal>PARALLEL</literal> option and specify parallel workers as zero. "
+#| "<command>VACUUM FULL</command> rewrites the entire contents of the table into"
+#| " a new disk file with no extra space, allowing unused space to be returned to"
+#| " the operating system. This form is much slower and requires an "
+#| "<literal>ACCESS EXCLUSIVE</literal> lock on each table while it is being "
+#| "processed."
+msgid ""
+"Plain <command>VACUUM</command> (without <literal>FULL</literal>) simply "
+"reclaims space and makes it available for re-use. This form of the command "
+"can operate in parallel with normal reading and writing of the table, as an "
+"exclusive lock is not obtained. However, extra space is not returned to the "
+"operating system (in most cases); it's just kept available for re-use within "
+"the same table. It also allows us to leverage multiple CPUs in order to "
+"process indexes. This feature is known as <firstterm><xref "
+"linkend=\"parallel-vacuum\"/></firstterm>. To disable this feature, one can "
+"use <literal>PARALLEL</literal> option and specify parallel workers as zero. "
+"<command>VACUUM FULL</command> rewrites the entire contents of the table into"
+" a new disk file with no extra space, allowing unused space to be returned to"
+" the operating system. This form is much slower and requires an "
+"<literal>ACCESS EXCLUSIVE</literal> lock on each table while it is being "
+"processed."
+msgstr ""
+"Le <command>VACUUM</command> standard (sans <literal>FULL</literal>) récupère"
+" simplement l'espace et le rend disponible pour une réutilisation. Cette "
+"forme de la commande peut opérer en parallèle avec les opérations normales de"
+" lecture et d'écriture de la table, car elle n'utilise pas de verrou "
+"exclusif. Néanmoins, l'espace récupéré n'est pas renvoyé au système de "
+"fichiers dans la plupart des cas&nbsp;; il est conservé pour être réutilisé "
+"dans la même table. Elle nous permet aussi d'exploiter plusieurs CPU pour "
+"traiter les index. Cette fonctionnalité est connue sous le nom "
+"<firstterm>vacuum parallélisé</firstterm>. Pour désactiver cette "
+"fonctionnalité, l'option <literal>PARALLEL</literal> peut être utilisée en "
+"spécifiant le nombre de workers à zéro. <command>VACUUM FULL</command> "
+"réécrit le contenu entier d'une table dans un nouveau fichier sur disque sans"
+" espace supplémentaire, permettant ainsi à l'espace non utilisé d'être "
+"retourné au système d'exploitation. Cette forme est bien plus lente et "
+"requiert un verrou de type <literal>ACCESS EXCLUSIVE</literal> sur chaque "
+"table pendant qu'elle s'exécute."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 67 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/vacuum.sgml:8 ref/vacuum.sgml:12
+msgid "VACUUM"
+msgstr "VACUUM"
+
+#. refentry/refmeta
+#: ref/vacuum.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/vacuum.sgml:18
+msgid "<refname>VACUUM</refname>"
+msgstr "<refname>VACUUM</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/vacuum.sgml:19
+msgid "garbage-collect and optionally analyze a database"
+msgstr "récupère l'espace inutilisé et, optionnellement, analyse une base"
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:50
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:53
+msgid ""
+"<command>VACUUM</command> reclaims storage occupied by dead tuples. In normal"
+" <productname>PostgreSQL</productname> operation, tuples that are deleted or "
+"obsoleted by an update are not physically removed from their table; they "
+"remain present until a <command>VACUUM</command> is done. Therefore it's "
+"necessary to do <command>VACUUM</command> periodically, especially on "
+"frequently-updated tables."
+msgstr ""
+"<command>VACUUM</command> récupère l'espace de stockage occupé par des lignes"
+" mortes. Lors des opérations normales de "
+"<productname>PostgreSQL</productname>, les lignes supprimées ou rendues "
+"obsolètes par une mise à jour ne sont pas physiquement supprimées de leur "
+"table. Elles restent présentes jusqu'à ce qu'un <command>VACUUM</command> "
+"soit lancé. C'est pourquoi, il est nécessaire de faire un "
+"<command>VACUUM</command> régulièrement, spécialement sur les tables "
+"fréquemment mises à jour."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:62
+msgid ""
+"Without a <replaceable class=\"parameter\">table_and_columns</replaceable> "
+"list, <command>VACUUM</command> processes every table and materialized view "
+"in the current database that the current user has permission to vacuum. With "
+"a list, <command>VACUUM</command> processes only those table(s)."
+msgstr ""
+"Sans une liste <replaceable "
+"class=\"parameter\">table_et_colonnes</replaceable>, "
+"<command>VACUUM</command> traite chaque table et vue matérialisée que "
+"l'utilisateur actuel a le droit de traiter ainsi. Avec une liste, "
+"<command>VACUUM</command> ne traite que ces tables."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:69
+msgid ""
+"<command>VACUUM ANALYZE</command> performs a <command>VACUUM</command> and "
+"then an <command>ANALYZE</command> for each selected table. This is a handy "
+"combination form for routine maintenance scripts. See <xref linkend=\"sql-"
+"analyze\"/> for more details about its processing."
+msgstr ""
+"<command>VACUUM ANALYZE</command> fait un <command>VACUUM</command>, puis un "
+"<command>ANALYZE</command> sur chaque table sélectionnée. C'est une "
+"combinaison pratique pour les scripts de maintenance de routine. Voir la "
+"description d'<xref linkend=\"sql-analyze\"/> pour avoir plus de détails sur "
+"ce qu'il traite."
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:95
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:99
+msgid "<literal>FREEZE</literal>"
+msgstr "<literal>FREEZE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:102
+msgid ""
+"Selects aggressive <quote>freezing</quote> of tuples. Specifying "
+"<literal>FREEZE</literal> is equivalent to performing "
+"<command>VACUUM</command> with the <xref linkend=\"guc-vacuum-freeze-min-"
+"age\"/> and <xref linkend=\"guc-vacuum-freeze-table-age\"/> parameters set to"
+" zero. Aggressive freezing is always performed when the table is rewritten, "
+"so this option is redundant when <literal>FULL</literal> is specified."
+msgstr ""
+"Choisit un <quote>gel</quote> agressif des lignes. Indiquer "
+"<literal>FREEZE</literal> est équivalent à réaliser un "
+"<command>VACUUM</command> avec les paramètres <xref linkend=\"guc-vacuum-"
+"freeze-min-age\"/> et <xref linkend=\"guc-vacuum-freeze-table-age\"/> "
+"configurés à zéro. Un gel agressif est toujours effectué quand la table est "
+"réécrite, cette option est donc redondante quand <literal>FULL</literal> est "
+"spécifié."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:115
+msgid "<literal>VERBOSE</literal>"
+msgstr "<literal>VERBOSE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:118
+msgid ""
+"Prints a detailed vacuum activity report for each table at "
+"<literal>INFO</literal> level."
+msgstr ""
+"Affiche un rapport détaillé de l'activité de vacuum sur chaque table au "
+"niveau <literal>INFO</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:125
+msgid "<literal>ANALYZE</literal>"
+msgstr "<literal>ANALYZE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:128
+msgid ""
+"Updates statistics used by the planner to determine the most efficient way to"
+" execute a query."
+msgstr ""
+"Met à jour les statistiques utilisées par l'optimiseur pour déterminer la "
+"méthode la plus efficace pour exécuter une requête."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:135
+msgid "<literal>DISABLE_PAGE_SKIPPING</literal>"
+msgstr "<literal>DISABLE_PAGE_SKIPPING</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:138
+msgid ""
+"Normally, <command>VACUUM</command> will skip pages based on the <link "
+"linkend=\"vacuum-for-visibility-map\">visibility map</link>. Pages where all "
+"tuples are known to be frozen can always be skipped, and those where all "
+"tuples are known to be visible to all transactions may be skipped except when"
+" performing an aggressive vacuum. Furthermore, except when performing an "
+"aggressive vacuum, some pages may be skipped in order to avoid waiting for "
+"other sessions to finish using them. This option disables all page-skipping "
+"behavior, and is intended to be used only when the contents of the visibility"
+" map are suspect, which should happen only if there is a hardware or software"
+" issue causing database corruption."
+msgstr ""
+"Habituellement, <command>VACUUM</command> ignorera certains blocs en se "
+"basant sur la <link linkend=\"vacuum-for-visibility-map\">carte de "
+"visibilité</link>. Les blocs connues pour être entièrement gelés peuvent "
+"toujours être ignorés, et ceux où toutes les lignes sont connues pour être "
+"visibles par toutes les transactions peuvent être ignorées sauf lors de "
+"l'exécution d'un vacuum agressif. De plus, en dehors d'un vacuum agressif, "
+"certains blocs peuvent être ignorés pour éviter d'attendre la fin de leur "
+"utilisation par d'autres sessions. Cette option désactive entièrement ce "
+"comportement permettant d'ignorer certains blocs, et a pour but d'être "
+"utilisé uniquement quand le contenu de la carte de visibilité semble suspect,"
+" ce qui peut arrive seulement s'il y a un problème matériel ou logiciel "
+"causant une corruption de la base de données."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:154
+msgid "<literal>SKIP_LOCKED</literal>"
+msgstr "<literal>SKIP_LOCKED</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:157
+msgid ""
+"Specifies that <command>VACUUM</command> should not wait for any conflicting "
+"locks to be released when beginning work on a relation: if a relation cannot "
+"be locked immediately without waiting, the relation is skipped. Note that "
+"even with this option, <command>VACUUM</command> may still block when opening"
+" the relation's indexes. Additionally, <command>VACUUM ANALYZE</command> may "
+"still block when acquiring sample rows from partitions, table inheritance "
+"children, and some types of foreign tables. Also, while "
+"<command>VACUUM</command> ordinarily processes all partitions of specified "
+"partitioned tables, this option will cause <command>VACUUM</command> to skip "
+"all partitions if there is a conflicting lock on the partitioned table."
+msgstr ""
+"Indique que <command>VACUUM</command> ne doit pas attendre la disponibilité "
+"d'un verrou en conflit sur une table&nbsp;: si une table ne peut pas être "
+"verrouillée immédiatement sans attente, la table est ignorée. Notez que, même"
+" avec cette option, <command>VACUUM</command> pourrait toujours être bloqué "
+"lors de l'ouverture des index de la table. De plus, <command>VACUUM "
+"ANALYZE</command> pourrait toujours être bloqué lors de l'accès aux lignes de"
+" l'échantillon pour les partitions, les enfants dans le cadre d'un héritage "
+"de tables, et certains types de tables distantes. De plus, alors que "
+"<command>VACUUM</command> traite de façon standard toutes les partitions des "
+"tables partitionnées spécifiées, cette option fera en sorte que "
+"<command>VACUUM</command> ignorera toutes les partitions s'il y a un verrou "
+"en conflit sur la table partitionnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:174
+msgid "<literal>INDEX_CLEANUP</literal>"
+msgstr "<literal>INDEX_CLEANUP</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:177
+msgid ""
+"Normally, <command>VACUUM</command> will skip index vacuuming when there are "
+"very few dead tuples in the table. The cost of processing all of the table's "
+"indexes is expected to greatly exceed the benefit of removing dead index "
+"tuples when this happens. This option can be used to force "
+"<command>VACUUM</command> to process indexes when there are more than zero "
+"dead tuples. The default is <literal>AUTO</literal>, which allows "
+"<command>VACUUM</command> to skip index vacuuming when appropriate. If "
+"<literal>INDEX_CLEANUP</literal> is set to <literal>ON</literal>, "
+"<command>VACUUM</command> will conservatively remove all dead tuples from "
+"indexes. This may be useful for backwards compatibility with earlier releases"
+" of <productname>PostgreSQL</productname> where this was the standard "
+"behavior."
+msgstr ""
+"Habituellement, <command>VACUUM</command> ignorera le traitement des index "
+"quand il y a très peu de lignes mortes dans la table. Quand cela arrive, le "
+"coût de traitement de tous les index de la table devrait dépasser fortement "
+"l'intérêt de supprimer les lignes mortes de l'index. Cette option peut être "
+"utilisée pour forcer un <command>VACUUM</command> à traiter les index quand "
+"il y a plus de zéro ligne morte. La valeur par défaut est "
+"<literal>AUTO</literal>, ce qui permet au <command>VACUUM</command> d'ignorer"
+" le traitement des index quand il estime que c'est approprié. Si "
+"<literal>INDEX_CLEANUP</literal> est configuré à <literal>ON</literal>, "
+"<command>VACUUM</command> supprimera de façon conservatrice toutes les lignes"
+" mortes des index. Ceci pourrait être utile pour une compatibilité "
+"descendante avec les anciennes versions de "
+"<productname>PostgreSQL</productname> pour lesquelles ceci était le "
+"comportement par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:193
+msgid ""
+"<literal>INDEX_CLEANUP</literal> can also be set to <literal>OFF</literal> to"
+" force <command>VACUUM</command> to <emphasis>always</emphasis> skip index "
+"vacuuming, even when there are many dead tuples in the table. This may be "
+"useful when it is necessary to make <command>VACUUM</command> run as quickly "
+"as possible to avoid imminent transaction ID wraparound (see <xref "
+"linkend=\"vacuum-for-wraparound\"/>). However, the wraparound failsafe "
+"mechanism controlled by <xref linkend=\"guc-vacuum-failsafe-age\"/> will "
+"generally trigger automatically to avoid transaction ID wraparound failure, "
+"and should be preferred. If index cleanup is not performed regularly, "
+"performance may suffer, because as the table is modified indexes will "
+"accumulate dead tuples and the table itself will accumulate dead line "
+"pointers that cannot be removed until index cleanup is completed."
+msgstr ""
+"<literal>INDEX_CLEANUP</literal> peut aussi être configuré à "
+"<literal>OFF</literal> pour forcer <command>VACUUM</command> à "
+"<emphasis>toujours</emphasis> ignorer le traitement des index, même s'il y a "
+"un grand nombre de lignes mortes dans la table. Ceci pourrait être utile "
+"quand il est nécessaire que <command>VACUUM</command> termine aussi "
+"rapidement que possible pour éviter une réutilisation des identifiants de "
+"transaction(voir <xref linkend=\"vacuum-for-wraparound\"/>). Néanmoins, le "
+"mécanisme de sécurité du wraparound contrôlé par <xref linkend=\"guc-vacuum-"
+"failsafe-age\"/> se déclenchera automatiquement pour éviter un échec de la "
+"réutilisation des identifiants. Si le nettoyage des index n'est pas réalisé "
+"régulièrement, les performances pourraient en souffrir car, comme la table "
+"est modifiée, les index accumuleraient des lignes mortes et la table elle-"
+"même accumulerait des pointeurs des pointeurs de lignes mortes qui ne peuvent"
+" être supprimés jusqu'au nettoyage de l'index."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:210
+msgid ""
+"This option has no effect for tables that have no index and is ignored if the"
+" <literal>FULL</literal> option is used. It also has no effect on the "
+"transaction ID wraparound failsafe mechanism. When triggered it will skip "
+"index vacuuming, even when <literal>INDEX_CLEANUP</literal> is set to "
+"<literal>ON</literal>."
+msgstr ""
+"Cette option n'a pas d'effet pour les tables qui n'ont pasd'index et est "
+"ignoré si l'option <literal>FULL</literal> est utilisée. Elle n'a aussi aucun"
+" effet sur le mécanisme de sécurité sur la réutilisation ds identifiants de "
+"transactions. Lorsqu'elle est déclenchée, le traitement des indexsera ignoré "
+"même si <literal>INDEX_CLEANUP</literal> est configuré à "
+"<literal>ON</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:221
+msgid "<literal>PROCESS_MAIN</literal>"
+msgstr "<literal>PROCESS_MAIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:224
+msgid ""
+"Specifies that <command>VACUUM</command> should attempt to process the main "
+"relation. This is usually the desired behavior and is the default. Setting "
+"this option to false may be useful when it is only necessary to vacuum a "
+"relation's corresponding <literal>TOAST</literal> table."
+msgstr ""
+"Indique que la commande <command>VACUUM</command> doit tenter de traiter la "
+"relation principale. Ceci est habituellement le comportement souhaité se "
+"trouve donc être le comportement par défaut. Configurer cette option à false "
+"pourrait être utile quand il est nécessaire de traiter la table "
+"<literal>TOAST</literal> correspondante de cette relation."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:233
+msgid "<literal>PROCESS_TOAST</literal>"
+msgstr "<literal>PROCESS_TOAST</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:236
+msgid ""
+"Specifies that <command>VACUUM</command> should attempt to process the "
+"corresponding <literal>TOAST</literal> table for each relation, if one "
+"exists. This is usually the desired behavior and is the default. Setting this"
+" option to false may be useful when it is only necessary to vacuum the main "
+"relation. This option is required when the <literal>FULL</literal> option is "
+"used."
+msgstr ""
+"Indique que <command>VACUUM</command> doit tenter de traiter la table "
+"<literal>TOAST</literal> correspondante pour chaque relation, si cette table "
+"existe. Ceci est normalement le comportement désiré et c'est de ce fait le "
+"comportement par défaut. Configurer cette option à false peut être utile "
+"quand il est seulement nécessaire de traiter la table principale. Cette "
+"option est requise quand l'option <literal>FULL</literal> est utilisée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:247
+msgid "<literal>TRUNCATE</literal>"
+msgstr "<literal>TRUNCATE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:250
+msgid ""
+"Specifies that <command>VACUUM</command> should attempt to truncate off any "
+"empty pages at the end of the table and allow the disk space for the "
+"truncated pages to be returned to the operating system. This is normally the "
+"desired behavior and is the default unless <xref linkend=\"guc-vacuum-"
+"truncate\"/> is set to false or the <literal>vacuum_truncate</literal> option"
+" has been set to false for the table to be vacuumed. Setting this option to "
+"false may be useful to avoid <literal>ACCESS EXCLUSIVE</literal> lock on the "
+"table that the truncation requires. This option is ignored if the "
+"<literal>FULL</literal> option is used."
+msgstr ""
+"Indique que <command>VACUUM</command> doit tenter de tronquer toute page vide"
+" en fin de table et permettre que l'espace disque des pages tronquées soit "
+"rendu au système d'exploitation. Ceci est le comportement désiré "
+"habituellement et est le comportement par défaut sauf si <xref linkend=\"guc-"
+"vacuum-truncate\"/> est configuré à false ou si l'option "
+"<literal>vacuum_truncate</literal> a été désactivée pour la table en cours de"
+" traitement. Configurer cette option à false peut être utile pour éviter un "
+"verrou <literal>ACCESS EXCLUSIVE</literal> sur la table que le troncage "
+"requiert. Cette option est ignorée si l'option <literal>FULL</literal> est "
+"utilisée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:266
+msgid "<literal>PARALLEL</literal>"
+msgstr "<literal>PARALLEL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:278
+msgid "<literal>SKIP_DATABASE_STATS</literal>"
+msgstr "<literal>SKIP_DATABASE_STATS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:281
+msgid ""
+"Specifies that <command>VACUUM</command> should skip updating the database-"
+"wide statistics about oldest unfrozen XIDs. Normally "
+"<command>VACUUM</command> will update these statistics once at the end of the"
+" command. However, this can take awhile in a database with a very large "
+"number of tables, and it will accomplish nothing unless the table that had "
+"contained the oldest unfrozen XID was among those vacuumed. Moreover, if "
+"multiple <command>VACUUM</command> commands are issued in parallel, only one "
+"of them can update the database-wide statistics at a time. Therefore, if an "
+"application intends to issue a series of many <command>VACUUM</command> "
+"commands, it can be helpful to set this option in all but the last such "
+"command; or set it in all the commands and separately issue <literal>VACUUM "
+"(ONLY_DATABASE_STATS)</literal> afterwards."
+msgstr ""
+"Indique que <command>VACUUM</command> doit ignorer la mise à jour des "
+"statistiques sur la base à propos des identifiants de transactions non gelés "
+"les plus anciens. Normalement, <command>VACUUM</command> met à jour ces "
+"statistiques une fois arrivé à la fin de la commande. Néanmoins, ceci peut "
+"prendre du temps sur une base de données avec un grand nombre de tables, et "
+"cela n'accomplirait rien sauf si la table qui contient l'identifiant de "
+"transaction non gelé le plus ancien fait partie des tables traitées. De plus,"
+" si plusieurs commandes <command>VACUUM</command> sont exécutées en "
+"parallèle, seule une d'entre elles à la fois peut mettre à jour les "
+"statistiques. De ce fait, si une application doit lancer plusieurs commandes "
+"<command>VACUUM</command>, il peut être utile de configurer cette option dans"
+" toutes les commandes sauf la dernière ou de la configurer dans toutes les "
+"commandes, puis de lancer séparément une commande <literal>VACUUM "
+"(ONLY_DATABASE_STATS)</literal> à la fin."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:299
+msgid "<literal>ONLY_DATABASE_STATS</literal>"
+msgstr "<literal>ONLY_DATABASE_STATS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:302
+msgid ""
+"Specifies that <command>VACUUM</command> should do nothing except update the "
+"database-wide statistics about oldest unfrozen XIDs. When this option is "
+"specified, the <replaceable "
+"class=\"parameter\">table_and_columns</replaceable> list must be empty, and "
+"no other option may be enabled except <literal>VERBOSE</literal>."
+msgstr ""
+"Indique que <command>VACUUM</command> ne devrait rien faire à part mettre à "
+"jour les statistiques sur la base à propos des identifiants de transaction "
+"non gelés les plus anciens. Quand cette option est indiqué, la liste "
+"<replaceable class=\"parameter\">table_et_colonnes</replaceable> doit être "
+"vide et aucune autre option ne doit être activée, à l'exception de "
+"<literal>VERBOSE</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:313
+msgid "<literal>BUFFER_USAGE_LIMIT</literal>"
+msgstr "<literal>BUFFER_USAGE_LIMIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:316
+msgid "Specifies the"
+msgstr "Précise la taille du cache ("
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para/glossterm
+#: ref/vacuum.sgml:317
+msgid "Buffer Access Strategy"
+msgstr "Buffer Access Strategy"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:318
+msgid ""
+"ring buffer size for <command>VACUUM</command>. This size is used to "
+"calculate the number of shared buffers which will be reused as part of this "
+"strategy. <literal>0</literal> disables use of a <literal>Buffer Access "
+"Strategy</literal>. If <option>ANALYZE</option> is also specified, the "
+"<option>BUFFER_USAGE_LIMIT</option> value is used for both the vacuum and "
+"analyze stages. This option can't be used with the <option>FULL</option> "
+"option except if <option>ANALYZE</option> is also specified. When this option"
+" is not specified, <command>VACUUM</command> uses the value from <xref "
+"linkend=\"guc-vacuum-buffer-usage-limit\"/>. Higher settings can allow "
+"<command>VACUUM</command> to run more quickly, but having too large a setting"
+" may cause too many other useful pages to be evicted from shared buffers. The"
+" minimum value is <literal>128 kB</literal> and the maximum value is "
+"<literal>16 GB</literal>."
+msgstr ""
+". Cette taille est utilisé pour calculer le nombre de blocs du cache disque "
+"de PostgreSQL qui seront ré-utilisés dans le cadre de cette stratégie. "
+"<literal>0</literal> désactive l'utilisation du <literal>Buffer Access "
+"Strategy</literal>. Si <option>ANALYZE</option> est aussi indiquée, la valeur"
+" de <option>BUFFER_USAGE_LIMIT</option> est utilisé pour les deux opérations "
+": nettoyage et calcul des statistiques. Cette option ne peut pas être "
+"utilisée avec l'option <option>FULL</option> sauf si <option>ANALYZE</option>"
+" est aussi indiqué. Quand cette option n'est pas indiquée, "
+"<command>VACUUM</command> utilise la valeur provenant du paramètre <xref "
+"linkend=\"guc-vacuum-buffer-usage-limit\"/>. Des valeurs hautes peuvent "
+"permettre à <command>VACUUM</command> de s'exécuter plus rapidement, mais une"
+" valeur trop haute peut causer l'éviction du cache d'un trop grand nombre de "
+"blocs utiles. La valeur minimale est <literal>128 kB</literal> et la valeur "
+"maximale est <literal>16 GB</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:337
+msgid "<literal>FULL</literal>"
+msgstr "<literal>FULL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:354
+msgid "<replaceable class=\"parameter\">boolean</replaceable>"
+msgstr "<replaceable class=\"parameter\">booléen</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:357
+msgid ""
+"Specifies whether the selected option should be turned on or off. You can "
+"write <literal>TRUE</literal>, <literal>ON</literal>, or <literal>1</literal>"
+" to enable the option, and <literal>FALSE</literal>, <literal>OFF</literal>, "
+"or <literal>0</literal> to disable it. The <replaceable "
+"class=\"parameter\">boolean</replaceable> value can also be omitted, in which"
+" case <literal>TRUE</literal> is assumed."
+msgstr ""
+"Indique si l'option sélectionnée doit être activée ou désactivée. Vous pouvez"
+" écrire <literal>TRUE</literal>, <literal>ON</literal> ou "
+"<literal>1</literal> pour activer l'option, et <literal>FALSE</literal>, "
+"<literal>OFF</literal> ou <literal>0</literal> pour la désactiver. La valeur "
+"<replaceable class=\"parameter\">booléen</replaceable> peut aussi être omise,"
+" auquel cas <literal>TRUE</literal> est supposé."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:368
+msgid "<replaceable class=\"parameter\">integer</replaceable>"
+msgstr "<replaceable class=\"parameter\">integer</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:371
+msgid "Specifies a non-negative integer value passed to the selected option."
+msgstr ""
+"Spécifie une valeur entière non négative passée à l'option sélectionnée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:377
+msgid "<replaceable class=\"parameter\">size</replaceable>"
+msgstr "<replaceable class=\"parameter\">taille</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:380
+msgid ""
+"Specifies an amount of memory in kilobytes. Sizes may also be specified as a "
+"string containing the numerical size followed by any one of the following "
+"memory units: <literal>B</literal> (bytes), <literal>kB</literal> "
+"(kilobytes), <literal>MB</literal> (megabytes), <literal>GB</literal> "
+"(gigabytes), or <literal>TB</literal> (terabytes)."
+msgstr ""
+"Indique une quantité de mémoire en ko. Les tailles peuvent être indiquées "
+"sous la forme d'une chaîne de caractères contenant la taille numérique suivie"
+" d'une des unités de mémoire suivantes&nbsp;: <literal>B</literal> (octets), "
+"<literal>kB</literal> (kilo-octets), <literal>MB</literal> (méga-octets), "
+"<literal>GB</literal> (giga-octets) ou <literal>TB</literal> (tera-octets)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:390
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:393
+msgid ""
+"The name (optionally schema-qualified) of a specific table or materialized "
+"view to vacuum. If <literal>ONLY</literal> is specified before the table "
+"name, only that table is vacuumed. If <literal>ONLY</literal> is not "
+"specified, the table and all its inheritance child tables or partitions (if "
+"any) are also vacuumed. Optionally, <literal>*</literal> can be specified "
+"after the table name to explicitly indicate that inheritance child tables (or"
+" partitions) are to be vacuumed."
+msgstr ""
+"Le nom (optionnellement qualifié par le nom d'un schéma) d'une table ou d'une"
+" vue matérialisée à traiter par vacuum. If <literal>ONLY</literal> est "
+"indiqué avant le nom de la table, alors seule cette table est nettoyée. Si "
+"<literal>ONLY</literal> n'est pas indiqué, la table et ses enfants (héritage)"
+" ou ses partitions sont aussi nettoyées. En option, <literal>*</literal> peut"
+" être indiqué après le nom de la table pour indiquer explicitement que les "
+"tables enfants et les partitions sont à nettoyer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuum.sgml:406
+msgid "<replaceable class=\"parameter\">column_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_colonne</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuum.sgml:409
+msgid ""
+"The name of a specific column to analyze. Defaults to all columns. If a "
+"column list is specified, <literal>ANALYZE</literal> must also be specified."
+msgstr ""
+"Le nom d'une colonne spécifique à analyser. Par défaut, toutes les colonnes. "
+"Si une liste de colonnes est spécifiée, <literal>ANALYZE</literal> en est "
+"déduit."
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:419
+msgid "Outputs"
+msgstr "Sorties"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:422
+msgid ""
+"When <literal>VERBOSE</literal> is specified, <command>VACUUM</command> emits"
+" progress messages to indicate which table is currently being processed. "
+"Various statistics about the tables are printed as well."
+msgstr ""
+"Lorsque <literal>VERBOSE</literal> est précisé, <command>VACUUM</command> "
+"indique sa progression par des messages indiquant la table en cours de "
+"traitement. Différentes statistiques sur les tables sont aussi affichées."
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:429
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:432
+msgid ""
+"To vacuum a table, one must ordinarily have the <literal>MAINTAIN</literal> "
+"privilege on the table. However, database owners are allowed to vacuum all "
+"tables in their databases, except shared catalogs. <command>VACUUM</command> "
+"will skip over any tables that the calling user does not have permission to "
+"vacuum."
+msgstr ""
+"Pour exécuter un VACUUM sur une table, vous devez habituellement avoir le "
+"droit <literal>MAINTAIN</literal>. Néanmoins, les propriétaires de la base de"
+" données sont autorisés à exécuter VACUUM sur toutes les tables de leurs "
+"bases de données, sauf sur les catalogues partagés. <command>VACUUM</command>"
+" ignorera toutes les tables pour lesquelles l'utilisateur n'a pas le droit "
+"d'exécuter un VACUUM."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:440
+msgid ""
+"While <command>VACUUM</command> is running, the <xref linkend=\"guc-search-"
+"path\"/> is temporarily changed to <literal>pg_catalog, pg_temp</literal>."
+msgstr ""
+"Lors de l'exécution de <command>VACUUM</command>, le paramètre <xref "
+"linkend=\"guc-search-path\"/> est modifié temporairement en "
+"<literal>pg_catalog, pg_temp</literal>."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:446
+msgid ""
+"<command>VACUUM</command> cannot be executed inside a transaction block."
+msgstr ""
+"<command>VACUUM</command> ne peut pas être exécuté à l'intérieur d'un bloc de"
+" transactions."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:450
+msgid ""
+"For tables with <acronym>GIN</acronym> indexes, <command>VACUUM</command> (in"
+" any form) also completes any pending index insertions, by moving pending "
+"index entries to the appropriate places in the main <acronym>GIN</acronym> "
+"index structure. See <xref linkend=\"gin-fast-update\"/> for details."
+msgstr ""
+"Pour les tables ayant des index <acronym>GIN</acronym>, "
+"<command>VACUUM</command> (sous n'importe quelle forme) termine aussi toutes "
+"les insertions d'index en attente, en déplaçant les entrées d'index aux bons "
+"endroits dans la structure d'index <acronym>GIN</acronym> principale. Voir la"
+" <xref linkend=\"gin-fast-update\"/> pour les détails."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:457
+msgid ""
+"We recommend that all databases be vacuumed regularly in order to remove dead"
+" rows. <productname>PostgreSQL</productname> includes an "
+"<quote>autovacuum</quote> facility which can automate routine vacuum "
+"maintenance. For more information about automatic and manual vacuuming, see "
+"<xref linkend=\"routine-vacuuming\"/>."
+msgstr ""
+"Nous recommandons que toutes les bases de données soient traitées par vacuum "
+"fréquemment pour supprimer les lignes mortes. "
+"<productname>PostgreSQL</productname> inclut un outil appelé "
+"<quote>autovacuum</quote> qui peut automatiser une maintenance de routine "
+"avec VACUUM. Pour plus d'informations sur ce traitement manuel et "
+"automatique, voir <xref linkend=\"routine-vacuuming\"/>."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:465
+msgid ""
+"The <option>FULL</option> option is not recommended for routine use, but "
+"might be useful in special cases. An example is when you have deleted or "
+"updated most of the rows in a table and would like the table to physically "
+"shrink to occupy less disk space and allow faster table scans. "
+"<command>VACUUM FULL</command> will usually shrink the table more than a "
+"plain <command>VACUUM</command> would."
+msgstr ""
+"L'option <option>FULL</option> n'est pas recommandée en usage normal, mais "
+"elle peut être utile dans certains cas. Par exemple, si vous avez supprimé ou"
+" mis à jour l'essentiel des lignes d'une table et si vous voulez que la table"
+" diminue physiquement sur le disque pour n'occuper que l'espace réellement "
+"nécessaire et pour que les parcours de table soient plus rapides. "
+"Généralement, <command>VACUUM FULL</command> réduit plus la table qu'un "
+"simple <command>VACUUM</command>."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:474
+msgid ""
+"The <option>PARALLEL</option> option is used only for vacuum purposes. If "
+"this option is specified with the <option>ANALYZE</option> option, it does "
+"not affect <option>ANALYZE</option>."
+msgstr ""
+"L'option <option>PARALLEL</option> est utilisée seulement pour le vacuum. Si "
+"cette option est spécifiée avec l'option <option>ANALYZE</option>, elle "
+"n'affecte pas <option>ANALYZE</option>."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:492
+msgid ""
+"Each backend running <command>VACUUM</command> without the "
+"<literal>FULL</literal> option will report its progress in the "
+"<structname>pg_stat_progress_vacuum</structname> view. Backends running "
+"<command>VACUUM FULL</command> will instead report their progress in the "
+"<structname>pg_stat_progress_cluster</structname> view. See <xref "
+"linkend=\"vacuum-progress-reporting\"/> and <xref linkend=\"cluster-progress-"
+"reporting\"/> for details."
+msgstr ""
+"Chaque processus exécutant <command>VACUUM</command> sans l'option "
+"<literal>FULL</literal> indiquera sa progression dans la vue "
+"<structname>pg_stat_progress_vacuum</structname>. Les processus exécutant "
+"<command>VACUUM FULL</command> indiqueront leur progression dans la vue "
+"<structname>pg_stat_progress_cluster</structname>. Voir <xref "
+"linkend=\"vacuum-progress-reporting\"/> et <xref linkend=\"cluster-progress-"
+"reporting\"/> pour les détails."
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:503
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:506
+msgid ""
+"To clean a single table <structname>onek</structname>, analyze it for the "
+"optimizer and print a detailed vacuum activity report:"
+msgstr ""
+"Pour nettoyer une seule table <structname>onek</structname>, l'analyser pour "
+"l'optimiseur et afficher un rapport détaillé de l'activité du VACUUM&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:515
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:518
+msgid "There is no <command>VACUUM</command> statement in the SQL standard."
+msgstr ""
+"Il n'y a pas de commande <command>VACUUM</command> dans le standard SQL."
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:522
+msgid ""
+"The following syntax was used before <productname>PostgreSQL</productname> "
+"version 9.0 and is still supported:"
+msgstr ""
+"La syntaxe suivante était utilisée avant "
+"<productname>PostgreSQL</productname> 9.0 et est toujours supportée&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/vacuum.sgml:527
+msgid ""
+"Note that in this syntax, the options must be specified in exactly the order "
+"shown."
+msgstr ""
+"Notez que, dans cette syntaxe, les options doivent être indiquées dans "
+"l'ordre exact affiché."
+
+#. refentry/refsect1/title
+#: ref/vacuum.sgml:533
+msgid "See Also"
+msgstr "Voir aussi"

@@ -1,0 +1,209 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 24 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_subscription.sgml:8 ref/drop_subscription.sgml:12
+msgid "DROP SUBSCRIPTION"
+msgstr "DROP SUBSCRIPTION"
+
+#. refentry/refmeta
+#: ref/drop_subscription.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_subscription.sgml:18
+msgid "<refname>DROP SUBSCRIPTION</refname>"
+msgstr "<refname>DROP SUBSCRIPTION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_subscription.sgml:19
+msgid "remove a subscription"
+msgstr "supprimer une souscription"
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:32
+msgid ""
+"<command>DROP SUBSCRIPTION</command> removes a subscription from the database"
+" cluster."
+msgstr ""
+"<command>DROP SUBSCRIPTION</command> supprime une souscription de l'instance "
+"de bases de données."
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:37
+msgid "To execute this command the user must be the owner of the subscription."
+msgstr ""
+"Pour exécuter cette commande, l'utilisateur doit être propriétaire de la "
+"souscription."
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:41
+msgid ""
+"<command>DROP SUBSCRIPTION</command> cannot be executed inside a transaction "
+"block if the subscription is associated with a replication slot. (You can use"
+" <link linkend=\"sql-altersubscription\"><command>ALTER "
+"SUBSCRIPTION</command></link> to unset the slot.)"
+msgstr ""
+"<command>DROP SUBSCRIPTION</command> ne peut pas être exécutée dans un bloc "
+"de transaction si la souscription est associée à un slot de réplication. "
+"(Vous pouvez utiliser <link linkend=\"sql-altersubscription\"><command>ALTER "
+"SUBSCRIPTION</command></link> pour désinitialiser le slot.)"
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:49
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_subscription.sgml:53
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_subscription.sgml:56
+msgid ""
+"Do not throw an error if the subscription does not exist. A notice is issued "
+"in this case."
+msgstr ""
+"Ne renvoie pas une erreur si la souscription n'existe pas. Un message "
+"d'information est renvoyé dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_subscription.sgml:63
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_subscription.sgml:66
+msgid "The name of a subscription to be dropped."
+msgstr "Le nom d'une souscription à supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_subscription.sgml:72
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_subscription.sgml:73
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_subscription.sgml:77
+msgid ""
+"These key words do not have any effect, since there are no dependencies on "
+"subscriptions."
+msgstr ""
+"Ces mots-clés n'ont pas d'effet car il n'y a pas de dépendances sur les "
+"souscriptions."
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:87
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:90
+msgid ""
+"When dropping a subscription that is associated with a replication slot on "
+"the remote host (the normal state), <command>DROP SUBSCRIPTION</command> will"
+" connect to the remote host and try to drop the replication slot (and any "
+"remaining table synchronization slots) as part of its operation. This is "
+"necessary so that the resources allocated for the subscription on the remote "
+"host are released. If this fails, either because the remote host is not "
+"reachable or because the remote replication slot cannot be dropped or does "
+"not exist or never existed, the <command>DROP SUBSCRIPTION</command> command "
+"will fail. To proceed in this situation, first disable the subscription by "
+"executing <link linkend=\"sql-altersubscription-params-disable\"> "
+"<literal>ALTER SUBSCRIPTION ... DISABLE</literal></link>, and then "
+"disassociate it from the replication slot by executing <link linkend=\"sql-"
+"altersubscription-params-set\"> <literal>ALTER SUBSCRIPTION ... SET "
+"(slot_name = NONE)</literal></link>. After that, <command>DROP "
+"SUBSCRIPTION</command> will not attempt to drop the subscription's own "
+"replication slot. It may still connect to the publisher to drop internally-"
+"created table synchronization slots if some table synchronization is left "
+"unfinished; if the publisher is unreachable, those slots (and the main slot, "
+"if it still exists) must be dropped manually. Otherwise it/they will continue"
+" to reserve WAL and might eventually cause the disk to fill up. See also "
+"<xref linkend=\"logical-replication-subscription-slot\"/>."
+msgstr ""
+"Lors de la suppression d'une souscription associée à un slot de réplication "
+"sur l'hôte distant (l'état normal), <command>DROP SUBSCRIPTION</command> se "
+"connectera à l'hôte distant et tentera de supprimer le slot de réplication "
+"(et tout slot de synchronisation de table restant). Ceci est nécessaire pour "
+"que les ressources allouées pour la souscription sur l'hôte distant soient "
+"supprimées. Si cela échoue, soit parce que l'hôte distant n'est pas "
+"atteignable soit parce que le slot de réplication distant ne peut être "
+"supprimé ou n'existe pas ou n'a jamais existé, la commande <command>DROP "
+"SUBSCRIPTION</command> échouera. Pour continuer avec cette situation, tout "
+"d'abord désactivez la souscription en exécutant <link linkend=\"sql-"
+"altersubscription-params-disable\"> <literal>ALTER SUBSCRIPTION ... "
+"DISABLE</literal></link>, puis dissociez la du slot de réplication en "
+"exécutant <link linkend=\"sql-altersubscription-params-set\"> <literal>ALTER "
+"SUBSCRIPTION ... SET (slot_name = NONE)</literal></link>. Après cela, "
+"<command>DROP SUBSCRIPTION</command> ne tentera pas de supprimer le propre "
+"slot de réplication de l'abonné. Il pourrait toujours se connecter au "
+"publieur pour supprimer les slots de synchronisation des tables créées en "
+"interne si certaines synchronisations des tables sont laissées non "
+"terminées&nbsp;; si le publieur est inatteignable, ces slots (et le slot "
+"principal s'il existe toujours) doivent être supprimés manuellement. Sinon, "
+"ils continueront de réserver des WAL pour éventuellement remplir le disque. "
+"Voir aussi <xref linkend=\"logical-replication-subscription-slot\"/>."
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:116
+msgid ""
+"If a subscription is associated with a replication slot, then <command>DROP "
+"SUBSCRIPTION</command> cannot be executed inside a transaction block."
+msgstr ""
+"Si une souscription est associée avec un slot de réplication, <command>DROP "
+"SUBSCRIPTION</command> ne peut pas être exécutée à l'intérieur d'un bloc de "
+"transaction."
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:122
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:125
+msgid "Drop a subscription:"
+msgstr "Supprimer une souscription&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:132
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_subscription.sgml:135
+msgid ""
+"<command>DROP SUBSCRIPTION</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>DROP SUBSCRIPTION</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/drop_subscription.sgml:141
+msgid "See Also"
+msgstr "Voir aussi"

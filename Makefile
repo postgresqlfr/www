@@ -1,58 +1,73 @@
 
 PGDOCS_DIR=pgdocs_fr
-PGDOCS_TAG?=master
 PGDOCS_URL?=https://github.com/gleu/pgdocs_fr.git
 
 ##
-## Convertir la doc au format markdown
+## Traduction de "format gleu" (gleu/pgdocs_fr), figée en version 18 :
+## sert uniquement de mémoire de traduction à make trad-import
 ##
 
-$(PGDOCS_DIR): #: cloner le dépot de doc
+$(PGDOCS_DIR): #: cloner le dépôt de la traduction de gleu
 	git clone --depth=1 $(PGDOCS_URL)
 
-checkout: $(PGDOCS_DIR) #: mettre à jour le dépot de doc
-	# fetch the tags
-	git -C $(PGDOCS_DIR) fetch --depth=1 origin +refs/tags/*:refs/tags/*
-	# switch to the tag
-	git -C $(PGDOCS_DIR) checkout $(PGDOCS_TAG)
+##
+## Traduction de la doc (voir design/docs.md)
+##
 
-SGML2_STYLESHEET?=sgml2md/stylesheet.xsl
+TRAD_DIR=_docs_fr
+TRAD_FILES?=--all
+PG_URL?=https://github.com/postgres/postgres.git
+DOCBOOK_XSL_URL?=https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F1.79.2/docbook-xsl-nons-1.79.2.zip
+DOCBOOK_DTD_URL?=https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip
 
-# Get all XML files from the postgresql directory and subdirectories
-XML_FILES := $(shell find $(PGDOCS_DIR)/postgresql -name '*.xml')
+$(TRAD_DIR)/postgres-%: #: sources SGML de la branche REL_<version>_STABLE
+	git clone --depth=1 --branch REL_$*_STABLE --filter=blob:none --sparse $(PG_URL) $@
+	git -C $@ sparse-checkout set doc/src/sgml src/backend/catalog src/backend/utils/activity src/include/parser
 
-# Transform the list to target .md files in src/docs (preserving directory structure)
-MD_FILES := $(patsubst $(PGDOCS_DIR)/postgresql/%,src/docs/%,$(XML_FILES:.xml=.md))
+$(TRAD_DIR)/docbook-xsl: #: feuilles de style DocBook
+	@mkdir -p $(TRAD_DIR)
+	curl -sSL -o $(TRAD_DIR)/docbook-xsl.zip $(DOCBOOK_XSL_URL)
+	unzip -q -d $(TRAD_DIR) $(TRAD_DIR)/docbook-xsl.zip
+	mv $(TRAD_DIR)/docbook-xsl-nons-1.79.2 $@
+	rm $(TRAD_DIR)/docbook-xsl.zip
 
-# Convert all docs files
-docs: $(MD_FILES)
+$(TRAD_DIR)/dtd: #: DTD DocBook 4.5
+	@mkdir -p $@
+	curl -sSL -o $(TRAD_DIR)/dtd.zip $(DOCBOOK_DTD_URL)
+	unzip -q -d $@ $(TRAD_DIR)/dtd.zip
+	rm $(TRAD_DIR)/dtd.zip
 
+$(TRAD_DIR)/catalog.xml: scripts/build/trad/catalog.xml
+	@mkdir -p $(TRAD_DIR)
+	cp $< $@
 
-src/docs/%.md: $(PGDOCS_DIR)/postgresql/%.xml
-	@mkdir -p $(dir $@)
-	-pandoc -f docbook -t markdown --standalone $^ > $@ 
-#	xsltproc -stringparam profile.condition html --xinclude $(SGML2_STYLESHEET) $^ > $@
+trad-tools: $(TRAD_DIR)/postgres-19 $(TRAD_DIR)/docbook-xsl $(TRAD_DIR)/dtd $(TRAD_DIR)/catalog.xml
 
-www/docs/%.md: $(PGDOCS_DIR)/postgresql/%.xml
-	xsltproc $(SGML2_STYLESHEET) $^ > $@
+trad-import: $(PGDOCS_DIR) $(TRAD_DIR)/postgres-18 trad-tools #: créer les fichiers trad/*.po manquants (tous les fichiers sgml)
+	uv run scripts/import/trad_import.py --all
 
+trad-sort: #: trier les fichiers trad/*.po (manquantes, fuzzy, terminées), à lancer de temps en temps
+	uv run scripts/build/trad_po.py sort $(TRAD_FILES)
+
+trad: trad-tools #: construire la doc traduite dans src/docs/19
+	uv run scripts/build/trad_build.py $(TRAD_FILES)
 
 ##
 ## Site
 ## 
 
-.PHONY: site serve planete versions
-site: planete versions
+.PHONY: site serve planete versions trad trad-import trad-sort trad-tools
+site: planete versions trad
 	uv run zensical build
 
-serve: planete versions
+serve: planete versions trad
 	uv run zensical serve
 
 planete: #: générer la page Planète et la liste de la page d'accueil depuis le flux Atom
-	uv run custom/scripts/planete.py src/planete/index.md 20 src/includes/planete_titles.md 5
+	uv run scripts/build/planete.py src/planete/index.md 20 src/includes/planete_titles.md 5
 
 versions: #: générer la liste des dernières versions de PostgreSQL pour la page d'accueil
-	uv run custom/scripts/latest_release.py src/includes/latest_releases.md
+	uv run scripts/build/latest_release.py src/includes/latest_releases.md
 
 ##
 ## Nettoyage
@@ -60,4 +75,4 @@ versions: #: générer la liste des dernières versions de PostgreSQL pour la pa
 
 
 clean:
-	rm -fr $(PGDOCS_DIR) site
+	rm -fr $(PGDOCS_DIR) $(TRAD_DIR) site

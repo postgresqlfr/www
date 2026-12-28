@@ -1,0 +1,250 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 36 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgrowlocks.sgml:4
+msgid "pgrowlocks &mdash; show a table's row locking information"
+msgstr ""
+"pgrowlocks &mdash; afficher des informations sur le verrouillage d'une table"
+
+#. sect1/indexterm/primary
+#: pgrowlocks.sgml:7 pgrowlocks.sgml:26
+msgid "pgrowlocks"
+msgstr "pgrowlocks"
+
+#. sect1/para
+#: pgrowlocks.sgml:11
+msgid ""
+"The <filename>pgrowlocks</filename> module provides a function to show row "
+"locking information for a specified table."
+msgstr ""
+"Le module <filename>pgrowlocks</filename> fournit une fonction pour afficher "
+"les informations de verrouillage de lignes pour une table spécifiée."
+
+#. sect1/para
+#: pgrowlocks.sgml:16
+msgid ""
+"By default use is restricted to superusers, roles with privileges of the "
+"<literal>pg_stat_scan_tables</literal> role, and users with "
+"<literal>SELECT</literal> permissions on the table."
+msgstr ""
+"Par défaut, l'utilisation est restreinte aux superutilisateurs, aux rôles "
+"disposant des droits du rôle <literal>pg_stat_scan_tables</literal>, ainsi "
+"que les utilisateurs avec le droit <literal>SELECT</literal> sur la table."
+
+#. sect1/sect2/title
+#: pgrowlocks.sgml:23
+msgid "Overview"
+msgstr "Aperçu"
+
+#. sect1/sect2/para
+#: pgrowlocks.sgml:34
+msgid ""
+"The parameter is the name of a table. The result is a set of records, with "
+"one row for each locked row within the table. The output columns are shown in"
+" <xref linkend=\"pgrowlocks-columns\"/>."
+msgstr ""
+"Le paramètre est le nom d'une table. Le résultat est un ensemble "
+"d'enregistrements, avec une ligne pour chaque ligne verrouillée dans la "
+"table. Les colonnes en sortie sont affichées dans <xref linkend=\"pgrowlocks-"
+"columns\"/>."
+
+#. sect1/sect2/table/title
+#: pgrowlocks.sgml:40
+msgid "<function>pgrowlocks</function> Output Columns"
+msgstr "Colonnes de <function>pgrowlocks</function>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgrowlocks.sgml:45
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgrowlocks.sgml:46
+msgid "Type"
+msgstr "Type"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: pgrowlocks.sgml:47
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:53
+msgid "<structfield>locked_row</structfield>"
+msgstr "<structfield>locked_row</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:54
+msgid "<type>tid</type>"
+msgstr "<type>tid</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:55
+msgid "Tuple ID (TID) of locked row"
+msgstr "ID de ligne (TID) d'une ligne verrouillée"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:58
+msgid "<structfield>locker</structfield>"
+msgstr "<structfield>locker</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:59
+msgid "<type>xid</type>"
+msgstr "<type>xid</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:60
+msgid ""
+"Transaction ID of locker, or multixact ID if multitransaction; see <xref "
+"linkend=\"transaction-id\"/>"
+msgstr ""
+"ID de transaction de la pose du verrou, ou ID multixact dans le cas d'une "
+"multi-transaction&nbsp;; voir <xref linkend=\"transaction-id\"/>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:64
+msgid "<structfield>multi</structfield>"
+msgstr "<structfield>multi</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:65
+msgid "<type>boolean</type>"
+msgstr "<type>boolean</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:66
+msgid "True if locker is a multitransaction"
+msgstr "True si le verrou est détenu par une multi-transaction"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:69
+msgid "<structfield>xids</structfield>"
+msgstr "<structfield>xids</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:70
+msgid "<type>xid[]</type>"
+msgstr "<type>xid[]</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:71
+msgid "Transaction IDs of lockers (more than one if multitransaction)"
+msgstr ""
+"ID de transaction détenant les verrous (plus d'une en cas de multi-"
+"transaction)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:74
+msgid "<structfield>modes</structfield>"
+msgstr "<structfield>modes</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:75
+msgid "<type>text[]</type>"
+msgstr "<type>text[]</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:76
+msgid ""
+"Lock mode of lockers (more than one if multitransaction), an array of "
+"<literal>For Key Share</literal>, <literal>For Share</literal>, <literal>For "
+"No Key Update</literal>, <literal>No Key Update</literal>, <literal>For "
+"Update</literal>, <literal>Update</literal>."
+msgstr ""
+"Mode de verrouillage des verrous (plus d'un dans le cas d'une multi-"
+"transaction), un tableau de <literal>For Key Share</literal>, <literal>For "
+"Share</literal>, <literal>For No Key Update</literal>, <literal>No Key "
+"Update</literal>, <literal>For Update</literal>, <literal>Update</literal>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:83
+msgid "<structfield>pids</structfield>"
+msgstr "<structfield>pids</structfield>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:84
+msgid "<type>integer[]</type>"
+msgstr "<type>integer[]</type>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: pgrowlocks.sgml:85
+msgid "Process IDs of locking backends (more than one if multitransaction)"
+msgstr ""
+"ID de processus des serveurs ayant posé les verrous (plus d'une en cas de "
+"multi-transaction)"
+
+#. sect1/sect2/para
+#: pgrowlocks.sgml:93
+msgid ""
+"<function>pgrowlocks</function> takes <literal>AccessShareLock</literal> for "
+"the target table and reads each row one by one to collect the row locking "
+"information. This is not very speedy for a large table. Note that:"
+msgstr ""
+"<function>pgrowlocks</function> prend un verrou "
+"<literal>AccessShareLock</literal> pour la table cible et lit chaque ligne "
+"une par une pour récupérer les informations de verrouillage de lignes. Ce "
+"n'est pas très rapide pour une grosse table. Notez que&nbsp;:"
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgrowlocks.sgml:101
+msgid ""
+"If an <literal>ACCESS EXCLUSIVE</literal> lock is taken on the table, "
+"<function>pgrowlocks</function> will be blocked."
+msgstr ""
+"Si un verrou de type <literal>ACCESS EXCLUSIVE</literal> est posé sur la "
+"table, <function>pgrowlocks</function> sera bloqué."
+
+#. sect1/sect2/orderedlist/listitem/para
+#: pgrowlocks.sgml:107
+msgid ""
+"<function>pgrowlocks</function> is not guaranteed to produce a self-"
+"consistent snapshot. It is possible that a new row lock is taken, or an old "
+"lock is freed, during its execution."
+msgstr ""
+"<function>pgrowlocks</function> ne garantit pas de produire une image "
+"cohérente. Il est possible qu'un nouveau verrou de ligne soit pris ou qu'un "
+"ancien verrou soit libéré pendant son exécution."
+
+#. sect1/sect2/para
+#: pgrowlocks.sgml:115
+msgid ""
+"<function>pgrowlocks</function> does not show the contents of locked rows. If"
+" you want to take a look at the row contents at the same time, you could do "
+"something like this:"
+msgstr ""
+"<function>pgrowlocks</function> ne montre pas le contenu des lignes "
+"verrouillées. Si vous voulez jeter un œil au contenu de la ligne en même "
+"temps, vous pouvez le faire ainsi&nbsp;:"
+
+#. sect1/sect2/para
+#: pgrowlocks.sgml:124
+msgid "Be aware however that such a query will be very inefficient."
+msgstr ""
+"Mais soyez conscient qu'une telle requête sera particulièrement inefficace."
+
+#. sect1/sect2/title
+#: pgrowlocks.sgml:129
+msgid "Sample Output"
+msgstr "Affichage en sortie"
+
+#. sect1/sect2/title
+#: pgrowlocks.sgml:144
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: pgrowlocks.sgml:147
+msgid "Tatsuo Ishii"
+msgstr "Tatsuo Ishii"

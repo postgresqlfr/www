@@ -2,7 +2,7 @@
 title: "5.5. Contraintes"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Contraintes</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/ddl-constraints.html">17</a> / <a href="../16/ddl-constraints.html">16</a> / <a href="../15/ddl-constraints.html">15</a></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-generated-columns.html" title="5.4. Colonnes générées">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-system-columns.html" title="5.6. Colonnes système">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.4. Colonnes générées </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 18.6">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.6. Colonnes système</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 18.6</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Contraintes</span><div class="supported-versions">Supported Versions: <strong>18</strong> / <a href="../17/ddl-constraints.html">17</a> / <a href="../16/ddl-constraints.html">16</a> / <a href="../15/ddl-constraints.html">15</a></div><nav class="pg-nav"><a class="pg-nav-prev" href="ddl-generated-columns.html" title="5.4. Colonnes générées"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 5.4. Colonnes générées</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="ddl.html" title="Chapitre 5. Définition des données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/ddl-constraints.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="ddl-system-columns.html" title="5.6. Colonnes système">5.6. Colonnes système <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 5\.5\. Contraintes { id="DDL-CONSTRAINTS" }
 
@@ -35,11 +35,17 @@ title: "5.5. Contraintes"
     pour obliger les prix des produits à être positifs, on peut
     utiliser :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
-    prix numeric <span class="emphasis"><strong>CHECK (prix &gt; 0)</strong></span>
-);</pre><p>
+    prix numeric CHECK (prix > 0)
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
 
     La définition d'une contrainte vient après le type de données, comme pour
@@ -55,11 +61,17 @@ title: "5.5. Contraintes"
     d'erreur et permet de faire référence à la contrainte lorsqu'elle doit
     être modifiée. La syntaxe est :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
-    prix numeric <span class="emphasis"><strong>CONSTRAINT prix_positif</strong></span> CHECK (prix &gt; 0)
-);</pre><p>
+    prix numeric CONSTRAINT prix_positif CHECK (prix > 0)
+);
+```
+
+<div class="pgContent"><p>
 
     Pour indiquer une contrainte nommée, on utilise le mot-clé
     <code class="literal">CONSTRAINT</code> suivi d'un identifiant et de la définition
@@ -70,13 +82,19 @@ title: "5.5. Contraintes"
     normal et un prix réduit en s'assurant que le prix réduit soit bien
     inférieur au prix normal.
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
-    prix numeric CHECK (prix &gt; 0),
-    prix_promotion numeric CHECK (prix_promotion &gt; 0),
-    <span class="emphasis"><strong>CHECK (prix &gt; prix_promotion)</strong></span>
-);</pre><p>
+    prix numeric CHECK (prix > 0),
+    prix_promotion numeric CHECK (prix_promotion > 0),
+    CHECK (prix > prix_promotion)
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     Si les deux premières contraintes n'offrent pas de nouveauté, la troisième
     utilise une nouvelle syntaxe. Elle n'est pas attachée à une colonne
@@ -96,40 +114,58 @@ title: "5.5. Contraintes"
     définitions de tables fonctionnent avec d'autres systèmes de bases de
     données). L'exemple ci-dessus peut aussi s'écrire :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
     prix numeric,
-    CHECK (prix &gt; 0),
+    CHECK (prix > 0),
     prix_promotion numeric,
-    CHECK (prix_promotion &gt; 0),
-    CHECK (prix &gt; prix_promotion)
-);</pre><p>
+    CHECK (prix_promotion > 0),
+    CHECK (prix > prix_promotion)
+);
+```
+
+<div class="pgContent"><p>
 
     ou même :
 
-</p><pre class="programlisting">CREATE TABLE produits (
+</p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
-    prix numeric CHECK (prix &gt; 0),
+    prix numeric CHECK (prix > 0),
     prix_promotion numeric,
-    CHECK (prix_promotion &gt; 0 AND prix &gt; prix_promotion)
-);</pre><p>
+    CHECK (prix_promotion > 0 AND prix > prix_promotion)
+);
+```
+
+<div class="pgContent"><p>
 
     C'est une question de goût.
    </p><p>
     Les contraintes de table peuvent être nommées, tout comme les contraintes
     de colonne :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
     prix numeric,
-    CHECK (prix &gt; 0),
+    CHECK (prix > 0),
     prix_promotion numeric,
-    CHECK (prix_promotion &gt; 0),
-    <span class="emphasis"><strong>CONSTRAINT promo_valide</strong></span> CHECK (prix &gt; prix_promotion)
-);</pre><p>
+    CHECK (prix_promotion > 0),
+    CONSTRAINT promo_valide CHECK (prix > prix_promotion)
+);
+```
+
+<div class="pgContent"><p>
    </p><a id="id-1.5.4.7.5.12" class="indexterm"></a><p>
     Une contrainte de vérification est satisfaite si l'expression est évaluée
     vraie ou NULL. Puisque la plupart des expressions sont évaluées NULL si
@@ -189,32 +225,47 @@ title: "5.5. Contraintes"
     Une contrainte NOT NULL indique simplement qu'une colonne ne peut pas
     prendre la valeur NULL. Par exemple :
 
-</p><pre class="programlisting">CREATE TABLE produits (
-    no_produit integer <span class="emphasis"><strong>NOT NULL</strong></span>,
-    nom text <span class="emphasis"><strong>NOT NULL</strong></span>,
+</p></div>
+
+```sql
+CREATE TABLE produits (
+    no_produit integer NOT NULL,
+    nom text NOT NULL,
     prix numeric
     );
-</pre><p>
+```
+
+<div class="pgContent"><p>
 
     An explicit constraint name can also be specified, for example:
 
-</p><pre class="programlisting">CREATE TABLE products (
+</p></div>
+
+```sql
+CREATE TABLE products (
     product_no integer NOT NULL,
-    name text <span class="emphasis"><strong>CONSTRAINT products_name_not_null</strong></span> NOT NULL,
+    name text CONSTRAINT products_name_not_null NOT NULL,
     price numeric
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     A not-null constraint is usually written as a column constraint.  The
     syntax for writing it as a table constraint is
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE products (
     product_no integer,
     name text,
     price numeric,
-    <span class="emphasis"><strong>NOT NULL product_no</strong></span>,
-    <span class="emphasis"><strong>NOT NULL name</strong></span>
+    NOT NULL product_no,
+    NOT NULL name
 );
-</pre><p>
+```
+
+<div class="pgContent"><p>
     But this syntax is not standard and mainly intended for use by
     <span class="application">pg_dump</span>.
    </p><p>
@@ -227,11 +278,17 @@ CREATE TABLE products (
     Une colonne peut évidemment avoir plusieurs contraintes. Il suffit
     d'écrire les contraintes les unes après les autres :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer NOT NULL,
     nom text NOT NULL,
-    prix numeric NOT NULL CHECK (prix &gt; 0)
-);</pre><p>
+    prix numeric NOT NULL CHECK (prix > 0)
+);
+```
+
+<div class="pgContent"><p>
 
     L'ordre n'a aucune importance. Il ne détermine pas l'ordre de vérification
     des contraintes.
@@ -250,11 +307,17 @@ CREATE TABLE products (
     contrainte à l'autre dans un fichier de script. On peut, par exemple,
     commencer avec :
 
-</p><pre class="programlisting">CREATE TABLE produits (
+</p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer NULL,
     nom text NULL,
     prix numeric NULL
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
     puis insérer le mot-clé <code class="literal">NOT</code> en fonction des besoins.
    </p><div class="tip"><h3 class="title">Astuce</h3><p>
@@ -269,20 +332,32 @@ CREATE TABLE products (
     dans une colonne ou un groupe de colonnes par rapport à toutes les lignes
     de la table. La syntaxe est :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
-    no_produit integer <span class="emphasis"><strong>UNIQUE</strong></span>,
+    </p></div>
+
+```sql
+CREATE TABLE produits (
+    no_produit integer UNIQUE,
     nom text,
     prix numeric
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
     lorsque la contrainte est écrite comme contrainte de colonne et :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
     no_produit integer,
     nom text,
     prix numeric,
-    <span class="emphasis"><strong>UNIQUE (no_produit)</strong></span>
-);</pre><p>
+    UNIQUE (no_produit)
+);
+```
+
+<div class="pgContent"><p>
 
     lorsqu'elle est écrite comme contrainte de table.
    </p><p>
@@ -290,12 +365,18 @@ CREATE TABLE products (
     saisissez-la en tant que contrainte de table avec les noms des colonnes
     séparés par des virgules :
 
-    </p><pre class="programlisting">CREATE TABLE exemple (
+    </p></div>
+
+```sql
+CREATE TABLE exemple (
     a integer,
     b integer,
     c integer,
-    <span class="emphasis"><strong>UNIQUE (a, c)</strong></span>
-);</pre><p>
+    UNIQUE (a, c)
+);
+```
+
+<div class="pgContent"><p>
 
     Cela précise que la combinaison de valeurs dans les colonnes indiquées est
     unique sur toute la table. Sur une colonne prise isolément, ce n'est pas
@@ -303,11 +384,17 @@ CREATE TABLE products (
    </p><p>
     Une contrainte d'unicité peut être nommée, de la façon habituelle :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
-    no_produit integer <span class="emphasis"><strong>CONSTRAINT doit_etre_different</strong></span> UNIQUE,
+    </p></div>
+
+```sql
+CREATE TABLE produits (
+    no_produit integer CONSTRAINT doit_etre_different UNIQUE,
     nom text,
     prix numeric
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     Ajouter une contrainte d'unicité va automatiquement créer un index unique
     B-tree sur la colonne ou le groupe de colonnes listées dans la
@@ -322,22 +409,30 @@ CREATE TABLE products (
     contenant une valeur NULL dans au moins une des colonnes contraintes.
     Ce comportement peut être modifié en ajoutant la clause <code class="literal">NULLS
     NOT DISTINCT</code>, comme :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE products (
-    product_no integer UNIQUE <span class="emphasis"><strong>NULLS NOT DISTINCT</strong></span>,
+    product_no integer UNIQUE NULLS NOT DISTINCT,
     name text,
     price numeric
 );
-</pre><p>
+```
+
+<div class="pgContent"><p>
     ou :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE products (
     product_no integer,
     name text,
     price numeric,
-    UNIQUE <span class="emphasis"><strong>NULLS NOT DISTINCT</strong></span> (product_no)
+    UNIQUE NULLS NOT DISTINCT (product_no)
 );
-</pre><p>
+```
+
+<div class="pgContent"><p>
     Le comportement par défaut peut être spécifié explicitement en utilisant
     <code class="literal">NULLS DISTINCT</code>. Le traitement par défaut des NULL dans
     les contraintes d'unicité est défini par l'implémentation suivant le
@@ -355,27 +450,45 @@ CREATE TABLE products (
     et non NULL. Les définitions de table suivantes acceptent de ce fait les
     mêmes données :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
 	no_produit integer UNIQUE NOT NULL,
 	nom text,
 	prix numeric
-);</pre><p>
+);
+```
 
-    </p><pre class="programlisting">CREATE TABLE produits (
-	no_produit integer <span class="emphasis"><strong>PRIMARY KEY</strong></span>,
+<div class="pgContent"><p>
+
+    </p></div>
+
+```sql
+CREATE TABLE produits (
+	no_produit integer PRIMARY KEY,
 	nom text,
 	prix numeric
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
 	Les clés primaires peuvent également contraindre plusieurs colonnes ; la
     syntaxe est semblable aux contraintes d'unicité :
 
-    </p><pre class="programlisting">CREATE TABLE exemple (
+    </p></div>
+
+```sql
+CREATE TABLE exemple (
 	a integer,
 	b integer,
 	c integer,
-	<span class="emphasis"><strong>PRIMARY KEY (a, c)</strong></span>
-);</pre><p>
+	PRIMARY KEY (a, c)
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     Ajouter une clé primaire créera automatiquement un index unique B-tree sur
     la colonne ou le groupe de colonnes listés dans la clé primaire, et
@@ -411,11 +524,17 @@ CREATE TABLE products (
    </p><p>
 	Soit la table de produits, déjà utilisée plusieurs fois :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
 	no_produit integer PRIMARY KEY,
 	nom text,
 	prix numeric
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
 	Soit également une table qui stocke les commandes de ces produits. Il est
     intéressant de s'assurer que la table des commandes ne contient que des
@@ -423,11 +542,17 @@ CREATE TABLE products (
     de clé étrangère est définie dans la table des commandes qui référence la
     table <span class="quote">« <span class="quote">produits</span> »</span> :
 
-    </p><pre class="programlisting">CREATE TABLE commandes (
+    </p></div>
+
+```sql
+CREATE TABLE commandes (
 	id_commande integer PRIMARY KEY,
-	no_produit integer <span class="emphasis"><strong>REFERENCES produits (no_produit)</strong></span>,
+	no_produit integer REFERENCES produits (no_produit),
 	quantite integer
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
 	Il est désormais impossible de créer des commandes pour lesquelles les
     valeurs non NULL de <code class="structfield">no_produit</code> n'apparaissent
@@ -440,11 +565,17 @@ CREATE TABLE products (
    </p><p>
     La commande précédente peut être raccourcie en
 
-    </p><pre class="programlisting">CREATE TABLE commandes (
+    </p></div>
+
+```sql
+CREATE TABLE commandes (
 	id_commande integer PRIMARY KEY,
-	no_produit integer <span class="emphasis"><strong>REFERENCES produits</strong></span>,
+	no_produit integer REFERENCES produits,
 	quantite integer
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
 	parce qu'en l'absence de liste de colonnes, la clé primaire de la table de
     référence est utilisée comme colonne de référence.
@@ -455,12 +586,18 @@ CREATE TABLE products (
     Comme cela a déjà été évoqué, il faut alors l'écrire sous forme d'une
     contrainte de table. Exemple de syntaxe :
 
-    </p><pre class="programlisting">CREATE TABLE t1 (
+    </p></div>
+
+```sql
+CREATE TABLE t1 (
       a integer PRIMARY KEY,
       b integer,
       c integer,
-      <span class="emphasis"><strong>FOREIGN KEY (b, c) REFERENCES autre_table (c1, c2)</strong></span>
-);</pre><p>
+      FOREIGN KEY (b, c) REFERENCES autre_table (c1, c2)
+);
+```
+
+<div class="pgContent"><p>
 
 	Le nombre et le type des colonnes contraintes doivent correspondre au nombre
     et au type des colonnes référencées.
@@ -471,13 +608,18 @@ CREATE TABLE products (
     les lignes d'une table représentent les nœuds d'une structure en arbre,
     vous pouvez écrire
 
-    </p><pre class="programlisting">
+    </p></div>
+
+```sql
 CREATE TABLE tree (
     node_id integer PRIMARY KEY,
     parent_id integer REFERENCES tree,
     name text,
     ...
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
     Un nœud racine aura la colonne <code class="structfield">parent_id</code> à
     NULL, et les enregistrements non NULL de
@@ -491,7 +633,10 @@ CREATE TABLE tree (
     permet pas). On peut pour cela utiliser la structure de table
     suivante :
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
 	no_produit integer PRIMARY KEY,
 	nom text,
 	prix numeric
@@ -508,7 +653,10 @@ CREATE TABLE commande_produits (
 	id_commande integer REFERENCES commandes,
 	quantite integer,
 	PRIMARY KEY (no_produit, id_commande)
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
 	La clé primaire de la dernière table recouvre les clés étrangères.
    </p><a id="id-1.5.4.7.9.14" class="indexterm"></a><a id="id-1.5.4.7.9.15" class="indexterm"></a><p>
@@ -530,7 +678,10 @@ CREATE TABLE commande_produits (
        aussi supprimés.
       </p></li></ul></div><p>
 
-    </p><pre class="programlisting">CREATE TABLE produits (
+    </p></div>
+
+```sql
+CREATE TABLE produits (
 	no_produit integer PRIMARY KEY,
 	nom text,
 	prix numeric
@@ -543,11 +694,14 @@ CREATE TABLE commandes (
 );
 
 CREATE TABLE commande_produits (
-	no_produit integer REFERENCES produits <span class="emphasis"><strong>ON DELETE RESTRICT</strong></span>,
-	id_commande integer REFERENCES commandes <span class="emphasis"><strong>ON DELETE CASCADE</strong></span>,
+	no_produit integer REFERENCES produits ON DELETE RESTRICT,
+	id_commande integer REFERENCES commandes ON DELETE CASCADE,
 	quantite integer,
 	PRIMARY KEY (no_produit, id_commande)
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     The default <code class="literal">ON DELETE</code> action is <code class="literal">ON DELETE NO
     ACTION</code>; this does not need to be specified.  This means that the
@@ -606,7 +760,9 @@ CREATE TABLE commande_produits (
     configurer. Normalement, toutes les colonnes de la clé étrangère sont
     configurés ; configurer uniquement un sous-ensemble est utile dans
     quelques cas spéciaux.  Considérez l'exemple suivant :
-</p><pre class="programlisting">
+</p></div>
+
+```sql
 CREATE TABLE tenants (
     tenant_id integer PRIMARY KEY
 );
@@ -622,9 +778,11 @@ CREATE TABLE posts (
     post_id integer NOT NULL,
     author_id integer,
     PRIMARY KEY (tenant_id, post_id),
-    FOREIGN KEY (tenant_id, author_id) REFERENCES users ON DELETE SET NULL <span class="emphasis"><strong>(author_id)</strong></span>
+    FOREIGN KEY (tenant_id, author_id) REFERENCES users ON DELETE SET NULL (author_id)
 );
-</pre><p>
+```
+
+<div class="pgContent"><p>
     Sans la spécification de la colonne, la clé étrangère aurait aussi
     configurer la colonne <code class="literal">tenant_id</code> à null, mais la valeur de
     cette colonne est toujours essentielle, vu qu'elle fait partie de la clé
@@ -690,14 +848,20 @@ CREATE TABLE posts (
     opérateurs indiqués, au moins une de ces comparaisons d'opérateurs
     renverra false ou NULL. La syntaxe est :
 
-    </p><pre class="programlisting">CREATE TABLE cercles (
+    </p></div>
+
+```sql
+CREATE TABLE cercles (
     c circle,
-    EXCLUDE USING gist (c WITH &amp;&amp;)
-);</pre><p>
+    EXCLUDE USING gist (c WITH &&)
+);
+```
+
+<div class="pgContent"><p>
    </p><p>
     Voir aussi <a class="link" href="sql-createtable.html#SQL-CREATETABLE-EXCLUDE"><code class="command">CREATE
     TABLE ... CONSTRAINT ... EXCLUDE</code></a> pour plus de détails.
    </p><p>
     L'ajout d'une contrainte d'exclusion créera automatiquement un index du
     type spécifié dans la déclaration de la contrainte.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="ddl-generated-columns.html" title="5.4. Colonnes générées"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 5.4. Colonnes générées</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 18.6"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="ddl.html" title="Chapitre 5. Définition des données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/18/ddl-constraints.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="ddl-system-columns.html" title="5.6. Colonnes système">5.6. Colonnes système <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/18/ddl-constraints.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/ddl.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

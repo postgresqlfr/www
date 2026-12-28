@@ -1,0 +1,2063 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:165
+msgid ""
+"This option cannot be used together with <option>--single-"
+"transaction</option>."
+msgstr ""
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1090
+msgid ""
+"When options <option>-n</option> or <option>-t</option> are specified, "
+"<application>pg_restore</application> makes no attempt to restore any other "
+"database objects that the selected table(s) or schema(s) might depend upon. "
+"Therefore, there is no guarantee that a specific-table restore into a clean "
+"database will succeed. For example, if a table whose definition includes a "
+"foreign key is specified to be restored, the table referenced by the foreign "
+"key is not automatically restored."
+msgstr ""
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:1128
+msgid ""
+"Parallel restore (<option>--jobs</option> greater than 1) requires applying "
+"dependency information from the archive file to ensure that an object is not "
+"restored before other objects it depends on. This information will be "
+"incomplete, leading to unexpected restore failures, if the archive does not "
+"include object definitions (the <option>pre-data</option> section). "
+"Therefore, avoid using <application>pg_dump</application> options such as "
+"<option>--no-schema</option>, <option>-a/--data-only</option>, or "
+"<option>--section</option> without <option>pre-data</option> when creating an"
+" archive you wish to restore in parallel. Instead, you may provide such "
+"options to <application>pg_restore</application>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:271
+#, fuzzy
+#| msgid ""
+#| "Run the most time-consuming steps of <application>pg_restore</application> "
+#| "&mdash; those that load data, create indexes, or create constraints &mdash; "
+#| "concurrently, using up to <replaceable class=\"parameter\">number-of-"
+#| "jobs</replaceable> concurrent sessions. This option can dramatically reduce "
+#| "the time to restore a large database to a server running on a multiprocessor "
+#| "machine. This option is ignored when emitting a script rather than connecting"
+#| " directly to a database server."
+msgid ""
+"Run the most time-consuming steps of <application>pg_restore</application> "
+"&mdash; those that load data, create indexes, or create constraints &mdash; "
+"concurrently, using up to <replaceable "
+"class=\"parameter\">njobs</replaceable> concurrent sessions. This option can "
+"dramatically reduce the time to restore a large database to a server running "
+"on a multiprocessor machine. This option is ignored when emitting a script "
+"rather than connecting directly to a database server."
+msgstr ""
+"Exécute les parties les plus consommatrices en temps de "
+"<application>pg_restore</application> &mdash; celles des chargements de "
+"données, créations d'index et créations de contraintes &mdash; en parallèle, "
+"utilisant jusqu'à <replaceable class=\"parameter\">nombre-de-"
+"jobs</replaceable> sessions parallèles. Cette option peut réduire de beaucoup"
+" le temps pour restaurer une grosse base de données pour un serveur "
+"fonctionnant sur une machine multi-processeur. Cette option est ignorée "
+"lorsqu'un script est généré au lieu d'établir une connexion directe avec un "
+"serveur de bases de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:535
+#, fuzzy
+#| msgid ""
+#| "Execute the restore as a single transaction (that is, wrap the emitted "
+#| "commands in <command>BEGIN</command>/<command>COMMIT</command>). This ensures"
+#| " that either all the commands complete successfully, or no changes are "
+#| "applied. This option implies <option>--exit-on-error</option>."
+msgid ""
+"Execute the restore as a single transaction (that is, wrap the emitted "
+"commands in <command>BEGIN</command>/<command>COMMIT</command>). This ensures"
+" that either all the commands complete successfully, or no changes are "
+"applied. This option implies <option>--exit-on-error</option>. It cannot be "
+"used together with <option>--create</option>, nor with multiple jobs "
+"(<option>--jobs</option>)."
+msgstr ""
+"Exécute la restauration en une seule transaction (autrement dit, toutes les "
+"commandes de restauration sont placées entre un <command>BEGIN</command> et "
+"un <command>COMMIT</command>). Ceci assure à l'utilisateur que soit toutes "
+"les commandes réussissent, soit aucun changement n'est appliqué. Cette option"
+" implique <option>--exit-on-error</option>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 214 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_restore.sgml:8
+msgid "pg_restore"
+msgstr "pg_restore"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_restore.sgml:12
+msgid "<application>pg_restore</application>"
+msgstr "<application>pg_restore</application>"
+
+#. refentry/refmeta
+#: ref/pg_restore.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_restore.sgml:18
+msgid "<refname>pg_restore</refname>"
+msgstr "<refname>pg_restore</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_restore.sgml:21
+msgid ""
+"restore a <productname>PostgreSQL</productname> database from an archive file"
+" created by <application>pg_dump</application>"
+msgstr ""
+"restaure des bases de données <productname>PostgreSQL</productname> à partir "
+"d'archives créées par <application>pg_dump</application>"
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:37
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:40
+msgid ""
+"<application>pg_restore</application> is a utility for restoring a "
+"<productname>PostgreSQL</productname> database from an archive created by "
+"<xref linkend=\"app-pgdump\"/> in one of the non-plain-text formats. It will "
+"issue the commands necessary to reconstruct the database to the state it was "
+"in at the time it was saved. The archive files also allow "
+"<application>pg_restore</application> to be selective about what is restored,"
+" or even to reorder the items prior to being restored. The archive files are "
+"designed to be portable across architectures."
+msgstr ""
+"<application>pg_restore</application> est un outil permettant de restaurer "
+"une base de données <productname>PostgreSQL</productname> à partir d'une "
+"archive créée par <xref linkend=\"app-pgdump\"/>. Il exécute les instructions"
+" nécessaires pour reconstruire la base de données dans l'état où elle se "
+"trouvait lors de l'export. Les fichiers d'archive permettent aussi à "
+"<application>pg_restore</application> d'être sélectif sur ce qui est restauré"
+" ou même de réordonner les éléments à restaurer. Les fichiers d'archive sont "
+"conçus pour être portables entre les architectures."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:52
+msgid ""
+"<application>pg_restore</application> can operate in two modes. If a database"
+" name is specified, <application>pg_restore</application> connects to that "
+"database and restores archive contents directly into the database. Otherwise,"
+" a script containing the SQL commands necessary to rebuild the database is "
+"created and written to a file or standard output. This script output is "
+"equivalent to the plain text output format of "
+"<application>pg_dump</application>. Some of the options controlling the "
+"output are therefore analogous to <application>pg_dump</application> options."
+msgstr ""
+"<application>pg_restore</application> peut fonctionner selon deux modes. Si "
+"un nom de base de données est spécifié, <application>pg_restore</application>"
+" se connecte à cette base et restaure directement le contenu de l'archive "
+"dans celle-ci. Sinon, un script contenant les commandes SQL nécessaires à la "
+"reconstruction de la base de données ou de l'instance est généré, puis écrit "
+"dans un fichier ou envoyé vers la sortie standard. Ce script est équivalent "
+"au format texte brut produit par <application>pg_dump</application>. "
+"Certaines des options contrôlant la sortie sont donc similaires à celles de "
+"<application>pg_dump</application>."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:64
+msgid ""
+"Obviously, <application>pg_restore</application> cannot restore information "
+"that is not present in the archive file. For instance, if the archive was "
+"made using the <quote>dump data as <command>INSERT</command> commands</quote>"
+" option, <application>pg_restore</application> will not be able to load the "
+"data using <command>COPY</command> statements."
+msgstr ""
+"Évidemment, <application>pg_restore</application> ne peut pas restaurer des "
+"informations qui ne sont pas présentes dans le fichier d'archive. Par "
+"exemple, si l'archive a été créée avec l'option <quote>export des données "
+"sous forme de commandes <command>INSERT</command></quote>, alors "
+"<application>pg_restore</application> ne pourra pas charger les données en "
+"utilisant des instructions <command>COPY</command>."
+
+#. refentry/refsect1/warning/para
+#: ref/pg_restore.sgml:74
+msgid ""
+"Restoring a dump causes the destination to execute arbitrary code of the "
+"source superusers' choice. Partial dumps and partial restores do not limit "
+"that. If the source superusers are not trusted, the dumped SQL statements "
+"must be inspected before restoring. Non-plain-text dumps can be inspected by "
+"using <application>pg_restore</application>'s <option>--file</option> option."
+" Note that the client running the dump and restore need not trust the source "
+"or destination superusers."
+msgstr ""
+"Restaurer une sauvegarde fait que la destination exécute du code arbitraire. "
+"Les sauvegardes et restaurations partielles ne limitent pas cela. S'il n'est "
+"pas possible de faire confiance aux superutilisateurs de la source, les "
+"requêtes SQL de restauration doivent être inspectées avant d'être exécutées. "
+"Les sauvegardes binaires peuvent être inspectées en utilisant l'option "
+"<option>--file</option> de <application>pg_restore</application>. Notez que "
+"le client exécutant la sauvegarde et la restauration n'a pas besoin de faire "
+"confiance aux superutilisateurs source et destination."
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:86
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:89
+msgid ""
+"<application>pg_restore</application> accepts the following command line "
+"arguments."
+msgstr ""
+"<application>pg_restore</application> accepte les options en ligne de "
+"commande suivantes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:94
+msgid "<replaceable class=\"parameter\">filename</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_fichier</replaceable>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:97
+msgid ""
+"Specifies the location of the archive file (or directory, for a directory-"
+"format archive) to be restored. If not specified, the standard input is used."
+msgstr ""
+"Spécifie l'emplacement du fichier d'archive (ou du répertoire pour une "
+"archive au format « directory ») à restaurer. S'il n'est pas spécifié, "
+"l'entrée standard est utilisée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:105
+msgid "<option>-a</option>"
+msgstr "<option>-a</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:106
+msgid "<option>--data-only</option>"
+msgstr "<option>--data-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:109
+msgid ""
+"Restore only the data, not the schema (data definitions) or statistics. Table"
+" data, large objects, and sequence values are restored, if present in the "
+"archive."
+msgstr ""
+"Restaure seulement les données, pas les schémas (définitions des données) ou "
+"les statistiques. Les données des tables, les Large Objects, et les valeurs "
+"des séquences sont restaurées si elles sont présentes dans l'archive."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:115
+msgid ""
+"This option is similar to, but for historical reasons not identical to, "
+"specifying <option>--section=data</option>."
+msgstr ""
+"Cette option est similaire à <option>--section=data</option> mais, pour des "
+"raisons historiques, elle n'est pas identique."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:122
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:123
+msgid "<option>--clean</option>"
+msgstr "<option>--clean</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:126
+msgid ""
+"Before restoring database objects, issue commands to <command>DROP</command> "
+"all the objects that will be restored. This option is useful for overwriting "
+"an existing database. If any of the objects do not exist in the destination "
+"database, ignorable error messages will be reported, unless <option>--if-"
+"exists</option> is also specified."
+msgstr ""
+"Avant de restaurer les objets de la base, lance des commandes SQL "
+"<command>DROP</command> pour supprimer tous les objets à restaurer. Cette "
+"option est utile pour surcharger une base existante. Si un des objets "
+"n'existe pas dans la base de destination, des messages d'erreurs, à ignorer, "
+"seront renvoyées sauf si l'option <option>--if-exists</option> est aussi "
+"indiquée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:137
+msgid "<option>-C</option>"
+msgstr "<option>-C</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:138
+msgid "<option>--create</option>"
+msgstr "<option>--create</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:141
+msgid ""
+"Create the database before restoring into it. If <option>--clean</option> is "
+"also specified, drop and recreate the target database before connecting to "
+"it."
+msgstr ""
+"Crée la base de données avant de la restaurer. Si l'option "
+"<option>--clean</option> est aussi indiquée, supprime puis crée de nouveau la"
+" base de données cible avant de s'y connecter."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:147
+msgid ""
+"With <option>--create</option>, <application>pg_restore</application> also "
+"restores the database's comment if any, and any configuration variable "
+"settings that are specific to this database, that is, any <command>ALTER "
+"DATABASE ... SET ...</command> and <command>ALTER ROLE ... IN DATABASE ... "
+"SET ...</command> commands that mention this database. Access privileges for "
+"the database itself are also restored, unless <option>--no-acl</option> is "
+"specified."
+msgstr ""
+"Avec l'option <option>--create</option>, "
+"<application>pg_restore</application> restaure également le commentaire "
+"associé à la base de données, s'il a été défini, ainsi que toutes les "
+"variables de configuration spécifiques à cette base. Cela inclut notamment "
+"toutes les commandes <command>ALTER DATABASE ... SET ...</command> et "
+"<command>ALTER ROLE ... IN DATABASE ... SET ...</command> qui se réfèrent à "
+"cette base. Les droits d'accès (ACL) sur la base elle-même sont également "
+"restaurés, sauf si l'option <option>--no-acl</option> est spécifiée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:158
+msgid ""
+"When this option is used, the database named with <option>-d</option> is used"
+" only to issue the initial <command>DROP DATABASE</command> and "
+"<command>CREATE DATABASE</command> commands. All data is restored into the "
+"database name that appears in the archive."
+msgstr ""
+"Quand cette option est utilisée, la base de données indiquée avec "
+"<option>-d</option> est utilisée uniquement pour exécuter les commandes "
+"<command>DROP DATABASE</command> et <command>CREATE DATABASE</command> "
+"initiales. Toutes les données sont restaurées dans la base dont le nom est "
+"indiqué dans l'archive."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:172
+msgid "<option>-d <replaceable class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>-d <replaceable class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:173
+msgid ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>--dbname=<replaceable "
+"class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:176
+msgid ""
+"Connect to database <replaceable class=\"parameter\">dbname</replaceable> and"
+" restore directly into the database. The <replaceable>dbname</replaceable> "
+"can be a <link linkend=\"libpq-connstring\">connection string</link>. If so, "
+"connection string parameters will override any conflicting command line "
+"options."
+msgstr ""
+"Se connecte à la base de données <replaceable "
+"class=\"parameter\">nom_base</replaceable> et restaure directement dans la "
+"base de données. Ce nom de base peut être remplacé par une <link "
+"linkend=\"libpq-connstring\">chaîne de connexion</link>. Dans ce cas, les "
+"paramètres de la chaîne de connexion surchargeront toutes les options en "
+"ligne de commande conflictuelles."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:187
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:188
+msgid "<option>--exit-on-error</option>"
+msgstr "<option>--exit-on-error</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:191
+msgid ""
+"Exit if an error is encountered while sending SQL commands to the database. "
+"The default is to continue and to display a count of errors at the end of the"
+" restoration."
+msgstr ""
+"Quitte si une erreur est rencontrée lors de l'envoi des commandes SQL à la "
+"base de données. La valeur par défaut est de continuer et d'afficher le "
+"nombre d'erreurs à la fin de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:199
+msgid "<option>-f <replaceable>filename</replaceable></option>"
+msgstr "<option>-f <replaceable>nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:200
+msgid "<option>--file=<replaceable>filename</replaceable></option>"
+msgstr "<option>--file=<replaceable>nom_fichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:203
+msgid ""
+"Specify output file for generated script, or for the listing when used with "
+"<option>-l</option>. Use <literal>-</literal> for "
+"<systemitem>stdout</systemitem>."
+msgstr ""
+"Spécifie le fichier en sortie pour le script généré ou pour la liste "
+"lorsqu'elle est utilisée avec <option>-l</option>. Utilisez "
+"<literal>-</literal> pour <systemitem>stdout</systemitem>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:211
+msgid "<option>-F <replaceable class=\"parameter\">format</replaceable></option>"
+msgstr "<option>-F <replaceable class=\"parameter\">format</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:212
+msgid ""
+"<option>--format=<replaceable "
+"class=\"parameter\">format</replaceable></option>"
+msgstr ""
+"<option>--format=<replaceable "
+"class=\"parameter\">format</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:215
+msgid ""
+"Specify format of the archive. It is not necessary to specify the format, "
+"since <application>pg_restore</application> will determine the format "
+"automatically. If specified, it can be one of the following:"
+msgstr ""
+"Spécifie le format de l'archive. Il n'est pas nécessaire de le spécifier car "
+"<application>pg_restore</application> détermine le format automatiquement. Si"
+" spécifié, il peut s'agir de l'une des valeurs suivantes&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:222
+msgid "<literal>c</literal>"
+msgstr "<literal>c</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:223
+msgid "<literal>custom</literal>"
+msgstr "<literal>directory</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:226
+msgid ""
+"The archive is in the custom format of <application>pg_dump</application>."
+msgstr ""
+"L'archive est dans le format personnalisé de "
+"<application>pg_dump</application>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:233
+msgid "<literal>d</literal>"
+msgstr "<literal>d</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:234
+msgid "<literal>directory</literal>"
+msgstr "<literal>directory</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:237
+msgid "The archive is a directory archive."
+msgstr ""
+"L'archive est un répertoire (<foreignphrase>directory</foreignphrase>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:243
+msgid "<literal>t</literal>"
+msgstr "<literal>t</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:244
+msgid "<literal>tar</literal>"
+msgstr "<literal>tar</literal>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:247
+msgid "The archive is a <command>tar</command> archive."
+msgstr "L'archive est une archive <command>tar</command>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:256
+msgid "<option>-I <replaceable class=\"parameter\">index</replaceable></option>"
+msgstr "<option>-I <replaceable class=\"parameter\">index</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:257
+msgid ""
+"<option>--index=<replaceable class=\"parameter\">index</replaceable></option>"
+msgstr ""
+"<option>--index=<replaceable class=\"parameter\">index</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:260
+msgid ""
+"Restore definition of named index only. Multiple indexes may be specified "
+"with multiple <option>-I</option> switches."
+msgstr ""
+"Restaure uniquement la définition des index mentionnés. Plusieurs index "
+"peuvent être spécifiés en utilisant autant de fois l'option "
+"<option>-I</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:267
+msgid "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:268
+msgid ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:282
+msgid ""
+"Each job is one process or one thread, depending on the operating system, and"
+" uses a separate connection to the server."
+msgstr ""
+"Chaque job est un processus ou un thread, suivant le système d'exploitation, "
+"et utilise une connexion séparée au serveur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:288
+msgid ""
+"The optimal value for this option depends on the hardware setup of the "
+"server, of the client, and of the network. Factors include the number of CPU "
+"cores and the disk setup. A good place to start is the number of CPU cores on"
+" the server, but values larger than that can also lead to faster restore "
+"times in many cases. Of course, values that are too high will lead to "
+"decreased performance because of thrashing."
+msgstr ""
+"La valeur optimale pour cette option dépend de la configuration matérielle du"
+" serveur, du client et du réseau. Les facteurs incluent le nombre de cœurs "
+"CPU et la configuration disque. Une bonne valeur de départ est le nombre de "
+"cœurs CPU du serveur, mais une valeur plus grande peut mener à des temps de "
+"restauration encore meilleurs dans de nombreux cas. Bien sûr, les valeurs "
+"trop hautes apporteront de moins bonnes performances."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:298
+msgid ""
+"Only the custom and directory archive formats are supported with this option."
+" The input must be a regular file or directory (not, for example, a pipe or "
+"standard input). Also, multiple jobs cannot be used together with the option "
+"<option>--single-transaction</option>."
+msgstr ""
+"Seuls les formats d'archive personnalisé et répertoire sont supportés avec "
+"cette option. Le fichier en entrée doit être un fichier ou un répertoire "
+"classique (et non, par exemple, un « pipe » ou l'entrée standard). De plus, "
+"plusieurs jobs ne peuvent pas être utilisés conjointement avec l'option "
+"<option>--single-transaction</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:309
+msgid "<option>-l</option>"
+msgstr "<option>-l</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:310
+msgid "<option>--list</option>"
+msgstr "<option>--list</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:313
+msgid ""
+"List the table of contents of the archive. The output of this operation can "
+"be used as input to the <option>-L</option> option. Note that if filtering "
+"switches such as <option>-n</option> or <option>-t</option> are used with "
+"<option>-l</option>, they will restrict the items listed."
+msgstr ""
+"Liste le contenu de l'archive. Le résultat de cette opération peut être "
+"utilisé en entrée de l'option <option>-L</option>. Notez que, si vous "
+"utilisez des options de filtre telles que <option>-n</option> ou "
+"<option>-t</option> avec l'option <option>-l</option>, elles restreignent les"
+" éléments listés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:322
+msgid ""
+"<option>-L <replaceable class=\"parameter\">list-file</replaceable></option>"
+msgstr ""
+"<option>-L <replaceable "
+"class=\"parameter\">fichier_liste</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:323
+msgid ""
+"<option>--use-list=<replaceable class=\"parameter\">list-"
+"file</replaceable></option>"
+msgstr ""
+"<option>--use-list=<replaceable "
+"class=\"parameter\">fichier_liste</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:326
+msgid ""
+"Restore only those archive elements that are listed in <replaceable "
+"class=\"parameter\">list-file</replaceable>, and restore them in the order "
+"they appear in the file. Note that if filtering switches such as "
+"<option>-n</option> or <option>-t</option> are used with <option>-L</option>,"
+" they will further restrict the items restored."
+msgstr ""
+"Ne restaure que les éléments présents dans le fichier <replaceable "
+"class=\"parameter\">fichier_liste</replaceable>, et les restaure dans l'ordre"
+" où ils apparaissent dans ce fichier. Notez que si des options de filtre "
+"telles que <option>-n</option> ou <option>-t</option> sont utilisées avec "
+"<option>-L</option>, elles restreindront encore davantage les éléments "
+"restaurés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:332
+msgid ""
+"<replaceable class=\"parameter\">list-file</replaceable> is normally created "
+"by editing the output of a previous <option>-l</option> operation. Lines can "
+"be moved or removed, and can also be commented out by placing a semicolon "
+"(<literal>;</literal>) at the start of the line. See below for examples."
+msgstr ""
+"<replaceable class=\"parameter\">fichier_liste</replaceable> est normalement "
+"créé en éditant la sortie d'une précédente opération <option>-l</option>. Les"
+" lignes peuvent être déplacées ou supprimées, et peuvent aussi être mises en "
+"commentaire en ajoutant un point-virgule (<literal>;</literal>) au début de "
+"la ligne. Voir ci-dessous pour des exemples."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:342
+msgid "<option>-n <replaceable class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>-n <replaceable class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:343
+msgid ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:346
+msgid ""
+"Restore only objects that are in the named schema. Multiple schemas may be "
+"specified with multiple <option>-n</option> switches. This can be combined "
+"with the <option>-t</option> option to restore just a specific table."
+msgstr ""
+"Restaure seulement les objets qui sont dans le schéma mentionné. Plusieurs "
+"schémas peuvent être spécifiés en utilisant autant de fois l'option "
+"<option>-n</option>. Elle peut être combinée avec l'option "
+"<option>-t</option> pour ne restaurer qu'une seule table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:355
+msgid "<option>-N <replaceable class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>-N <replaceable class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:356
+msgid ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:359
+msgid ""
+"Do not restore objects that are in the named schema. Multiple schemas to be "
+"excluded may be specified with multiple <option>-N</option> switches."
+msgstr ""
+"Ne pas restaurer les objets qui sont dans le schéma mentionné. Plusieurs "
+"schémas à exclure peuvent être spécifiés en utilisant autant de fois l'option"
+" <option>-N</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:364
+msgid ""
+"When both <option>-n</option> and <option>-N</option> are given for the same "
+"schema name, the <option>-N</option> switch wins and the schema is excluded."
+msgstr ""
+"Lorsqu'à la fois <option>-n</option> et <option>-N</option> sont spécifiés "
+"pour le même nom de schéma, c'est l'option <option>-N</option> qui prévaut et"
+" le schéma est exclu."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:371
+msgid "<option>-O</option>"
+msgstr "<option>-O</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:372
+msgid "<option>--no-owner</option>"
+msgstr "<option>--no-owner</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:375
+msgid ""
+"Do not output commands to set ownership of objects to match the original "
+"database. By default, <application>pg_restore</application> issues "
+"<command>ALTER OWNER</command> or <command>SET SESSION "
+"AUTHORIZATION</command> statements to set ownership of created schema "
+"elements. These statements will fail unless the initial connection to the "
+"database is made by a superuser (or the same user that owns all of the "
+"objects in the script). With <option>-O</option>, any user name can be used "
+"for the initial connection, and this user will own all the created objects."
+msgstr ""
+"Ne génère pas les commandes permettant d'attribuer les objets restaurés à "
+"leur propriétaire d'origine. Par défaut, "
+"<application>pg_restore</application> génère des instructions <command>ALTER "
+"OWNER</command> ou <command>SET SESSION AUTHORIZATION</command> pour rétablir"
+" le propriétaire des éléments du schéma créés. Ces instructions échoueront "
+"sauf si la connexion initiale à la base de données est effectuée par un "
+"superutilisateur (ou par le même utilisateur que le propriétaire de tous les "
+"objets dans le script). Avec <option>-O</option>, n'importe quel nom "
+"d'utilisateur peut être utilisé pour la connexion initiale, et cet "
+"utilisateur deviendra propriétaire de tous les objets créés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:391
+msgid ""
+"<option>-P <replaceable class=\"parameter\">function-name(argtype [, "
+"...])</replaceable></option>"
+msgstr ""
+"<option>-P <replaceable class=\"parameter\">nom_fonction(argtype [, "
+"...])</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:392
+msgid ""
+"<option>--function=<replaceable class=\"parameter\">function-name(argtype [, "
+"...])</replaceable></option>"
+msgstr ""
+"<option>--function=<replaceable class=\"parameter\">nom_fonction(argtype [, "
+"...])</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:395
+msgid ""
+"Restore the named function only. Be careful to spell the function name and "
+"arguments exactly as they appear in the dump file's table of contents. "
+"Multiple functions may be specified with multiple <option>-P</option> "
+"switches."
+msgstr ""
+"Restaure seulement la fonction mentionnée. Veillez à orthographier le nom de "
+"la fonction et ses arguments exactement comme ils apparaissent dans la table "
+"des matières de l'export. Plusieurs fonctions peuvent être spécifiées en "
+"utilisant autant de fois l'option <option>-P</option>. <option>-P</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:404
+msgid "<option>-R</option>"
+msgstr "<option>-R</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:405
+msgid "<option>--no-reconnect</option>"
+msgstr "<option>--no-reconnect</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:408
+msgid "This option is obsolete but still accepted for backwards compatibility."
+msgstr ""
+"Cette option est obsolète mais toujours acceptée pour des raisons de "
+"compatibilité ascendante."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:415
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:416
+msgid "<option>--schema-only</option>"
+msgstr "<option>--schema-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:419
+msgid ""
+"Restore only the schema (data definitions), not data, to the extent that "
+"schema entries are present in the archive."
+msgstr ""
+"Restaure seulement le schéma (autrement dit, la définition des données), mais"
+" pas les données, à condition que cette définition soit présente dans "
+"l'archive."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:423
+msgid ""
+"This option cannot be used with <option>--data-only</option> or "
+"<option>--statistics-only</option>. It is similar to, but for historical "
+"reasons not identical to, specifying <option>--section=pre-data "
+"--section=post-data --no-statistics</option>."
+msgstr ""
+"Cette option ne peut pas être utilisée avec <option>--data-only</option> ou "
+"<option>--statistics-only</option>. Elle est similaire, mais pas identique "
+"(pour des raisons historiques), à <option>--section=pre-data --section=post-"
+"data --no-statistics</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:430
+msgid ""
+"(Do not confuse this with the <option>--schema</option> option, which uses "
+"the word <quote>schema</quote> in a different meaning.)"
+msgstr ""
+"(Ne pas la confondre avec l'option <option>--schema</option> qui utilise le "
+"mot <quote>schema</quote> dans un contexte différent.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:437
+msgid "<option>-S <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-S <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:438
+msgid ""
+"<option>--superuser=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--superuser=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:441
+msgid ""
+"Specify the superuser user name to use when disabling triggers. This is "
+"relevant only if <option>--disable-triggers</option> is used."
+msgstr ""
+"Spécifie le nom d'utilisateur du superutilisateur à utiliser pour désactiver "
+"les triggers. Ceci est seulement nécessaire si <option>--disable-"
+"triggers</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:448
+msgid "<option>-t <replaceable class=\"parameter\">table</replaceable></option>"
+msgstr "<option>-t <replaceable class=\"parameter\">table</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:449
+msgid ""
+"<option>--table=<replaceable class=\"parameter\">table</replaceable></option>"
+msgstr ""
+"<option>--table=<replaceable class=\"parameter\">table</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:452
+msgid ""
+"Restore definition and/or data of only the named table. For this purpose, "
+"<quote>table</quote> includes views, materialized views, sequences, and "
+"foreign tables. Multiple tables can be selected by writing multiple "
+"<option>-t</option> switches. This option can be combined with the "
+"<option>-n</option> option to specify table(s) in a particular schema."
+msgstr ""
+"Restaure la définition et/ou les données de la table mentionnée uniquement. "
+"Dans ce contexte, <quote>table</quote> inclut les vues, les vues "
+"matérialisées, les séquences et les tables distantes. Plusieurs tables "
+"peuvent être sélectionnées en utilisant autant de fois l'option "
+"<option>-t</option>. Cette option peut être combinée avec l'option "
+"<option>-n</option> pour sélectionner des tables d'un schéma particulier."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_restore.sgml:462
+msgid ""
+"This flag does not behave identically to the <option>-t</option> flag of "
+"<application>pg_dump</application>. There is not currently any provision for "
+"wild-card matching in <application>pg_restore</application>, nor can you "
+"include a schema name within its <option>-t</option>. And, while "
+"<application>pg_dump</application>'s <option>-t</option> flag will also dump "
+"subsidiary objects (such as indexes) of the selected table(s), "
+"<application>pg_restore</application>'s <option>-t</option> flag does not "
+"include such subsidiary objects."
+msgstr ""
+"Cette option ne se comporte pas de la même façon que l'option "
+"<option>-t</option> de <application>pg_dump</application>. Il n'existe "
+"actuellement aucun support pour la recherche avec des jokers dans "
+"<application>pg_restore</application>, ni la possibilité d'inclure un nom de "
+"schéma dans <option>-t</option>. De plus, tandis que l'option "
+"<option>-t</option> de <application>pg_dump</application> exporte également "
+"les objets dépendants (comme les index) des tables sélectionnées, celle de "
+"<application>pg_restore</application> n'inclut pas ces objets."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/note/para
+#: ref/pg_restore.sgml:476
+msgid ""
+"In versions prior to <productname>PostgreSQL</productname> 9.6, this flag "
+"matched only tables, not any other type of relation."
+msgstr ""
+"Dans les versions de <productname>PostgreSQL</productname> antérieures à la "
+"9.6, cette option ne correspondait qu'aux tables, et non aux autres types de "
+"relations."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:484
+msgid "<option>-T <replaceable class=\"parameter\">trigger</replaceable></option>"
+msgstr "<option>-T <replaceable class=\"parameter\">trigger</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:485
+msgid ""
+"<option>--trigger=<replaceable "
+"class=\"parameter\">trigger</replaceable></option>"
+msgstr ""
+"<option>--trigger=<replaceable "
+"class=\"parameter\">trigger</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:488
+msgid ""
+"Restore named trigger only. Multiple triggers may be specified with multiple "
+"<option>-T</option> switches."
+msgstr ""
+"Restaure uniquement le trigger mentionné. Plusieurs triggers peuvent être "
+"spécifiés en utilisant autant de fois l'option <option>-T</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:495
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:496
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:499
+msgid ""
+"Specifies verbose mode. This will cause <application>pg_restore</application>"
+" to output detailed object comments and start/stop times to the output file, "
+"and progress messages to standard error. Repeating the option causes "
+"additional debug-level messages to appear on standard error."
+msgstr ""
+"Spécifie le mode verbeux. Ceci aura pour conséquence que "
+"<application>pg_restore</application> affichera des commentaires détaillés "
+"sur les objets, ainsi que les heures de début et de fin dans le fichier en "
+"sortie, et des messages de progression sur la sortie des erreurs. Répéter "
+"cette option cause l'apparition de messages de débogage supplémentaires sur "
+"la sortie des erreurs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:510
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:511
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:514
+msgid "Print the <application>pg_restore</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_restore</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:520
+msgid "<option>-x</option>"
+msgstr "<option>-x</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:521
+msgid "<option>--no-privileges</option>"
+msgstr "<option>--no-privileges</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:522
+msgid "<option>--no-acl</option>"
+msgstr "<option>--no-acl</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:525
+msgid "Prevent restoration of access privileges (grant/revoke commands)."
+msgstr "Empêche la restauration des droits d'accès (commandes grant/revoke)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:532
+msgid "<option>--single-transaction</option>"
+msgstr "<option>--single-transaction</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:547
+msgid "<option>--disable-triggers</option>"
+msgstr "<option>--disable-triggers</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:550
+msgid ""
+"This option is relevant only when performing a restore without schema. It "
+"instructs <application>pg_restore</application> to execute commands to "
+"temporarily disable triggers on the target tables while the data is restored."
+" Use this if you have referential integrity checks or other triggers on the "
+"tables that you do not want to invoke during data restore."
+msgstr ""
+"Cette option n'est pertinente que lors d'une restauration sans schéma. Elle "
+"demande à <application>pg_restore</application> d'exécuter des commandes pour"
+" désactiver temporairement les triggers sur les tables cibles pendant que les"
+" données sont rechargées. Utilisez ceci si vous avez des vérifications "
+"d'intégrité référentielle sur les tables que vous ne voulez pas appeler lors "
+"du rechargement des données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:559
+msgid ""
+"Presently, the commands emitted for <option>--disable-triggers</option> must "
+"be done as superuser. So you should also specify a superuser name with "
+"<option>-S</option> or, preferably, run <application>pg_restore</application>"
+" as a <productname>PostgreSQL</productname> superuser."
+msgstr ""
+"Actuellement, les commandes émises pour <option>--disable-triggers</option> "
+"doivent être exécutées par un superutilisateur. Donc, vous devriez aussi "
+"spécifier un nom de superutilisateur avec <option>-S</option> ou, de "
+"préférence, lancer <application>pg_restore</application> en tant que "
+"superutilisateur <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:569
+msgid "<option>--enable-row-security</option>"
+msgstr "<option>--enable-row-security</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:572
+msgid ""
+"This option is relevant only when restoring the contents of a table which has"
+" row security. By default, <application>pg_restore</application> will set "
+"<xref linkend=\"guc-row-security\"/> to off, to ensure that all data is "
+"restored in to the table. If the user does not have sufficient privileges to "
+"bypass row security, then an error is thrown. This parameter instructs "
+"<application>pg_restore</application> to set <xref linkend=\"guc-row-"
+"security\"/> to on instead, allowing the user to attempt to restore the "
+"contents of the table with row security enabled. This might still fail if the"
+" user does not have the right to insert the rows from the dump into the "
+"table."
+msgstr ""
+"Cette option n'est pertinente que lors de la restauration du contenu d'une "
+"table disposant de la sécurité au niveau ligne (RLS). Par défaut, "
+"<application>pg_restore</application> configurera <xref linkend=\"guc-row-"
+"security\"/> à off, pour s'assurer que toutes les données sont restaurées "
+"dans la table. Si l'utilisateur n'a pas les droits nécessaires pour "
+"contourner la sécurité au niveau ligne, alors une erreur est levée. Ce "
+"paramètre demande à <application>pg_restore</application> de configurer <xref"
+" linkend=\"guc-row-security\"/> à on, permettant à l'utilisateur d'essayer de"
+" restaurer le contenu de la table avec la sécurité au niveau ligne activée. "
+"Ceci pourrait échouer si l'utilisateur n'a pas le droit d'insérer des lignes "
+"dans la table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:585
+msgid ""
+"Note that this option currently also requires the dump be in "
+"<command>INSERT</command> format, as <command>COPY FROM</command> does not "
+"support row security."
+msgstr ""
+"Notez que cette option requiert aussi actuellement que la sauvegarde soit au "
+"format <command>INSERT</command> car <command>COPY FROM</command> n'est pas "
+"supportée par la sécurité au niveau ligne."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:592
+msgid ""
+"<option>--filter=<replaceable "
+"class=\"parameter\">filename</replaceable></option>"
+msgstr ""
+"<option>--filter=<replaceable "
+"class=\"parameter\">filename</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:595
+msgid ""
+"Specify a filename from which to read patterns for objects excluded or "
+"included from restore. The patterns are interpreted according to the same "
+"rules as <option>-n</option>/<option>--schema</option> for including objects "
+"in schemas, <option>-N</option>/<option>--exclude-schema</option> for "
+"excluding objects in schemas, <option>-P</option>/<option>--function</option>"
+" for restoring named functions, <option>-I</option>/<option>--index</option> "
+"for restoring named indexes, <option>-t</option>/<option>--table</option> for"
+" restoring named tables or <option>-T</option>/<option>--trigger</option> for"
+" restoring triggers. To read from <literal>STDIN</literal>, use "
+"<filename>-</filename> as the filename. The <option>--filter</option> option "
+"can be specified in conjunction with the above listed options for including "
+"or excluding objects, and can also be specified more than once for multiple "
+"filter files."
+msgstr ""
+"Spécifie un nom de fichier à partir duquel lire les motifs des objets à "
+"exclure ou à inclure lors de la restauration. Les motifs sont interprétés "
+"selon les mêmes règles que <option>-n</option>/<option>--schema</option> pour"
+" inclure les objets dans les schémas, <option>-N</option>/<option>--exclude-"
+"schema</option> pour exclure les objets dans les schémas, "
+"<option>-P</option>/<option>--function</option> pour restaurer les fonctions "
+"mentionnées, <option>-I</option>/<option>--index</option> pour restaurer les "
+"index mentionnés, <option>-t</option>/<option>--table</option> pour restaurer"
+" les tables mentionnées ou <option>-T</option>/<option>--trigger</option> "
+"pour restaurer les triggers. Pour lire depuis <literal>STDIN</literal>, "
+"utilisez <filename>-</filename> comme nom de fichier. L'option "
+"<option>--filter</option> peut être utilisée en même temps que les options "
+"listées ci-dessus pour inclure ou exclure des objets, et peut aussi être "
+"spécifiée plusieurs fois pour utiliser plusieurs fichiers de filtres."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:612
+msgid "The file lists one database pattern per row, with the following format:"
+msgstr ""
+"Le fichier contient un motif de base de données par ligne, selon le format "
+"suivant&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:619
+msgid ""
+"The first keyword specifies whether the objects matched by the pattern are to"
+" be included or excluded. The second keyword specifies the type of object to "
+"be filtered using the pattern:"
+msgstr ""
+"Le premier mot clé indique si les objets correspondants au motif doivent être"
+" inclus ou exclus. Le second mot clé précise le type d'objet à filtrer à "
+"l'aide du motif&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:625
+msgid ""
+"<literal>function</literal>: functions, works like the "
+"<option>-P</option>/<option>--function</option> option. This keyword can only"
+" be used with the <literal>include</literal> keyword."
+msgstr ""
+"<literal>function</literal>&nbsp;: fonctions, fonctionne comme l'option "
+"<option>-P</option>/<option>--function</option>. Ce mot clé peut seulement "
+"être utilisé avec le mot clé <literal>include</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:632
+msgid ""
+"<literal>index</literal>: indexes, works like the "
+"<option>-I</option>/<option>--index</option> option. This keyword can only be"
+" used with the <literal>include</literal> keyword."
+msgstr ""
+"<literal>index</literal>&nbsp;: index, fonctionne comme l'option "
+"<option>-I</option>/<option>--indexes</option>. Ce mot clé peut seulement "
+"être utilisé avec le mot clé <literal>include</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:639
+msgid ""
+"<literal>schema</literal>: schemas, works like the "
+"<option>-n</option>/<option>--schema</option> and "
+"<option>-N</option>/<option>--exclude-schema</option> options."
+msgstr ""
+"<literal>schema</literal>&nbsp;: schémas, fonctionne comme les options "
+"<option>-n</option>/<option>--schema</option> et "
+"<option>-N</option>/<option>--exclude-schema</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:646
+msgid ""
+"<literal>table</literal>: tables, works like the "
+"<option>-t</option>/<option>--table</option> option. This keyword can only be"
+" used with the <literal>include</literal> keyword."
+msgstr ""
+"<literal>table</literal>&nbsp;: tables, fonctionne comme l'option "
+"<option>-t</option>/<option>--table</option>. Ce mot clé peut seulement être "
+"utilisé avec le mot clé <literal>include</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:653
+msgid ""
+"<literal>trigger</literal>: triggers, works like the "
+"<option>-T</option>/<option>--trigger</option> option. This keyword can only "
+"be used with the <literal>include</literal> keyword."
+msgstr ""
+"<literal>trigger</literal>&nbsp;: triggers, fonctionne comme l'option "
+"<option>-T</option>/<option>--trigger</option>. Ce mot clé peut seulement "
+"être utilisé avec le mot clé <literal>include</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:662
+msgid ""
+"Lines starting with <literal>#</literal> are considered comments and ignored."
+" Comments can be placed after an object pattern row as well. Blank lines are "
+"also ignored. See <xref linkend=\"app-psql-patterns\"/> for how to perform "
+"quoting in patterns."
+msgstr ""
+"Les lignes commençant par <literal>#</literal> sont considérées comme des "
+"commentaires et sont ignorées. Des commentaires peuvent aussi être placés à "
+"la suite d'une ligne contenant un motif d'objet. Les lignes vides sont elles-"
+"aussi ignorées. Voir <xref linkend=\"app-psql-patterns\"/> pour savoir "
+"comment réaliser l'échappement dans les motifs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:672
+msgid "<option>--if-exists</option>"
+msgstr "<option>--if-exists</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:675
+msgid ""
+"Use <literal>DROP ... IF EXISTS</literal> commands to drop objects in "
+"<option>--clean</option> mode. This suppresses <quote>does not exist</quote> "
+"errors that might otherwise be reported. This option is not valid unless "
+"<option>--clean</option> is also specified."
+msgstr ""
+"Utilise des commandes <literal>DROP ... IF EXISTS</literal> pour supprimer "
+"des objets dans le mode <option>--clean</option>. Cela permet de supprimer "
+"les erreurs <quote>does not exist</quote> qui seraient renvoyées sinon. Cette"
+" option n'est pas valide sauf si <option>--clean</option> est aussi indiquée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:685
+msgid "<option>--no-comments</option>"
+msgstr "<option>--no-comments</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:688
+msgid ""
+"Do not output commands to restore comments, even if the archive contains "
+"them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les commentaires, même si "
+"l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:695
+msgid "<option>--no-data</option>"
+msgstr "<option>--no-data</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:698
+msgid ""
+"Do not output commands to restore data, even if the archive contains them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les données, même si l'archive en "
+"contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:705
+msgid "<option>--no-data-for-failed-tables</option>"
+msgstr "<option>--no-data-for-failed-tables</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:708
+msgid ""
+"By default, table data is restored even if the creation command for the table"
+" failed (e.g., because it already exists). With this option, data for such a "
+"table is skipped. This behavior is useful if the target database already "
+"contains the desired table contents. For example, auxiliary tables for "
+"<productname>PostgreSQL</productname> extensions such as "
+"<productname>PostGIS</productname> might already be loaded in the target "
+"database; specifying this option prevents duplicate or obsolete data from "
+"being loaded into them."
+msgstr ""
+"Par défaut, les données de la table sont restaurées même si la commande de "
+"création de cette table a échoué (par exemple parce qu'elle existe déjà). "
+"Avec cette option, les données de cette table seront ignorées. Ce "
+"comportement est utile si la base cible contient déjà des données pour cette "
+"table. Par exemple, les tables supplémentaires des extensions de "
+"<productname>PostgreSQL</productname> comme "
+"<productname>PostGIS</productname> pourraient avoir déjà été créées et "
+"remplies sur la base cible&nbsp;; indiquer cette option empêche l'ajout de "
+"données dupliquées ou obsolètes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:720
+msgid ""
+"This option is effective only when restoring directly into a database, not "
+"when producing SQL script output."
+msgstr ""
+"Cette option est seulement efficace lors de la restauration directe d'une "
+"base, pas lors de la réalisation d'une sortie de script SQL."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:727
+msgid "<option>--no-policies</option>"
+msgstr "<option>--no-policies</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:730
+msgid ""
+"Do not output commands to restore row security policies, even if the archive "
+"contains them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les politiques de sécurité au "
+"niveau ligne, même si l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:737
+msgid "<option>--no-publications</option>"
+msgstr "<option>--no-publications</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:740
+msgid ""
+"Do not output commands to restore publications, even if the archive contains "
+"them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les publications, même si "
+"l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:747
+msgid "<option>--no-schema</option>"
+msgstr "<option>--no-schema</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:750
+msgid ""
+"Do not output commands to restore schema (data definitions), even if the "
+"archive contains them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer le schéma (définitions des "
+"données), même si l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:757
+msgid "<option>--no-security-labels</option>"
+msgstr "<option>--no-security-labels</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:760
+msgid ""
+"Do not output commands to restore security labels, even if the archive "
+"contains them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les labels de sécurité, même si "
+"l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:767
+msgid "<option>--no-statistics</option>"
+msgstr "<option>--no-statistics</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:770
+msgid ""
+"Do not output commands to restore statistics, even if the archive contains "
+"them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les statistiques, même si "
+"l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:777
+msgid "<option>--no-subscriptions</option>"
+msgstr "<option>--no-subscriptions</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:780
+msgid ""
+"Do not output commands to restore subscriptions, even if the archive contains"
+" them."
+msgstr ""
+"Ne génère pas les commandes pour restaurer les souscriptions, même si "
+"l'archive en contient."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:787
+msgid "<option>--no-table-access-method</option>"
+msgstr "<option>--no-table-access-method</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:790
+msgid ""
+"Do not output commands to select table access methods. With this option, all "
+"objects will be created with whichever table access method is the default "
+"during restore."
+msgstr ""
+"Ne pas générer de commandes pour sélectionner les méthodes d'accès aux "
+"tables. Avec cette option, tous les objets seront créés en utilisant la "
+"méthode d'accès par défaut au moment de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:798
+msgid "<option>--no-tablespaces</option>"
+msgstr "<option>--no-tablespaces</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:801
+msgid ""
+"Do not output commands to select tablespaces. With this option, all objects "
+"will be created in whichever tablespace is the default during restore."
+msgstr ""
+"Ne pas générer de commandes pour sélectionner les tablespaces. Avec cette "
+"option, tous les objets seront créés dans le tablespace par défaut au moment "
+"de la restauration."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:809
+msgid ""
+"<option>--restrict-key=<replaceable "
+"class=\"parameter\">restrict_key</replaceable></option>"
+msgstr ""
+"<option>--restrict-key=<replaceable "
+"class=\"parameter\">restrict_key</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:812
+msgid ""
+"Use the provided string as the <application>psql</application> "
+"<command>\\restrict</command> key in the dump output. This can only be "
+"specified for SQL script output, i.e., when the <option>--file</option> "
+"option is used. If no restrict key is specified, "
+"<application>pg_restore</application> will generate a random one as needed. "
+"Keys may contain only alphanumeric characters."
+msgstr ""
+"Utilise la chaîne fournie comme clé de <command>\\restrict</command> dans "
+"<application>psql</application> dans la sortie de la sauvegarde. Cela peut "
+"seulement être indiqué pour les sauvegardes textes, autrement dit quand "
+"l'option <option>--file</option> est utilisée. Si aucune clé de restriction "
+"n'est indiquée, <application>pg_restore</application> en générera une "
+"aléatoirement si nécessaire. Les clés doivent contenir uniquement des "
+"caractères alphanumériques."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:820
+msgid ""
+"This option is primarily intended for testing purposes and other scenarios "
+"that require repeatable output (e.g., comparing dump files). It is not "
+"recommended for general use, as a malicious server with advance knowledge of "
+"the key may be able to inject arbitrary code that will be executed on the "
+"machine that runs <application>psql</application> with the dump output."
+msgstr ""
+"Cette option a principalement pour but des tests et d'autres scénarios "
+"nécessitant une sortie répétable (par exemple pour comparer les fichiers de "
+"sauvegarde). Ce n'est pas recommandé pour une utilisation standard, car un "
+"serveur malicieux avec une connaissance de la clé pourrait injecter un code "
+"arbitraire qui sera exécuté sur la machine qui lance "
+"<application>psql</application> avec la sauvegarde en sortie."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:831
+msgid ""
+"<option>--section=<replaceable "
+"class=\"parameter\">sectionname</replaceable></option>"
+msgstr ""
+"<option>--section=<replaceable "
+"class=\"parameter\">nom_section</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:834
+msgid ""
+"Only restore the named section. The section name can be <option>pre-"
+"data</option>, <option>data</option>, or <option>post-data</option>. This "
+"option can be specified more than once to select multiple sections. The "
+"default is to restore all sections."
+msgstr ""
+"Restaure seulement la section mentionnée. Le nom de la section peut être "
+"<option>pre-data</option>, <option>data</option> ou <option>post-"
+"data</option>. Cette option peut être spécifiée plus d'une fois pour "
+"sélectionner plusieurs sections. La valeur par défaut est toutes les "
+"sections."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:840
+msgid ""
+"The data section contains actual table data as well as large-object "
+"definitions. Post-data items consist of definitions of indexes, triggers, "
+"rules and constraints other than validated check constraints. Pre-data items "
+"consist of all other data definition items."
+msgstr ""
+"La section data contient toutes les données des tables ainsi que la "
+"définition des Large Objects. Les éléments post-data consistent en la "
+"définition des index, triggers, règles et contraintes (autres que les "
+"contraintes de vérification). Les éléments pre-data consistent en tous les "
+"autres éléments de définition."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:850
+msgid "<option>--statistics</option>"
+msgstr "<option>--statistics</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:853
+msgid ""
+"Output commands to restore statistics, if the archive contains them. This is "
+"the default."
+msgstr ""
+"Exporte les commandes pour restaurer les statistiques, si l'archive les "
+"contient. C'est la valeur par défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:860
+msgid "<option>--statistics-only</option>"
+msgstr "<option>--statistics-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:863
+msgid "Restore only the statistics, not schema (data definitions) or data."
+msgstr ""
+"Restaure uniquement les statistiques, sans le schéma (définitions des "
+"données) ni les données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:869
+msgid "<option>--strict-names</option>"
+msgstr "<option>--strict-names</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:872
+msgid ""
+"Require that each schema (<option>-n</option>/<option>--schema</option>) and "
+"table (<option>-t</option>/<option>--table</option>) qualifier match at least"
+" one schema/table in the file to be restored."
+msgstr ""
+"Requiert que chaque qualificateur de schéma (<option>-n</option> / "
+"<option>--schema</option>) et table (<option>-t</option> / "
+"<option>--table</option>) corresponde à au moins un schéma ou une table "
+"présent dans le fichier à restaurer."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:881
+msgid ""
+"<option>--transaction-size=<replaceable "
+"class=\"parameter\">N</replaceable></option>"
+msgstr ""
+"<option>--transaction-size=<replaceable "
+"class=\"parameter\">N</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:884
+msgid ""
+"Execute the restore as a series of transactions, each processing up to "
+"<replaceable class=\"parameter\">N</replaceable> database objects. This "
+"option implies <option>--exit-on-error</option>."
+msgstr ""
+"Exécute la restauration sous forme d'une série de transactions, chacune "
+"traitant jusqu'à <replaceable class=\"parameter\">N</replaceable> objets de "
+"la base de données. Cette option implique <option>--exit-on-error</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:889
+msgid ""
+"<option>--transaction-size</option> offers an intermediate choice between the"
+" default behavior (one transaction per SQL command) and "
+"<option>-1</option>/<option>--single-transaction</option> (one transaction "
+"for all restored objects). While <option>--single-transaction</option> has "
+"the least overhead, it may be impractical for large databases because the "
+"transaction will take a lock on each restored object, possibly exhausting the"
+" server's lock table space. Using <option>--transaction-size</option> with a "
+"size of a few thousand objects offers nearly the same performance benefits "
+"while capping the amount of lock table space needed."
+msgstr ""
+"<option>--transaction-size</option> propose un choix intermédiaire entre le "
+"comportement par défaut (une transaction par commande SQL) et l'option "
+"<option>-1</option>/<option>--single-transaction</option> (une seule "
+"transaction pour tous les objets restaurés). Alors que <option>--single-"
+"transaction</option> a la surcharge la moins importante, cela pourrait se "
+"révéler peu pratique pour les grosses bases de données du fait du verrou pris"
+" par la transaction sur chaque objet restauré, risquant d'épuiser tout "
+"l'espace mémoire du serveur disponible pour les verrous. Utiliser "
+"<option>--transaction-size</option> avec une taille de quelques milliers "
+"d'objets offre quasiment les mêmes avantages en termes de performance tout en"
+" limitant la quantité de mémoire nécessaire pour les verrous."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:905
+msgid "<option>--use-set-session-authorization</option>"
+msgstr "<option>--use-set-session-authorization</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:908
+msgid ""
+"Output SQL-standard <command>SET SESSION AUTHORIZATION</command> commands "
+"instead of <command>ALTER OWNER</command> commands to determine object "
+"ownership. This makes the dump more standards-compatible, but depending on "
+"the history of the objects in the dump, might not restore properly."
+msgstr ""
+"Génère des commandes <command>SET SESSION AUTHORIZATION</command> conformes "
+"au standard SQL au lieu des commandes <command>ALTER OWNER</command> pour "
+"définir le propriétaire des objets. Cela rend l'export plus conforme aux "
+"standards, mais selon l'historique des objets contenus dans l'archive, la "
+"restauration pourrait ne pas s'effectuer correctement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:919
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:922
+msgid ""
+"Show help about <application>pg_restore</application> command line arguments,"
+" and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_restore</application>, puis quitte."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:932
+msgid ""
+"<application>pg_restore</application> also accepts the following command line"
+" arguments for connection parameters:"
+msgstr ""
+"<application>pg_restore</application> accepte également les arguments en "
+"ligne de commande suivants pour les paramètres de connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:937
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:938
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:941
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket. The default is taken from the <envar>PGHOST</envar> environment "
+"variable, if set, else a Unix domain socket connection is attempted."
+msgstr ""
+"Indique le nom d'hôte de la machine sur laquelle le serveur de bases de "
+"données est en cours d'exécution. Si la valeur commence par une barre oblique"
+" (/), elle est interprétée comme le répertoire du socket de domaine Unix. Par"
+" défaut, la valeur est tirée de la variable d'environnement "
+"<envar>PGHOST</envar>, si elle est définie&nbsp;; sinon, une connexion via "
+"socket de domaine Unix est tentée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:951
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:952
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:955
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections. Defaults to the "
+"<envar>PGPORT</envar> environment variable, if set, or a compiled-in default."
+msgstr ""
+"Indique le port TCP ou l'extension du fichier local de socket de domaine Unix"
+" sur lequel le serveur écoute les connexions. La valeur par défaut est "
+"fournie par la variable d'environnement <envar>PGPORT</envar>, si elle est en"
+" place&nbsp;; sinon il s'agit de la valeur fournie à la compilation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:964
+msgid "<option>-U <replaceable>username</replaceable></option>"
+msgstr "<option>-U <replaceable>nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:965
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:968
+msgid "User name to connect as."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:974
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:975
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:978
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:989
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:990
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:993
+msgid ""
+"Force <application>pg_restore</application> to prompt for a password before "
+"connecting to a database."
+msgstr ""
+"Force <application>pg_restore</application> à demander un mot de passe avant "
+"la connexion à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:998
+msgid ""
+"This option is never essential, since <application>pg_restore</application> "
+"will automatically prompt for a password if the server demands password "
+"authentication. However, <application>pg_restore</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais indispensable car "
+"<application>pg_restore</application> demande automatiquement un mot de passe"
+" si le serveur exige une authentification par mot de passe. Néanmoins, "
+"<application>pg_restore</application> perd une tentative de connexion pour "
+"tester si le serveur requiert un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter cette tentative"
+" de connexion supplémentaire."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1010
+msgid ""
+"<option>--role=<replaceable "
+"class=\"parameter\">rolename</replaceable></option>"
+msgstr ""
+"<option>--role=<replaceable "
+"class=\"parameter\">nomrole</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:1013
+msgid ""
+"Specifies a role name to be used to perform the restore. This option causes "
+"<application>pg_restore</application> to issue a <command>SET ROLE</command> "
+"<replaceable class=\"parameter\">rolename</replaceable> command after "
+"connecting to the database. It is useful when the authenticated user "
+"(specified by <option>-U</option>) lacks privileges needed by "
+"<application>pg_restore</application>, but can switch to a role with the "
+"required rights. Some installations have a policy against logging in directly"
+" as a superuser, and use of this option allows restores to be performed "
+"without violating the policy."
+msgstr ""
+"Spécifie un rôle à utiliser pour la restauration. Avec cette option, "
+"<application>pg_restore</application> émet une commande <command>SET "
+"ROLE</command> <replaceable class=\"parameter\">nom_rôle</replaceable> après "
+"s'être connecté à la base de données. C'est utile quand l'utilisateur "
+"authentifié (indiqué par <option>-U</option>) n'a pas les droits dont "
+"<application>pg_restore</application> a besoin, mais peut basculer vers un "
+"rôle qui les a. Certaines installations ont une politique qui est contre se "
+"connecter directement en tant que superutilisateur, et l'utilisation de cette"
+" option permet aux restaurations de se faire sans violer cette politique."
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:1032
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1036
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1037
+msgid "<envar>PGOPTIONS</envar>"
+msgstr "<envar>PGOPTIONS</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1038
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1039
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:1043
+msgid "Default connection parameters"
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_restore.sgml:1049
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_restore.sgml:1052
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1061
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>). "
+"However, it does not read <envar>PGDATABASE</envar> when a database name is "
+"not supplied."
+msgstr ""
+"Cet outil, comme la plupart des autres outils "
+"<productname>PostgreSQL</productname>, utilise les variables d'environnement "
+"supportées par la bibliothèque <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:1071
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1074
+msgid ""
+"When a direct database connection is specified using the <option>-d</option> "
+"option, <application>pg_restore</application> internally executes "
+"<acronym>SQL</acronym> statements. If you have problems running "
+"<application>pg_restore</application>, make sure you are able to select "
+"information from the database using, for example, <xref linkend=\"app-"
+"psql\"/>. Also, any default connection settings and environment variables "
+"used by the <application>libpq</application> front-end library will apply."
+msgstr ""
+"Lorsqu'une connexion directe à la base de données est spécifiée à l'aide de "
+"l'option <option>-d</option>, <application>pg_restore</application> exécute "
+"en interne des instructions <acronym>SQL</acronym>. Si vous rencontrez des "
+"problèmes lors de l'exécution de <application>pg_restore</application>, "
+"assurez-vous que vous pouvez interroger la base de données, par exemple à "
+"l'aide de <xref linkend=\"app-psql\"/>. Par ailleurs, tous les paramètres de "
+"connexion par défaut et variables d'environnement utilisés par la "
+"bibliothèque cliente <application>libpq</application> s'appliquent."
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:1087
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1100
+msgid ""
+"If your installation has any local additions to the "
+"<literal>template1</literal> database, be careful to load the output of "
+"<application>pg_restore</application> into a truly empty database; otherwise "
+"you are likely to get errors due to duplicate definitions of the added "
+"objects. To make an empty database without any local additions, copy from "
+"<literal>template0</literal> not <literal>template1</literal>, for example:"
+msgstr ""
+"Si votre installation contient des ajouts locaux dans la base de données "
+"<literal>template1</literal>, veillez à charger la sortie de "
+"<application>pg_restore</application> dans une base réellement vide&nbsp;; "
+"dans le cas contraire, vous risquez d'obtenir des erreurs dues à des "
+"définitions en double des objets ajoutés. Pour créer une base vide sans "
+"ajouts locaux, copiez-la depuis <literal>template0</literal> plutôt que "
+"<literal>template1</literal>, par exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1112
+msgid ""
+"The limitations of <application>pg_restore</application> are detailed below."
+msgstr ""
+"Les limitations de <application>pg_restore</application> sont détaillées ci-"
+"dessous."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:1117
+msgid ""
+"When restoring data to a pre-existing table and the option <option>--disable-"
+"triggers</option> is used, <application>pg_restore</application> emits "
+"commands to disable triggers on user tables before inserting the data, then "
+"emits commands to re-enable them after the data has been inserted. If the "
+"restore is stopped in the middle, the system catalogs might be left in the "
+"wrong state."
+msgstr ""
+"Lors de la restauration des données dans une table préexistante, si l'option "
+"<option>--disable-triggers</option> est utilisée, "
+"<application>pg_restore</application> génère des commandes pour désactiver "
+"les triggers sur les tables utilisateur avant l'insertion des données, puis "
+"génère les commandes pour les réactiver après l'insertion. Si la restauration"
+" est interrompue en cours de traitement, les catalogues système pourraient se"
+" retrouver dans un état incohérent."
+
+#. refentry/refsect1/para/itemizedlist/listitem/para
+#: ref/pg_restore.sgml:1143
+msgid ""
+"<application>pg_restore</application> cannot restore large objects "
+"selectively; for instance, only those for a specific table. If an archive "
+"contains large objects, then all large objects will be restored, or none of "
+"them if they are excluded via <option>-L</option>, <option>-t</option>, or "
+"other options."
+msgstr ""
+"<application>pg_restore</application> ne peut pas restaurer les « Large "
+"Objects » de manière sélective, par exemple uniquement ceux associés à une "
+"table spécifique. Si une archive contient des « Large Objects », alors ils "
+"seront tous restaurés, ou aucun s'ils sont exclus à l'aide de "
+"<option>-L</option>, <option>-t</option> ou d'autres options."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1155
+msgid ""
+"See also the <xref linkend=\"app-pgdump\"/> documentation for details on "
+"limitations of <application>pg_dump</application>."
+msgstr ""
+"Voir aussi la documentation de <xref linkend=\"app-pgdump\"/> pour les "
+"détails sur les limitations de <application>pg_dump</application>."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1160
+msgid ""
+"By default, <command>pg_restore</command> will restore optimizer statistics "
+"if included in the dump file. If not all statistics were restored, it may be "
+"useful to run <command>ANALYZE</command> on each restored table so the "
+"optimizer has useful statistics; see <xref linkend=\"vacuum-for-"
+"statistics\"/> and <xref linkend=\"autovacuum\"/> for more information."
+msgstr ""
+"Par défaut, <command>pg_restore</command> restaure les statistiques de "
+"l'optimiseur si elles sont incluses dans l'archive. Si toutes les "
+"statistiques ne sont pas restaurées, il peut être utile d'exécuter "
+"<command>ANALYZE</command> sur chaque table restaurée afin que l'optimiseur "
+"dispose de statistiques utiles. Voir <xref linkend=\"vacuum-for-"
+"statistics\"/> et <xref linkend=\"autovacuum\"/> pour plus d'informations."
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:1172
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1175
+msgid ""
+"Assume we have dumped a database called <literal>mydb</literal> into a "
+"custom-format dump file:"
+msgstr ""
+"Supposons que nous avons exporté une base nommée <literal>ma_base</literal> "
+"dans un fichier d'archive au format personnalisé&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1184
+msgid "To drop the database and recreate it from the dump:"
+msgstr "Pour supprimer la base et la re-créer à partir de l'export&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1191
+msgid ""
+"The database named in the <option>-d</option> switch can be any database "
+"existing in the cluster; <application>pg_restore</application> only uses it "
+"to issue the <command>CREATE DATABASE</command> command for "
+"<literal>mydb</literal>. With <option>-C</option>, data is always restored "
+"into the database name that appears in the dump file."
+msgstr ""
+"La base nommée avec l'option <option>-d</option> peut être toute base de "
+"données existante dans l'instance&nbsp;; "
+"<application>pg_restore</application> l'utilise seulement pour exécuter la "
+"commande <command>CREATE DATABASE</command> pour <literal>ma_base</literal>. "
+"Avec <option>-C</option>, les données sont toujours restaurées dans la base "
+"de données dont le nom apparaît dans l'export."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1199
+msgid ""
+"To restore the dump into a new database called <literal>newdb</literal>:"
+msgstr ""
+"Pour charger l'export dans une nouvelle base nommée "
+"<literal>nouvelle_base</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1206
+msgid ""
+"Notice we don't use <option>-C</option>, and instead connect directly to the "
+"database to be restored into. Also note that we clone the new database from "
+"<literal>template0</literal> not <literal>template1</literal>, to ensure it "
+"is initially empty."
+msgstr ""
+"Notez que nous n'utilisons pas <option>-C</option> et que nous nous sommes "
+"connectés directement sur la base à restaurer. De plus, notez que nous "
+"clonons la nouvelle base à partir de <literal>template0</literal> et non pas "
+"de <literal>template1</literal>, pour s'assurer qu'elle est vide."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1213
+msgid ""
+"To reorder database items, it is first necessary to dump the table of "
+"contents of the archive:"
+msgstr ""
+"Pour réordonner les éléments de la base de données, il est tout d'abord "
+"nécessaire de générer la table des matières de l'archive&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1218
+msgid "The listing file consists of a header and one line for each item, e.g.:"
+msgstr ""
+"Le fichier de liste se compose d'un en-tête et d'une ligne pour chaque "
+"élément, par exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1241
+msgid ""
+"Semicolons start a comment, and the numbers at the start of lines refer to "
+"the internal archive ID assigned to each item."
+msgstr ""
+"Les points-virgules introduisent un commentaire, et les numéros en début de "
+"ligne font référence à l'identifiant interne attribué à chaque élément dans "
+"l'archive."
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1246
+msgid ""
+"Lines in the file can be commented out, deleted, and reordered. For example:"
+msgstr ""
+"Les lignes dans le fichier peuvent être commentées, supprimées et "
+"réordonnées. Par exemple&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/pg_restore.sgml:1254
+msgid ""
+"could be used as input to <application>pg_restore</application> and would "
+"only restore items 10 and 6, in that order:"
+msgstr ""
+"peut être utilisé en entrée de <application>pg_restore</application> et ne "
+"restaure que les éléments 10 et 6 dans cet ordre&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/pg_restore.sgml:1263
+msgid "See Also"
+msgstr "Voir aussi"

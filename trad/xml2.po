@@ -1,0 +1,618 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 65 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: xml2.sgml:4
+msgid "xml2 &mdash; XPath querying and XSLT functionality"
+msgstr "xml2 &mdash; fonctionnalités de requêtage XPath et XSLT"
+
+#. sect1/indexterm/primary
+#: xml2.sgml:7
+msgid "xml2"
+msgstr "xml2"
+
+#. sect1/para
+#: xml2.sgml:11
+msgid ""
+"The <filename>xml2</filename> module provides XPath querying and XSLT "
+"functionality."
+msgstr ""
+"Le module <filename>xml2</filename> fournit des fonctionnalités pour les "
+"requêtes XPath et pour XSLT."
+
+#. sect1/sect2/title
+#: xml2.sgml:16
+msgid "Deprecation Notice"
+msgstr "Notice d'obsolescence"
+
+#. sect1/sect2/para
+#: xml2.sgml:19
+msgid ""
+"From <productname>PostgreSQL</productname> 8.3 on, there is XML-related "
+"functionality based on the SQL/XML standard in the core server. That "
+"functionality covers XML syntax checking and XPath queries, which is what "
+"this module does, and more, but the API is not at all compatible. It is "
+"planned that this module will be removed in a future version of PostgreSQL in"
+" favor of the newer standard API, so you are encouraged to try converting "
+"your applications. If you find that some of the functionality of this module "
+"is not available in an adequate form with the newer API, please explain your "
+"issue to <email>pgsql-hackers@lists.postgresql.org</email> so that the "
+"deficiency can be addressed."
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 8.3, les fonctionnalités "
+"XML basées sur le standard SQL/XML sont dans le cœur du serveur. Cela couvre "
+"la vérification de la syntaxe XML et les requêtes XPath, ce que fait aussi ce"
+" module (en dehors d'autres choses) mais l'API n'est pas du tout compatible. "
+"Il est prévu que ce module soit supprimé dans une future version de "
+"PostgreSQL pour faire place à une nouvelle API standard, donc vous êtes "
+"encouragés à convertir vos applications. Si vous trouvez que des "
+"fonctionnalités de ce module ne sont pas disponibles dans un format adéquat "
+"avec la nouvelle API, merci d'expliquer votre problème sur la liste "
+"<email>pgsql-hackers@lists.postgresql.org</email> pour que ce problème soit "
+"corrigé."
+
+#. sect1/sect2/title
+#: xml2.sgml:34
+msgid "Description of Functions"
+msgstr "Description des fonctions"
+
+#. sect1/sect2/para
+#: xml2.sgml:37
+msgid ""
+"<xref linkend=\"xml2-functions-table\"/> shows the functions provided by this"
+" module. These functions provide straightforward XML parsing and XPath "
+"queries."
+msgstr ""
+"<xref linkend=\"xml2-functions-table\"/> montre les fonctions fournies par ce"
+" module. Ces fonctions fournissent une analyse XML et les requêtes XPath."
+
+#. sect1/sect2/table/title
+#: xml2.sgml:42
+msgid "<filename>xml2</filename> Functions"
+msgstr "Fonctions <filename>xml2</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: xml2.sgml:47
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: xml2.sgml:50 xml2.sgml:199
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:58
+msgid ""
+"<function>xml_valid</function> ( <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>xml_valid</function> ( <parameter>document</parameter> "
+"<type>text</type> ) <returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:62
+msgid ""
+"Parses the given document and returns true if the document is well-formed "
+"XML. (Note: this is an alias for the standard PostgreSQL function "
+"<function>xml_is_well_formed()</function>. The name "
+"<function>xml_valid()</function> is technically incorrect since validity and "
+"well-formedness have different meanings in XML.)"
+msgstr ""
+"Analyse le document donné et renvoie la valeur true si le document est du XML"
+" bien formé. (Note&nbsp;: ceci est un alias pour la fonction PostgreSQL "
+"native <function>xml_is_well_formed()</function>. Le nom "
+"<function>xml_valid()</function> est techniquement incorrect car la validité "
+"et le fait d'être bien formé sont deux notions différentes en XML.)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:72
+msgid ""
+"<function>xpath_string</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_string</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:76
+msgid ""
+"Evaluates the XPath query on the supplied document, and casts the result to "
+"<type>text</type>."
+msgstr ""
+"Évalue le chemin XPath sur le document fourni, et convertit le résultat en "
+"type <type>text</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:83
+msgid ""
+"<function>xpath_number</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<function>xpath_number</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:87
+msgid ""
+"Evaluates the XPath query on the supplied document, and casts the result to "
+"<type>real</type>."
+msgstr ""
+"Évalue le chemin XPath sur le document fourni, et convertit le résultat en "
+"type <type>real</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:94
+msgid ""
+"<function>xpath_bool</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<function>xpath_bool</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:98
+msgid ""
+"Evaluates the XPath query on the supplied document, and casts the result to "
+"<type>boolean</type>."
+msgstr ""
+"Évalue le chemin XPath sur le document fourni, et convertit le résultat en "
+"type <type>boolean</type>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:105
+msgid ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>toptag</parameter> <type>text</type>, "
+"<parameter>itemtag</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>toptag</parameter> <type>text</type>, "
+"<parameter>itemtag</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:109
+msgid ""
+"Evaluates the query on the document and wraps the result in XML tags. If the "
+"result is multivalued, the output will look like:"
+msgstr ""
+"Évalue la requête sur le document et emballe le résultat dans des balises "
+"XML. Si le résultat est à plusieurs valeurs, la sortie ressemblera à "
+"ceci&nbsp;:"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:117
+msgid ""
+"If either <parameter>toptag</parameter> or <parameter>itemtag</parameter> is "
+"an empty string, the relevant tag is omitted."
+msgstr ""
+"Si <parameter>toptag</parameter> ou <parameter>itemtag</parameter> est une "
+"chaîne vide, la balise en question est omise."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:125
+msgid ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>itemtag</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>itemtag</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:129
+msgid ""
+"Like <function>xpath_nodeset(document, query, toptag, itemtag)</function> but"
+" result omits <parameter>toptag</parameter>."
+msgstr ""
+"Identique à <function>xpath_nodeset(document, query, toptag, "
+"itemtag)</function> mais le résultat omet <parameter>toptag</parameter>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:135
+msgid ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_nodeset</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:139
+msgid ""
+"Like <function>xpath_nodeset(document, query, toptag, itemtag)</function> but"
+" result omits both tags."
+msgstr ""
+"Identique à <function>xpath_nodeset(document, query, toptag, "
+"itemtag)</function> mais le résultat omet les balises."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:145
+msgid ""
+"<function>xpath_list</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>separator</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_list</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type>, "
+"<parameter>separator</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:149
+msgid ""
+"Evaluates the query on the document and returns multiple values separated by "
+"the specified separator, for example <literal>Value 1,Value 2,Value "
+"3</literal> if <parameter>separator</parameter> is <literal>,</literal>."
+msgstr ""
+"Évalue la requête dans le document et renvoie plusieurs valeurs séparées par "
+"le séparateur indiqué, par exemple <literal>Value 1,Value 2,Value 3</literal>"
+" si <parameter>separator</parameter> est une virgule (<literal>,</literal>)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:158
+msgid ""
+"<function>xpath_list</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+msgstr ""
+"<function>xpath_list</function> ( <parameter>document</parameter> "
+"<type>text</type>, <parameter>query</parameter> <type>text</type> ) "
+"<returnvalue>text</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:162
+msgid ""
+"This is a wrapper for the above function that uses <literal>,</literal> as "
+"the separator."
+msgstr ""
+"Ceci est un emballage pour la fonction ci-dessus qui utilise la virgule "
+"(<literal>,</literal>) comme séparateur."
+
+#. sect1/sect2/title
+#: xml2.sgml:172
+msgid "<literal>xpath_table</literal>"
+msgstr "<literal>xpath_table</literal>"
+
+#. sect1/sect2/indexterm/primary
+#: xml2.sgml:175
+msgid "xpath_table"
+msgstr "xpath_table"
+
+#. sect1/sect2/para
+#: xml2.sgml:183
+msgid ""
+"<function>xpath_table</function> is a table function that evaluates a set of "
+"XPath queries on each of a set of documents and returns the results as a "
+"table. The primary key field from the original document table is returned as "
+"the first column of the result so that the result set can readily be used in "
+"joins. The parameters are described in <xref linkend=\"xml2-xpath-table-"
+"parameters\"/>."
+msgstr ""
+"<function>xpath_table</function> est une fonction <acronym>SRF</acronym> qui "
+"évalue un ensemble de requêtes XPath sur chaque ensemble de documents et "
+"renvoie les résultats comme une table. Le champ de clé primaire de la table "
+"des documents est renvoyé comme première colonne des résultats pour que les "
+"résultats puissent être utilisés dans des jointures. Les paramètres sont "
+"décrits dans <xref linkend=\"xml2-xpath-table-parameters\"/>."
+
+#. sect1/sect2/table/title
+#: xml2.sgml:192
+msgid "<function>xpath_table</function> Parameters"
+msgstr "Paramètres de <function>xpath_table</function>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: xml2.sgml:198
+msgid "Parameter"
+msgstr "Paramètre"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xml2.sgml:204
+msgid "<parameter>key</parameter>"
+msgstr "<parameter>key</parameter>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:207
+msgid ""
+"the name of the <quote>key</quote> field &mdash; this is just a field to be "
+"used as the first column of the output table, i.e., it identifies the record "
+"from which each output row came (see note below about multiple values)"
+msgstr ""
+"Le nom du champ de la clé primaire (<quote>key</quote>). C'est simplement le "
+"champ à utiliser comme première colonne de la table en sortie, autrement dit "
+"celle qui identifie l'enregistrement (voir la note ci-dessous sur les valeurs"
+" multiples)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xml2.sgml:214
+msgid "<parameter>document</parameter>"
+msgstr "<parameter>document</parameter>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:217
+msgid "the name of the field containing the XML document"
+msgstr "Le nom du champ contenant le document XML."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xml2.sgml:222
+msgid "<parameter>relation</parameter>"
+msgstr "<parameter>relation</parameter>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:225
+msgid "the name of the table or view containing the documents"
+msgstr "Le nom de la table ou de la vue contenant les documents."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xml2.sgml:230
+msgid "<parameter>xpaths</parameter>"
+msgstr "<parameter>xpaths</parameter>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:233
+msgid "one or more XPath expressions, separated by <literal>|</literal>"
+msgstr ""
+"Une ou plusieurs expressions XPath séparées par des <literal>|</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: xml2.sgml:238
+msgid "<parameter>criteria</parameter>"
+msgstr "<parameter>criteria</parameter>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: xml2.sgml:241
+msgid ""
+"the contents of the WHERE clause. This cannot be omitted, so use "
+"<literal>true</literal> or <literal>1=1</literal> if you want to process all "
+"the rows in the relation"
+msgstr ""
+"Le contenu de la clause WHERE. Elle doit être spécifiée, donc utilisez "
+"<literal>true</literal> ou <literal>1=1</literal> si vous voulez traiter "
+"toutes les lignes de la relation."
+
+#. sect1/sect2/para
+#: xml2.sgml:252
+msgid ""
+"These parameters (except the XPath strings) are just substituted into a plain"
+" SQL SELECT statement, so you have some flexibility &mdash; the statement is"
+msgstr ""
+"Ces paramètres (en dehors des chaînes XPath) sont simplement substitués dans "
+"une instruction SELECT, donc vous avez de la flexibilité. L'instruction est "
+"celle qui suit&nbsp;:"
+
+#. sect1/sect2/para
+#: xml2.sgml:258
+msgid ""
+"<literal> SELECT &lt;key&gt;, &lt;document&gt; FROM &lt;relation&gt; WHERE "
+"&lt;criteria&gt; </literal>"
+msgstr ""
+"<literal> SELECT &lt;key&gt;, &lt;document&gt; FROM &lt;relation&gt; WHERE "
+"&lt;criteria&gt; </literal>"
+
+#. sect1/sect2/para
+#: xml2.sgml:264
+msgid ""
+"so those parameters can be <emphasis>anything</emphasis> valid in those "
+"particular locations. The result from this SELECT needs to return exactly two"
+" columns (which it will unless you try to list multiple fields for key or "
+"document). Beware that this simplistic approach requires that you validate "
+"any user-supplied values to avoid SQL injection attacks."
+msgstr ""
+"Donc les paramètres peuvent être <emphasis>tout</emphasis> ce qui est valide "
+"dans ces emplacements particuliers. Le résultat de ce SELECT a besoin de "
+"renvoyer exactement deux colonnes (ce qu'il fera sauf si vous essayez "
+"d'indiquer plusieurs champs pour la clé ou le document). Cette approche "
+"simpliste implique que vous validiez avant tout valeur fournie par un "
+"utilisateur pour éviter les attaques par injection de code SQL."
+
+#. sect1/sect2/para
+#: xml2.sgml:272
+msgid ""
+"The function has to be used in a <literal>FROM</literal> expression, with an "
+"<literal>AS</literal> clause to specify the output columns; for example"
+msgstr ""
+"La fonction doit être utilisée dans une expression <literal>FROM</literal> "
+"avec une clause <literal>AS</literal> pour indiquer les colonnes en sortie. "
+"Par exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: xml2.sgml:283
+msgid ""
+"The <literal>AS</literal> clause defines the names and types of the columns "
+"in the output table. The first is the <quote>key</quote> field and the rest "
+"correspond to the XPath queries. If there are more XPath queries than result "
+"columns, the extra queries will be ignored. If there are more result columns "
+"than XPath queries, the extra columns will be NULL."
+msgstr ""
+"La clause <literal>AS</literal> définit les noms et types des colonnes de la "
+"table en sortie. La première est le champ <quote>key</quote> et le reste "
+"correspond à la requête XPath. S'il y a plus de requêtes XPath que de "
+"colonnes résultats, les requêtes supplémentaires seront ignorées, S'il y a "
+"plus de colonnes résultats que de requêtes XPath, les colonnes "
+"supplémentaires seront NULL."
+
+#. sect1/sect2/para
+#: xml2.sgml:292
+msgid ""
+"Notice that this example defines the <structname>page_count</structname> "
+"result column as an integer. The function deals internally with string "
+"representations, so when you say you want an integer in the output, it will "
+"take the string representation of the XPath result and use PostgreSQL input "
+"functions to transform it into an integer (or whatever type the "
+"<type>AS</type> clause requests). An error will result if it can't do this "
+"&mdash; for example if the result is empty &mdash; so you may wish to just "
+"stick to <type>text</type> as the column type if you think your data has any "
+"problems."
+msgstr ""
+"Notez que cet exemple définit la colonne résultat "
+"<structname>page_count</structname> en tant qu'entier (integer). La fonction "
+"gère en interne les représentations textes, donc quand vous dites que vous "
+"voulez un entier en sortie, il prendra la représentation texte du résultat "
+"XPath et utilisera les fonctions en entrée de PostgreSQL pour la transformer "
+"en entier (ou tout type que la clause <type>AS</type> réclame). Vous "
+"obtiendrez une erreur s'il ne peut pas le faire &mdash; par exemple si le "
+"résultat est vide &mdash; donc rester sur du texte est préférable si vous "
+"pensez que vos données peuvent poser problème."
+
+#. sect1/sect2/para
+#: xml2.sgml:303
+msgid ""
+"The calling <command>SELECT</command> statement doesn't necessarily have to "
+"be just <literal>SELECT *</literal> &mdash; it can reference the output "
+"columns by name or join them to other tables. The function produces a virtual"
+" table with which you can perform any operation you wish (e.g., aggregation, "
+"joining, sorting etc.). So we could also have:"
+msgstr ""
+"L'instruction SELECT n'a pas besoin d'être un <literal>SELECT *</literal>. "
+"Elle peut référencer les colonnes par nom ou les joindre à d'autres tables. "
+"La fonction produit une table virtuelle avec laquelle vous pouvez réaliser "
+"toutes les opérations que vous souhaitez (c'est-à-dire agrégation, jointure, "
+"tri, etc.) Donc nous pouvons aussi avoir&nbsp;:"
+
+#. sect1/sect2/para
+#: xml2.sgml:317
+msgid ""
+"as a more complicated example. Of course, you could wrap all of this in a "
+"view for convenience."
+msgstr ""
+"comme exemple plus compliqué. Bien sûr, vous pouvez placer tout ceci dans une"
+" vue pour une utilisation plus simple."
+
+#. sect1/sect2/sect3/title
+#: xml2.sgml:322
+msgid "Multivalued Results"
+msgstr "Résultats à plusieurs valeurs"
+
+#. sect1/sect2/sect3/para
+#: xml2.sgml:325
+msgid ""
+"The <function>xpath_table</function> function assumes that the results of "
+"each XPath query might be multivalued, so the number of rows returned by the "
+"function may not be the same as the number of input documents. The first row "
+"returned contains the first result from each query, the second row the second"
+" result from each query. If one of the queries has fewer values than the "
+"others, null values will be returned instead."
+msgstr ""
+"La fonction <function>xpath_table</function> suppose que les résultats de "
+"chaque requête XPath ramènent plusieurs valeurs, donc le nombre de lignes "
+"renvoyées par la fonction pourrait ne pas être le même que le nombre de "
+"documents en entrée. La première ligne renvoyée contient le premier résultat "
+"de chaque requête, la deuxième le second résultat de chaque requête. Si une "
+"des requêtes a moins de valeurs que les autres, des valeurs NULL seront "
+"renvoyées."
+
+#. sect1/sect2/sect3/para
+#: xml2.sgml:334
+msgid ""
+"In some cases, a user will know that a given XPath query will return only a "
+"single result (perhaps a unique document identifier) &mdash; if used "
+"alongside an XPath query returning multiple results, the single-valued result"
+" will appear only on the first row of the result. The solution to this is to "
+"use the key field as part of a join against a simpler XPath query. As an "
+"example:"
+msgstr ""
+"Dans certains cas, un utilisateur saura qu'une requête XPath renverra "
+"seulement un seul résultat, peut-être un identifiant unique de document) "
+"&mdash; si elle est utilisée avec une requête XPath renvoyant plusieurs "
+"résultats, le résultat sur une ligne apparaîtra seulement sur la première "
+"ligne du résultat. La solution à cela est d'utiliser le champ clé pour une "
+"jointure avec une requête XPath. Comme exemple&nbsp;:"
+
+#. sect1/sect2/sect3/para
+#: xml2.sgml:372
+msgid ""
+"To get <literal>doc_num</literal> on every line, the solution is to use two "
+"invocations of <function>xpath_table</function> and join the results:"
+msgstr ""
+"Pour obtenir <literal>doc_num</literal> sur chaque ligne, la solution est "
+"d'utiliser deux appels à <function>xpath_table</function> et joindre les "
+"résultats&nbsp;:"
+
+#. sect1/sect2/title
+#: xml2.sgml:397
+msgid "XSLT Functions"
+msgstr "Fonctions XSLT"
+
+#. sect1/sect2/para
+#: xml2.sgml:400
+msgid "The following functions are available if libxslt is installed:"
+msgstr "Les fonctions suivantes sont disponibles si libxslt est installé."
+
+#. sect1/sect2/sect3/title
+#: xml2.sgml:404
+msgid "<literal>xslt_process</literal>"
+msgstr "<literal>xslt_process</literal>"
+
+#. sect1/sect2/sect3/indexterm/primary
+#: xml2.sgml:407
+msgid "xslt_process"
+msgstr "xslt_process"
+
+#. sect1/sect2/sect3/para
+#: xml2.sgml:415
+msgid ""
+"This function applies the XSL stylesheet to the document and returns the "
+"transformed result. The <literal>paramlist</literal> is a list of parameter "
+"assignments to be used in the transformation, specified in the form "
+"<literal>a=1,b=2</literal>. Note that the parameter parsing is very simple-"
+"minded: parameter values cannot contain commas!"
+msgstr ""
+"Cette fonction applique la feuille de style XSLT au document et renvoie le "
+"résultat transformé. Le paramètre <literal>paramlist</literal> est une liste "
+"de paramètres à utiliser dans la transformation, spécifiée sous la forme "
+"'a=1,b=2'. Notez que l'analyse des paramètres est simpliste&nbsp;: les "
+"valeurs des paramètres ne peuvent pas contenir de virgules&nbsp;!"
+
+#. sect1/sect2/sect3/para
+#: xml2.sgml:424
+msgid ""
+"There is also a two-parameter version of <function>xslt_process</function> "
+"which does not pass any parameters to the transformation."
+msgstr ""
+"Il existe aussi une version de <function>xslt_process</function> à deux "
+"paramètres qui ne passe pas de paramètres pour la transformation."
+
+#. sect1/sect2/title
+#: xml2.sgml:431
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: xml2.sgml:434
+msgid "John Gray <email>jgray@azuli.co.uk</email>"
+msgstr "John Gray <email>jgray@azuli.co.uk</email>"
+
+#. sect1/sect2/para
+#: xml2.sgml:438
+msgid ""
+"Development of this module was sponsored by Torchbox Ltd. (www.torchbox.com)."
+" It has the same BSD license as PostgreSQL."
+msgstr ""
+"Le développement de ce module a été sponsorisé par Torchbox Ltd. "
+"(www.torchbox.com) Il utilise la même licence BSD que PostgreSQL."

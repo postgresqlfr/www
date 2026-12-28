@@ -1,0 +1,1204 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 135 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/initdb.sgml:8
+msgid "initdb"
+msgstr "initdb"
+
+#. refentry/refmeta/refentrytitle
+#: ref/initdb.sgml:12
+msgid "<application>initdb</application>"
+msgstr "<application>initdb</application>"
+
+#. refentry/refmeta
+#: ref/initdb.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/initdb.sgml:18
+msgid "<refname>initdb</refname>"
+msgstr "<refname>initdb</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/initdb.sgml:19
+msgid "create a new <productname>PostgreSQL</productname> database cluster"
+msgstr "Créer un nouveau « cluster / instance »"
+
+#. refentry/refsect1/title
+#: ref/initdb.sgml:37
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:39
+msgid ""
+"<command>initdb</command> creates a new <productname>PostgreSQL</productname>"
+msgstr "<command>initdb</command> crée une nouvelle"
+
+#. refentry/refsect1/para/glossterm
+#: ref/initdb.sgml:40
+msgid "database cluster"
+msgstr "table"
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:44
+msgid "Creating a database cluster consists of creating the"
+msgstr "Créer une instance consiste à créer les"
+
+#. refentry/refsect1/para/glossterm
+#: ref/initdb.sgml:45
+msgid "directories"
+msgstr "répertoires"
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:45
+msgid ""
+"in which the cluster data will live, generating the shared catalog tables "
+"(tables that belong to the whole cluster rather than to any particular "
+"database), and creating the <literal>postgres</literal>, "
+"<literal>template1</literal>, and <literal>template0</literal> databases. The"
+" <literal>postgres</literal> database is a default database meant for use by "
+"users, utilities and third party applications. <literal>template1</literal> "
+"and <literal>template0</literal> are meant as source databases to be copied "
+"by later <command>CREATE DATABASE</command> commands. "
+"<literal>template0</literal> should never be modified, but you can add "
+"objects to <literal>template1</literal>, which by default will be copied into"
+" databases created later. See <xref linkend=\"manage-ag-templatedbs\"/> for "
+"more details."
+msgstr ""
+"dans lesquels sont stockées les données, créer les tables partagées du "
+"catalogue (tables partagées par toute l'instance, et non pas spécifique à une"
+" base), et créer les bases de données <literal>postgres</literal>, "
+"<literal>template1</literal> et <literal>template0</literal>. La base de "
+"données <literal>postgres</literal> est une base de données par défaut à "
+"destination des utilisateurs, des outils et des applications tiers. "
+"<literal>template1</literal> et <literal>template0</literal> sont des bases "
+"de données servant de source pour la copie réalisée par des commandes "
+"<command>CREATE DATABASE</command>. <literal>template0</literal> ne doit "
+"jamais être modifié mais vous pouvez ajouter des objets à "
+"<literal>template1</literal>, qui, par défaut, sera copiée dans toutes les "
+"bases créées ultérieurement. Voir <xref linkend=\"manage-ag-templatedbs\"/> "
+"pour plus de détails."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:61
+msgid ""
+"Although <command>initdb</command> will attempt to create the specified data "
+"directory, it might not have permission if the parent directory of the "
+"desired data directory is root-owned. To initialize in such a setup, create "
+"an empty data directory as root, then use <command>chown</command> to assign "
+"ownership of that directory to the database user account, then "
+"<command>su</command> to become the database user to run "
+"<command>initdb</command>."
+msgstr ""
+"<command>initdb</command> tente de créer le répertoire de données indiqué. Il"
+" se peut que la commande n'est pas les droits nécessaires si le répertoire "
+"parent du répertoire de données indiqué est possédé par root. Dans ce cas, "
+"pour réussir l'initialisation, il faut créer un répertoire de données vide en"
+" tant que root, puis utiliser <command>chown</command> pour en donner la "
+"possession au compte utilisateur de la base de données. <command>su</command>"
+" peut alors être utilisé pour prendre l'identité de l'utilisateur de la base "
+"de données et exécuter <command>initdb</command>."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:71
+msgid ""
+"<command>initdb</command> must be run as the user that will own the server "
+"process, because the server needs to have access to the files and directories"
+" that <command>initdb</command> creates. Since the server cannot be run as "
+"root, you must not run <command>initdb</command> as root either. (It will in "
+"fact refuse to do so.)"
+msgstr ""
+"<command>initdb</command> doit être exécuté par l'utilisateur propriétaire du"
+" processus serveur parce que le serveur doit avoir accès aux fichiers et "
+"répertoires créés par <command>initdb</command>. Comme le serveur ne peut pas"
+" être exécuté en tant que root, il est impératif de ne pas lancer "
+"<command>initdb</command> en tant que root. (En fait, "
+"<command>initdb</command> refuse de se lancer dans ces conditions.)"
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:80
+msgid ""
+"For security reasons the new cluster created by <command>initdb</command> "
+"will only be accessible by the cluster owner by default. The <option>--allow-"
+"group-access</option> option allows any user in the same group as the cluster"
+" owner to read files in the cluster. This is useful for performing backups as"
+" a non-privileged user."
+msgstr ""
+"Pour des raisons de sécurité, la nouvelle instance créée par "
+"<command>initdb</command> sera seulement accessible par défaut par le "
+"propriétaire de l'instance. L'option <option>--allow-group-access</option> "
+"permet à tout utilisateur du même groupe que le propriétaire de l'instance de"
+" lire les fichiers de l'instance. Ceci est utile pour réaliser des "
+"sauvegardes en tant qu'utilisateur non privilégié."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:88
+msgid ""
+"<command>initdb</command> initializes the database cluster's default locale "
+"and character set encoding. These can also be set separately for each "
+"database when it is created. <command>initdb</command> determines those "
+"settings for the template databases, which will serve as the default for all "
+"other databases."
+msgstr ""
+"<command>initdb</command> initialise la locale et l'encodage de jeu de "
+"caractères par défaut du cluster. Ils peuvent aussi être configurés "
+"séparément pour chaque base lors de leur création. <command>initdb</command> "
+"détermine ces paramètres pour les bases modèles servant de défaut pour toutes"
+" les autres bases."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:96
+msgid ""
+"By default, <command>initdb</command> uses the locale provider "
+"<literal>libc</literal> (see <xref linkend=\"locale-providers\"/>). The "
+"<literal>libc</literal> locale provider takes the locale settings from the "
+"environment, and determines the encoding from the locale settings."
+msgstr ""
+"Par défaut, <command>initdb</command> utilise le fournisseur local "
+"<literal>libc</literal> (voir <xref linkend=\"locale-providers\"/>). La "
+"locale <literal>libc</literal> utilise les paramètres de la locale de "
+"l'environnement système, et détermine l'encodage à partir des paramètres de "
+"la locale."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:103
+msgid ""
+"To choose a different locale for the cluster, use the option "
+"<option>--locale</option>. There are also individual options "
+"<option>--lc-*</option> and <option>--icu-locale</option> (see below) to set "
+"values for the individual locale categories. Note that inconsistent settings "
+"for different locale categories can give nonsensical results, so this should "
+"be used with care."
+msgstr ""
+"Pour choisir une locale différente de celle de l'instance, utilisez l'option "
+"<option>--locale</option>. Il existe aussi des options individuelles "
+"<option>--lc-*</option> et <option>--icu-locale</option> (voir ci-dessous) "
+"pour configurer les valeurs pour les catégories individuelles des locales. "
+"Notez que des paramètres incohérents pour des catégories différentes de "
+"locale peuvent donner des résultats insensés, donc c'est à utiliser avec "
+"prudence."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:112
+msgid ""
+"Alternatively, <command>initdb</command> can use the ICU library to provide "
+"locale services by specifying <literal>--locale-provider=icu</literal>. The "
+"server must be built with ICU support. To choose the specific ICU locale ID "
+"to apply, use the option <option>--icu-locale</option>. Note that for "
+"implementation reasons and to support legacy code, <command>initdb</command> "
+"will still select and initialize libc locale settings when the ICU locale "
+"provider is used."
+msgstr ""
+"Autrement, <command>initdb</command> peut utiliser la bibliothèque ICU pour "
+"fournir les services de locale en indiquant <literal>--locale-"
+"provider=icu</literal>. Le serveur doit être construit avec le support d'ICU."
+" Pour choisir l'identifiant spécifique de la locale ICU, utilisez l'option "
+"<option>--icu-locale</option>. Notez que pour des raisons d'implémentation et"
+" pour support le code historique, <command>initdb</command> sélectionnera et "
+"initialisera toujours les paramètres de la locale avec la libc quand le "
+"fournisseur de locale ICU est utilisé."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:122
+msgid ""
+"When <command>initdb</command> runs, it will print out the locale settings it"
+" has chosen. If you have complex requirements or specified multiple options, "
+"it is advisable to check that the result matches what was intended."
+msgstr ""
+"Lors de l'exécution d'<command>initdb</command>, cette commande affichera les"
+" paramètres de la locale qu'elle a choisi. Si vous avez des besoins complexes"
+" ou si vous spécifiez plusieurs options, il est conseillé de vérifier que le "
+"résultat corresponde à la locale attendue."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:129
+msgid ""
+"More details about locale settings can be found in <xref "
+"linkend=\"locale\"/>."
+msgstr ""
+"Pour plus de détails sur la configuration de la locale, voir <xref "
+"linkend=\"locale\"/>."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:134
+msgid ""
+"To alter the default encoding, use the <option>--encoding</option>. More "
+"details can be found in <xref linkend=\"multibyte\"/>."
+msgstr ""
+"Pour modifier l'encodage par défaut, utilisez l'option "
+"<option>--encoding</option>. <xref linkend=\"multibyte\"/> propose plus "
+"d'options."
+
+#. refentry/refsect1/title
+#: ref/initdb.sgml:141
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:146
+msgid ""
+"<option>-A <replaceable class=\"parameter\">authmethod</replaceable></option>"
+msgstr ""
+"<option>-A <replaceable "
+"class=\"parameter\">méthode_auth</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:147
+msgid ""
+"<option>--auth=<replaceable "
+"class=\"parameter\">authmethod</replaceable></option>"
+msgstr ""
+"<option>--auth=<replaceable "
+"class=\"parameter\">méthode_auth</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:150
+msgid ""
+"This option specifies the default authentication method for local users used "
+"in <filename>pg_hba.conf</filename> (<literal>host</literal> and "
+"<literal>local</literal> lines). See <xref linkend=\"auth-pg-hba-conf\"/> for"
+" an overview of valid values."
+msgstr ""
+"Cette option spécifie la méthode d'authentification par défaut pour les "
+"utilisateurs locaux utilisée dans <filename>pg_hba.conf</filename> (lignes "
+"<literal>host</literal> et <literal>local</literal>). Voir <xref "
+"linkend=\"auth-pg-hba-conf\"/> pour un aperçu des valeurs valides."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:157
+msgid ""
+"<command>initdb</command> will prepopulate <filename>pg_hba.conf</filename> "
+"entries using the specified authentication method for non-replication as well"
+" as replication connections."
+msgstr ""
+"<command>initdb</command> pré-remplira les entrées de "
+"<filename>pg_hba.conf</filename> en utilisant la méthode d'authentification "
+"spécifiée pour les connexions qui ne sont pas pour la réplication aussi bien "
+"que pour les connexions de réplication."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:164
+msgid ""
+"Do not use <literal>trust</literal> unless you trust all local users on your "
+"system. <literal>trust</literal> is the default for ease of installation."
+msgstr ""
+"N'utilisez pas <literal>trust</literal> à moins que vous ne fassiez "
+"entièrement confiance à tous les utilisateurs locaux sur votre système. "
+"<literal>trust</literal> est utilisé par défaut pour faciliter "
+"l'installation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:171
+msgid ""
+"<option>--auth-host=<replaceable "
+"class=\"parameter\">authmethod</replaceable></option>"
+msgstr ""
+"<option>--auth-host=<replaceable "
+"class=\"parameter\">méthode_auth</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:174
+msgid ""
+"This option specifies the authentication method for local users via TCP/IP "
+"connections used in <filename>pg_hba.conf</filename> (<literal>host</literal>"
+" lines)."
+msgstr ""
+"Cette option spécifie la méthode d'authentification pour les utilisateurs "
+"définis dans le fichier <filename>pg_hba.conf</filename> et qui peuvent se "
+"connecter localement via une connexion TCP/IP (lignes "
+"<literal>host</literal>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:182
+msgid ""
+"<option>--auth-local=<replaceable "
+"class=\"parameter\">authmethod</replaceable></option>"
+msgstr ""
+"<option>--auth-local=<replaceable "
+"class=\"parameter\">méthode_auth</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:185
+msgid ""
+"This option specifies the authentication method for local users via Unix-"
+"domain socket connections used in <filename>pg_hba.conf</filename> "
+"(<literal>local</literal> lines)."
+msgstr ""
+"Cette option spécifie la méthode d'authentification pour les utilisateurs "
+"définis dans le fichier <filename>pg_hba.conf</filename> et qui peuvent se "
+"connecter localement via une socket de domaine Unix (lignes "
+"<literal>local</literal>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:193
+msgid "<option>-D <replaceable class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>-D <replaceable "
+"class=\"parameter\">répertoire_données</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:194
+msgid ""
+"<option>--pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>--pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:197
+msgid ""
+"This option specifies the directory where the database cluster should be "
+"stored. This is the only information required by <command>initdb</command>, "
+"but you can avoid writing it by setting the <envar>PGDATA</envar> environment"
+" variable, which can be convenient since the database server "
+"(<command>postgres</command>) can find the data directory later by the same "
+"variable."
+msgstr ""
+"Indique le répertoire de stockage de la grappe de bases de données. C'est la "
+"seule information requise par <command>initdb</command>. Il est possible "
+"d'éviter de préciser cette option en configurant la variable d'environnement "
+"<envar>PGDATA</envar>. Cela permet, de plus, au serveur de bases de données "
+"(<command>postgres</command>) de trouver le répertoire par cette même "
+"variable."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:209
+msgid "<option>-E <replaceable class=\"parameter\">encoding</replaceable></option>"
+msgstr "<option>-E <replaceable class=\"parameter\">locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:210
+msgid ""
+"<option>--encoding=<replaceable "
+"class=\"parameter\">encoding</replaceable></option>"
+msgstr ""
+"<option>--encoding=<replaceable "
+"class=\"parameter\">locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:213
+msgid ""
+"Selects the encoding of the template databases. This will also be the default"
+" encoding of any database you create later, unless you override it then. The "
+"character sets supported by the <productname>PostgreSQL</productname> server "
+"are described in <xref linkend=\"multibyte-charset-supported\"/>."
+msgstr ""
+"Sélectionne l'encodage des bases de données modèles. Cela sera aussi "
+"l'encodage par défaut de toute base créée ultérieurement, sauf si vous "
+"surchargez cette configuration. Les jeux de caractères acceptés par le "
+"serveur <productname>PostgreSQL</productname> sont décrits dans <xref "
+"linkend=\"multibyte-charset-supported\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:220
+msgid ""
+"By default, the template database encoding is derived from the locale. If "
+"<xref linkend=\"app-initdb-option-no-locale\"/> is specified (or "
+"equivalently, if the locale is <literal>C</literal> or "
+"<literal>POSIX</literal>), then the default is <literal>UTF8</literal> for "
+"the ICU provider and <literal>SQL_ASCII</literal> for the "
+"<literal>libc</literal> provider."
+msgstr ""
+"Par défaut, l'encodage de la base modèle est dérivé de la locale. Si <xref "
+"linkend=\"app-initdb-option-no-locale\"/> est précisé (ou, de façon "
+"équivalente, si la locale est <literal>C</literal> ou "
+"<literal>POSIX</literal>), alors le défaut est <literal>UTF8</literal> pour "
+"le fournisseur ICU et <literal>SQL_ASCII</literal> pour le fournisseur "
+"<literal>libc</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:231
+msgid "<option>-g</option>"
+msgstr "<option>-g</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:232
+msgid "<option>--allow-group-access</option>"
+msgstr "<option>--allow-group-access</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:235
+msgid ""
+"Allows users in the same group as the cluster owner to read all cluster files"
+" created by <command>initdb</command>. This option is ignored on "
+"<productname>Windows</productname> as it does not support "
+"<acronym>POSIX</acronym>-style group permissions."
+msgstr ""
+"Autorise les utilisateurs du même groupe que le propriétaire de l'instance à "
+"lire tous les fichiers de l'instance créés par <command>initdb</command>. "
+"Cette option est ignorée sur <productname>Windows</productname> car ce "
+"système ne supporte pas les droits de groupe du style "
+"<acronym>POSIX</acronym>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:244
+msgid "<option>--icu-locale=<replaceable>locale</replaceable></option>"
+msgstr "<option>--icu-locale=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:247
+msgid ""
+"Specifies the ICU locale when the ICU provider is used. Locale support is "
+"described in <xref linkend=\"locale\"/>."
+msgstr ""
+"Indique la locale ICU quand le fournisseur ICU est utilisé. Le support de la "
+"locale est décrit dans <xref linkend=\"locale\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:254
+msgid "<option>--icu-rules=<replaceable>rules</replaceable></option>"
+msgstr "<option>--icu-rules=<replaceable>règles</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:257
+msgid ""
+"Specifies additional collation rules to customize the behavior of the default"
+" collation. This is supported for ICU only."
+msgstr ""
+"Indique les règles supplémentaires de collation pour personnaliser le "
+"comportement de la collation par défaut. Seul ICU l'accepte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:264
+msgid "<option>-k</option>"
+msgstr "<option>-k</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:265
+msgid "<option>--data-checksums</option>"
+msgstr "<option>--data-checksums</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:268
+msgid ""
+"Use checksums on data pages to help detect corruption by the I/O system that "
+"would otherwise be silent. This is enabled by default; use <xref "
+"linkend=\"app-initdb-no-data-checksums\"/> to disable checksums."
+msgstr ""
+"Utilise des sommes de contrôle sur les pages de données pour aider à la "
+"détection d'une corruption par le système en entrée/sortie qui serait "
+"autrement passée sous silence. C'est activé par défaut&nbsp;; utilisez <xref "
+"linkend=\"app-initdb-no-data-checksums\"/> pour désactiver les sommes de "
+"contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:275
+msgid ""
+"Enabling checksums might incur a small performance penalty. If set, checksums"
+" are calculated for all objects, in all databases. All checksum failures will"
+" be reported in the <link linkend=\"monitoring-pg-stat-database-view\"> "
+"<structname>pg_stat_database</structname></link> view. See <xref "
+"linkend=\"checksums\" /> for details."
+msgstr ""
+"Activer les sommes de contrôle peut causer une petite pénalité sur les "
+"performances. Si elle est activée, les sommes de contrôle sont calculées pour"
+" tous les objets de chaque base de données. Tous les échecs lors des "
+"vérifications des sommes de contrôle seront rapportés dans la vue <link "
+"linkend=\"monitoring-pg-stat-database-view\"> "
+"<structname>pg_stat_database</structname></link>. Voir <xref "
+"linkend=\"checksums\" /> pour les détails."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:287
+msgid "<option>--locale=<replaceable>locale</replaceable></option>"
+msgstr "<option>--locale=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:290
+msgid ""
+"Sets the default locale for the database cluster. If this option is not "
+"specified, the locale is inherited from the environment that "
+"<command>initdb</command> runs in. Locale support is described in <xref "
+"linkend=\"locale\"/>."
+msgstr ""
+"Configure la locale par défaut pour le cluster. Si cette option n'est pas "
+"précisée, la locale est héritée de l'environnement d'exécution "
+"d'<command>initdb</command>. Le support des locales est décrit dans <xref "
+"linkend=\"locale\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:296
+msgid ""
+"If <option>--locale-provider</option> is <literal>builtin</literal>, "
+"<option>--locale</option> or <option>--builtin-locale</option> must be "
+"specified and set to <literal>C</literal>, <literal>C.UTF-8</literal> or "
+"<literal>PG_UNICODE_FAST</literal>."
+msgstr ""
+"Si <option>--locale-provider</option> vaut <literal>builtin</literal>, "
+"<option>--locale</option> ou <option>--builtin-locale</option> doit être "
+"précisé et configuré à <literal>C</literal>, <literal>C.UTF-8</literal> ou "
+"<literal>PG_UNICODE_FAST</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:305
+msgid "<option>--lc-collate=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-collate=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:306
+msgid "<option>--lc-ctype=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-ctype=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:307
+msgid "<option>--lc-messages=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-messages=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:308
+msgid "<option>--lc-monetary=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-monetary=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:309
+msgid "<option>--lc-numeric=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-numeric=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:310
+msgid "<option>--lc-time=<replaceable>locale</replaceable></option>"
+msgstr "<option>--lc-time=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:314
+msgid ""
+"Like <option>--locale</option>, but only sets the locale in the specified "
+"category."
+msgstr ""
+"Même principe que <option>--locale</option>, mais seule la locale de la "
+"catégorie considérée est configurée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:321
+msgid "<option>--no-locale</option>"
+msgstr "<option>--no-locale</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:324
+msgid "Equivalent to <option>--locale=C</option>."
+msgstr "Équivalent à <option>--locale=C</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:330
+msgid "<option>--builtin-locale=<replaceable>locale</replaceable></option>"
+msgstr "<option>--builtin-locale=<replaceable>locale</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:333
+msgid ""
+"Specifies the locale name when the builtin provider is used. Locale support "
+"is described in <xref linkend=\"locale\"/>."
+msgstr ""
+"Indique le nom de la locale quand le fournisseur natif est utilisé. Le "
+"support de la locale est décrit dans <xref linkend=\"locale\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:340
+msgid ""
+"<option>--locale-"
+"provider={<literal>builtin</literal>|<literal>libc</literal>|<literal>icu</literal>}</option>"
+msgstr ""
+"<option>--locale-"
+"provider={<literal>builtin</literal>|<literal>libc</literal>|<literal>icu</literal>}</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:343
+msgid ""
+"This option sets the locale provider for databases created in the new "
+"cluster. It can be overridden in the <command>CREATE DATABASE</command> "
+"command when new databases are subsequently created. The default is "
+"<literal>libc</literal> (see <xref linkend=\"locale-providers\"/>)."
+msgstr ""
+"Cette option initialise le fournisseur de la locale pour les bases de données"
+" créées dans la nouvelle instance. Elle peut être surchargée dans la commande"
+" <command>CREATE DATABASE</command> quand de nouvelles bases sont créées. La "
+"valeur par défaut est <literal>libc</literal> (voir <xref linkend=\"locale-"
+"providers\"/>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:353
+msgid "<option>--no-data-checksums</option>"
+msgstr "<option>--no-data-checksums</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:356
+msgid "Do not enable data checksums."
+msgstr "Ne pas activer les sommes de contrôle sur les fichiers de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:362
+msgid "<option>--pwfile=<replaceable>filename</replaceable></option>"
+msgstr "<option>--pwfile=<replaceable>nomfichier</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:365
+msgid ""
+"Makes <command>initdb</command> read the bootstrap superuser's password from "
+"a file. The first line of the file is taken as the password."
+msgstr ""
+"Incite <command>initdb</command> à lire le mot de passe du superutilisateur "
+"bootstrap à partir d'un fichier. La première ligne du fichier est utilisée "
+"comme mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:372
+msgid "<option>-T <replaceable>config</replaceable></option>"
+msgstr "<option>-T <replaceable>config</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:373
+msgid "<option>--text-search-config=<replaceable>config</replaceable></option>"
+msgstr ""
+"<option>--text-search-config=<replaceable>config</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:376
+msgid ""
+"Sets the default text search configuration. See <xref linkend=\"guc-default-"
+"text-search-config\"/> for further information."
+msgstr ""
+"Définit la configuration par défaut pour la recherche de texte. Voir <xref "
+"linkend=\"guc-default-text-search-config\"/> pour de plus amples "
+"informations."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:383
+msgid "<option>-U <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-U <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:384
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:387
+msgid "Sets the user name of the"
+msgstr "Configure le nom de l'utilisateur défini comme"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/glossterm
+#: ref/initdb.sgml:388
+msgid "bootstrap superuser"
+msgstr ""
+"superutilisateur de démarrage (<foreignphrase>bootstrap</foreignphrase>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:388
+msgid ""
+". This defaults to the name of the operating-system user running "
+"<command>initdb</command>."
+msgstr ""
+". Par défaut, c'est le nom de l'utilisateur du système d'exploitation "
+"exécutant la commande <command>initdb</command>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:396
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:397
+msgid "<option>--pwprompt</option>"
+msgstr "<option>--pwprompt</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:400
+msgid ""
+"Makes <command>initdb</command> prompt for a password to give the bootstrap "
+"superuser. If you don't plan on using password authentication, this is not "
+"important. Otherwise you won't be able to use password authentication until "
+"you have a password set up."
+msgstr ""
+"Force <command>initdb</command> à demander un mot de passe pour le "
+"superutilisateur bootstrap. Cela n'a pas d'importance lorsqu'aucune "
+"authentification par mot de passe n'est envisagée. Dans le cas contraire, "
+"l'authentification par mot de passe n'est pas utilisable tant qu'un mot de "
+"passe pour le superutilisateur n'est pas défini."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:410
+msgid ""
+"<option>-X <replaceable class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>-X <replaceable class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:411
+msgid ""
+"<option>--waldir=<replaceable "
+"class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>--waldir=<replaceable "
+"class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:414
+msgid ""
+"This option specifies the directory where the write-ahead log should be "
+"stored."
+msgstr "Définit le répertoire de stockage des journaux de transactions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:421
+msgid "<option>--wal-segsize=<replaceable>size</replaceable></option>"
+msgstr "<option>--wal-segsize=<replaceable>size</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:424
+msgid ""
+"Set the <firstterm>WAL segment size</firstterm>, in megabytes. This is the "
+"size of each individual file in the WAL log. The default size is 16 "
+"megabytes. The value must be a power of 2 between 1 and 1024 (megabytes). "
+"This option can only be set during initialization, and cannot be changed "
+"later."
+msgstr ""
+"Configure la <firstterm>taille d'un segment WAL</firstterm> en mégaoctets. "
+"C'est la taille d'un fichier individuel des journaux de transactions. La "
+"taille par défaut est de 16 Mo. La valeur doit être une puissance de 2 entre "
+"1 et 1024 (mégaoctets). Cette option est seulement configurable au moment de "
+"l'initialisation. Elle ne peut plus être changée après."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:432
+msgid ""
+"It may be useful to adjust this size to control the granularity of WAL log "
+"shipping or archiving. Also, in databases with a high volume of WAL, the "
+"sheer number of WAL files per directory can become a performance and "
+"management problem. Increasing the WAL file size will reduce the number of "
+"WAL files."
+msgstr ""
+"Il pourrait être utile d'ajuster cette taille pour contrôler la granularité "
+"de la copie ou de l'archivage des journaux de transactions. De plus, dans les"
+" bases à gros volumes d'écritures, le grand nombre de fichiers de journaux de"
+" transactions par répertoire peut devenir un problème de performance et de "
+"gestion. Augmenter la taille des fichiers WAL réduira le nombre de fichiers "
+"WAL."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:444
+msgid "Other, less commonly used, options are also available:"
+msgstr "D'autres options, moins utilisées, sont disponibles&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:448
+msgid ""
+"<option>-c "
+"<replaceable>name</replaceable>=<replaceable>value</replaceable></option>"
+msgstr ""
+"<option>-c "
+"<replaceable>nom</replaceable>=<replaceable>valeur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:449
+msgid ""
+"<option>--set "
+"<replaceable>name</replaceable>=<replaceable>value</replaceable></option>"
+msgstr ""
+"<option>--set "
+"<replaceable>nom</replaceable>=<replaceable>valeur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:452
+msgid ""
+"Forcibly set the server parameter <replaceable>name</replaceable> to "
+"<replaceable>value</replaceable> during <command>initdb</command>, and also "
+"install that setting in the generated <filename>postgresql.conf</filename> "
+"file, so that it will apply during future server runs. This option can be "
+"given more than once to set several parameters. It is primarily useful when "
+"the environment is such that the server will not start at all using the "
+"default parameters."
+msgstr ""
+"Définit de force le paramètre serveur <replaceable>nom</replaceable> à "
+"<replaceable>valeur</replaceable> pendant <command>initdb</command>, et "
+"installe aussi ce paramétrage dans le fichier "
+"<filename>postgresql.conf</filename>, pour qu'il s'applique sur les "
+"prochaines exécution du serveur. Cette option peut être utilisée plus d'une "
+"fois pour configurer plusieurs paramètres. C'est principalement utile quand "
+"l'environnement empêcherait le serveur de démarrer avec les paramètres par "
+"défaut."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:465
+msgid "<option>-d</option>"
+msgstr "<option>-d</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:466
+msgid "<option>--debug</option>"
+msgstr "<option>--debug</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:469
+msgid ""
+"Print debugging output from the bootstrap backend and a few other messages of"
+" lesser interest for the general public. The bootstrap backend is the program"
+" <command>initdb</command> uses to create the catalog tables. This option "
+"generates a tremendous amount of extremely boring output."
+msgstr ""
+"Affiche les informations de débogage du processus amorce et quelques autres "
+"messages de moindre intérêt pour le grand public. Le processus amorce est le "
+"programme qu'<command>initdb</command> lance pour créer les tables "
+"catalogues. Cette option engendre une quantité considérable de messages "
+"ennuyeux."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:479
+msgid "<option>--discard-caches</option>"
+msgstr "<option>--discard-caches</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:482
+msgid ""
+"Run the bootstrap backend with the <literal>debug_discard_caches=1</literal> "
+"option. This takes a very long time and is only of use for deep debugging."
+msgstr ""
+"Exécute le processus bootstrap avec l'option "
+"<literal>debug_discard_caches=1</literal>. Ceci prend beaucoup de temps et "
+"doit seulement être utilisé pour des séances de débugage intense."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:490
+msgid ""
+"<option>-L <replaceable class=\"parameter\">directory</replaceable></option>"
+msgstr ""
+"<option>-L <replaceable class=\"parameter\">répertoire</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:493
+msgid ""
+"Specifies where <command>initdb</command> should find its input files to "
+"initialize the database cluster. This is normally not necessary. You will be "
+"told if you need to specify their location explicitly."
+msgstr ""
+"Indique à <command>initdb</command> où trouver les fichiers d'entrée "
+"nécessaires à l'initialisation du cluster. En temps normal, cela n'est pas "
+"nécessaire. Un message est affiché lorsque leur emplacement doit être indiqué"
+" de manière explicite."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:502
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:503
+msgid "<option>--no-clean</option>"
+msgstr "<option>--no-clean</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:506
+msgid ""
+"By default, when <command>initdb</command> determines that an error prevented"
+" it from completely creating the database cluster, it removes any files it "
+"might have created before discovering that it cannot finish the job. This "
+"option inhibits tidying-up and is thus useful for debugging."
+msgstr ""
+"Par défaut, lorsqu'<command>initdb</command> rencontre une erreur qui "
+"l'empêche de finaliser la création du cluster, le programme supprime tous les"
+" fichiers créés avant l'erreur. Cette option désactive le nettoyage. Elle est"
+" utile pour le débogage."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:516
+msgid "<option>-N</option>"
+msgstr "<option>-N</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:517
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:520
+msgid ""
+"By default, <command>initdb</command> will wait for all files to be written "
+"safely to disk. This option causes <command>initdb</command> to return "
+"without waiting, which is faster, but means that a subsequent operating "
+"system crash can leave the data directory corrupt. Generally, this option is "
+"useful for testing, but should not be used when creating a production "
+"installation."
+msgstr ""
+"Par défaut, <command>initdb</command> attendra que tous les fichiers soient "
+"correctement écrit sur disque. Cette option permet à "
+"<command>initdb</command> de quitter sans attendre, ce qui est plus rapide, "
+"mais ce qui signifie aussi qu'un crash du système d'exploitation "
+"immédiatement après peut aboutir à une corruption du répertoire des données. "
+"Cette option n'est réellement utile que pour les tests et ne devrait pas être"
+" utilisée lors de la mise en place d'un serveur en production."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:531
+msgid "<option>--no-sync-data-files</option>"
+msgstr "<option>--no-sync-data-files</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:534
+msgid ""
+"By default, <command>initdb</command> safely writes all database files to "
+"disk. This option instructs <command>initdb</command> to skip synchronizing "
+"all files in the individual database directories, the database directories "
+"themselves, and the tablespace directories, i.e., everything in the "
+"<filename>base</filename> subdirectory and any other tablespace directories. "
+"Other files, such as those in <literal>pg_wal</literal> and "
+"<literal>pg_xact</literal>, will still be synchronized unless the "
+"<option>--no-sync</option> option is also specified."
+msgstr ""
+"Par défaut, <command>initdb</command> écrit de manière sécurisée tous les "
+"fichiers de données de l'instance. L'option force <command>initdb</command> à"
+" ignorer la synchronisation de tous les fichiers des répertoires de "
+"l'instance, les répertoires des bases et des tablespaces, c'est-à-dire tout "
+"ce qui se trouve dans le sous-répertoire <filename>base</filename> et dans "
+"les répertoires des tablespaces. Les autres fichiers, comme ceux des "
+"répertoires <literal>pg_wal</literal> et <literal>pg_xact</literal>, seront "
+"toujours synchronisés sauf si l'option <option>--no-sync</option> est aussi "
+"spécifiée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:545
+msgid ""
+"Note that if <option>--no-sync-data-files</option> is used in conjunction "
+"with <option>--sync-method=syncfs</option>, some or all of the aforementioned"
+" files and directories will be synchronized because <literal>syncfs</literal>"
+" processes entire file systems."
+msgstr ""
+"Notez que si <option>--no-sync-data-files</option> est utilisé en même temps "
+"que <option>--sync-method=syncfs</option>, certains voire tous les fichiers "
+"et répertoires déjà mentionnés seront synchronisés parce que "
+"<literal>syncfs</literal> traite les systèmes de fichiers entiers."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:551
+msgid ""
+"This option is primarily intended for internal use by tools that separately "
+"ensure the skipped files are synchronized to disk."
+msgstr ""
+"Cette option est principalement pour but une utilisation interne par les "
+"outils qui s'assurent séparément que les fichiers ignorées sont malgré tout "
+"synchronisés sur disque."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:558
+msgid "<option>--no-instructions</option>"
+msgstr "<option>--no-instructions</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:561
+msgid ""
+"By default, <command>initdb</command> will write instructions for how to "
+"start the cluster at the end of its output. This option causes those "
+"instructions to be left out. This is primarily intended for use by tools that"
+" wrap <command>initdb</command> in platform-specific behavior, where those "
+"instructions are likely to be incorrect."
+msgstr ""
+"Par défaut, <command>initdb</command> écrira les instructions de lancement de"
+" l'instance à la fin de son exécution. Cette option permet de ne pas afficher"
+" ces instructions. Ceci a principalement pour cible les outils qui font appel"
+" à <command>initdb</command> et pour qui ces instructions ont des chances "
+"d'être erronées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:571
+msgid "<option>-s</option>"
+msgstr "<option>-s</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:572
+msgid "<option>--show</option>"
+msgstr "<option>--show</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:575
+msgid ""
+"Show internal settings and exit, without doing anything else. This can be "
+"used to debug the <application>initdb</application> installation."
+msgstr ""
+"Affiche les configurations internes, puis quitte, sans rien faire de plus. "
+"Ceci peut être utilisé pour débugguer l'installation de "
+"<application>initdb</application>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:583
+msgid "<option>--sync-method=<replaceable>method</replaceable></option>"
+msgstr "<option>--sync-method=<replaceable>method</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:586
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, "
+"<command>initdb</command> will recursively open and synchronize all files in "
+"the data directory. The search for files will follow symbolic links for the "
+"WAL directory and each configured tablespace."
+msgstr ""
+"Quand il est initialisé à <literal>fsync</literal>, qui est la valeur par "
+"défaut, <command>initdb</command> va ouvrir récursivement tous les fichiers "
+"du répertoire de données et les synchroniser sur disque. La recherche des "
+"fichiers suivra les liens symboliques pour le répertoire des journaux de "
+"transactions et chaque tablespace configuré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:592
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file systems that contain the data directory,"
+" the WAL files, and each tablespace. See <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> for information about the caveats to be aware of when using "
+"<literal>syncfs</literal>."
+msgstr ""
+"Sur Linux, <literal>syncfs</literal> peut être utilisé à la place pour "
+"demander au système d'exploitation de synchroniser les systèmes de fichiers "
+"complets qui contiennent le répertoire des données, les journaux de "
+"transactions et chaque tablespace. Voir <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> pour plus d'informations sur les points importants à "
+"connaître lors de l'utilisation de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:599
+msgid "This option has no effect when <option>--no-sync</option> is used."
+msgstr ""
+"Cette option n'a aucun effet quand <option>--no-sync</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:605
+msgid "<option>-S</option>"
+msgstr "<option>-S</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:606
+msgid "<option>--sync-only</option>"
+msgstr "<option>--sync-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:609
+msgid ""
+"Safely write all database files to disk and exit. This does not perform any "
+"of the normal <application>initdb</application> operations. Generally, this "
+"option is useful for ensuring reliable recovery after changing <xref "
+"linkend=\"guc-fsync\"/> from <literal>off</literal> to <literal>on</literal>."
+msgstr ""
+"Écrit en toute sécurité tous les fichiers de la base sur disque, puis quitte."
+" Ceci ne réalise aucune des opérations normales "
+"d'<application>initdb</application>. Habituellement, cette option est utile "
+"pour s'assurer une restauration fiable après la modification de <xref "
+"linkend=\"guc-fsync\"/> de <literal>off</literal> à <literal>on</literal>."
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:621
+msgid "Other options:"
+msgstr "D'autres options&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:625
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:626
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:629
+msgid "Print the <application>initdb</application> version and exit."
+msgstr "Affiche la version de <application>initdb</application> puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/initdb.sgml:636
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:639
+msgid ""
+"Show help about <application>initdb</application> command line arguments, and"
+" exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>initdb</application>, puis quitte"
+
+#. refentry/refsect1/title
+#: ref/initdb.sgml:651
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/initdb.sgml:655
+msgid "<envar>PGDATA</envar>"
+msgstr "<envar>PGDATA</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:659
+msgid ""
+"Specifies the directory where the database cluster is to be stored; can be "
+"overridden using the <option>-D</option> option."
+msgstr ""
+"Indique le répertoire de stockage de la grappe de bases de données&nbsp;; "
+"peut être surchargé avec l'option <option>-D</option>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/initdb.sgml:666
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:669
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/initdb.sgml:677
+msgid "<envar>TZ</envar>"
+msgstr "<envar>TZ</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/initdb.sgml:681
+msgid ""
+"Specifies the default time zone of the created database cluster. The value "
+"should be a full time zone name (see <xref linkend=\"datatype-timezones\"/>)."
+msgstr ""
+"Précise le fuseau horaire par défaut de l'instance. Cette valeur doit être un"
+" nom complet de fuseau horaire (voir <xref linkend=\"datatype-timezones\"/>)."
+
+#. refentry/refsect1/title
+#: ref/initdb.sgml:692
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/initdb.sgml:695
+msgid ""
+"<command>initdb</command> can also be invoked via <command>pg_ctl "
+"initdb</command>."
+msgstr ""
+"<command>initdb</command> peut aussi être appelé avec <command>pg_ctl "
+"initdb</command>."
+
+#. refentry/refsect1/title
+#: ref/initdb.sgml:701
+msgid "See Also"
+msgstr "Voir aussi"

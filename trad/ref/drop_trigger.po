@@ -1,0 +1,160 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 22 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_trigger.sgml:8 ref/drop_trigger.sgml:12
+msgid "DROP TRIGGER"
+msgstr "DROP TRIGGER"
+
+#. refentry/refmeta
+#: ref/drop_trigger.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_trigger.sgml:18
+msgid "<refname>DROP TRIGGER</refname>"
+msgstr "<refname>DROP TRIGGER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_trigger.sgml:19
+msgid "remove a trigger"
+msgstr "Supprimer un trigger"
+
+#. refentry/refsect1/title
+#: ref/drop_trigger.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_trigger.sgml:32
+msgid ""
+"<command>DROP TRIGGER</command> removes an existing trigger definition. To "
+"execute this command, the current user must be the owner of the table for "
+"which the trigger is defined."
+msgstr ""
+"<command>DROP TRIGGER</command> supprime la définition d'un trigger. Seul le "
+"propriétaire de la table sur laquelle le trigger est défini peut exécuter "
+"cette commande."
+
+#. refentry/refsect1/title
+#: ref/drop_trigger.sgml:39
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_trigger.sgml:44
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_trigger.sgml:47
+msgid ""
+"Do not throw an error if the trigger does not exist. A notice is issued in "
+"this case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_trigger.sgml:54
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_trigger.sgml:57
+msgid "The name of the trigger to remove."
+msgstr "Le nom du trigger à supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_trigger.sgml:63
+msgid "<replaceable class=\"parameter\">table_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_table</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_trigger.sgml:66
+msgid ""
+"The name (optionally schema-qualified) of the table for which the trigger is "
+"defined."
+msgstr ""
+"Le nom de la table (éventuellement qualifié du nom du schéma) sur laquelle le"
+" trigger est défini."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_trigger.sgml:73
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_trigger.sgml:76
+msgid ""
+"Automatically drop objects that depend on the trigger, and in turn all "
+"objects that depend on those objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets qui dépendent de ce trigger, ainsi que "
+"tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_trigger.sgml:84
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_trigger.sgml:87
+msgid ""
+"Refuse to drop the trigger if any objects depend on it. This is the default."
+msgstr ""
+"Refuse de supprimer le trigger si des objets dependent de lui. C'est le "
+"comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_trigger.sgml:96
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_trigger.sgml:99
+msgid ""
+"Destroy the trigger <literal>if_dist_exists</literal> on the table "
+"<literal>films</literal>:"
+msgstr ""
+"Destruction du trigger <literal>si_dist_existe</literal> de la table "
+"<literal>films</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_trigger.sgml:108
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_trigger.sgml:111
+msgid ""
+"The <command>DROP TRIGGER</command> statement in "
+"<productname>PostgreSQL</productname> is incompatible with the SQL standard. "
+"In the SQL standard, trigger names are not local to tables, so the command is"
+" simply <literal>DROP TRIGGER <replaceable>name</replaceable></literal>."
+msgstr ""
+"L'instruction <command>DROP TRIGGER</command> de "
+"<productname>PostgreSQL</productname> est incompatible avec le standard SQL. "
+"Dans le standard, les noms de triggers ne se définissent pas par rapport aux "
+"tables. La commande est donc simplement <literal>DROP TRIGGER "
+"<replaceable>nom</replaceable></literal>."
+
+#. refentry/refsect1/title
+#: ref/drop_trigger.sgml:120
+msgid "See Also"
+msgstr "Voir aussi"

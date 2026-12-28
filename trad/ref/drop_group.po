@@ -1,0 +1,67 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 9 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_group.sgml:8 ref/drop_group.sgml:12
+msgid "DROP GROUP"
+msgstr "DROP GROUP"
+
+#. refentry/refmeta
+#: ref/drop_group.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_group.sgml:18
+msgid "<refname>DROP GROUP</refname>"
+msgstr "<refname>DROP GROUP</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_group.sgml:19
+msgid "remove a database role"
+msgstr "Supprimer un rôle de base de données"
+
+#. refentry/refsect1/title
+#: ref/drop_group.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_group.sgml:32
+msgid ""
+"<command>DROP GROUP</command> is now an alias for <link linkend=\"sql-"
+"droprole\"><command>DROP ROLE</command></link>."
+msgstr ""
+"<command>DROP GROUP</command> est désormais un alias de <link linkend=\"sql-"
+"droprole\"><command>DROP ROLE</command></link>."
+
+#. refentry/refsect1/title
+#: ref/drop_group.sgml:38
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_group.sgml:41
+msgid ""
+"There is no <command>DROP GROUP</command> statement in the SQL standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DROP GROUP</command> dans le standard "
+"SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_group.sgml:46
+msgid "See Also"
+msgstr "Voir aussi"

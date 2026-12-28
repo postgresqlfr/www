@@ -1,0 +1,91 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 7 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: func/func.sgml:4
+msgid "Functions and Operators"
+msgstr "Fonctions et opérateurs"
+
+#. chapter/indexterm/primary
+#: func/func.sgml:7
+msgid "function"
+msgstr "fonction"
+
+#. chapter/indexterm/primary
+#: func/func.sgml:11
+msgid "operator"
+msgstr "opérateur"
+
+#. chapter/para
+#: func/func.sgml:15
+msgid ""
+"<productname>PostgreSQL</productname> provides a large number of functions "
+"and operators for the built-in data types. This chapter describes most of "
+"them, although additional special-purpose functions appear in relevant "
+"sections of the manual. Users can also define their own functions and "
+"operators, as described in <xref linkend=\"server-programming\"/>. The "
+"<application>psql</application> commands <command>\\df</command> and "
+"<command>\\do</command> can be used to list all available functions and "
+"operators, respectively."
+msgstr ""
+"<productname>PostgreSQL</productname> fournit un grand nombre de fonctions et"
+" d'opérateurs pour les types de données natifs. Ce chapitre en décrit la "
+"plupart, bien que certaines fonctions spéciales apparaissent dans des "
+"sections plus adéquates du manuel. Les utilisateurs peuvent aussi définir "
+"leurs propres fonctions et opérateurs, comme décrit dans <xref "
+"linkend=\"server-programming\"/>. Les méta-commandes <command>\\df</command> "
+"et <command>\\do</command> de <application>psql</application> peuvent être "
+"utilisées pour lister, respectivement, toutes les fonctions et tous les "
+"opérateurs disponibles."
+
+#. chapter/para
+#: func/func.sgml:27
+msgid ""
+"The notation used throughout this chapter to describe the argument and result"
+" data types of a function or operator is like this:"
+msgstr ""
+"La notation utilisée dans ce chapitre pour décrire les types de données des "
+"arguments et du résultat d'une fonction ou d'un opérateur ressemble à "
+"ceci&nbsp;"
+
+#. chapter/para
+#: func/func.sgml:32
+msgid ""
+"which says that the function <function>repeat</function> takes one text and "
+"one integer argument and returns a result of type text. The right arrow is "
+"also used to indicate the result of an example, thus:"
+msgstr ""
+"qui signifie que la fonction <function>repeat</function> prend un premier "
+"argument de type <literal>text</literal> et un deuxième argument de type "
+"<literal>integer</literal>. Elle renvoie un résultat de type text. La flèche "
+"droite est aussi utilisée pour indiquer le résultat d'un exemple, par "
+"exemple&nbsp;:"
+
+#. chapter/para
+#: func/func.sgml:41
+msgid ""
+"If you are concerned about portability then note that most of the functions "
+"and operators described in this chapter, with the exception of the most "
+"trivial arithmetic and comparison operators and some explicitly marked "
+"functions, are not specified by the <acronym>SQL</acronym> standard. Some of "
+"this extended functionality is present in other <acronym>SQL</acronym> "
+"database management systems, and in many cases this functionality is "
+"compatible and consistent between the various implementations."
+msgstr ""
+"Si vous êtes préoccupé par la portabilité, notez que la plupart des fonctions"
+" et opérateurs décrits dans ce chapitre, à l'exception des opérateurs "
+"arithmétiques et de comparaison triviaux, et de certaines fonctions indiquées"
+" explicitement, ne sont pas indiqués dans le standard <acronym>SQL</acronym>."
+" Certaines sont présentes dans d'autres moteurs de bases de données. Dans "
+"certains cas, elles sont compatibles et cohérentes sur les différentes "
+"implémentations."

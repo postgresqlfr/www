@@ -1,0 +1,1855 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 156 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: spgist.sgml:4
+msgid "SP-GiST Indexes"
+msgstr "Index SP-GiST"
+
+#. sect1/indexterm/primary
+#: spgist.sgml:7
+msgid "index"
+msgstr "index"
+
+#. sect1/indexterm/secondary
+#: spgist.sgml:8
+msgid "SP-GiST"
+msgstr "SP-GiST"
+
+#. sect1/sect2/title
+#: spgist.sgml:12
+msgid "Introduction"
+msgstr "Introduction"
+
+#. sect1/sect2/para
+#: spgist.sgml:15
+msgid ""
+"<acronym>SP-GiST</acronym> is an abbreviation for space-partitioned "
+"<acronym>GiST</acronym>. <acronym>SP-GiST</acronym> supports partitioned "
+"search trees, which facilitate development of a wide range of different non-"
+"balanced data structures, such as quad-trees, k-d trees, and radix trees "
+"(tries). The common feature of these structures is that they repeatedly "
+"divide the search space into partitions that need not be of equal size. "
+"Searches that are well matched to the partitioning rule can be very fast."
+msgstr ""
+"<acronym>SP-GiST</acronym> est une abréviation pour les espaces géographiques"
+" partitionnées avec <acronym>GiST</acronym>. <acronym>SP-GiST</acronym> "
+"supporte les arbres de recherche partitionnés, qui facilitent le "
+"développement d'un grand nombre de structures de données non balancées "
+"différentes, comme les <foreignphrase>quadtree</foreignphrase>, les arbres "
+"k-d et les arbres de <foreignphrase>radix</foreignphrase>. Le principal "
+"intérêt de ces structures et la division régulière de l'espace de recherche "
+"en partitions de taille égales. Les recherches qui correspondent bien avec la"
+" règle de partitionnement peuvent être très rapides."
+
+#. sect1/sect2/para
+#: spgist.sgml:26
+msgid ""
+"These popular data structures were originally developed for in-memory usage. "
+"In main memory, they are usually designed as a set of dynamically allocated "
+"nodes linked by pointers. This is not suitable for direct storing on disk, "
+"since these chains of pointers can be rather long which would require too "
+"many disk accesses. In contrast, disk-based data structures should have a "
+"high fanout to minimize I/O. The challenge addressed by <acronym>SP-"
+"GiST</acronym> is to map search tree nodes to disk pages in such a way that a"
+" search need access only a few disk pages, even if it traverses many nodes."
+msgstr ""
+"Ces fameuses structures de données ont été initialement conçues pour une "
+"exécution en mémoire. Dans la mémoire principale, elles sont généralement "
+"conçues comme un ensemble de nœuds alloués dynamiquement et reliés entre eux "
+"par des pointeurs. Cette organisation ne peut pas être transposée directement"
+" sur disque car ces suites de pointeurs peuvent nécessiter un nombre d'accès "
+"disque trop important. Au contraire, les structures de données adaptées au "
+"disque devraient permettre de charger simultanément un grand nombre de "
+"données (<foreignphrase>high fanout</foreignphrase>) pour minimiser les accès"
+" disque. Le challenge proposé par <acronym>SP-GiST</acronym> est de faire "
+"correspondre les nœuds des arbres de recherche avec les pages du disque de "
+"manière à ce qu'une recherche ne nécessite qu'un faible nombre d'accès "
+"disque, même si il nécessite de traverser plusieurs nœuds."
+
+#. sect1/sect2/para
+#: spgist.sgml:38
+msgid ""
+"Like <acronym>GiST</acronym>, <acronym>SP-GiST</acronym> is meant to allow "
+"the development of custom data types with the appropriate access methods, by "
+"an expert in the domain of the data type, rather than a database expert."
+msgstr ""
+"Tout comme <acronym>GiST</acronym>, <acronym>SP-GiST</acronym> est destiné à "
+"permettre le développement de types de données personnalisées, disposant des "
+"méthodes d'accès appropriées, par un expert du domaine plutôt que par un "
+"expert en base de données."
+
+#. sect1/sect2/para
+#: spgist.sgml:44
+msgid ""
+"Some of the information here is derived from Purdue University's SP-GiST "
+"Indexing Project <ulink url=\"https://www.cs.purdue.edu/spgist/\">web "
+"site</ulink>. The <acronym>SP-GiST</acronym> implementation in "
+"<productname>PostgreSQL</productname> is primarily maintained by Teodor "
+"Sigaev and Oleg Bartunov, and there is more information on their"
+msgstr ""
+"Une partie des informations fournies ici sont extraites du <ulink "
+"url=\"https://www.cs.purdue.edu/spgist/\">site web</ulink> du projet "
+"d'indexation SP-GiST de l'université Purdue. L'implémentation de <acronym>SP-"
+"GiST</acronym> dans <productname>PostgreSQL</productname> est principalement "
+"maintenue par Teodor Sigaev et Oleg Bartunov, plus d'informations sont "
+"disponibles sur leur"
+
+#. sect1/sect2/para
+#: spgist.sgml:51
+msgid ""
+"<ulink url=\"http://www.sai.msu.su/~megera/wiki/spgist_dev\">web "
+"site</ulink>."
+msgstr ""
+"<ulink url=\"http://www.sai.msu.su/~megera/wiki/spgist_dev\">site "
+"web</ulink>."
+
+#. sect1/sect2/title
+#: spgist.sgml:57
+msgid "Built-in Operator Classes"
+msgstr "Classes d'opérateurs intégrées"
+
+#. sect1/sect2/para
+#: spgist.sgml:60
+msgid ""
+"The core <productname>PostgreSQL</productname> distribution includes the "
+"<acronym>SP-GiST</acronym> operator classes shown in <xref linkend=\"spgist-"
+"builtin-opclasses-table\"/>."
+msgstr ""
+"La distribution de <productname>PostgreSQL</productname> inclut les classes "
+"d'opérateur <acronym>SP-GiST</acronym> indiquées dans <xref linkend=\"spgist-"
+"builtin-opclasses-table\"/>."
+
+#. sect1/sect2/table/title
+#: spgist.sgml:66
+msgid "Built-in <acronym>SP-GiST</acronym> Operator Classes"
+msgstr "Classes d'opérateurs <acronym>SP-GiST</acronym> internes"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: spgist.sgml:70
+msgid "Name"
+msgstr "Nom"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: spgist.sgml:71
+msgid "Indexable Operators"
+msgstr "Opérateurs indexables"
+
+#. sect1/sect2/table/tgroup/thead/row/entry
+#: spgist.sgml:72
+msgid "Ordering Operators"
+msgstr "Opérateurs de tri"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:77
+msgid "<literal>box_ops</literal>"
+msgstr "<literal>box_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:78
+msgid "<literal>&lt;&lt; (box,box)</literal>"
+msgstr "<literal>&lt;&lt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:79
+msgid "<literal>&lt;-&gt; (box,point)</literal>"
+msgstr "<literal>&lt;-&gt; (box,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:81
+msgid "<literal>&amp;&lt; (box,box)</literal>"
+msgstr "<literal>&amp;&lt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:82
+msgid "<literal>&amp;&gt; (box,box)</literal>"
+msgstr "<literal>&amp;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:83
+msgid "<literal>&gt;&gt; (box,box)</literal>"
+msgstr "<literal>&gt;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:84
+msgid "<literal>&lt;@ (box,box)</literal>"
+msgstr "<literal>&lt;@ (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:85
+msgid "<literal>@&gt; (box,box)</literal>"
+msgstr "<literal>@&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:86
+msgid "<literal>~= (box,box)</literal>"
+msgstr "<literal>~= (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:87
+msgid "<literal>&amp;&amp; (box,box)</literal>"
+msgstr "<literal>&amp;&amp; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:88
+msgid "<literal>&lt;&lt;| (box,box)</literal>"
+msgstr "<literal>&lt;&lt;| (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:89
+msgid "<literal>&amp;&lt;| (box,box)</literal>"
+msgstr "<literal>&amp;&lt;| (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:90
+msgid "<literal>|&amp;&gt; (box,box)</literal>"
+msgstr "<literal>|&amp;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:91
+msgid "<literal>|&gt;&gt; (box,box)</literal>"
+msgstr "<literal>|&gt;&gt; (box,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:94
+msgid "<literal>inet_ops</literal>"
+msgstr "<literal>inet_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:95
+msgid "<literal>&lt;&lt; (inet,inet)</literal>"
+msgstr "<literal>&lt;&lt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:98
+msgid "<literal>&lt;&lt;= (inet,inet)</literal>"
+msgstr "<literal>&lt;&lt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:99
+msgid "<literal>&gt;&gt; (inet,inet)</literal>"
+msgstr "<literal>&gt;&gt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:100
+msgid "<literal>&gt;&gt;= (inet,inet)</literal>"
+msgstr "<literal>&gt;&gt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:101
+msgid "<literal>= (inet,inet)</literal>"
+msgstr "<literal>= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:102
+msgid "<literal>&lt;&gt; (inet,inet)</literal>"
+msgstr "<literal>&lt;&gt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:103
+msgid "<literal>&lt; (inet,inet)</literal>"
+msgstr "<literal>&lt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:104
+msgid "<literal>&lt;= (inet,inet)</literal>"
+msgstr "<literal>&lt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:105
+msgid "<literal>&gt; (inet,inet)</literal>"
+msgstr "<literal>&gt; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:106
+msgid "<literal>&gt;= (inet,inet)</literal>"
+msgstr "<literal>&gt;= (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:107
+msgid "<literal>&amp;&amp; (inet,inet)</literal>"
+msgstr "<literal>&amp;&amp; (inet,inet)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:110
+msgid "<literal>kd_point_ops</literal>"
+msgstr "<literal>kd_point_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:111 spgist.sgml:139
+msgid "<literal>|&gt;&gt; (point,point)</literal>"
+msgstr "<literal>|&gt;&gt; (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:112 spgist.sgml:140
+msgid "<literal>&lt;-&gt; (point,point)</literal>"
+msgstr "<literal>&lt;-&gt; (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:114 spgist.sgml:142
+msgid "<literal>&lt;&lt; (point,point)</literal>"
+msgstr "<literal>&lt;&lt; (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:115 spgist.sgml:143
+msgid "<literal>&gt;&gt; (point,point)</literal>"
+msgstr "<literal>&gt;&gt; (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:116 spgist.sgml:144
+msgid "<literal>&lt;&lt;| (point,point)</literal>"
+msgstr "<literal>&lt;&lt;| (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:117 spgist.sgml:145
+msgid "<literal>~= (point,point)</literal>"
+msgstr "<literal>~= (point,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:118 spgist.sgml:146
+msgid "<literal>&lt;@ (point,box)</literal>"
+msgstr "<literal>&lt;@ (point,box)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:121
+msgid "<literal>poly_ops</literal>"
+msgstr "<literal>poly_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:122
+msgid "<literal>&lt;&lt; (polygon,polygon)</literal>"
+msgstr "<literal>&lt;&lt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:123
+msgid "<literal>&lt;-&gt; (polygon,point)</literal>"
+msgstr "<literal>&lt;-&gt; (polygon,point)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:125
+msgid "<literal>&amp;&lt; (polygon,polygon)</literal>"
+msgstr "<literal>&amp;&lt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:126
+msgid "<literal>&amp;&gt; (polygon,polygon)</literal>"
+msgstr "<literal>&amp;&gt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:127
+msgid "<literal>&gt;&gt; (polygon,polygon)</literal>"
+msgstr "<literal>&gt;&gt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:128
+msgid "<literal>&lt;@ (polygon,polygon)</literal>"
+msgstr "<literal>&lt;@ (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:129
+msgid "<literal>@&gt; (polygon,polygon)</literal>"
+msgstr "<literal>@&gt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:130
+msgid "<literal>~= (polygon,polygon)</literal>"
+msgstr "<literal>~= (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:131
+msgid "<literal>&amp;&amp; (polygon,polygon)</literal>"
+msgstr "<literal>&amp;&amp; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:132
+msgid "<literal>&lt;&lt;| (polygon,polygon)</literal>"
+msgstr "<literal>&lt;&lt;| (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:133
+msgid "<literal>&amp;&lt;| (polygon,polygon)</literal>"
+msgstr "<literal>&amp;&lt;| (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:134
+msgid "<literal>|&gt;&gt; (polygon,polygon)</literal>"
+msgstr "<literal>|&gt;&gt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:135
+msgid "<literal>|&amp;&gt; (polygon,polygon)</literal>"
+msgstr "<literal>|&amp;&gt; (polygon,polygon)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:138
+msgid "<literal>quad_point_ops</literal>"
+msgstr "<literal>quad_point_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:149
+msgid "<literal>range_ops</literal>"
+msgstr "<literal>range_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:150
+msgid "<literal>= (anyrange,anyrange)</literal>"
+msgstr "<literal>= (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:153
+msgid "<literal>&amp;&amp; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&amp; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:154
+msgid "<literal>@&gt; (anyrange,anyelement)</literal>"
+msgstr "<literal>@&gt; (anyrange,anyelement)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:155
+msgid "<literal>@&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>@&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:156
+msgid "<literal>&lt;@ (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt;@ (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:157
+msgid "<literal>&lt;&lt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&lt;&lt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:158
+msgid "<literal>&gt;&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&gt;&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:159
+msgid "<literal>&amp;&lt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&lt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:160
+msgid "<literal>&amp;&gt; (anyrange,anyrange)</literal>"
+msgstr "<literal>&amp;&gt; (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:161
+msgid "<literal>-|- (anyrange,anyrange)</literal>"
+msgstr "<literal>-|- (anyrange,anyrange)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:164
+msgid "<literal>text_ops</literal>"
+msgstr "<literal>text_ops</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:165
+msgid "<literal>= (text,text)</literal>"
+msgstr "<literal>= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:168
+msgid "<literal>&lt; (text,text)</literal>"
+msgstr "<literal>&lt; (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:169
+msgid "<literal>&lt;= (text,text)</literal>"
+msgstr "<literal>&lt;= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:170
+msgid "<literal>&gt; (text,text)</literal>"
+msgstr "<literal>&gt; (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:171
+msgid "<literal>&gt;= (text,text)</literal>"
+msgstr "<literal>&gt;= (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:172
+msgid "<literal>~&lt;~ (text,text)</literal>"
+msgstr "<literal>~&lt;~ (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:173
+msgid "<literal>~&lt;=~ (text,text)</literal>"
+msgstr "<literal>~&lt;=~ (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:174
+msgid "<literal>~&gt;=~ (text,text)</literal>"
+msgstr "<literal>~&gt;=~ (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:175
+msgid "<literal>~&gt;~ (text,text)</literal>"
+msgstr "<literal>~&gt;~ (text,text)</literal>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry
+#: spgist.sgml:176
+msgid "<literal>^@ (text,text)</literal>"
+msgstr "<literal>^@ (text,text)</literal>"
+
+#. sect1/sect2/para
+#: spgist.sgml:182
+msgid ""
+"Of the two operator classes for type <type>point</type>, "
+"<literal>quad_point_ops</literal> is the default. "
+"<literal>kd_point_ops</literal> supports the same operators but uses a "
+"different index data structure that may offer better performance in some "
+"applications."
+msgstr ""
+"Sur les deux classes d'opérateurs pour le type <type>point</type>, "
+"<literal>quad_point_ops</literal> est celui par défaut. "
+"<literal>kd_point_ops</literal> gère les mêmes opérateurs mais utilise une "
+"structure de données différente pour l'index, structure pouvant offrir de "
+"meilleures performances pour certaines utilisations."
+
+#. sect1/sect2/para
+#: spgist.sgml:188
+msgid ""
+"The <literal>quad_point_ops</literal>, <literal>kd_point_ops</literal> and "
+"<literal>poly_ops</literal> operator classes support the "
+"<literal>&lt;-&gt;</literal> ordering operator, which enables the k-nearest "
+"neighbor (<literal>k-NN</literal>) search over indexed point or polygon data "
+"sets."
+msgstr ""
+"Les classes d'opérateurs <literal>quad_point_ops</literal>, "
+"<literal>kd_point_ops</literal> et <literal>poly_ops</literal> supportent "
+"l'ordre d'opérateur <literal>&lt;-&gt;</literal>, qui active la recherche de "
+"type voisin-le-plus-proche (<literal>k-NN</literal>) sur des ensembles de "
+"données composés de point ou polygon."
+
+#. sect1/sect2/title
+#: spgist.sgml:197
+msgid "Extensibility"
+msgstr "Extensibilité"
+
+#. sect1/sect2/para
+#: spgist.sgml:200
+msgid ""
+"<acronym>SP-GiST</acronym> offers an interface with a high level of "
+"abstraction, requiring the access method developer to implement only methods "
+"specific to a given data type. The <acronym>SP-GiST</acronym> core is "
+"responsible for efficient disk mapping and searching the tree structure. It "
+"also takes care of concurrency and logging considerations."
+msgstr ""
+"<acronym>SP-GiST</acronym> offre une interface avec un haut niveau "
+"d'abstraction, imposant au développeur des méthodes d'accès de n'implémenter "
+"que des méthodes spécifiques à un type de donnée spécifié. Le cœur de "
+"<acronym>SP-GiST</acronym> est responsable de l'efficacité du stockage sur le"
+" disque et de la recherche dans la structure arborescente. Il s'occupe aussi "
+"de la concurrence d'accès et des journaux."
+
+#. sect1/sect2/para
+#: spgist.sgml:208
+msgid ""
+"Leaf tuples of an <acronym>SP-GiST</acronym> tree usually contain values of "
+"the same data type as the indexed column, although it is also possible for "
+"them to contain lossy representations of the indexed column. Leaf tuples "
+"stored at the root level will directly represent the original indexed data "
+"value, but leaf tuples at lower levels might contain only a partial value, "
+"such as a suffix. In that case the operator class support functions must be "
+"able to reconstruct the original value using information accumulated from the"
+" inner tuples that are passed through to reach the leaf level."
+msgstr ""
+"Les lignes des feuilles d'un arbre <acronym>SP-GiST</acronym> contiennent "
+"habituellement des valeurs du même type de données que la colonne indexée, "
+"bien qu'il soit possible qu'ils contiennent des représentations à perte de la"
+" colonne indexée. Les enregistrements des feuilles stockés à la racine "
+"représenteront directement la valeur originale de la donnée indexée, mais les"
+" enregistrements des feuilles à des niveaux plus bas pourraient ne contenir "
+"qu'une valeur partielle, telle qu'un suffixe. Dans ce cas, les classes "
+"d'opérateurs des fonctions supportées devront être capables de reconstruire "
+"la valeur originale en utilisant les informations accumulées dans les lignes "
+"intermédiaires au travers du parcours de l'arbre et vers le niveau le plus "
+"bas."
+
+#. sect1/sect2/para
+#: spgist.sgml:220
+msgid ""
+"When an <acronym>SP-GiST</acronym> index is created with "
+"<literal>INCLUDE</literal> columns, the values of those columns are also "
+"stored in leaf tuples. The <literal>INCLUDE</literal> columns are of no "
+"concern to the <acronym>SP-GiST</acronym> operator class, so they are not "
+"discussed further here."
+msgstr ""
+"Quand un index <acronym>SP-GiST</acronym> est créé avec des colonnes "
+"<literal>INCLUDE</literal>, les valeurs de ces colonnes sont aussi stockées "
+"dans des enregistrements feuilles. Les colonnes <literal>INCLUDE</literal> ne"
+" concernent pas la classe d'opérateurs <acronym>SP-GiST</acronym>, donc elles"
+" ne seront pas discutées avec plus de détails ici."
+
+#. sect1/sect2/para
+#: spgist.sgml:228
+msgid ""
+"Inner tuples are more complex, since they are branching points in the search "
+"tree. Each inner tuple contains a set of one or more "
+"<firstterm>nodes</firstterm>, which represent groups of similar leaf values. "
+"A node contains a downlink that leads either to another, lower-level inner "
+"tuple, or to a short list of leaf tuples that all lie on the same index page."
+" Each node normally has a <firstterm>label</firstterm> that describes it; for"
+" example, in a radix tree the node label could be the next character of the "
+"string value. (Alternatively, an operator class can omit the node labels, if "
+"it works with a fixed set of nodes for all inner tuples; see <xref "
+"linkend=\"spgist-null-labels\"/>.) Optionally, an inner tuple can have a "
+"<firstterm>prefix</firstterm> value that describes all its members. In a "
+"radix tree this could be the common prefix of the represented strings. The "
+"prefix value is not necessarily really a prefix, but can be any data needed "
+"by the operator class; for example, in a quad-tree it can store the central "
+"point that the four quadrants are measured with respect to. A quad-tree inner"
+" tuple would then also contain four nodes corresponding to the quadrants "
+"around this central point."
+msgstr ""
+"Les lignes internes sont plus complexes car elles relient des points dans "
+"l'arbre de recherche. Chaque ligne intermédiaire contient un ensemble d'au "
+"moins un <firstterm>nœud</firstterm>, qui représente des groupes de valeurs "
+"similaires de feuilles. Un nœud contient un lien qui mène vers un autre nœud "
+"de niveau inférieur, ou une petite liste de lignes de feuilles qui "
+"appartiennent toutes à la même page d'index. Chaque nœud a un "
+"<firstterm>label</firstterm> qui le décrit. Par exemple, dans un arbre "
+"<foreignphrase>radix</foreignphrase>, le label du nœud peut être le caractère"
+" suivant de la chaîne de caractère. (Sinon, une classe d'opérateurs peut "
+"omettre les labels des nœuds si elle fonctionne avec un ensemble fixe de "
+"nœuds pour les enregistrements internes&nbsp;; voir <xref linkend =\"spgist-"
+"null-labels\"/>.) En option, une ligne intermédiaire peut avoir une valeur de"
+" <firstterm>préfixe</firstterm> qui décrit tous ses membres. Dans un arbre "
+"<foreignphrase>radix</foreignphrase>, cela peut être le préfixe commun des "
+"chaînes représentant les données. La valeur du préfixe n'est pas "
+"nécessairement réellement un préfixe, mais peut être toute donnée utilisée "
+"par la classe d'opérateurs. Par exemple, pour un "
+"<foreignphrase>quadtree</foreignphrase>, il peut stocker le barycentre des "
+"quatre points représenté par chaque feuille. Une ligne intermédiaire d'un "
+"<foreignphrase>quadtree</foreignphrase> contiendra aussi quatre nœuds "
+"correspondants à des points autour de ce point central."
+
+#. sect1/sect2/para
+#: spgist.sgml:249
+msgid ""
+"Some tree algorithms require knowledge of level (or depth) of the current "
+"tuple, so the <acronym>SP-GiST</acronym> core provides the possibility for "
+"operator classes to manage level counting while descending the tree. There is"
+" also support for incrementally reconstructing the represented value when "
+"that is needed, and for passing down additional data (called "
+"<firstterm>traverse values</firstterm>) during a tree descent."
+msgstr ""
+"Quelques algorithmes de recherche arborescente nécessite la connaissance du "
+"niveau (ou profondeur) de la ligne en cours, et ainsi le cœur de <acronym>SP-"
+"GiST</acronym> fournit aux classes d'opérateurs la possibilité de gérer le "
+"décompte des niveaux lors du parcours de l'arbre. Il fournit aussi le moyen "
+"de reconstruire de façon incrémentale la valeur représentée lorsque cela est "
+"nécessaire, et pour passer des données supplémentaires (appelées "
+"<firstterm>valeurs traverses</firstterm>) lors de la descente de l'arbre."
+
+#. sect1/sect2/note/para
+#: spgist.sgml:259
+msgid ""
+"The <acronym>SP-GiST</acronym> core code takes care of null entries. Although"
+" <acronym>SP-GiST</acronym> indexes do store entries for nulls in indexed "
+"columns, this is hidden from the index operator class code: no null index "
+"entries or search conditions will ever be passed to the operator class "
+"methods. (It is assumed that <acronym>SP-GiST</acronym> operators are strict "
+"and so cannot succeed for null values.) Null values are therefore not "
+"discussed further here."
+msgstr ""
+"Le code du cœur de <acronym>SP-GiST</acronym> tient aussi compte des valeurs "
+"NULL. Bien que les index <acronym>SP-GiST</acronym> stockent des entrées pour"
+" les valeurs NULL dans les colonnes indexées, cette implémentation reste non "
+"apparente au code de l'index de classe d'opérateur : aucune valeur NULL "
+"d'index ou de condition de recherche ne sera jamais transmis aux méthodes de "
+"la classe d'opérateurs (il est convenu que les opérateurs <acronym>SP-"
+"GiST</acronym> sont stricts et ainsi ne peuvent trouver des valeurs NULL). Le"
+" cas des valeurs NULL n'est ainsi plus abordé dans les paragraphes qui "
+"suivent."
+
+#. sect1/sect2/para
+#: spgist.sgml:270
+msgid ""
+"There are five user-defined methods that an index operator class for "
+"<acronym>SP-GiST</acronym> must provide, and two are optional. All five "
+"mandatory methods follow the convention of accepting two "
+"<type>internal</type> arguments, the first of which is a pointer to a C "
+"struct containing input values for the support method, while the second "
+"argument is a pointer to a C struct where output values must be placed. Four "
+"of the mandatory methods just return <type>void</type>, since all their "
+"results appear in the output struct; but <function>leaf_consistent</function>"
+" returns a <type>boolean</type> result. The methods must not modify any "
+"fields of their input structs. In all cases, the output struct is initialized"
+" to zeroes before calling the user-defined method. The optional sixth method "
+"<function>compress</function> accepts a <type>datum</type> to be indexed as "
+"the only argument and returns a value suitable for physical storage in a leaf"
+" tuple. The optional seventh method <function>options</function> accepts an "
+"<type>internal</type> pointer to a C struct, where opclass-specific "
+"parameters should be placed, and returns <type>void</type>."
+msgstr ""
+"Un index de classe d'opérateurs pour <acronym>SP-GiST</acronym> peut proposer"
+" cinq méthodes personnalisées, et deux optionnelles. Chacune de ces cinq "
+"méthodes obligatoires doit suivre la convention qui consiste à accepter deux "
+"arguments de type <type>internal</type>, le premier étant un pointeur vers "
+"une structure C contenant les valeurs en entrée de cette méthode, et le "
+"second étant un pointeur vers une structure C où les valeurs en sortie seront"
+" placées. Quatre de ces méthodes retournent <type>void</type> car leurs "
+"résultats sont présents dans la structure en sortie. Mais la méthode "
+"<function>leaf_consistent</function> retourne une valeur de type "
+"<type>boolean</type>. Les méthodes ne doivent modifier aucun des champs de la"
+" structure en entrée. Dans tous les cas, la structure en sortie est "
+"initialisée avec des zéros avant l'appel à la méthode personnalisée. La "
+"sixième méthode, optionnelle, <function>compress</function> accepte un "
+"<type>datum</type> à indexer comme seul argument et renvoie une valeur "
+"convenable pour un enregistrement physique dans une ligne feuille. La "
+"septième méthode, optionnelle, est appelée <function>options</function> et "
+"accepte un pointeur <type>internal</type> vers une structure C, remplie avec "
+"les paramètres spécifiques à la classe d'opérateurs, et renvoie "
+"<type>void</type>."
+
+#. sect1/sect2/para
+#: spgist.sgml:288
+msgid "The five mandatory user-defined methods are:"
+msgstr "Les cinq méthodes personnalisées sont&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:293
+msgid "<function>config</function>"
+msgstr "<function>config</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:296
+msgid ""
+"Returns static information about the index implementation, including the data"
+" type OIDs of the prefix and node label data types."
+msgstr ""
+"Retourne des informations statiques concernant l'implémentation des index, "
+"incluant les OID du type de données du préfixe et le type de données du label"
+" du nœud."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:300 spgist.sgml:378 spgist.sgml:547 spgist.sgml:641
+#: spgist.sgml:774 spgist.sgml:894
+msgid ""
+"The <acronym>SQL</acronym> declaration of the function must look like this:"
+msgstr ""
+"La déclaration <acronym>SQL</acronym> de la fonction doit ressembler à "
+"ceci&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:304
+msgid ""
+"The first argument is a pointer to a <structname>spgConfigIn</structname> C "
+"struct, containing input data for the function. The second argument is a "
+"pointer to a <structname>spgConfigOut</structname> C struct, which the "
+"function must fill with result data."
+msgstr ""
+"Le premier argument est un pointeur vers une structure C "
+"<structname>spgConfigIn</structname>, qui contient les données en entrée de "
+"la fonction. Le second argument est un pointeur vers une structure C "
+"<structname>spgConfigOut</structname>, qui permet à la fonction d'y spécifier"
+" les données en sortie."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:324
+msgid ""
+"<structfield>attType</structfield> is passed in order to support polymorphic "
+"index operator classes; for ordinary fixed-data-type operator classes, it "
+"will always have the same value and so can be ignored."
+msgstr ""
+"<structfield>attType</structfield> est fourni pour gérer les index "
+"polymorphiques de classe d'opérateurs. Pour les types de données ordinaires "
+"de classe d'opérateurs (fixés), il aura toujours la même valeur et peut ainsi"
+" être ignoré."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:330
+msgid ""
+"For operator classes that do not use prefixes, "
+"<structfield>prefixType</structfield> can be set to "
+"<literal>VOIDOID</literal>. Likewise, for operator classes that do not use "
+"node labels, <structfield>labelType</structfield> can be set to "
+"<literal>VOIDOID</literal>. <structfield>canReturnData</structfield> should "
+"be set true if the operator class is capable of reconstructing the "
+"originally-supplied index value. <structfield>longValuesOK</structfield> "
+"should be set true only when the <structfield>attType</structfield> is of "
+"variable length and the operator class is capable of segmenting long values "
+"by repeated suffixing (see <xref linkend=\"spgist-limits\"/>)."
+msgstr ""
+"Pour les classes d'opérateurs qui n'utilisent pas de préfixe, "
+"<structfield>prefixType</structfield> peut être défini à "
+"<literal>VOIDOID</literal>. De la même façon, pour les classes d'opérateurs "
+"qui n'utilisent pas de label de nœud, <structfield>labelType</structfield> "
+"peut être défini à <literal>VOIDOID</literal>. "
+"<structfield>canReturnData</structfield> peut être défini à true si la classe"
+" d'opérateurs est capable de reconstruire la valeur d'index fournie "
+"initialement. <structfield>longValuesOK</structfield> doit être défini à true"
+" uniquement lorsque <structfield>attType</structfield> est de longueur "
+"variable et que la classe d'opérateur est capable de segmenter les grandes "
+"valeurs en répétant les suffixes (voir <xref linkend=\"spgist-limits\"/>)."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:343
+msgid ""
+"<structfield>leafType</structfield> should match the index storage type "
+"defined by the operator class's <structfield>opckeytype</structfield> catalog"
+" entry. (Note that <structfield>opckeytype</structfield> can be zero, "
+"implying the storage type is the same as the operator class's input type, "
+"which is the most common situation.) For reasons of backward compatibility, "
+"the <function>config</function> method can set "
+"<structfield>leafType</structfield> to some other value, and that value will "
+"be used; but this is deprecated since the index contents are then incorrectly"
+" identified in the catalogs. Also, it's permissible to leave "
+"<structfield>leafType</structfield> uninitialized (zero); that is interpreted"
+" as meaning the index storage type derived from "
+"<structfield>opckeytype</structfield>."
+msgstr ""
+"<structfield>leafType</structfield> doit correspondre au type de stockage de "
+"l'index défini par l'entrée de catalogue "
+"<structfield>opckeytype</structfield> de la classe d'opérateurs. (Notez que "
+"<structfield>opckeytype</structfield> peut valoir zéro, impliquant que le "
+"type de stockage est le même que le type en entrée de la classe d'opérateurs,"
+" ce qui est la situation la plus commune.) Pour des raisons de compatibilité "
+"ascendante, la méthode <function>config</function> peut configurer "
+"<structfield>leafType</structfield> à toute autre valeur, et cette valeur "
+"sera utilisée&nbsp;; mais ceci est abandonné car le contenu de l'index est "
+"alors incorrectement identifié dans les catalogues. De plus, il est autorisé "
+"de laisser leave <structfield>leafType</structfield> non initialisé "
+"(zéro)&nbsp;; ceci est interprété comme signifiant que le type de stockage de"
+" l'index est dérivé de <structfield>opckeytype</structfield>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:360
+msgid ""
+"When <structfield>attType</structfield> and "
+"<structfield>leafType</structfield> are different, the optional method "
+"<function>compress</function> must be provided. Method "
+"<function>compress</function> is responsible for transformation of datums to "
+"be indexed from <structfield>attType</structfield> to "
+"<structfield>leafType</structfield>."
+msgstr ""
+"Quand <structfield>attType</structfield> et "
+"<structfield>leafType</structfield> sont différents, alors la méthode "
+"optionnelle <function>compress</function> doit être fournie. La méthode "
+"<function>compress</function> est responsable de la transformation des datums"
+" pour les indexer de <structfield>attType</structfield> vers "
+"<structfield>leafType</structfield>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:371
+msgid "<function>choose</function>"
+msgstr "<function>choose</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:374
+msgid "Chooses a method for inserting a new value into an inner tuple."
+msgstr ""
+"Choisit une méthode pour insérer une nouvelle valeur dans une ligne "
+"intermédiaire."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:382
+msgid ""
+"The first argument is a pointer to a <structname>spgChooseIn</structname> C "
+"struct, containing input data for the function. The second argument is a "
+"pointer to a <structname>spgChooseOut</structname> C struct, which the "
+"function must fill with result data."
+msgstr ""
+"Le premier argument est un pointeur vers une structure C "
+"<structname>spgChooseIn</structname>, qui contient les données en entrée de "
+"la fonction. Le second argument est un pointeur vers une structure C "
+"<structname>spgChooseOut</structname>, qui permet à la fonction d'y spécifier"
+" les données en sortie."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:442
+msgid ""
+"<structfield>datum</structfield> is the original datum of "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield> type "
+"that was to be inserted into the index. <structfield>leafDatum</structfield> "
+"is a value of "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield> "
+"type, which is initially a result of method <function>compress</function> "
+"applied to <structfield>datum</structfield> when method "
+"<function>compress</function> is provided, or the same value as "
+"<structfield>datum</structfield> otherwise. "
+"<structfield>leafDatum</structfield> can change at lower levels of the tree "
+"if the <function>choose</function> or <function>picksplit</function> methods "
+"change it. When the insertion search reaches a leaf page, the current value "
+"of <structfield>leafDatum</structfield> is what will be stored in the newly "
+"created leaf tuple. <structfield>level</structfield> is the current inner "
+"tuple's level, starting at zero for the root level. "
+"<structfield>allTheSame</structfield> is true if the current inner tuple is "
+"marked as containing multiple equivalent nodes (see <xref linkend=\"spgist-"
+"all-the-same\"/>). <structfield>hasPrefix</structfield> is true if the "
+"current inner tuple contains a prefix; if so, "
+"<structfield>prefixDatum</structfield> is its value. "
+"<structfield>nNodes</structfield> is the number of child nodes contained in "
+"the inner tuple, and <structfield>nodeLabels</structfield> is an array of "
+"their label values, or NULL if there are no labels."
+msgstr ""
+"<structfield>datum</structfield> est la valeur initiale de type "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield> de la"
+" donnée qui a été insérée dans l'index. <structfield>leafDatum</structfield> "
+"est une valeur de type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield> qui"
+" est initialement un résultat de la méthode <function>compress</function> "
+"appliquée à <structfield>datum</structfield> quand la méthode "
+"<function>compress</function> est fournie, ou la même valeur que "
+"<structfield>datum</structfield> dans le cas contraire. "
+"<structfield>leafDatum</structfield> peut changer à des niveaux inférieurs de"
+" l'arbre si la fonction <function>choose</function> ou "
+"<function>picksplit</function> change cette valeur. Lorsque la recherche liée"
+" à l'insertion atteint une feuille, la valeur actuelle de "
+"<structfield>leafDatum</structfield> sera stockée dans la nouvelle ligne de "
+"feuille créée. <structfield>level</structfield> est le niveau actuel de la "
+"ligne intermédiaire, en considérant que 0 est le niveau racine. "
+"<structfield>allTheSame</structfield> est true si la ligne intermédiaire "
+"actuelle est marquée comme contenant plusieurs nœuds équivalents. (voir <xref"
+" linkend=\"spgist-all-the-same\"/>). <structfield>hasPrefix</structfield> est"
+" vrai si la ligne intermédiaire actuelle contient un préfixe&nbsp;; si c'est "
+"le cas, <structfield>prefixDatum</structfield> est sa valeur. "
+"<structfield>nNodes</structfield> est le nombre de nœuds enfants contenus "
+"dans la ligne intermédiaire, et <structfield>nodeLabels</structfield> est un "
+"tableau des valeurs de leurs labels, ou NULL s'il n'y a pas de labels."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:471
+msgid ""
+"The <function>choose</function> function can determine either that the new "
+"value matches one of the existing child nodes, or that a new child node must "
+"be added, or that the new value is inconsistent with the tuple prefix and so "
+"the inner tuple must be split to create a less restrictive prefix."
+msgstr ""
+"La fonction <function>choose</function> peut déterminer si la nouvelle valeur"
+" correspond à un des nœuds enfants existants, ou si un nouvel enfant doit "
+"être ajouté, ou si la nouvelle valeur n'est pas consistante avec les préfixes"
+" de ligne et qu'ainsi la ligne intermédiaire doit être découpée pour créer un"
+" préfixe moins restrictif."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:479
+msgid ""
+"If the new value matches one of the existing child nodes, set "
+"<structfield>resultType</structfield> to <literal>spgMatchNode</literal>. Set"
+" <structfield>nodeN</structfield> to the index (from zero) of that node in "
+"the node array. Set <structfield>levelAdd</structfield> to the increment in "
+"<structfield>level</structfield> caused by descending through that node, or "
+"leave it as zero if the operator class does not use levels. Set "
+"<structfield>restDatum</structfield> to equal "
+"<structfield>leafDatum</structfield> if the operator class does not modify "
+"datums from one level to the next, or otherwise set it to the modified value "
+"to be used as <structfield>leafDatum</structfield> at the next level."
+msgstr ""
+"Si la nouvelle valeur correspond à un des nœuds enfants existants, définir "
+"<structfield>resultType</structfield> à <literal>spgMatchNode</literal>. et "
+"définir <structfield>nodeN</structfield> à l'index (à partir de 0) du nœud "
+"dans le tableau de nœud. Définir <structfield>levelAdd</structfield> à "
+"l'incrément de <structfield>level</structfield> nécessaire pour descendre au "
+"travers de ce nœud, ou le laisser à 0 si la classe d'opérateurs n'utilise pas"
+" de niveaux. Définir <structfield>restDatum</structfield> à la valeur de "
+"<structfield>leafDatum</structfield> si la classe d'opérateurs ne modifie pas"
+" les valeurs d'un niveau au suivant, ou dans le cas contraire, définir la "
+"valeur modifiée pour être utilisée comme valeur de "
+"<structfield>leafDatum</structfield> au niveau suivant."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:493
+msgid ""
+"If a new child node must be added, set <structfield>resultType</structfield> "
+"to <literal>spgAddNode</literal>. Set <structfield>nodeLabel</structfield> to"
+" the label to be used for the new node, and set "
+"<structfield>nodeN</structfield> to the index (from zero) at which to insert "
+"the node in the node array. After the node has been added, the "
+"<function>choose</function> function will be called again with the modified "
+"inner tuple; that call should result in an <literal>spgMatchNode</literal> "
+"result."
+msgstr ""
+"Si un nouveau nœud enfant doit être ajouté, définir "
+"<structfield>resultType</structfield> à <literal>spgAddNode</literal>. "
+"Définir <structfield>nodeLabel</structfield> au label à utiliser pour le "
+"nouveau nœud, et définir <structfield>nodeN</structfield> à l'index (de 0) "
+"auquel insérer le nœud dans le tableau de nœud. Après que ce nœud a été "
+"ajouté, la fonction <function>choose</function> sera appelée à nouveau avec "
+"la ligne intermédiaire modifiée. Cet appel devrait produire un résultat "
+"<literal>spgMatchNode</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:504
+msgid ""
+"If the new value is inconsistent with the tuple prefix, set "
+"<structfield>resultType</structfield> to <literal>spgSplitTuple</literal>. "
+"This action moves all the existing nodes into a new lower-level inner tuple, "
+"and replaces the existing inner tuple with a tuple having a single downlink "
+"pointing to the new lower-level inner tuple. Set "
+"<structfield>prefixHasPrefix</structfield> to indicate whether the new upper "
+"tuple should have a prefix, and if so set "
+"<structfield>prefixPrefixDatum</structfield> to the prefix value. This new "
+"prefix value must be sufficiently less restrictive than the original to "
+"accept the new value to be indexed. Set "
+"<structfield>prefixNNodes</structfield> to the number of nodes needed in the "
+"new tuple, and set <structfield>prefixNodeLabels</structfield> to a palloc'd "
+"array holding their labels, or to NULL if node labels are not required. Note "
+"that the total size of the new upper tuple must be no more than the total "
+"size of the tuple it is replacing; this constrains the lengths of the new "
+"prefix and new labels. Set <structfield>childNodeN</structfield> to the index"
+" (from zero) of the node that will downlink to the new lower-level inner "
+"tuple. Set <structfield>postfixHasPrefix</structfield> to indicate whether "
+"the new lower-level inner tuple should have a prefix, and if so set "
+"<structfield>postfixPrefixDatum</structfield> to the prefix value. The "
+"combination of these two prefixes and the downlink node's label (if any) must"
+" have the same meaning as the original prefix, because there is no "
+"opportunity to alter the node labels that are moved to the new lower-level "
+"tuple, nor to change any child index entries. After the node has been split, "
+"the <function>choose</function> function will be called again with the "
+"replacement inner tuple. That call may return an "
+"<literal>spgAddNode</literal> result, if no suitable node was created by the "
+"<literal>spgSplitTuple</literal> action. Eventually "
+"<function>choose</function> must return <literal>spgMatchNode</literal> to "
+"allow the insertion to descend to the next level."
+msgstr ""
+"Si la nouvelle valeur est cohérente avec le préfixe de ligne, définir "
+"<structfield>resultType</structfield> à <literal>spgSplitTuple</literal>. "
+"Cette action déplace tous les nœuds existants dans le nouveau niveau "
+"inférieur de la ligne intermédiaire, et remplace la ligne intermédiaire "
+"existant avec une ligne qui dispose d'un unique nœud qui est lié à la "
+"nouvelle ligne intermédiaire de niveau inférieur. Définir "
+"<structfield>prefixHasPrefix</structfield> pour indiquer si les nouvelles "
+"lignes supérieures doivent avoir un préfixe, et si c'est le cas, définir "
+"<structfield>prefixPrefixDatum</structfield> à la valeur du préfixe. Cette "
+"nouvelle valeur de préfixe doit être suffisamment moins restrictive que "
+"l'original pour accepter que la nouvelle valeur soit indexée. Définir "
+"<structfield>prefixNNodes</structfield> au nombre de nœuds nécessaires pour "
+"la nouvelle ligne et définir <structfield>prefixNodeLabels</structfield> à un"
+" tableau alloué avec palloc de leurs labels, ou à NULL si les labels des "
+"nœuds ne sont pas nécessaires. Noter que la taille totale de la nouvelle "
+"ligne supérieure ne doit pas dépasser la taille totale de la ligne qu'elle "
+"remplace&nbsp;; cela contraint les longueurs des nouveaux préfixes et labels."
+" Définir <structfield>postfixHasPrefix</structfield> pour indiquer si la "
+"nouvelle ligne intermédiaire de niveau inférieur aura un préfixe, et dans ce "
+"cas définir <structfield>postfixPrefixDatum</structfield> à la valeur du "
+"préfixe. La combinaison de ces deux préfixes et le label additionnel doit "
+"avoir la même signification que le préfixe original car il n'y a pas de moyen"
+" de modifier le label du nœud qui est déplacé vers la nouvelle ligne de "
+"niveau inférieur, ni de modifier une quelconque entrée d'index enfant. Après "
+"que ce nœud ait été découpé, la fonction <function>choose</function> sera "
+"appelée à nouveau avec la ligne intermédiaire de remplacement. Cet appel "
+"devrait retourner un <literal>spgAddNode</literal> car, à priori, le label du"
+" nœud ajouté lors de l'étape de découpage ne correspondra pas à la nouvelle "
+"valeur. Ainsi, après cette étape, il y aura une troisième étape qui "
+"retournera finalement <literal>spgMatchNode</literal> et permettra "
+"l'insertion pour descendre au niveau feuille."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:540
+msgid "<function>picksplit</function>"
+msgstr "<function>picksplit</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:543
+msgid "Decides how to create a new inner tuple over a set of leaf tuples."
+msgstr ""
+"Décide de la manière à suivre pour créer une ligne intermédiaire à partir "
+"d'un ensemble de lignes de feuilles."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:551
+msgid ""
+"The first argument is a pointer to a <structname>spgPickSplitIn</structname> "
+"C struct, containing input data for the function. The second argument is a "
+"pointer to a <structname>spgPickSplitOut</structname> C struct, which the "
+"function must fill with result data."
+msgstr ""
+"Le premier argument est un pointeur vers une structure C "
+"<structname>spgPickSplitIn</structname>, qui contient les données en entrée "
+"de la fonction. Le second argument est un pointeur vers une structure C "
+"<structname>spgPickSplitOut</structname>, qui permet à la fonction d'y "
+"spécifier les données en sortie."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:576
+msgid ""
+"<structfield>nTuples</structfield> is the number of leaf tuples provided. "
+"<structfield>datums</structfield> is an array of their datum values of "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield> "
+"type. <structfield>level</structfield> is the current level that all the leaf"
+" tuples share, which will become the level of the new inner tuple."
+msgstr ""
+"<structfield>nTuples</structfield> est le nombre de lignes feuilles fournies."
+" <structfield>datums</structfield> est un tableau de leurs données de type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield>. "
+"<structfield>level</structfield> est le niveau actuel que les lignes feuille "
+"concernées partagent, qui deviendra le niveau de la nouvelle ligne "
+"intermédiaire."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:585
+msgid ""
+"Set <structfield>hasPrefix</structfield> to indicate whether the new inner "
+"tuple should have a prefix, and if so set "
+"<structfield>prefixDatum</structfield> to the prefix value. Set "
+"<structfield>nNodes</structfield> to indicate the number of nodes that the "
+"new inner tuple will contain, and set <structfield>nodeLabels</structfield> "
+"to an array of their label values, or to NULL if node labels are not "
+"required. Set <structfield>mapTuplesToNodes</structfield> to an array that "
+"gives the index (from zero) of the node that each leaf tuple should be "
+"assigned to. Set <structfield>leafTupleDatums</structfield> to an array of "
+"the values to be stored in the new leaf tuples (these will be the same as the"
+" input <structfield>datums</structfield> if the operator class does not "
+"modify datums from one level to the next). Note that the "
+"<function>picksplit</function> function is responsible for palloc'ing the "
+"<structfield>nodeLabels</structfield>, "
+"<structfield>mapTuplesToNodes</structfield> and "
+"<structfield>leafTupleDatums</structfield> arrays."
+msgstr ""
+"Définir <structfield>hasPrefix</structfield> pour indiquer que la nouvelle "
+"ligne intermédiaire doit avoir un préfixe, et dans ce cas, définir "
+"<structfield>prefixDatum</structfield> à la valeur de ce préfixe. Définir "
+"<structfield>nNodes</structfield> pour indiquer le nombre de nœuds que "
+"contiendra la nouvelle ligne intermédiaire, et spécifier dans "
+"<structfield>nodeLabels</structfield> un tableau de leurs labels, ou NULL si "
+"les labels ne sont pas nécessaires. Attribuer à "
+"<structfield>mapTuplesToNodes</structfield> un tableau des index (à partir de"
+" zéro) des nœuds auxquels seront assignés chaque ligne feuille. Attribuer à "
+"<structfield>leafTupleDatums</structfield> un tableau des valeurs à stocker "
+"dans la nouvelle ligne de feuilles (ces valeurs seront les mêmes que celles "
+"des données <structfield>datums</structfield> fournies en paramètre si la "
+"classe d'opérateurs ne modifie pas les données d'un niveau à un autre). À "
+"noter que la fonction <function>picksplit</function> est responsable de "
+"l'allocation de mémoire des tableaux <structfield>nodeLabels</structfield>, "
+"<structfield>mapTuplesToNodes</structfield> et "
+"<structfield>leafTupleDatums</structfield>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:605
+msgid ""
+"If more than one leaf tuple is supplied, it is expected that the "
+"<function>picksplit</function> function will classify them into more than one"
+" node; otherwise it is not possible to split the leaf tuples across multiple "
+"pages, which is the ultimate purpose of this operation. Therefore, if the "
+"<function>picksplit</function> function ends up placing all the leaf tuples "
+"in the same node, the core SP-GiST code will override that decision and "
+"generate an inner tuple in which the leaf tuples are assigned at random to "
+"several identically-labeled nodes. Such a tuple is marked "
+"<literal>allTheSame</literal> to signify that this has happened. The "
+"<function>choose</function> and <function>inner_consistent</function> "
+"functions must take suitable care with such inner tuples. See <xref "
+"linkend=\"spgist-all-the-same\"/> for more information."
+msgstr ""
+"Si plus d'une ligne de feuille est fournie, il est nécessaire que la fonction"
+" <function>picksplit</function> les classent en plus d'un nœud. Dans le cas "
+"contraire, il ne sera pas possible de répartir les lignes des feuilles sur "
+"des pages différentes, ce qui est pourtant l'objectif de cette opération. À "
+"cet effet, si la fonction <function>picksplit</function> se termine après "
+"avoir réparti toutes les lignes des feuilles dans le même nœud, le code du "
+"moteur de SP-GiST ne tiendra pas compte de cette décision, et générera une "
+"ligne intermédiaire dans lequel chaque ligne de feuille sera assigné "
+"aléatoirement à plusieurs nœuds de labels identiques. De telles lignes sont "
+"marquées <literal>allTheSame</literal> pour garder une trace de cette "
+"décision. Les fonctions <function>choose</function> et "
+"<function>inner_consistent</function> doivent tenir compte de ces lignes "
+"intermédiaires. Voir <xref linkend=\"spgist-all-the-same\"/> pour plus "
+"d'informations."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:621
+msgid ""
+"<function>picksplit</function> can be applied to a single leaf tuple only in "
+"the case that the <function>config</function> function set "
+"<structfield>longValuesOK</structfield> to true and a larger-than-a-page "
+"input value has been supplied. In this case the point of the operation is to "
+"strip off a prefix and produce a new, shorter leaf datum value. The call will"
+" be repeated until a leaf datum short enough to fit on a page has been "
+"produced. See <xref linkend=\"spgist-limits\"/> for more information."
+msgstr ""
+"<function>picksplit</function> peut être appliqué à une unique ligne de "
+"feuille lorsque la fonction <function>config</function> définit "
+"<structfield>longValuesOK</structfield> à true et qu'une valeur plus large "
+"qu'une page est donnée en paramètre. Dans ce cas, l'objectif de la fonction "
+"est d'extraire un préfixe et de produire une donnée de feuille moins longue. "
+"Cet appel sera répété jusqu'à ce que la donnée de la feuille soit "
+"suffisamment petite pour tenir dans une page. Voir <xref linkend=\"spgist-"
+"limits\"/> pour plus d'information."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:634
+msgid "<function>inner_consistent</function>"
+msgstr "<function>inner_consistent</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:637
+msgid "Returns set of nodes (branches) to follow during tree search."
+msgstr ""
+"Retourne un ensemble de nœuds (branches) à suivre durant une recherche "
+"arborescente."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:645
+msgid ""
+"The first argument is a pointer to a "
+"<structname>spgInnerConsistentIn</structname> C struct, containing input data"
+" for the function. The second argument is a pointer to a "
+"<structname>spgInnerConsistentOut</structname> C struct, which the function "
+"must fill with result data."
+msgstr ""
+"Le premier argument est un pointeur vers une structure C "
+"<structname>spgInnerConsistentIn</structname>, qui contient les données en "
+"entrée de la fonction. Le second argument est un pointeur vers une structure "
+"C <structname>spgInnerConsistentOut</structname>, qui permet à la fonction "
+"d'y spécifier les données en sortie."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:684
+msgid ""
+"The array <structfield>scankeys</structfield>, of length "
+"<structfield>nkeys</structfield>, describes the index search condition(s). "
+"These conditions are combined with AND &mdash; only index entries that "
+"satisfy all of them are interesting. (Note that "
+"<structfield>nkeys</structfield> = 0 implies that all index entries satisfy "
+"the query.) Usually the consistent function only cares about the "
+"<structfield>sk_strategy</structfield> and "
+"<structfield>sk_argument</structfield> fields of each array entry, which "
+"respectively give the indexable operator and comparison value. In particular "
+"it is not necessary to check <structfield>sk_flags</structfield> to see if "
+"the comparison value is NULL, because the SP-GiST core code will filter out "
+"such conditions. The array <structfield>orderbys</structfield>, of length "
+"<structfield>norderbys</structfield>, describes ordering operators (if any) "
+"in the same manner. <structfield>reconstructedValue</structfield> is the "
+"value reconstructed for the parent tuple; it is <literal>(Datum) 0</literal> "
+"at the root level or if the <function>inner_consistent</function> function "
+"did not provide a value at the parent level. "
+"<structfield>traversalValue</structfield> is a pointer to any traverse data "
+"passed down from the previous call of <function>inner_consistent</function> "
+"on the parent index tuple, or NULL at the root level. "
+"<structfield>traversalMemoryContext</structfield> is the memory context in "
+"which to store output traverse values (see below). "
+"<structfield>level</structfield> is the current inner tuple's level, starting"
+" at zero for the root level. <structfield>returnData</structfield> is "
+"<literal>true</literal> if reconstructed data is required for this query; "
+"this will only be so if the <function>config</function> function asserted "
+"<structfield>canReturnData</structfield>. "
+"<structfield>allTheSame</structfield> is true if the current inner tuple is "
+"marked <quote>all-the-same</quote>; in this case all the nodes have the same "
+"label (if any) and so either all or none of them match the query (see <xref "
+"linkend=\"spgist-all-the-same\"/>). <structfield>hasPrefix</structfield> is "
+"true if the current inner tuple contains a prefix; if so, "
+"<structfield>prefixDatum</structfield> is its value. "
+"<structfield>nNodes</structfield> is the number of child nodes contained in "
+"the inner tuple, and <structfield>nodeLabels</structfield> is an array of "
+"their label values, or NULL if the nodes do not have labels."
+msgstr ""
+"Le tableau <structfield>scankeys</structfield>, de longueur "
+"<structfield>nkeys</structfield>, décrit les conditions de recherche d'index."
+" Ces conditions sont combinées avec un opérateur et seules les entrées "
+"d'index qui correspondent à toutes ces conditions sont conservées (à noter "
+"que <structfield>nkeys</structfield> = 0 implique que toutes les entrées "
+"d'index sont conservées). Généralement, la fonction "
+"<function>inner_consistent</function> ne tient compte que des champs "
+"<structfield>sk_strategy</structfield> et "
+"<structfield>sk_argument</structfield> de chaque entrée de tableau, qui "
+"fournissent respectivement l'opérateur indexé et la valeur de comparaison. En"
+" particulier, il n'est pas nécessaire de vérifier si "
+"<structfield>sk_flags</structfield> est NULL car le moteur de SP-GiST aura "
+"complété cette valeur. Le tableau <structfield>orderbys</structfield>, de "
+"longueur <structfield>norderbys</structfield>, décrit les opérateurs de tri "
+"(s'il y en a) de la même manière. "
+"<structfield>reconstructedValue</structfield> est la valeur reconstruite pour"
+" la ligne parent. La valeur est <literal>(Datum) 0</literal> au niveau le "
+"plus haut ou si la fonction <function>inner_consistent</function> ne fournit "
+"pas de valeur pour le niveau supérieur. "
+"<structfield>traversalValue</structfield> est un pointer vers toute donnée "
+"traverse passée à l'appel précédent de <function>inner_consistent</function> "
+"sur l'enregistrement parent de l'index, ou NULL à la racine. "
+"<structfield>traversalMemoryContext</structfield> est le contexte mémoire de "
+"stockage des valeurs traverses en sortie (voir ci-dessous). "
+"<structfield>level</structfield> est le niveau actuel de la ligne "
+"intermédiaire, en commençant à 0 pour le niveau racine. "
+"<structfield>returnData</structfield> est <literal>true</literal> pour la "
+"valeur reconstruite pour cette requête. Ce n'est le cas que si la fonction "
+"<function>config</function> définit <structfield>canReturnData</structfield>."
+" <structfield>allTheSame</structfield> est true si la ligne intermédiaire en "
+"cours est marquée <quote>all-the-same</quote>. Dans ce cas, tous les nœuds "
+"ont le même label (si un label est défini) et ainsi soit ils correspondent "
+"tous à la requête, soit aucun ne correspond (voir <xref linkend=\"spgist-all-"
+"the-same\"/>). <structfield>hasPrefix</structfield> est true si la ligne "
+"intermédiaire en cours contient un préfixe. Dans ce cas, "
+"<structfield>prefixDatum</structfield> est sa valeur. "
+"<structfield>nNodes</structfield> est le nombre de nœuds enfants de la ligne "
+"intermédiaire, et <structfield>nodeLabels</structfield> est un tableau de "
+"leurs labels, ou NULL si les nœuds n'ont pas de labels."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:725
+msgid ""
+"<structfield>nNodes</structfield> must be set to the number of child nodes "
+"that need to be visited by the search, and "
+"<structfield>nodeNumbers</structfield> must be set to an array of their "
+"indexes. If the operator class keeps track of levels, set "
+"<structfield>levelAdds</structfield> to an array of the level increments "
+"required when descending to each node to be visited. (Often these increments "
+"will be the same for all the nodes, but that's not necessarily so, so an "
+"array is used.) If value reconstruction is needed, set "
+"<structfield>reconstructedValues</structfield> to an array of the values "
+"reconstructed for each child node to be visited; otherwise, leave "
+"<structfield>reconstructedValues</structfield> as NULL. The reconstructed "
+"values are assumed to be of type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield>. "
+"(However, since the core system will do nothing with them except possibly "
+"copy them, it is sufficient for them to have the same "
+"<literal>typlen</literal> and <literal>typbyval</literal> properties as "
+"<structfield>leafType</structfield>.) If ordered search is performed, set "
+"<structfield>distances</structfield> to an array of distance values according"
+" to <structfield>orderbys</structfield> array (nodes with lowest distances "
+"will be processed first). Leave it NULL otherwise. If it is desired to pass "
+"down additional out-of-band information (<quote>traverse values</quote>) to "
+"lower levels of the tree search, set "
+"<structfield>traversalValues</structfield> to an array of the appropriate "
+"traverse values, one for each child node to be visited; otherwise, leave "
+"<structfield>traversalValues</structfield> as NULL. Note that the "
+"<function>inner_consistent</function> function is responsible for palloc'ing "
+"the <structfield>nodeNumbers</structfield>, "
+"<structfield>levelAdds</structfield>, <structfield>distances</structfield>, "
+"<structfield>reconstructedValues</structfield>, and "
+"<structfield>traversalValues</structfield> arrays in the current memory "
+"context. However, any output traverse values pointed to by the "
+"<structfield>traversalValues</structfield> array should be allocated in "
+"<structfield>traversalMemoryContext</structfield>. Each traverse value must "
+"be a single palloc'd chunk."
+msgstr ""
+"<structfield>nNodes</structfield> doit être défini comme le nombre de nœuds "
+"enfants qui doivent être visités durant la recherche, et "
+"<structfield>nodeNumbers</structfield> doit être défini comme le tableau de "
+"leurs index. Si la classe d'opérateurs effectue le suivi des niveaux, définir"
+" <structfield>levelAdds</structfield> comme un tableau des incréments à "
+"ajouter aux niveaux pour descendre vers chaque nœud à visiter (dans la "
+"plupart des cas, les incréments seront les mêmes pour chaque nœud, mais ce "
+"n'est pas systématique, et ainsi un tableau est employé). Si la "
+"reconstruction de la valeur est nécessaire, définir "
+"<structfield>reconstructedValues</structfield> en un tableau des valeurs "
+"reconstruites pour chaque nœud enfant à visiter. Sinon, laisser "
+"<structfield>reconstructedValues</structfield> à la valeur NULL. Si une "
+"recherche triée est exécutée, initialise <structfield>distances</structfield>"
+" à un tableau de valeurs de distance suivant le tableau "
+"<structfield>orderbys</structfield> (les nœuds avec les plus petites "
+"distances seront traitées en premier). Laisse NULL sinon. Les valeurs "
+"reconstruites sont supposées être de type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield>. "
+"(Néanmoins, comme le coeur du système ne fera rien avec elles sauf "
+"potentiellementles copier, il est suffisant qu'elles aient les mêmes "
+"propriétés <literal>typlen</literal> et <literal>typbyval</literal> que "
+"<structfield>leafType</structfield>.) S'il est souhaitable de passer les "
+"informations supplémentaires hors bande (<quote>valeurs traverses</quote>) "
+"pour diminuer les niveaux de l'arbre de recherche, initialiser "
+"<structfield>traversalValues</structfield> en un tableau des valeurs "
+"traverses appropriées, un pour chaque nœud enfants à visiter&nbsp;; sinon "
+"laisser <structfield>traversalValues</structfield> à NULL. Notez que la "
+"fonction <function>inner_consistent</function> est responsable de "
+"l'allocation mémoire des tableaux <structfield>nodeNumbers</structfield>, "
+"<structfield>levelAdds</structfield>, <structfield>distances</structfield>, "
+"<structfield>reconstructedValues</structfield> et "
+"<structfield>traversalValues</structfield> dans le contexte mémoire actuel. "
+"Néanmoins, toute valeur traverse en sortie pointée par le tableau "
+"<structfield>traversalValues</structfield> devrait être allouée dans "
+"<structfield>traversalMemoryContext</structfield>. Chaque valeur traverse "
+"doit être un morceau simple alloué avec la fonction palloc."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:767
+msgid "<function>leaf_consistent</function>"
+msgstr "<function>leaf_consistent</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:770
+msgid "Returns true if a leaf tuple satisfies a query."
+msgstr "Retourne true si une ligne de feuille satisfait une requête."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:778
+msgid ""
+"The first argument is a pointer to a "
+"<structname>spgLeafConsistentIn</structname> C struct, containing input data "
+"for the function. The second argument is a pointer to a "
+"<structname>spgLeafConsistentOut</structname> C struct, which the function "
+"must fill with result data."
+msgstr ""
+"Le premier argument est un pointeur vers une structure C "
+"<structname>spgLeafConsistentIn</structname>, qui contient les données en "
+"entrée de la fonction. Le second argument est un pointeur vers une structure "
+"C <structname>spgLeafConsistentOut</structname>, qui permet à la fonction d'y"
+" spécifier les données en sortie."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:808
+msgid ""
+"The array <structfield>scankeys</structfield>, of length "
+"<structfield>nkeys</structfield>, describes the index search condition(s). "
+"These conditions are combined with AND &mdash; only index entries that "
+"satisfy all of them satisfy the query. (Note that "
+"<structfield>nkeys</structfield> = 0 implies that all index entries satisfy "
+"the query.) Usually the consistent function only cares about the "
+"<structfield>sk_strategy</structfield> and "
+"<structfield>sk_argument</structfield> fields of each array entry, which "
+"respectively give the indexable operator and comparison value. In particular "
+"it is not necessary to check <structfield>sk_flags</structfield> to see if "
+"the comparison value is NULL, because the SP-GiST core code will filter out "
+"such conditions. The array <structfield>orderbys</structfield>, of length "
+"<structfield>norderbys</structfield>, describes the ordering operators in the"
+" same manner. <structfield>reconstructedValue</structfield> is the value "
+"reconstructed for the parent tuple; it is <literal>(Datum) 0</literal> at the"
+" root level or if the <function>inner_consistent</function> function did not "
+"provide a value at the parent level. "
+"<structfield>traversalValue</structfield> is a pointer to any traverse data "
+"passed down from the previous call of <function>inner_consistent</function> "
+"on the parent index tuple, or NULL at the root level. "
+"<structfield>level</structfield> is the current leaf tuple's level, starting "
+"at zero for the root level. <structfield>returnData</structfield> is "
+"<literal>true</literal> if reconstructed data is required for this query; "
+"this will only be so if the <function>config</function> function asserted "
+"<structfield>canReturnData</structfield>. "
+"<structfield>leafDatum</structfield> is the key value of "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield> "
+"stored in the current leaf tuple."
+msgstr ""
+"Le tableau <structfield>scankeys</structfield>, de longueur "
+"<structfield>nkeys</structfield>, décrit les conditions de recherche dans "
+"l'index. Ces conditions sont uniquement combinées avec AND &mdash; Seules les"
+" entrées d'index qui satisfont toutes les conditions satisfont la requête "
+"(Notez que <structfield>nkeys</structfield> = 0 implique que toutes les "
+"entrées de l'index satisfont la requête). Généralement, la fonction de "
+"recherche ne tient compte que des champs "
+"<structfield>sk_strategy</structfield> et "
+"<structfield>sk_argument</structfield> de chaque entrée du tableau, qui "
+"correspondent respectivement à l'opérateur indexable et à la valeur de "
+"comparaison. En particulier, il n'est pas nécessaire de vérifier "
+"<structfield>sk_flags</structfield> pour savoir que la valeur de comparaison "
+"est NULL car le code du cœur de SP-GiST filtre ces conditions. Le tableau "
+"<structfield>orderbys</structfield>, de taille "
+"<structfield>norderbys</structfield>, décrit les opérateurs de tri de la même"
+" manière. <structfield>reconstructedValue</structfield> est la valeur "
+"reconstruite pour la ligne parent&nbsp;; Il s'agit de <literal>(Datum) "
+"0</literal> au niveau racine ou si la fonction "
+"<function>inner_consistent</function> ne fournit pas de valeur au niveau "
+"parent. <structfield>traversalValue</structfield> est un pointeur vers toute "
+"donnée traverse passée lors de l'appel précédent à "
+"<function>inner_consistent</function> de l'enregistrement parent de l'index "
+"ou NULL à la racine. <structfield>level</structfield> est le niveau actuel de"
+" la ligne de feuille, qui commence à zéro pour le niveau racine. "
+"<structfield>returnData</structfield> est <literal>true</literal> s'il est "
+"nécessaire de reconstruire les données pour cette requête. Cela ne sera le "
+"cas que lorsque la fonction <function>config</function> vérifie "
+"<structfield>canReturnData</structfield>. "
+"<structfield>leafDatum</structfield> est la valeur de la clé stockée de "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield> "
+"dans la ligne de feuille en cours."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:839
+msgid ""
+"The function must return <literal>true</literal> if the leaf tuple matches "
+"the query, or <literal>false</literal> if not. In the <literal>true</literal>"
+" case, if <structfield>returnData</structfield> is <literal>true</literal> "
+"then <structfield>leafValue</structfield> must be set to the value (of type "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield>) "
+"originally supplied to be indexed for this leaf tuple. Also, "
+"<structfield>recheck</structfield> may be set to <literal>true</literal> if "
+"the match is uncertain and so the operator(s) must be re-applied to the "
+"actual heap tuple to verify the match. If ordered search is performed, set "
+"<structfield>distances</structfield> to an array of distance values according"
+" to <structfield>orderbys</structfield> array. Leave it NULL otherwise. If at"
+" least one of returned distances is not exact, set "
+"<structfield>recheckDistances</structfield> to true. In this case, the "
+"executor will calculate the exact distances after fetching the tuple from the"
+" heap, and will reorder the tuples if needed."
+msgstr ""
+"La fonction doit retourner <literal>true</literal> si la ligne de feuille "
+"correspond à la requête ou <literal>false</literal> sinon. Dans le cas où la "
+"valeur serait <literal>true</literal>, et que "
+"<structfield>returnData</structfield> est <literal>true</literal> alors "
+"<structfield>leafValue</structfield> doit être défini à la valeur originale, "
+"de type "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield> "
+"fournie pour être indexée pour cette ligne de feuille. "
+"<structfield>recheck</structfield> peut être défini à <literal>true</literal>"
+" si la correspondance est incertaine et ainsi l'opérateur doit être "
+"réappliqué à la pile de ligne courante pour vérifier la correspondance. Si "
+"une recherche triée est effectuée, positionne "
+"<structfield>distances</structfield> à un tableau de distance suivant le "
+"tableau <structfield>orderbys</structfield> Laisse NULL sinon. Si au moins "
+"une des distances retournées n'est pas exacte, positionne "
+"<structfield>recheckDistances</structfield> à true. Dans ce cas, l'exécuteur "
+"recalculera la distance exacte après avoir récupéré toutes les lignes de la "
+"table, et réordonnera les lignes si besoin."
+
+#. sect1/sect2/para
+#: spgist.sgml:860
+msgid "The optional user-defined methods are:"
+msgstr "Les méthodes optionnelles définies par l'utilisateur sont&nbsp;:"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:865
+msgid "<function>Datum compress(Datum in)</function>"
+msgstr "<function>Datum compress(Datum in)</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:868
+msgid ""
+"Converts a data item into a format suitable for physical storage in a leaf "
+"tuple of the index. It accepts a value of type "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield> and "
+"returns a value of type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield>. "
+"The output value must not contain an out-of-line TOAST pointer."
+msgstr ""
+"Convertit un élément de données dans un format convenable pour un stockage "
+"physique dans un enregistrement feuille d'un index. Elle accepte une valeur "
+"de type "
+"<structname>spgConfigIn</structname>.<structfield>attType</structfield> et "
+"renvoie une valeur de type "
+"<structname>spgConfigOut</structname>.<structfield>leafType</structfield>. La"
+" valeur en sortie ne doit pas contenir un pointeur TOAST hors ligne."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:877
+msgid ""
+"Note: the <function>compress</function> method is only applied to values to "
+"be stored. The consistent methods receive query "
+"<structfield>scankeys</structfield> unchanged, without transformation using "
+"<function>compress</function>."
+msgstr ""
+"Note&nbsp;: la méthode <function>compress</function> est seulement appliquée "
+"aux valeurs à enregistrer. Les méthodes cohérentes reçoivent les clés de "
+"parcours non modifiées, sans transformation utilisant "
+"<function>compress</function>."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: spgist.sgml:886
+msgid "<function>options</function>"
+msgstr "<function>options</function>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:889
+msgid ""
+"Defines a set of user-visible parameters that control operator class "
+"behavior."
+msgstr ""
+"Définit un ensemble de paramètres visibles aux utilisateurs qui contrôlent le"
+" comportement d'une classe d'opérateurs."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:905
+msgid ""
+"The function is passed a pointer to a <structname>local_relopts</structname> "
+"struct, which needs to be filled with a set of operator class specific "
+"options. The options can be accessed from other support functions using the "
+"<literal>PG_HAS_OPCLASS_OPTIONS()</literal> and "
+"<literal>PG_GET_OPCLASS_OPTIONS()</literal> macros."
+msgstr ""
+"La fonction se voit fournie un pointeur vers une structure "
+"<structname>local_relopts</structname> qui doit être remplie avec un ensemble"
+" d'options spécifiques à une classe d'opérateurs. Les options sont "
+"accessibles à partir des autres fonctions de support en utilisant les macros "
+"<literal>PG_HAS_OPCLASS_OPTIONS()</literal> et "
+"<literal>PG_GET_OPCLASS_OPTIONS()</literal>."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: spgist.sgml:913
+msgid ""
+"Since the representation of the key in <acronym>SP-GiST</acronym> is "
+"flexible, it may depend on user-specified parameters."
+msgstr ""
+"Étant donné que la représentation de la clé dans <acronym>SP-GiST</acronym> "
+"est flexible, elle peut dépendre de paramètres spécifiés par l'utilisateur."
+
+#. sect1/sect2/para
+#: spgist.sgml:921
+msgid ""
+"All the SP-GiST support methods are normally called in a short-lived memory "
+"context; that is, <varname>CurrentMemoryContext</varname> will be reset after"
+" processing of each tuple. It is therefore not very important to worry about "
+"pfree'ing everything you palloc. (The <function>config</function> method is "
+"an exception: it should try to avoid leaking memory. But usually the "
+"<function>config</function> method need do nothing but assign constants into "
+"the passed parameter struct.)"
+msgstr ""
+"Toutes les méthodes permettant d'utiliser SP-GiST sont normalement exécutées "
+"dans un contexte mémoire de courte durée, c'est-à-dire que "
+"<varname>CurrentMemoryContext</varname> sera remis à zéro après le traitement"
+" de chaque ligne. Il n'est cependant pas réellement important de se soucier "
+"de désallouer la mémoire allouée avec palloc (la méthode "
+"<function>config</function> est une exception&nbsp;: elle essaiera d'éviter "
+"les fuites mémoire. Mais généralement, la méthode <function>config</function>"
+" ne nécessite rien si ce n'est assigner des constantes aux structures passées"
+" en paramètre)."
+
+#. sect1/sect2/para
+#: spgist.sgml:931
+msgid ""
+"If the indexed column is of a collatable data type, the index collation will "
+"be passed to all the support methods, using the standard "
+"<function>PG_GET_COLLATION()</function> mechanism."
+msgstr ""
+"Si la colonne indexée a un type de donnée collationnable, l'index de "
+"collationnement sera passé à toutes les méthodes, en utilisant le mécanisme "
+"standard <function>PG_GET_COLLATION()</function>."
+
+#. sect1/sect2/title
+#: spgist.sgml:939
+msgid "Implementation"
+msgstr "Implémentation"
+
+#. sect1/sect2/para
+#: spgist.sgml:942
+msgid ""
+"This section covers implementation details and other tricks that are useful "
+"for implementers of <acronym>SP-GiST</acronym> operator classes to know."
+msgstr ""
+"Cette section traite des détails d'implémentation et d'autres astuces qui "
+"sont utiles à connaître pour implémenter des opérateurs de classe "
+"<acronym>SP-GiST</acronym>."
+
+#. sect1/sect2/sect3/title
+#: spgist.sgml:948
+msgid "SP-GiST Limits"
+msgstr "Limites de SP-GiST"
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:951
+msgid ""
+"Individual leaf tuples and inner tuples must fit on a single index page (8kB "
+"by default). Therefore, when indexing values of variable-length data types, "
+"long values can only be supported by methods such as radix trees, in which "
+"each level of the tree includes a prefix that is short enough to fit on a "
+"page, and the final leaf level includes a suffix also short enough to fit on "
+"a page. The operator class should set <structfield>longValuesOK</structfield>"
+" to true only if it is prepared to arrange for this to happen. Otherwise, the"
+" <acronym>SP-GiST</acronym> core will reject any request to index a value "
+"that is too large to fit on an index page."
+msgstr ""
+"Les lignes de feuille individuelles et les lignes intermédiaires doivent "
+"tenir dans une unique page d'index (8&nbsp;ko par défaut). Cependant, lorsque"
+" des données de taille variable sont indexées, les longues valeurs ne sont "
+"uniquement supportées que par les arbres suffixés, dans lesquels chaque "
+"niveau de l'arbre contient un préfixe qui est suffisamment petit pour tenir "
+"dans une page. La classe d'opérateurs doit uniquement définir "
+"<structfield>longValuesOK</structfield> à TRUE si elle supporte ce cas de "
+"figure. Dans le cas contraire, le cœur de <acronym>SP-GiST</acronym> "
+"rejettera l'indexation d'une valeur plus large qu'une page."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:964
+msgid ""
+"Likewise, it is the operator class's responsibility that inner tuples do not "
+"grow too large to fit on an index page; this limits the number of child nodes"
+" that can be used in one inner tuple, as well as the maximum size of a prefix"
+" value."
+msgstr ""
+"De la même manière, il est de la responsabilité de l'opérateur de classe de "
+"s'assurer que la taille des lignes intermédiaires soit plus petite qu'une "
+"page&nbsp;; cela limite le nombre de nœuds enfants qui peuvent être utilisés "
+"dans une ligne intermédiaire, ainsi que la taille maximum d'un préfixe."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:971
+msgid ""
+"Another limitation is that when an inner tuple's node points to a set of leaf"
+" tuples, those tuples must all be in the same index page. (This is a design "
+"decision to reduce seeking and save space in the links that chain such tuples"
+" together.) If the set of leaf tuples grows too large for a page, a split is "
+"performed and an intermediate inner tuple is inserted. For this to fix the "
+"problem, the new inner tuple <emphasis>must</emphasis> divide the set of leaf"
+" values into more than one node group. If the operator class's "
+"<function>picksplit</function> function fails to do that, the <acronym>SP-"
+"GiST</acronym> core resorts to extraordinary measures described in <xref "
+"linkend=\"spgist-all-the-same\"/>."
+msgstr ""
+"Une autre limite est que lorsqu'un nœud de ligne intermédiaire pointe vers un"
+" ensemble de lignes de feuille, ces lignes doivent toutes être dans la même "
+"page d'index (il s'agit d'une décision d'architecture pour réduire le temps "
+"de recherche et utiliser moins de mémoire dans les liens qui lient de telles "
+"lignes ensemble). Si l'ensemble de lignes de feuille grandit plus qu'une "
+"page, un découpage est réalisé et un nœud intermédiaire est inséré. Pour que "
+"ce mécanisme résolve le problème, le nouveau nœud intermédiaire "
+"<emphasis>doit</emphasis> diviser l'ensemble de valeurs de feuilles en plus "
+"d'un groupe de nœuds. Si la fonction <function>picksplit</function> de la "
+"classe d'opérateurs n'y parvient pas, le cœur de <acronym>SP-GiST</acronym> "
+"met en œuvre des mesures extraordinaires telles que décrites dans <xref "
+"linkend=\"spgist-all-the-same\"/>."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:984
+msgid ""
+"When <structfield>longValuesOK</structfield> is true, it is expected that "
+"successive levels of the <acronym>SP-GiST</acronym> tree will absorb more and"
+" more information into the prefixes and node labels of the inner tuples, "
+"making the required leaf datum smaller and smaller, so that eventually it "
+"will fit on a page. To prevent bugs in operator classes from causing infinite"
+" insertion loops, the <acronym>SP-GiST</acronym> core will raise an error if "
+"the leaf datum does not become any smaller within ten cycles of "
+"<function>choose</function> method calls."
+msgstr ""
+"Quand <structfield>longValuesOK</structfield> vaut true, il est attendu que "
+"les niveaux successifs de l'arbre <acronym>SP-GiST</acronym> absorbera de "
+"plus en plus d'informations dans les prefixes et labels de noeuds des "
+"enregistrements internes, rendant la donnée feuille de plus en plus petite, "
+"pour qu'à la fin, elle tienne sur un bloc. Pour empêcher les bugs dans les "
+"classes d'opérateurs, du style boucle d'insertions infinies, le code "
+"principal de <acronym>SP-GiST</acronym> lèvera une erreur si la donnée "
+"feuille ne devient pas plus petite au bout de dix cycles d'appel à la méthode"
+" <function>choose</function>."
+
+#. sect1/sect2/sect3/title
+#: spgist.sgml:997
+msgid "SP-GiST Without Node Labels"
+msgstr "SP-GiST sans label de nœud"
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:1000
+msgid ""
+"Some tree algorithms use a fixed set of nodes for each inner tuple; for "
+"example, in a quad-tree there are always exactly four nodes corresponding to "
+"the four quadrants around the inner tuple's centroid point. In such a case "
+"the code typically works with the nodes by number, and there is no need for "
+"explicit node labels. To suppress node labels (and thereby save some space), "
+"the <function>picksplit</function> function can return NULL for the "
+"<structfield>nodeLabels</structfield> array, and likewise the "
+"<function>choose</function> function can return NULL for the "
+"<structfield>prefixNodeLabels</structfield> array during a "
+"<literal>spgSplitTuple</literal> action. This will in turn result in "
+"<structfield>nodeLabels</structfield> being NULL during subsequent calls to "
+"<function>choose</function> and <function>inner_consistent</function>. In "
+"principle, node labels could be used for some inner tuples and omitted for "
+"others in the same index."
+msgstr ""
+"Certains algorithmes d'arbres utilisent un ensemble de nœuds figé pour chaque"
+" ligne intermédiaire&nbsp;; par exemple, l'arbre quad-tree impose exactement "
+"quatre nœuds correspondant aux quatre coins autour du centroïde de la ligne "
+"intermédiaire. Dans ce cas, le code travaille généralement avec les nœuds au "
+"moyen de leur identifiant, et le besoin de label de nœud ne se fait pas "
+"ressentir. Pour supprimer les labels de nœud (et ainsi gagner de l'espace), "
+"la fonction <function>picksplit</function> peut retourner NULL pour le "
+"tableau <structfield>nodeLabels</structfield>, et de même, la fonction "
+"<function>choose</function> peut retourner NULL pour le tableau "
+"<structfield>prefixNodeLabels</structfield> lors de l'action "
+"<literal>spgSplitTuple</literal> Cela aura pour effet d'obtenir une valeur "
+"NULL pour <structfield>nodeLabels</structfield> lors des appels aux fonctions"
+" <function>choose</function> et <function>inner_consistent</function>. En "
+"principe, les labels de nœuds peuvent être utilisés par certaines lignes "
+"intermédiaires, et ignorés pour les autres de même index."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:1017
+msgid ""
+"When working with an inner tuple having unlabeled nodes, it is an error for "
+"<function>choose</function> to return <literal>spgAddNode</literal>, since "
+"the set of nodes is supposed to be fixed in such cases."
+msgstr ""
+"Lorsqu'une ligne intermédaire sans label est concerné, la fonction "
+"<function>choose</function> ne peut pas retourner "
+"<literal>spgAddNode</literal> car l'ensemble des nœuds est supposé être fixé "
+"dans de tels cas."
+
+#. sect1/sect2/sect3/title
+#: spgist.sgml:1024
+msgid "<quote>All-the-Same</quote> Inner Tuples"
+msgstr "Lignes intermédiaires <quote>All-the-same</quote>"
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:1027
+msgid ""
+"The <acronym>SP-GiST</acronym> core can override the results of the operator "
+"class's <function>picksplit</function> function when "
+"<function>picksplit</function> fails to divide the supplied leaf values into "
+"at least two node categories. When this happens, the new inner tuple is "
+"created with multiple nodes that each have the same label (if any) that "
+"<function>picksplit</function> gave to the one node it did use, and the leaf "
+"values are divided at random among these equivalent nodes. The "
+"<literal>allTheSame</literal> flag is set on the inner tuple to warn the "
+"<function>choose</function> and <function>inner_consistent</function> "
+"functions that the tuple does not have the node set that they might otherwise"
+" expect."
+msgstr ""
+"Le cœur de <acronym>SP-GiST</acronym> peut surcharger les résultats de la "
+"fonction <function>picksplit</function> de l'opérateur de classe lorsque "
+"<function>picksplit</function> ne réussit pas à diviser la valeur de la "
+"feuille fournie en au moins un nœud. Dans ce cas, la nouvelle ligne "
+"intermédiaire est créée avec de multiples nœuds qui ont tous le même label "
+"(si un label est défini) qui est celui attribué au nœud utilisé par "
+"<function>picksplit</function> et les valeurs des feuilles sont divisées "
+"aléatoirement entre les nœuds équivalents. Le drapeau "
+"<literal>allTheSame</literal> est activé sur la ligne intermédiaire pour "
+"signifier aux fonctions <function>choose</function> et "
+"<function>inner_consistent</function> que la ligne n'a pas l'ensemble de nœud"
+" attendu."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:1040
+msgid ""
+"When dealing with an <literal>allTheSame</literal> tuple, a "
+"<function>choose</function> result of <literal>spgMatchNode</literal> is "
+"interpreted to mean that the new value can be assigned to any of the "
+"equivalent nodes; the core code will ignore the supplied "
+"<structfield>nodeN</structfield> value and descend into one of the nodes at "
+"random (so as to keep the tree balanced). It is an error for "
+"<function>choose</function> to return <literal>spgAddNode</literal>, since "
+"that would make the nodes not all equivalent; the "
+"<literal>spgSplitTuple</literal> action must be used if the value to be "
+"inserted doesn't match the existing nodes."
+msgstr ""
+"Lorsque le cas d'une ligne <literal>allTheSame</literal> est rencontré, le "
+"résultat de la fonction <function>choose</function> sous la forme "
+"<literal>spgMatchNode</literal> est interprété de manière à ce que la "
+"nouvelle valeur puisse être assignée à chacun des nœuds équivalents&nbsp;; le"
+" code du cœur de <acronym>SP-GiST</acronym> ignorera la valeur "
+"<structfield>nodeN</structfield> fournie et descendra dans l'un des nœuds "
+"enfants au hasard (pour conserver l'équilibre de l'arbre). Il s'agirait d'une"
+" erreur si la fonction <function>choose</function> retournait "
+"<literal>spgAddNode</literal> car tous les nœuds ne seraient pas "
+"équivalent&nbsp;; l'action <literal>spgSplitTuple</literal> doit être "
+"utilisée si la valeur à insérer ne correspond pas aux nœuds existants."
+
+#. sect1/sect2/sect3/para
+#: spgist.sgml:1052
+msgid ""
+"When dealing with an <literal>allTheSame</literal> tuple, the "
+"<function>inner_consistent</function> function should return either all or "
+"none of the nodes as targets for continuing the index search, since they are "
+"all equivalent. This may or may not require any special-case code, depending "
+"on how much the <function>inner_consistent</function> function normally "
+"assumes about the meaning of the nodes."
+msgstr ""
+"Lorsque le cas d'une ligne <literal>allTheSame</literal> est rencontré, la "
+"fonction <function>inner_consistent</function> peut tout autant retourner "
+"tous les nœuds ou aucun des nœuds ciblés pour continuer la recherche indexée "
+"car ils sont tous équivalents. Cela peut éventuellement nécessiter du code "
+"spécifique, suivant le support réalisé par la fonction "
+"<function>inner_consistent</function> concernant la signification des nœuds."
+
+#. sect1/sect2/title
+#: spgist.sgml:1064
+msgid "Examples"
+msgstr "Exemples"
+
+#. sect1/sect2/para
+#: spgist.sgml:1067
+msgid ""
+"The <productname>PostgreSQL</productname> source distribution includes "
+"several examples of index operator classes for <acronym>SP-GiST</acronym>, as"
+" described in <xref linkend=\"spgist-builtin-opclasses-table\"/>. Look into "
+"<filename>src/backend/access/spgist/</filename> and "
+"<filename>src/backend/utils/adt/</filename> to see the code."
+msgstr ""
+"Les sources de <productname>PostgreSQL</productname> incluent plusieurs "
+"exemples de classes d'opérateurs d'index pour <acronym>SP-GiST</acronym> "
+"comme décrit dans <xref linkend=\"spgist-builtin-opclasses-table\"/>. Lire le"
+" code dans <filename>src/backend/access/spgist/</filename> et "
+"<filename>src/backend/utils/adt/</filename>."

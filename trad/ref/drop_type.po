@@ -1,0 +1,143 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_type.sgml:8 ref/drop_type.sgml:12
+msgid "DROP TYPE"
+msgstr "DROP TYPE"
+
+#. refentry/refmeta
+#: ref/drop_type.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_type.sgml:18
+msgid "<refname>DROP TYPE</refname>"
+msgstr "<refname>DROP TYPE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_type.sgml:19
+msgid "remove a data type"
+msgstr "Supprimer un type de données"
+
+#. refentry/refsect1/title
+#: ref/drop_type.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_type.sgml:32
+msgid ""
+"<command>DROP TYPE</command> removes a user-defined data type. Only the owner"
+" of a type can remove it."
+msgstr ""
+"<command>DROP TYPE</command> supprime un type de données utilisateur. Seul "
+"son propriétaire peut le supprimer."
+
+#. refentry/refsect1/title
+#: ref/drop_type.sgml:38
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_type.sgml:42
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_type.sgml:45
+msgid ""
+"Do not throw an error if the type does not exist. A notice is issued in this "
+"case."
+msgstr ""
+"Ne pas renvoyer une erreur si l'agrégat n'existe pas. Un message "
+"d'avertissement est affiché dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_type.sgml:52
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_type.sgml:55
+msgid "The name (optionally schema-qualified) of the data type to remove."
+msgstr ""
+"Le nom du type de données (éventuellement qualifié du nom de schéma) à "
+"supprimer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_type.sgml:61
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_type.sgml:64
+msgid ""
+"Automatically drop objects that depend on the type (such as table columns, "
+"functions, and operators), and in turn all objects that depend on those "
+"objects (see <xref linkend=\"ddl-depend\"/>)."
+msgstr ""
+"Les objets qui dépendent du type (colonnes de table, fonctions, "
+"opérateurs...) sont automatiquement supprimés, ainsi que tous les objets "
+"dépendants de ces objets (voir <xref linkend=\"ddl-depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_type.sgml:73
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_type.sgml:76
+msgid ""
+"Refuse to drop the type if any objects depend on it. This is the default."
+msgstr ""
+"Le type n'est pas supprimé si un objet en dépend. Comportement par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_type.sgml:85
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_type.sgml:88
+msgid "To remove the data type <type>box</type>:"
+msgstr "Supprimer le type de données <type>boite</type>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/drop_type.sgml:95
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_type.sgml:98
+msgid ""
+"This command is similar to the corresponding command in the SQL standard, "
+"apart from the <literal>IF EXISTS</literal> option, which is a "
+"<productname>PostgreSQL</productname> extension. But note that much of the "
+"<command>CREATE TYPE</command> command and the data type extension mechanisms"
+" in <productname>PostgreSQL</productname> differ from the SQL standard."
+msgstr ""
+"Cette commande est similaire à celle du standard SQL en dehors de l'option "
+"<literal>IF EXISTS</literal> qui est une extension "
+"<productname>PostgreSQL</productname>. La majorité de la commande "
+"<command>CREATE TYPE</command> et les mécanismes d'extension de type de "
+"données de <productname>PostgreSQL</productname> diffèrent du standard."
+
+#. refentry/refsect1/title
+#: ref/drop_type.sgml:108
+msgid "See Also"
+msgstr "Voir aussi"

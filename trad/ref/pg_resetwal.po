@@ -1,0 +1,808 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:271
+msgid ""
+"A safe value for the next multitransaction ID (first part) can be determined "
+"by looking for the numerically largest file name in the directory "
+"<filename>pg_multixact/offsets</filename> under the data directory, adding "
+"one, and then multiplying by 32768 (0x8000). Conversely, a safe value for the"
+" oldest multitransaction ID (second part of <option>-m</option>) can be "
+"determined by looking for the numerically smallest file name in the same "
+"directory and multiplying by 32768 (0x8000). Note that the file names are in "
+"hexadecimal. It is usually easiest to specify the option value in hexadecimal"
+" too. For example, if <filename>000F</filename> and <filename>0007</filename>"
+" are the greatest and smallest entries in "
+"<filename>pg_multixact/offsets</filename>, <literal>-m "
+"0x80000,0x38000</literal> will work."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:290
+#, fuzzy
+#| msgid ""
+#| "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+msgid ""
+"<option>--next-oid=<replaceable "
+"class=\"parameter\">oid</replaceable></option>"
+msgstr "<option>-u <replaceable class=\"parameter\">xid</replaceable></option>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 75 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_resetwal.sgml:8
+msgid "pg_resetwal"
+msgstr "pg_resetwal"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_resetwal.sgml:12
+msgid "<application>pg_resetwal</application>"
+msgstr "<application>pg_resetwal</application>"
+
+#. refentry/refmeta
+#: ref/pg_resetwal.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_resetwal.sgml:18
+msgid "<refname>pg_resetwal</refname>"
+msgstr "<refname>pg_resetwal</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_resetwal.sgml:19
+msgid ""
+"reset the write-ahead log and other control information of a "
+"<productname>PostgreSQL</productname> database cluster"
+msgstr ""
+"réinitialiser les WAL et les autres informations de contrôle d'une instance "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_resetwal.sgml:49
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:51
+msgid ""
+"<command>pg_resetwal</command> clears the write-ahead log (WAL) and "
+"optionally resets some other control information stored in the "
+"<filename>pg_control</filename> file. This function is sometimes needed if "
+"these files have become corrupted. It should be used only as a last resort, "
+"when the server will not start due to such corruption."
+msgstr ""
+"<command>pg_resetwal</command> efface les journaux d'écritures anticipées "
+"(<foreignphrase>Write-Ahead Log</foreignphrase> ou WAL) et réinitialise "
+"optionnellement quelques autres informations de contrôle stockées dans le "
+"fichier <filename>pg_control</filename>. Cette fonction est parfois "
+"nécessaire si ces fichiers ont été corrompus. Elle ne doit être utilisée "
+"qu'en dernier ressort quand le serveur ne démarre plus du fait d'une telle "
+"corruption."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:59
+msgid ""
+"Some options, such as <option>--wal-segsize</option> (see below), can also be"
+" used to modify certain global settings of a database cluster without the "
+"need to rerun <command>initdb</command>. This can be done safely on an "
+"otherwise sound database cluster, if none of the dangerous modes mentioned "
+"below are used."
+msgstr ""
+"Certaines options, comme <option>--wal-segsize</option> (voir ci-dessous), "
+"peuvent aussi être utilisées pour modifier certains paramétrages globaux "
+"d'une instance de bases de données sans avoir besoin de réexécuter "
+"<command>initdb</command>. Ceci peut se faire en toute sécurité sur une "
+"instance en bon état, si aucun des modes dangereux mentionnés ci-dessous ne "
+"sont utilisés."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:67
+msgid ""
+"If <command>pg_resetwal</command> is used on a data directory where the "
+"server has been cleanly shut down and the control file is sound, then it will"
+" have no effect on the contents of the database system, except that no longer"
+" used WAL files are cleared away. Any other use is potentially dangerous and "
+"must be done with great care. <command>pg_resetwal</command> will require the"
+" <option>-f</option> (force) option to be specified before working on a data "
+"directory in an unclean shutdown state or with a corrupted control file."
+msgstr ""
+"Si <command>pg_resetwal</command> est utilisé sur un répertoire de données où"
+" le serveur a été correctement arrêté et que le fichier de contrôle est sain,"
+" alors il n'aura aucun effet sur le contenu du système de bases de données, "
+"sauf que les journaux de transactions qui ne sont plus utilisés seront "
+"effacés. Tout autre utilisation est potentiellement dangereuse et ne doit "
+"être réalisé qu'avec une grande attention. <command>pg_resetwal</command> "
+"nécessitera l'utilisation de l'option <option>-f</option> (force) avant de "
+"travailler sur un répertoire de données qui a été mal arrêté ou avec un "
+"fichier de contrôle corrompu."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:78
+msgid ""
+"After running this command on a data directory with corrupted WAL or a "
+"corrupted control file, it should be possible to start the server, but bear "
+"in mind that the database might contain inconsistent data due to partially-"
+"committed transactions. You should immediately dump your data, run "
+"<command>initdb</command>, and restore. After restore, check for "
+"inconsistencies and repair as needed."
+msgstr ""
+"Après avoir exécuté cette commande sur un répertoire de données contenant des"
+" journaux de transactions corrompus ou un fichier de contrôle corrompu, il "
+"devrait être possible de démarrer le serveur. Toutefois, il ne faut pas "
+"perdre de vue que la base de données peut contenir des données inconsistantes"
+" du fait de transactions partiellement validées. Il est alors opportun de "
+"sauvegarder les données, lancer <command>initdb</command> et de les "
+"recharger. Après cela, les incohérences doivent être recherchées et le cas "
+"échéant corrigées."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:87
+msgid ""
+"If <command>pg_resetwal</command> complains that it cannot determine valid "
+"data for <filename>pg_control</filename>, you can force it to proceed anyway "
+"by specifying the <option>-f</option> (force) option. In this case plausible "
+"values will be substituted for the missing data. Most of the fields can be "
+"expected to match, but manual assistance might be needed for the next OID, "
+"next transaction ID and epoch, next multitransaction ID and offset, and WAL "
+"starting location fields. These fields can be set using the options discussed"
+" below. If you are not able to determine correct values for all these fields,"
+" <option>-f</option> can still be used, but the recovered database must be "
+"treated with even more suspicion than usual: an immediate dump and restore is"
+" imperative. <emphasis>Do not</emphasis> execute any data-modifying "
+"operations in the database before you dump, as any such action is likely to "
+"make the corruption worse."
+msgstr ""
+"Si <command>pg_resetwal</command> se plaint de ne pas pouvoir déterminer de "
+"données valides pour <filename>pg_control</filename>, vous pouvez malgré tout"
+" le forcer à continuer en spécifiant l'option <option>-f</option> (force). "
+"Dans ce cas, des valeurs probables sont substituées aux données manquantes. "
+"La plupart des champs correspondent mais une aide manuelle pourrait être "
+"nécessaire pour le prochain OID, le prochain TID et sa date, le prochain "
+"identifiant multi-transaction et son décalage, l'adresse de début des "
+"journaux de transactions. Ces champs peuvent être configurés en utilisant les"
+" options indiquées ci-dessus. Si vous n'êtes pas capable de déterminer les "
+"bonnes valeurs pour tous ces champs, <option>-f</option> peut toujours être "
+"utilisé mais la base de données récupérée doit être traitée avec encore plus "
+"de suspicion que d'habitude&nbsp;: une sauvegarde immédiate et un "
+"rechargement sont impératifs. <emphasis>Ne pas</emphasis> exécuter "
+"d'opérations de modifications de données dans la base avant de "
+"sauvegarder&nbsp;; ce type d'action risque de faire empirer la corruption."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:103
+msgid ""
+"This utility can only be run by the user who installed the server, because it"
+" requires read/write access to the data directory."
+msgstr ""
+"Cet outil peut seulement être exécuté par l'utilisateur qui a installé le "
+"serveur car il nécessite un accès en lecture/écriture du répertoire des "
+"données."
+
+#. refentry/refsect1/title
+#: ref/pg_resetwal.sgml:109
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:113
+msgid "<replaceable class=\"parameter\">datadir</replaceable>"
+msgstr "<replaceable class=\"parameter\">datadir</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:114
+msgid "<option>-D <replaceable class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>-D <replaceable "
+"class=\"parameter\">répertoire_données</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:115
+msgid ""
+"<option>--pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+msgstr ""
+"<option>--pgdata=<replaceable "
+"class=\"parameter\">datadir</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:118
+msgid ""
+"Specifies the location of the database directory. For safety reasons, you "
+"must specify the data directory on the command line. "
+"<command>pg_resetwal</command> does not use the environment variable "
+"<envar>PGDATA</envar>."
+msgstr ""
+"Indique l'emplacement du répertoire de données. Pour des raisons de sécurité,"
+" vous devez indiquer le répertoire des données sur la ligne de commande. "
+"<command>pg_resetwal</command> n'utilise pas la variable d'environnement "
+"<envar>PGDATA</envar>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:127
+msgid "<option>-f</option>"
+msgstr "<option>-f</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:128
+msgid "<option>--force</option>"
+msgstr "<option>--force</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:131
+msgid ""
+"Force <command>pg_resetwal</command> to proceed even in situations where it "
+"could be dangerous, as explained above. Specifically, this option is required"
+" to proceed if the server had not been cleanly shut down or if "
+"<command>pg_resetwal</command> cannot determine valid data for "
+"<filename>pg_control</filename>."
+msgstr ""
+"Force <command>pg_resetwal</command> à continuer même dans des situations où "
+"cela pourrait être dangereux comme expliqué ci-dessus. Plus spécifiquement, "
+"cette option est requise si le serveur n'a pas été arrêté normalement ou si "
+"<command>pg_resetwal</command> ne peut pas trouver des données valides dans "
+"<filename>pg_control</filename>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:141
+msgid "<option>-n</option>"
+msgstr "<option>-n</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:142
+msgid "<option>--dry-run</option>"
+msgstr "<option>--dry-run</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:145
+msgid ""
+"The <option>-n</option>/<option>--dry-run</option> option instructs "
+"<command>pg_resetwal</command> to print the values reconstructed from "
+"<filename>pg_control</filename> and values about to be changed, and then exit"
+" without modifying anything. This is mainly a debugging tool, but can be "
+"useful as a sanity check before allowing <command>pg_resetwal</command> to "
+"proceed for real."
+msgstr ""
+"L'option <option>-n</option>/<option>--dry-run</option> demande à "
+"<command>pg_resetwal</command> d'afficher les valeurs reconstruites à partir "
+"de <filename>pg_control</filename> et les valeurs à modifier, puis quitte "
+"sans faire aucune modification. C'est principalement un outil de débugage, "
+"mais il peut être utilisé aussi comme outil de vérification avant d'autoriser"
+" <command>pg_resetwal</command> à réaliser des modifications."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:156
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:157
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:158
+msgid "Display version information, then exit."
+msgstr "Affiche les informations de version, puis quitte."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:163
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:164
+msgid "Show help, then exit."
+msgstr "Affiche l'aide, puis quitte."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:169
+msgid ""
+"The following options are only needed when <command>pg_resetwal</command> is "
+"unable to determine appropriate values by reading "
+"<filename>pg_control</filename>. Safe values can be determined as described "
+"below. For values that take numeric arguments, hexadecimal values can be "
+"specified by using the prefix <literal>0x</literal>. Note that these "
+"instructions only apply with the standard block size of 8 kB."
+msgstr ""
+"Les options suivantes sont seulement nécessaires quand "
+"<command>pg_resetwal</command> est incapable de déterminer les valeurs "
+"appropriées lors de la lecture de <filename>pg_control</filename>. Des "
+"valeurs sûres peuvent être déterminées comme décrit ci-dessous. Pour les "
+"valeurs prenant des arguments numériques, les valeurs hexadécimales peuvent "
+"être précisées en utilisant le préfixe <literal>0x</literal>. Notez que ces "
+"instructions s'appliquent seulement avec la taille de bloc standard de 8 Ko."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:179
+msgid ""
+"<option>-c <replaceable class=\"parameter\">xid</replaceable>,<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+msgstr ""
+"<option>-c <replaceable class=\"parameter\">xid</replaceable>,<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:180
+msgid ""
+"<option>--commit-timestamp-ids=<replaceable "
+"class=\"parameter\">xid</replaceable>,<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+msgstr ""
+"<option>--commit-timestamp-ids=<replaceable "
+"class=\"parameter\">xid</replaceable>,<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:183
+msgid ""
+"Manually set the oldest and newest transaction IDs for which the commit time "
+"can be retrieved."
+msgstr ""
+"Configure manuellement le plus ancien et le plus récent identifiant de "
+"transaction pour lesquels le temps de validation peut être retrouvé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:188
+msgid ""
+"A safe value for the oldest transaction ID for which the commit time can be "
+"retrieved (first part) can be determined by looking for the numerically "
+"smallest file name in the directory <filename>pg_commit_ts</filename> under "
+"the data directory. Conversely, a safe value for the newest transaction ID "
+"for which the commit time can be retrieved (second part) can be determined by"
+" looking for the numerically greatest file name in the same directory. The "
+"file names are in hexadecimal."
+msgstr ""
+"Une valeur sûre pour la plus ancienne transaction dont le temps de validation"
+" peut être retrouvé (première partie) peut être déterminée en recherchant le "
+"numéro de fichier le plus petit numériquement dans le sous-répertoire "
+"<filename>pg_commit_ts</filename> du répertoire principal des données. De la "
+"même manière, une valeur sûre pour l'identifiant de transaction le plus "
+"récent dont le temps de validation peut être retrouvé (deuxième partie) peut "
+"être déterminé en recherchant le nom de fichier le plus grand numériquement "
+"dans le même répertoire. Les noms de fichiers sont en hexadécimal."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:202
+msgid ""
+"<option>-e <replaceable class=\"parameter\">xid_epoch</replaceable></option>"
+msgstr ""
+"<option>-e <replaceable class=\"parameter\">xid_epoch</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:203
+msgid ""
+"<option>--epoch=<replaceable "
+"class=\"parameter\">xid_epoch</replaceable></option>"
+msgstr ""
+"<option>--epoch=<replaceable "
+"class=\"parameter\">xid_epoch</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:206
+msgid "Manually set the next transaction ID's epoch."
+msgstr "Configure manuellement l'epoch du prochain identifiant de transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:210
+msgid ""
+"The transaction ID epoch is not actually stored anywhere in the database "
+"except in the field that is set by <command>pg_resetwal</command>, so any "
+"value will work so far as the database itself is concerned. You might need to"
+" adjust this value to ensure that replication systems such as "
+"<application>Slony-I</application> and <application>Skytools</application> "
+"work correctly &mdash; if so, an appropriate value should be obtainable from "
+"the state of the downstream replicated database."
+msgstr ""
+"L'epoch de l'identifiant de transaction n'est pas enregistré actuellement "
+"dans la base de données, en dehors du champ configuré par "
+"<command>pg_resetwal</command>, donc n'importe quelle valeur fonctionnera. "
+"Vous pourriez avoir besoin d'ajuster cette valeur pour assurer que les "
+"systèmes de réplication comme <application>Slony-I</application> et "
+"<application>Skytools</application> fonctionnent correctement &mdash; dans ce"
+" cas, une valeur appropriée est récupérable à partir de l'état de la base de "
+"données répliquée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:223
+msgid "<option>-l <replaceable class=\"parameter\">walfile</replaceable></option>"
+msgstr ""
+"<option>-l <replaceable "
+"class=\"parameter\">fichier_wal</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:224
+msgid ""
+"<option>--next-wal-file=<replaceable "
+"class=\"parameter\">walfile</replaceable></option>"
+msgstr ""
+"<option>--next-wal-file=<replaceable "
+"class=\"parameter\">fichier_wal</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:227
+msgid ""
+"Manually set the WAL starting location by specifying the name of the next WAL"
+" segment file."
+msgstr ""
+"Configure manuellement l'emplacement de démarrage du WAL en spécifiant le nom"
+" du prochain fichier de segment WAL."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:232
+msgid ""
+"The name of next WAL segment file should be larger than any WAL segment file "
+"name currently existing in the directory <filename>pg_wal</filename> under "
+"the data directory. These names are also in hexadecimal and have three parts."
+" The first part is the <quote>timeline ID</quote> and should usually be kept "
+"the same. For example, if <filename>00000001000000320000004A</filename> is "
+"the largest entry in <filename>pg_wal</filename>, use <literal>-l "
+"00000001000000320000004B</literal> or higher."
+msgstr ""
+"Le nom du prochain fichier de segment WAL devrait être plus gros que le nom "
+"des segments WAL existant actuellement dans le sous-répertoire "
+"<filename>pg_wal</filename> sous le répertoire principal de données. Ces noms"
+" sont aussi en hexadécimal et sont composés de trois parties. La première "
+"partie est l'<quote>identifiant de la ligne de temps</quote> et devrait être "
+"généralement identique. Par exemple, si "
+"<filename>00000001000000320000004A</filename> est la plus large entrée dans "
+"largest entry in <filename>pg_wal</filename>, utilisez <literal>-l "
+"00000001000000320000004B</literal> ou plus haut."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:242
+msgid ""
+"Note that when using nondefault WAL segment sizes, the numbers in the WAL "
+"file names are different from the LSNs that are reported by system functions "
+"and system views. This option takes a WAL file name, not an LSN."
+msgstr ""
+"Notez que, en utilisant des tailles non standards pour les segments WAL, les "
+"nombres dans les noms des fichiers WAL sont différents des LSN reportés par "
+"les fonctions systèmes et les vues systèmes. Cette option prend un nom de "
+"fichier WAL, pas un LSN."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/pg_resetwal.sgml:250
+msgid ""
+"<command>pg_resetwal</command> itself looks at the files in "
+"<filename>pg_wal</filename> and chooses a default <option>-l</option> setting"
+" beyond the last existing file name. Therefore, manual adjustment of "
+"<option>-l</option> should only be needed if you are aware of WAL segment "
+"files that are not currently present in <filename>pg_wal</filename>, such as "
+"entries in an offline archive; or if the contents of "
+"<filename>pg_wal</filename> have been lost entirely."
+msgstr ""
+"<command>pg_resetwal</command> recherche lui-même les fichiers dans "
+"<filename>pg_wal</filename> et choisit une configuration par défaut pour "
+"<option>-l</option> au-dessus du dernier nom de fichier existant. De ce fait,"
+" un ajustement manuel de <option>-l</option> est seulement nécessaire si vous"
+" connaissez des fichiers de segments WAL qui ne sont pas actuellement "
+"présents dans <filename>pg_wal</filename>, comme les entrées d'une archive "
+"hors-ligne ou si le contenu de <filename>pg_wal</filename> a été entièrement "
+"perdu."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:263
+msgid ""
+"<option>-m <replaceable class=\"parameter\">mxid</replaceable>,<replaceable "
+"class=\"parameter\">mxid</replaceable></option>"
+msgstr ""
+"<option>-m <replaceable class=\"parameter\">mxid</replaceable>,<replaceable "
+"class=\"parameter\">mxid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:264
+msgid ""
+"<option>--multixact-ids=<replaceable "
+"class=\"parameter\">mxid</replaceable>,<replaceable "
+"class=\"parameter\">mxid</replaceable></option>"
+msgstr ""
+"<option>--multixact-ids=<replaceable "
+"class=\"parameter\">mxid</replaceable>,<replaceable "
+"class=\"parameter\">mxid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:267
+msgid "Manually set the next and oldest multitransaction ID."
+msgstr ""
+"Configure manuellement le plus ancien et le prochain identifiants de "
+"multitransaction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:289
+msgid "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+msgstr "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:293
+msgid "Manually set the next OID."
+msgstr ""
+"Configure manuellement le plus ancien identifiant de transaction non gelé."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:297
+msgid ""
+"There is no comparably easy way to determine a next OID that's beyond the "
+"largest one in the database, but fortunately it is not critical to get the "
+"next-OID setting right."
+msgstr ""
+"Une valeur sûre peut être déterminée en recherchant le nom de fichier le plus"
+" petit dans le sous-répertoire <filename>pg_xact</filename> du répertoire des"
+" données et en le multipliant par 1048576 (0x100000). Notez que les noms de "
+"fichiers sont en hexadécimal. Il est habituellement plus simple d'indiquer la"
+" valeur de cette option en hexadécimal là-aussi. Par exemple, si "
+"<filename>0007</filename> est la plus petite entrée dans "
+"<filename>pg_xact</filename>, <literal>-u 0x700000</literal> fonctionnera "
+"(les cinq zéros en fin fournissent le bon multiplieur)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:305
+msgid "<option>-O <replaceable class=\"parameter\">mxoff</replaceable></option>"
+msgstr "<option>-o <replaceable class=\"parameter\">oid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:306
+msgid ""
+"<option>--multixact-offset=<replaceable "
+"class=\"parameter\">mxoff</replaceable></option>"
+msgstr ""
+"<option>--next-oid=<replaceable "
+"class=\"parameter\">oid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:309
+msgid "Manually set the next multitransaction offset."
+msgstr "Configure manuellement le prochain OID."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:313
+msgid ""
+"A safe value can be determined by looking for the numerically largest file "
+"name in the directory <filename>pg_multixact/members</filename> under the "
+"data directory, adding one, and then multiplying by 52352 (0xCC80). The file "
+"names are in hexadecimal. There is no simple recipe such as the ones for "
+"other options of appending zeroes."
+msgstr ""
+"Il n'existe pas de façon simple de déterminer le prochain OID, celui qui se "
+"trouve après le numéro le plus élevé dans la base de données. Heureusement, "
+"ce n'est pas critique de configurer correctement ce paramètre."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:324
+msgid "<option>-u <replaceable class=\"parameter\">xid</replaceable></option>"
+msgstr "<option>-O <replaceable class=\"parameter\">mxoff</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:325
+msgid ""
+"<option>--oldest-transaction-id=<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+msgstr ""
+"<option>--multixact-offset=<replaceable "
+"class=\"parameter\">mxoff</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:328
+msgid "Manually set the oldest unfrozen transaction ID."
+msgstr "Configure manuellement le prochain décalage de multitransaction."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:332
+msgid ""
+"A safe value can be determined by looking for the numerically smallest file "
+"name in the directory <filename>pg_xact</filename> under the data directory "
+"and then multiplying by 1048576 (0x100000). Note that the file names are in "
+"hexadecimal. It is usually easiest to specify the option value in hexadecimal"
+" too. For example, if <filename>0007</filename> is the smallest entry in "
+"<filename>pg_xact</filename>, <literal>-u 0x700000</literal> will work (five "
+"trailing zeroes provide the proper multiplier)."
+msgstr ""
+"Une valeur sûre peut être déterminée en recherchant le nom de fichier le plus"
+" élevé numériquement dans le sous-répertoire "
+"<filename>pg_multixact/members</filename> du répertoire principal des "
+"données, en ajoutant 1, puis en multipliant par 52352 (0xCC80). Les noms de "
+"fichier sont en hexadécimal. Il n'existe pas de recette simple telle que "
+"celles fournies pour les autres options avec l'ajout de zéros."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:345
+msgid "<option>-x <replaceable class=\"parameter\">xid</replaceable></option>"
+msgstr "<option>-x <replaceable class=\"parameter\">xid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:346
+msgid ""
+"<option>--next-transaction-id=<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+msgstr ""
+"<option>--next-transaction-id=<replaceable "
+"class=\"parameter\">xid</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:349
+msgid "Manually set the next transaction ID."
+msgstr "Configure manuellement la prochain identifiant de transaction."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:353
+msgid ""
+"A safe value can be determined by looking for the numerically largest file "
+"name in the directory <filename>pg_xact</filename> under the data directory, "
+"adding one, and then multiplying by 1048576 (0x100000). Note that the file "
+"names are in hexadecimal. It is usually easiest to specify the option value "
+"in hexadecimal too. For example, if <filename>0011</filename> is the largest "
+"entry in <filename>pg_xact</filename>, <literal>-x 0x1200000</literal> will "
+"work (five trailing zeroes provide the proper multiplier)."
+msgstr ""
+"Une valeur sûre peut être déterminée en recherchant le nom de fichier le plus"
+" élevé numériquement dans le sous-répertoire <filename>pg_xact</filename> du "
+"répertoire principal des données, en ajoutant 1, puis en multipliant par "
+"1048576 (0x100000). Notez que les noms de fichier sont en hexadécimal. Il est"
+" généralement plus simple de spécifier la valeur de l'option en hexadécimal. "
+"Par exemple, si <filename>0011</filename> est l'entrée la plus élevée dans "
+"<filename>pg_xact</filename>, <literal>-x 0x1200000</literal> fonctionnera "
+"(cinq zéros à l'arrière fournissent le bon multiplicateur)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:367
+msgid ""
+"<option>--char-signedness=<replaceable "
+"class=\"parameter\">option</replaceable></option>"
+msgstr ""
+"<option>--char-signedness=<replaceable "
+"class=\"parameter\">option</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:370
+msgid ""
+"Manually set the default char signedness. Possible values are "
+"<literal>signed</literal> and <literal>unsigned</literal>."
+msgstr ""
+"Configure manuellement du <foreignphrase>signedness</foreignphrase>. Les "
+"valeurs possibles sont <literal>signed</literal> (signé) et "
+"<literal>unsigned</literal> (non signé)."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:374
+msgid ""
+"For a database cluster that <command>pg_upgrade</command> upgraded from a "
+"<productname>PostgreSQL</productname> version before 18, the safe value would"
+" be the default <type>char</type> signedness of the platform that ran the "
+"cluster before that upgrade. For all other clusters, "
+"<literal>signed</literal> would be the safe value. However, this option is "
+"exclusively for use with <command>pg_upgrade</command> and should not "
+"normally be used manually."
+msgstr ""
+"Pour une instance de base que <command>pg_upgrade</command> a mis à jour à "
+"partir d'une version de <productname>PostgreSQL</productname> antérieure à la"
+" 18, la valeur sûre sera celle du <foreignphrase>signedness</foreignphrase> "
+"par défaut pour <type>char</type> sur la plateforme qui héberge l'instance "
+"avant la mise à jour. Pour toutes les autres instances, "
+"<literal>signed</literal> sera la valeur sûre. Néanmoins, cette option est "
+"exclusivement utilisée avec <command>pg_upgrade</command> et ne devrait pas "
+"être utilisée manuellement habituellement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:386
+msgid ""
+"<option>--wal-segsize=<replaceable "
+"class=\"parameter\">wal_segment_size</replaceable></option>"
+msgstr ""
+"<option>--wal-segsize=<replaceable "
+"class=\"parameter\">wal_segment_size</replaceable></option>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:389
+msgid ""
+"Set the new WAL segment size, in megabytes. The value must be set to a power "
+"of 2 between 1 and 1024 (megabytes). See the same option of <xref "
+"linkend=\"app-initdb\"/> for more information."
+msgstr ""
+"Configure la nouvelle taille d'un segment WAL, en mégaoctets. La valeur doit "
+"être une puissance de 2 entre 1 et 1024 (mégaoctets). Voir la même option de "
+"<xref linkend=\"app-initdb\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:395
+msgid ""
+"This option can also be used to change the WAL segment size of an existing "
+"database cluster, avoiding the need to re-<command>initdb</command>."
+msgstr ""
+"Cette option peut seulement être utilisé pour modifier la taille d'un segment"
+" de journal de transactions, évitant ainsi le besoin de lancer de nouveau "
+"<command>initdb</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/note/para
+#: ref/pg_resetwal.sgml:402
+msgid ""
+"While <command>pg_resetwal</command> will set the WAL starting address beyond"
+" the latest existing WAL segment file, some segment size changes can cause "
+"previous WAL file names to be reused. It is recommended to use "
+"<option>-l</option> together with this option to manually set the WAL "
+"starting address if WAL file name overlap will cause problems with your "
+"archiving strategy."
+msgstr ""
+"Bien que <command>pg_resetwal</command> configurera l'adresse de début de WAL"
+" après le dernier fichier segment de WAL existant, certaines modifications de"
+" taille de segment peuvent causer la réutilisation de précédents noms de "
+"fichier WAL. Il est recommandé d'utiliser l'option <option>-l</option> avec "
+"cette option pour configurer manuellement l'adresse de début de WAL si une "
+"surcharge d'un nom de fichier WAL causerait des problèmes avec votre "
+"stratégie d'archivage."
+
+#. refentry/refsect1/title
+#: ref/pg_resetwal.sgml:416
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_resetwal.sgml:420
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_resetwal.sgml:423
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_resetwal.sgml:433
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:436
+msgid ""
+"This command must not be used when the server is running. "
+"<command>pg_resetwal</command> will refuse to start up if it finds a server "
+"lock file in the data directory. If the server crashed then a lock file might"
+" have been left behind; in that case you can remove the lock file to allow "
+"<command>pg_resetwal</command> to run. But before you do so, make doubly "
+"certain that there is no server process still alive."
+msgstr ""
+"Cette commande ne doit pas être utilisée quand le serveur est en cours "
+"d'exécution. <command>pg_resetwal</command> refusera de démarrer s'il trouve "
+"un fichier verrou du serveur dans le répertoire de données. Si le serveur "
+"s'est arrêté brutalement, un fichier verrou pourrait être toujours présent. "
+"Dans ce cas, vous pouvez supprimer le fichier verrou pour permettre "
+"l'exécution de <command>pg_resetwal</command>. Mais avant de faire cela, "
+"assurez-vous qu'aucun processus serveur n'est toujours en cours d'exécution."
+
+#. refentry/refsect1/para
+#: ref/pg_resetwal.sgml:446
+msgid ""
+"<command>pg_resetwal</command> works only with servers of the same major "
+"version."
+msgstr ""
+"<command>pg_resetwal</command> fonctionne seulement avec les serveurs de la "
+"même version majeure."
+
+#. refentry/refsect1/title
+#: ref/pg_resetwal.sgml:452
+msgid "See Also"
+msgstr "Voir aussi"

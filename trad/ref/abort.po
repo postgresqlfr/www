@@ -1,0 +1,148 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/abort.sgml:8 ref/abort.sgml:12
+msgid "ABORT"
+msgstr "ABORT"
+
+#. refentry/refmeta
+#: ref/abort.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/abort.sgml:18
+msgid "<refname>ABORT</refname>"
+msgstr "<refname>ABORT</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/abort.sgml:19
+msgid "abort the current transaction"
+msgstr "Interrompre la transaction en cours"
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/abort.sgml:32
+msgid ""
+"<command>ABORT</command> rolls back the current transaction and causes all "
+"the updates made by the transaction to be discarded. This command is "
+"identical in behavior to the standard <acronym>SQL</acronym> command <link "
+"linkend=\"sql-rollback\"><command>ROLLBACK</command></link>, and is present "
+"only for historical reasons."
+msgstr ""
+"<command>ABORT</command> annule la transaction en cours et toutes les mises à"
+" jour effectuées pendant cette transaction. Cette commande a un comportement "
+"identique à la commande <acronym>SQL</acronym> <link linkend=\"sql-"
+"rollback\"><command>ROLLBACK</command></link>. Elle n'est présente que pour "
+"des raisons historiques."
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:42
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/abort.sgml:46
+msgid "<literal>WORK</literal>"
+msgstr "<literal>WORK</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/abort.sgml:47
+msgid "<literal>TRANSACTION</literal>"
+msgstr "<literal>TRANSACTION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/abort.sgml:50
+msgid "Optional key words. They have no effect."
+msgstr "Mots-clé optionnels. Ils n'ont aucun effet."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/abort.sgml:56
+msgid "<literal>AND CHAIN</literal>"
+msgstr "<literal>AND CHAIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/abort.sgml:59
+msgid ""
+"If <literal>AND CHAIN</literal> is specified, a new transaction is "
+"immediately started with the same transaction characteristics (see <link "
+"linkend=\"sql-set-transaction\"><command>SET TRANSACTION</command></link>) as"
+" the just finished one. Otherwise, no new transaction is started."
+msgstr ""
+"Si la clause <literal>AND CHAIN</literal> est indiquée, une nouvelle "
+"transaction est immédiatement démarrée avec les mêmes caractéristiques de "
+"transaction (voir <link linkend=\"sql-set-transaction\"><command>SET "
+"TRANSACTION</command></link>) que celle qui vient de se terminer. Sinon "
+"aucune nouvelle transaction n'est démarrée."
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:70
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/abort.sgml:73
+msgid ""
+"Use <link linkend=\"sql-commit\"><command>COMMIT</command></link> to "
+"successfully terminate a transaction."
+msgstr ""
+"<link linkend=\"sql-commit\"><command>COMMIT</command></link> est utilisé "
+"pour terminer avec succès une transaction."
+
+#. refentry/refsect1/para
+#: ref/abort.sgml:78
+msgid ""
+"Issuing <command>ABORT</command> outside of a transaction block emits a "
+"warning and otherwise has no effect."
+msgstr ""
+"Exécuter <command>ABORT</command> à l'extérieur de toute transaction provoque"
+" un message d'avertissement mais ne cause aucun dégât."
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:84
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/abort.sgml:87
+msgid "To abort all changes:"
+msgstr "Annuler toutes les modifications&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:94
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/abort.sgml:97
+msgid ""
+"This command is a <productname>PostgreSQL</productname> extension present for"
+" historical reasons. <command>ROLLBACK</command> is the equivalent standard "
+"SQL command."
+msgstr ""
+"Cette commande est une extension <productname>PostgreSQL</productname> "
+"présente pour des raisons historiques. <command>ROLLBACK</command> est la "
+"commande équivalente du standard SQL."
+
+#. refentry/refsect1/title
+#: ref/abort.sgml:104
+msgid "See Also"
+msgstr "Voir aussi"

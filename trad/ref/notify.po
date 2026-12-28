@@ -1,0 +1,352 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 29 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/notify.sgml:8 ref/notify.sgml:12
+msgid "NOTIFY"
+msgstr "NOTIFY"
+
+#. refentry/refmeta
+#: ref/notify.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/notify.sgml:18
+msgid "<refname>NOTIFY</refname>"
+msgstr "<refname>NOTIFY</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/notify.sgml:19
+msgid "generate a notification"
+msgstr "engendrer une notification"
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:32
+msgid ""
+"The <command>NOTIFY</command> command sends a notification event together "
+"with an optional <quote>payload</quote> string to each client application "
+"that has previously executed <command>LISTEN <replaceable "
+"class=\"parameter\">channel</replaceable></command> for the specified channel"
+" name in the current database. Notifications are visible to all users."
+msgstr ""
+"<command>NOTIFY</command> fournit un mécanisme simple de communication "
+"interprocessus pour tout ensemble de processus accédant à la même base de "
+"données <productname>PostgreSQL</productname>. Une chaîne de charge peut être"
+" envoyée avec la notification, et des mécanismes de plus haut niveau "
+"permettant de passer des données structurées peuvent être construits en "
+"utilisant les tables de la base de données."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:41
+msgid ""
+"<command>NOTIFY</command> provides a simple interprocess communication "
+"mechanism for a collection of processes accessing the same "
+"<productname>PostgreSQL</productname> database. A payload string can be sent "
+"along with the notification, and higher-level mechanisms for passing "
+"structured data can be built by using tables in the database to pass "
+"additional data from notifier to listener(s)."
+msgstr ""
+"L'information passée au client pour une notification inclut le nom de la "
+"notification et le <acronym>PID</acronym> du processus serveur de la session "
+"le notifiant."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:50
+msgid ""
+"The information passed to the client for a notification event includes the "
+"notification channel name, the notifying session's server process "
+"<acronym>PID</acronym>, and the payload string, which is an empty string if "
+"it has not been specified."
+msgstr ""
+"C'est au concepteur de la base de données de définir les noms de notification"
+" utilisés dans une base de données précise et la signification de chacun. "
+"Habituellement, le nom du canal correspond au nom d'une table dans la base de"
+" données. L'événement notify signifie essentiellement <quote>J'ai modifié "
+"cette table, jetez-y un œil pour vérifier ce qu'il y a de nouveau</quote>. "
+"Mais cette association n'est pas contrôlée par les commandes "
+"<command>NOTIFY</command> et <command>LISTEN</command>. Un concepteur de "
+"bases de données peut, par exemple, utiliser plusieurs noms de canal "
+"différents pour signaler différentes sortes de modifications au sein d'une "
+"même table. Sinon, la chaîne de charge peut être utilisée pour différencier "
+"plusieurs cas."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:57
+msgid ""
+"It is up to the database designer to define the channel names that will be "
+"used in a given database and what each one means. Commonly, the channel name "
+"is the same as the name of some table in the database, and the notify event "
+"essentially means, <quote>I changed this table, take a look at it to see "
+"what's new</quote>. But no such association is enforced by the "
+"<command>NOTIFY</command> and <command>LISTEN</command> commands. For "
+"example, a database designer could use several different channel names to "
+"signal different sorts of changes to a single table. Alternatively, the "
+"payload string could be used to differentiate various cases."
+msgstr ""
+"Lorsque <command>NOTIFY</command> est utilisé pour signaler des modifications"
+" sur une table particulière, une technique de programmation utile est de "
+"placer le <command>NOTIFY</command> dans un trigger sur instruction "
+"déclenchée par les mises à jour de la table. De cette façon, la notification "
+"est automatique lors d'une modification de la table et le programmeur de "
+"l'application ne peut accidentellement oublier de le faire."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:69
+msgid ""
+"When <command>NOTIFY</command> is used to signal the occurrence of changes to"
+" a particular table, a useful programming technique is to put the "
+"<command>NOTIFY</command> in a statement trigger that is triggered by table "
+"updates. In this way, notification happens automatically when the table is "
+"changed, and the application programmer cannot accidentally forget to do it."
+msgstr ""
+"<command>NOTIFY</command> interagit fortement avec les transactions SQL. "
+"Primo, si un <command>NOTIFY</command> est exécuté à l'intérieur d'une "
+"transaction, les événements notify ne sont pas délivrés avant que la "
+"transaction ne soit validée, et à cette condition uniquement. En effet, si la"
+" transaction est annulée, les commandes qu'elle contient n'ont aucun effet, y"
+" compris <command>NOTIFY</command>. Cela peut toutefois s'avérer déconcertant"
+" pour quiconque s'attend à une délivrance immédiate des notifications."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:77
+msgid ""
+"<command>NOTIFY</command> interacts with SQL transactions in some important "
+"ways. Firstly, if a <command>NOTIFY</command> is executed inside a "
+"transaction, the notify events are not delivered until and unless the "
+"transaction is committed. This is appropriate, since if the transaction is "
+"aborted, all the commands within it have had no effect, including "
+"<command>NOTIFY</command>. But it can be disconcerting if one is expecting "
+"the notification events to be delivered immediately. Secondly, if a listening"
+" session receives a notification signal while it is within a transaction, the"
+" notification event will not be delivered to its connected client until just "
+"after the transaction is completed (either committed or aborted). Again, the "
+"reasoning is that if a notification were delivered within a transaction that "
+"was later aborted, one would want the notification to be undone somehow "
+"&mdash; but the server cannot <quote>take back</quote> a notification once it"
+" has sent it to the client. So notification events are only delivered between"
+" transactions. The upshot of this is that applications using "
+"<command>NOTIFY</command> for real-time signaling should try to keep their "
+"transactions short."
+msgstr ""
+"Secondo, si une session à l'écoute reçoit un signal de notification alors "
+"qu'une transaction y est active, la notification n'est pas délivrée au client"
+" connecté avant la fin de cette transaction (par validation ou annulation). "
+"Là encore, si une notification est délivrée à l'intérieur d'une transaction "
+"finalement annulée, on pourrait espérer annuler cette notification par "
+"quelque moyen &mdash; mais le serveur ne peut pas <quote>reprendre</quote> "
+"une notification déjà envoyée au client. C'est pourquoi les notifications ne "
+"sont délivrés qu'entre les transactions. Il est, de ce fait, important que "
+"les applications qui utilisent <command>NOTIFY</command> pour l'envoi de "
+"signaux en temps réel conservent des transactions courtes."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:97
+msgid ""
+"If the same channel name is signaled multiple times with identical payload "
+"strings within the same transaction, only one instance of the notification "
+"event is delivered to listeners. On the other hand, notifications with "
+"distinct payload strings will always be delivered as distinct notifications. "
+"Similarly, notifications from different transactions will never get folded "
+"into one notification. Except for dropping later instances of duplicate "
+"notifications, <command>NOTIFY</command> guarantees that notifications from "
+"the same transaction get delivered in the order they were sent. It is also "
+"guaranteed that messages from different transactions are delivered in the "
+"order in which the transactions committed."
+msgstr ""
+"Si le même nom de canal est signalé plusieurs fois à partir de la même "
+"transaction avec des chaînes de charge identiques, seule une instance de la "
+"notification est délivrée aux processus en écoute. Par contre, les "
+"notifications avec des chaînes de charges distinctes seront toujours "
+"délivrées par des notifications distinctes. De façon similaire, les "
+"notifications provenant de différentes transactions ne seront jamais "
+"regroupées en une seule notification. Sauf pour supprimer des instances "
+"ultérieures de notifications dupliquées, la commande "
+"<command>NOTIFY</command> garantie que les notifications de la même "
+"transaction seront délivrées dans l'ordre où elles ont été envoyées. Il est "
+"aussi garantie que les messages de transactions différentes seront délivrées "
+"dans l'ordre dans lequel les transactions ont été validées."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:111
+msgid ""
+"It is common for a client that executes <command>NOTIFY</command> to be "
+"listening on the same notification channel itself. In that case it will get "
+"back a notification event, just like all the other listening sessions. "
+"Depending on the application logic, this could result in useless work, for "
+"example, reading a database table to find the same updates that that session "
+"just wrote out. It is possible to avoid such extra work by noticing whether "
+"the notifying session's server process <acronym>PID</acronym> (supplied in "
+"the notification event message) is the same as one's own session's "
+"<acronym>PID</acronym> (available from <application>libpq</application>). "
+"When they are the same, the notification event is one's own work bouncing "
+"back, and can be ignored."
+msgstr ""
+"Il est courant qu'un client qui exécute <command>NOTIFY</command> écoute lui-"
+"même des notifications de même canal. Dans ce cas, il récupère une "
+"notification, comme toutes les autres sessions en écoute. Suivant la logique "
+"de l'application, cela peut engendre un travail inutile, par exemple lire une"
+" table de la base de données pour trouver les mises à jour que cette session "
+"a elle-même écrites. Il est possible d'éviter ce travail supplémentaire en "
+"vérifiant si le <acronym>PID</acronym> du processus serveur de la session "
+"notifiante (fourni dans le message d'événement de la notification) est le "
+"même que le <acronym>PID</acronym> de la session courante (disponible à "
+"partir de <application>libpq</application>). S'ils sont identiques, la "
+"notification est le retour du travail actuel et peut être ignorée."
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:127
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/notify.sgml:131
+msgid "<replaceable class=\"parameter\">channel</replaceable>"
+msgstr "<replaceable class=\"parameter\">canal</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/notify.sgml:134
+msgid "Name of the notification channel to be signaled (any identifier)."
+msgstr "Nom du canal à signaler (identifiant quelconque)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/notify.sgml:139
+msgid "<replaceable class=\"parameter\">payload</replaceable>"
+msgstr "<replaceable class=\"parameter\">charge</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/notify.sgml:142
+msgid ""
+"The <quote>payload</quote> string to be communicated along with the "
+"notification. This must be specified as a simple string literal. In the "
+"default configuration it must be shorter than 8000 bytes. (If binary data or "
+"large amounts of information need to be communicated, it's best to put it in "
+"a database table and send the key of the record.)"
+msgstr ""
+"La chaîne de <quote>charge</quote> à communiquer avec la notification. Elle "
+"doit être spécifiée comme une chaîne litérale. Dans la configuration par "
+"défaut, elle doit avoir une taille inférieure à 8000 octets. (Si des données "
+"binaires ou de tailles plus importantes doivent être communiquées, il est "
+"mieux de les placer dans une table de la base et d'envoyer la clé "
+"correspondant à l'enregistrement.)"
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:154
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:157
+msgid ""
+"There is a queue that holds notifications that have been sent but not yet "
+"processed by all listening sessions. If this queue becomes full, transactions"
+" calling <command>NOTIFY</command> will fail at commit. The queue is quite "
+"large (8GB in a standard installation) and should be sufficiently sized for "
+"almost every use case. However, no cleanup can take place if a session "
+"executes <command>LISTEN</command> and then enters a transaction for a very "
+"long time. Once the queue is half full you will see warnings in the log file "
+"pointing you to the session that is preventing cleanup. In this case you "
+"should make sure that this session ends its current transaction so that "
+"cleanup can proceed."
+msgstr ""
+"Il existe une queue qui récupère les notifications qui ont été envoyées mais "
+"pas encore traitées par les sessions en écoute. Si la queue est remplie, les "
+"transactions appelant <command>NOTIFY</command> échoueront à la validation. "
+"La queue est assez large (8&nbsp;Go dans une installation standard) et "
+"devrait être suffisamment bien taillée dans la majorité des cas. Néanmoins, "
+"aucun nettoyage ne peut se faire si une session exécute "
+"<command>LISTEN</command> puis entre en transaction pendant une longue "
+"période. Une fois qu'une queue est à moitié pleine, des messages "
+"d'avertissements seront envoyés dans les traces indiquant la session qui "
+"empêche le nettoyage. Dans ce cas, il faut s'assurer que la session termine "
+"sa transaction en cours pour que le nettoyage puisse se faire."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:169
+msgid ""
+"The function <function>pg_notification_queue_usage</function> returns the "
+"fraction of the queue that is currently occupied by pending notifications. "
+"See <xref linkend=\"functions-info\"/> for more information."
+msgstr ""
+"La fonction <function>pg_notification_queue_usage</function> renvoie la "
+"fraction de queue actuellement occupée par des notifications en attente. Voir"
+" <xref linkend=\"functions-info\"/> pour plus d'informations."
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:174
+msgid ""
+"A transaction that has executed <command>NOTIFY</command> cannot be prepared "
+"for two-phase commit."
+msgstr ""
+"Une transaction qui a exécuté <command>NOTIFY</command> ne peut pas être "
+"préparée pour une validation en deux phases."
+
+#. refentry/refsect1/refsect2/title
+#: ref/notify.sgml:179 ref/notify.sgml:182
+msgid "pg_notify"
+msgstr "pg_notify"
+
+#. refentry/refsect1/refsect2/para
+#: ref/notify.sgml:186
+msgid ""
+"To send a notification you can also use the function "
+"<literal><function>pg_notify</function>(<type>text</type>, "
+"<type>text</type>)</literal>. The function takes the channel name as the "
+"first argument and the payload as the second. The function is much easier to "
+"use than the <command>NOTIFY</command> command if you need to work with non-"
+"constant channel names and payloads."
+msgstr ""
+"Pour envoyer une notification, vous pouvez aussi utiliser la fonction "
+"<literal><function>pg_notify</function>(<type>text</type>, "
+"<type>text</type>)</literal>. La fonction prend en premier argument le nom du"
+" canal et en second la charge. La fonction est bien plus simple à utiliser "
+"que la commande <command>NOTIFY</command> si vous avez besoin de travailler "
+"avec des noms de canaux et des charges non constants."
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:197
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:200
+msgid ""
+"Configure and execute a listen/notify sequence from "
+"<application>psql</application>:"
+msgstr ""
+"Configurer et exécuter une séquence listen/notify à partir de "
+"<application>psql</application>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:217
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/notify.sgml:220
+msgid "There is no <command>NOTIFY</command> statement in the SQL standard."
+msgstr ""
+"Il n'y a pas d'instruction <command>NOTIFY</command> dans le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/notify.sgml:226
+msgid "See Also"
+msgstr "Voir aussi"

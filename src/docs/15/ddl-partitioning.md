@@ -2,7 +2,7 @@
 title: "5.11. Partitionnement de tables"
 ---
 
-<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Partitionnement de tables</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-partitioning.html">18</a> / <a href="../17/ddl-partitioning.html">17</a> / <a href="../16/ddl-partitioning.html">16</a> / <strong>15</strong></div><div class="navfooter"><hr /><table width="100%" summary="Navigation footer"><tr><td width="40%" align="left"><a accesskey="p" href="ddl-inherit.html" title="5.10. L'héritage">Précédent</a> </td><td width="20%" align="center"><a accesskey="u" href="ddl.html" title="Chapitre 5. Définition des données">Niveau supérieur</a></td><td width="40%" align="right"> <a accesskey="n" href="ddl-foreign-data.html" title="5.12. Données distantes">Suivant</a></td></tr><tr><td width="40%" align="left" valign="top">5.10. L'héritage </td><td width="20%" align="center"><a accesskey="h" href="index.html" title="Documentation PostgreSQL 15.19">Sommaire</a></td><td width="40%" align="right" valign="top"> 5.12. Données distantes</td></tr></table></div></div>
+<div class="pgContent"><span class="breadcrumb-link"><a href="index.html">Documentation PostgreSQL 15.19</a></span> » <span class="breadcrumb-link"><a href="sql.html">Langage SQL</a></span> » <span class="breadcrumb-link"><a href="ddl.html">Définition des données</a></span> » <span class="breadcrumb-node">Partitionnement de tables</span><div class="supported-versions">Supported Versions: <a href="../18/ddl-partitioning.html">18</a> / <a href="../17/ddl-partitioning.html">17</a> / <a href="../16/ddl-partitioning.html">16</a> / <strong>15</strong></div><nav class="pg-nav"><a class="pg-nav-prev" href="ddl-inherit.html" title="5.10. L&#x27;héritage"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 5.10. L&#x27;héritage</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="ddl.html" title="Chapitre 5. Définition des données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/ddl-partitioning.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="ddl-foreign-data.html" title="5.12. Données distantes">5.12. Données distantes <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav></div>
 
 ## 5\.11\. Partitionnement de tables { id="DDL-PARTITIONING" }
 
@@ -145,12 +145,18 @@ title: "5.11. Partitionnement de tables"
      chaque région. Conceptuellement, nous voulons une table comme
      ceci :
 
-     </p><pre class="programlisting">CREATE TABLE measurement (
+     </p></div>
+
+```sql
+CREATE TABLE measurement (
     city_id         int not null,
     logdate         date not null,
     peaktemp        int,
     unitsales       int
-);</pre><p>
+);
+```
+
+<div class="pgContent"><p>
 
      La plupart des requêtes n'accèdent qu'aux données de la dernière semaine,
      du dernier mois ou du dernier trimestre, car cette table est
@@ -287,7 +293,13 @@ CREATE TABLE measurement_y2008m01 PARTITION OF measurement
      Le moyen le plus simple pour supprimer d'anciennes données est de
      supprimer la partition qui n'est plus nécessaire :
 
-     </p><pre class="programlisting">DROP TABLE measurement_y2006m02;</pre><p>
+     </p></div>
+
+```sql
+DROP TABLE measurement_y2006m02;
+```
+
+<div class="pgContent"><p>
 
      Cela peut supprimer des millions d'enregistrements très rapidement, car
      il n'est pas nécessaire de supprimer chaque enregistrement séparément.
@@ -299,8 +311,14 @@ CREATE TABLE measurement_y2008m01 PARTITION OF measurement
      la partition de la table partitionnée, mais de la conserver en tant que
      table à part entière. Cela peut prendre deux formes :
 
-     </p><pre class="programlisting">ALTER TABLE measurement DETACH PARTITION measurement_y2006m02;
-ALTER TABLE measurement DETACH PARTITION measurement_y2006m02 CONCURRENTLY;</pre><p>
+     </p></div>
+
+```sql
+ALTER TABLE measurement DETACH PARTITION measurement_y2006m02;
+ALTER TABLE measurement DETACH PARTITION measurement_y2006m02 CONCURRENTLY;
+```
+
+<div class="pgContent"><p>
 
      Elles permettent d'effectuer ensuite d'autres opérations sur les données
      avant la suppression. Par exemple, c'est souvent le moment idéal pour
@@ -322,9 +340,15 @@ ALTER TABLE measurement DETACH PARTITION measurement_y2006m02 CONCURRENTLY;</pre
      la table partitionnée exactement comme les partitions originales ont été
      créées précédemment :
 
-     </p><pre class="programlisting">CREATE TABLE measurement_y2008m02 PARTITION OF measurement
+     </p></div>
+
+```sql
+CREATE TABLE measurement_y2008m02 PARTITION OF measurement
     FOR VALUES FROM ('2008-02-01') TO ('2008-03-01')
-    TABLESPACE fasttablespace;</pre><p>
+    TABLESPACE fasttablespace;
+```
+
+<div class="pgContent"><p>
 
      De manière alternative, il est parfois plus pratique de créer la nouvelle
      table en dehors de la structure partitionnée, et de l'attacher comme
@@ -340,18 +364,24 @@ ALTER TABLE measurement DETACH PARTITION measurement_y2006m02 CONCURRENTLY;</pre
      ... LIKE</code> est utile pour éviter de répéter à chaque fois la
      définition de la table parent :
 
-     </p><pre class="programlisting">CREATE TABLE measurement_y2008m02
+     </p></div>
+
+```sql
+CREATE TABLE measurement_y2008m02
   (LIKE measurement INCLUDING DEFAULTS INCLUDING CONSTRAINTS)
   TABLESPACE fasttablespace;
 
 ALTER TABLE measurement_y2008m02 ADD CONSTRAINT y2008m02
-   CHECK ( logdate &gt;= DATE '2008-02-01' AND logdate &lt; DATE '2008-03-01' );
+   CHECK ( logdate >= DATE '2008-02-01' AND logdate < DATE '2008-03-01' );
 
 \copy measurement_y2008m02 from 'measurement_y2008m02'
 -- et éventuellement d'autres étapes de préparation
 
 ALTER TABLE measurement ATTACH PARTITION measurement_y2008m02
-    FOR VALUES FROM ('2008-02-01') TO ('2008-03-01' );</pre><p>
+    FOR VALUES FROM ('2008-02-01') TO ('2008-03-01' );
+```
+
+<div class="pgContent"><p>
     </p><p>
      Avant d'exécuter une commande <code class="command">ATTACH PARTITION</code>, il est
      recommandé de créer une contrainte <code class="literal">CHECK</code> sur la table
@@ -398,25 +428,37 @@ ALTER TABLE measurement ATTACH PARTITION measurement_y2008m02
      les index de toutes les partitions attachés à l'index parent, celui-ci
      sera automatiquement marqué comme valide. Exemple :
 
-     </p><pre class="programlisting">CREATE INDEX measurement_usls_idx ON ONLY measurement (unitsales);
+     </p></div>
+
+```sql
+CREATE INDEX measurement_usls_idx ON ONLY measurement (unitsales);
 
 CREATE INDEX CONCURRENTLY measurement_usls_200602_idx
     ON measurement_y2006m02 (unitsales);
 ALTER INDEX measurement_usls_idx
     ATTACH PARTITION measurement_usls_200602_idx;
-...</pre><p>
+...
+```
+
+<div class="pgContent"><p>
 
      Cette technique peut aussi être utilisée avec des contraintes
      <code class="literal">UNIQUE</code> et <code class="literal">PRIMARY KEY</code> ; les
      index sont créés implicitement quand la contrainte est créée.
      Exemple :
 
-     </p><pre class="programlisting">ALTER TABLE ONLY measurement ADD UNIQUE (city_id, logdate);
+     </p></div>
+
+```sql
+ALTER TABLE ONLY measurement ADD UNIQUE (city_id, logdate);
 
 ALTER TABLE measurement_y2006m02 ADD UNIQUE (city_id, logdate);
 ALTER INDEX measurement_city_id_logdate_key
     ATTACH PARTITION measurement_y2006m02_city_id_logdate_key;
-...</pre><p>
+...
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 5\.11\.2\.3\. Limitations { id="DDL-PARTITIONING-DECLARATIVE-LIMITATIONS" }
@@ -738,33 +780,57 @@ DO INSTEAD
      Pour supprimer les anciennes données rapidement, il suffit de supprimer
      la table fille qui n'est plus nécessaire :
 
-     </p><pre class="programlisting">DROP TABLE measurement_a2006m02;</pre><p>
+     </p></div>
+
+```sql
+DROP TABLE measurement_a2006m02;
+```
+
+<div class="pgContent"><p>
     </p><p>
      Pour enlever une table fille de la hiérarchie d'héritage, mais en en
      gardant l'accès en tant que table normale :
 
-     </p><pre class="programlisting">ALTER TABLE measurement_a2006m02 NO INHERIT measurement;</pre><p>
+     </p></div>
+
+```sql
+ALTER TABLE measurement_a2006m02 NO INHERIT measurement;
+```
+
+<div class="pgContent"><p>
     </p><p>
      Pour ajouter une nouvelle table fille pour gérer les nouvelles données,
      créez une table fille vide, tout comme les tables filles originales ont
      été créées ci-dessus :
 
-     </p><pre class="programlisting">CREATE TABLE measurement_a2008m02 (
-    CHECK ( date_trace &gt;= DATE '2008-02-01' AND date_trace &lt; DATE '2008-03-01' )
-) INHERITS (measurement);</pre><p>
+     </p></div>
+
+```sql
+CREATE TABLE measurement_a2008m02 (
+    CHECK ( date_trace >= DATE '2008-02-01' AND date_trace < DATE '2008-03-01' )
+) INHERITS (measurement);
+```
+
+<div class="pgContent"><p>
 
      Une autre alternative est de créer et de remplir la nouvelle table enfant
      avant de l'ajouter à la hiérarchie de la table. Ceci permet aux données
      d'être chargées, vérifiées et transformées avant d'être rendues visibles
      aux requêtes sur la table parente.
 
-     </p><pre class="programlisting">CREATE TABLE measurement_a2008m02
+     </p></div>
+
+```sql
+CREATE TABLE measurement_a2008m02
   (LIKE measurement INCLUDING DEFAULTS INCLUDING CONSTRAINTS);
 ALTER TABLE measurement_a2008m02 ADD CONSTRAINT y2008m02
-   CHECK ( date_trace &gt;= DATE '2008-02-01' AND date_trace &lt; DATE '2008-03-01' );
+   CHECK ( date_trace >= DATE '2008-02-01' AND date_trace < DATE '2008-03-01' );
 \copy measurement_a2008m02 from 'measurement_a2008m02'
 -- quelques travaux de préparation des données
-ALTER TABLE measurement_a2008m02 INHERIT measurement;</pre><p>
+ALTER TABLE measurement_a2008m02 INHERIT measurement;
+```
+
+<div class="pgContent"><p>
     </p></div>
 
 #### 5\.11\.3\.3\. Restrictions { id="DDL-PARTITIONING-INHERITANCE-CAVEATS" }
@@ -824,8 +890,14 @@ ALTER TABLE measurement_a2008m02 INHERIT measurement;</pre><p>
     des requêtes qui vise à améliorer les performances des tables à
     partitionnement déclaratif. À titre d'exemple :
 
-    </p><pre class="programlisting">SET enable_partition_pruning = on;                 -- défaut
-SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01';</pre><p>
+    </p></div>
+
+```sql
+SET enable_partition_pruning = on;                 -- défaut
+SELECT count(*) FROM measurement WHERE date_trace >= DATE '2008-01-01';
+```
+
+<div class="pgContent"><p>
 
     Sans l'élagage de partition, la requête ci-dessus parcourrait chacune des
     partitions de la table <code class="structname">measurement</code>. Avec
@@ -842,24 +914,30 @@ SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01';</pre>
     typique non optimisé pour ce type de configuration de table
     serait :
 
-    </p><pre class="programlisting">SET enable_partition_pruning = off;
-EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01';
+    </p></div>
+
+```sql
+SET enable_partition_pruning = off;
+EXPLAIN SELECT count(*) FROM measurement WHERE date_trace >= DATE '2008-01-01';
 
                                     QUERY PLAN
 -----------------------------------------------------------------------------------
  Aggregate  (cost=188.76..188.77 rows=1 width=8)
-   -&gt;  Append  (cost=0.00..181.05 rows=3085 width=0)
-         -&gt;  Seq Scan on measurement_y2006m02  (cost=0.00..33.12 rows=617 width=0)
-               Filter: (logdate &gt;= '2008-01-01'::date)
-         -&gt;  Seq Scan on measurement_y2006m03  (cost=0.00..33.12 rows=617 width=0)
-                Filter: (logdate &gt;= '2008-01-01'::date)
+   ->  Append  (cost=0.00..181.05 rows=3085 width=0)
+         ->  Seq Scan on measurement_y2006m02  (cost=0.00..33.12 rows=617 width=0)
+               Filter: (logdate >= '2008-01-01'::date)
+         ->  Seq Scan on measurement_y2006m03  (cost=0.00..33.12 rows=617 width=0)
+                Filter: (logdate >= '2008-01-01'::date)
  ...
-         -&gt;  Seq Scan on measurement_y2007m11  (cost=0.00..33.12 rows=617 width=0)
-               Filter: (logdate &gt;= '2008-01-01'::date)
-         -&gt;  Seq Scan on measurement_y2007m12  (cost=0.00..33.12 rows=617 width=0)
-               Filter: (logdate &gt;= '2008-01-01'::date)
-         -&gt;  Seq Scan on measurement_y2008m01  (cost=0.00..33.12 rows=617 width=0)
-               Filter: (logdate &gt;= '2008-01-01'::date)</pre><p>
+         ->  Seq Scan on measurement_y2007m11  (cost=0.00..33.12 rows=617 width=0)
+               Filter: (logdate >= '2008-01-01'::date)
+         ->  Seq Scan on measurement_y2007m12  (cost=0.00..33.12 rows=617 width=0)
+               Filter: (logdate >= '2008-01-01'::date)
+         ->  Seq Scan on measurement_y2008m01  (cost=0.00..33.12 rows=617 width=0)
+               Filter: (logdate >= '2008-01-01'::date)
+```
+
+<div class="pgContent"><p>
 
     Quelques partitions, voire toutes, peuvent utiliser des parcours d'index à
     la place des parcours séquentiels de la table complète, mais le fait est
@@ -868,14 +946,20 @@ EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01
     nous obtenons un plan significativement moins coûteux, pour le même
     résultat :
 
-    </p><pre class="programlisting">SET enable_partition_pruning = on;
-EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01';
+    </p></div>
+
+```sql
+SET enable_partition_pruning = on;
+EXPLAIN SELECT count(*) FROM measurement WHERE date_trace >= DATE '2008-01-01';
 
                                     QUERY PLAN
 -----------------------------------------------------------------------------------
  Aggregate  (cost=37.75..37.76 rows=1 width=8)
-   -&gt;  Seq Scan on measurement_y2008m01  (cost=0.00..33.12 rows=617 width=0)
-         Filter: (logdate &gt;= '2008-01-01'::date)</pre><p>
+   ->  Seq Scan on measurement_y2008m01  (cost=0.00..33.12 rows=617 width=0)
+         Filter: (logdate >= '2008-01-01'::date)
+```
+
+<div class="pgContent"><p>
    </p><p>
     Il est à noter que l'élagage des partitions n'est piloté que par les
     contraintes définies implicitement par les clés de partition, et non par
@@ -1076,4 +1160,4 @@ EXPLAIN SELECT count(*) FROM measurement WHERE date_trace &gt;= DATE '2008-01-01
     souhaitables pour optimiser la stratégie de partitionnement. Ne supposez
     jamais que plus de partitions valent mieux que moins de partitions et
     vice-versa.
-   </p></div>
+   </p><nav class="pg-nav pg-nav-bottom"><a class="pg-nav-prev" href="ddl-inherit.html" title="5.10. L&#x27;héritage"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg></span> 5.10. L&#x27;héritage</a><span class="pg-nav-middle"><a class="pg-nav-home" href="index.html" title="Documentation PostgreSQL 15.19"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M277.8 8.6c-12.3-11.4-31.3-11.4-43.5 0l-224 208c-9.6 9-12.8 22.9-8 35.1S18.8 272 32 272h16v176c0 35.3 28.7 64 64 64h288c35.3 0 64-28.7 64-64V272h16c13.2 0 25-8.1 29.8-20.3s1.6-26.2-8-35.1zM240 320h32c26.5 0 48 21.5 48 48v96H192v-96c0-26.5 21.5-48 48-48"/></svg></span> Sommaire</a><a class="pg-nav-up" href="ddl.html" title="Chapitre 5. Définition des données"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><path fill="currentColor" d="M214.6 9.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 109.3V480c0 17.7 14.3 32 32 32s32-14.3 32-32V109.3l105.4 105.4c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z"/></svg></span> Niveau supérieur</a><a class="pg-nav-extra" href="https://www.postgresql.org/docs/15/ddl-partitioning.html"><span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path fill="currentColor" d="M351.9 280H161c2.9 64.5 17.2 123.9 37.5 167.4 11.4 24.5 23.7 41.8 35.1 52.4 11.2 10.5 18.9 12.2 22.9 12.2s11.7-1.7 22.9-12.2c11.4-10.6 23.7-28 35.1-52.4 20.3-43.5 34.6-102.9 37.5-167.4zm-191-48h190.9c-2.8-64.5-17.1-123.9-37.4-167.4-11.4-24.4-23.7-41.8-35.1-52.4C268.1 1.7 260.4 0 256.4 0s-11.7 1.7-22.9 12.2c-11.4 10.6-23.7 28-35.1 52.4-20.3 43.5-34.6 102.9-37.5 167.4m-48 0c3.5-85.6 25.6-165.1 57.9-217.3C78.7 47.3 10.9 131.2 1.5 232zM1.5 280c9.4 100.8 77.2 184.7 169.3 217.3-32.3-52.2-54.4-131.7-57.9-217.3zm398.4 0c-3.5 85.6-25.6 165.1-57.9 217.3 92.1-32.7 159.9-116.5 169.3-217.3zm111.4-48C501.9 131.2 434.1 47.3 342 14.7c32.3 52.2 54.4 131.7 57.9 217.3z"/></svg></span> Version originale</a></span><a class="pg-nav-next" href="ddl-foreign-data.html" title="5.12. Données distantes">5.12. Données distantes <span class="twemoji"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><path fill="currentColor" d="M311.1 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L243.2 256 73.9 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg></span></a></nav><div class="pg-correction"><p class="pg-correction-title">Proposer une correction</p><ul><li><strong>Sur le fond</strong> : si vous voyez quelque chose dans la documentation qui n'est pas correct, qui ne correspond pas à votre expérience de la fonctionnalité concernée ou qui demande à être précisé, utilisez <a href="https://www.postgresql.org/account/comments/new/15/ddl-partitioning.html">ce formulaire</a> pour signaler un problème de documentation au projet PostgreSQL (en anglais).</li><li><strong>Sur la traduction</strong> : si la traduction française est fausse, maladroite ou incomplète, <a href="https://github.com/postgresqlfr/www/edit/main/trad/ddl.po">modifiez le fichier de traduction</a> sur GitHub.</li></ul></div></div>

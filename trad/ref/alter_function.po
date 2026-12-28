@@ -1,0 +1,536 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 64 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_function.sgml:8 ref/alter_function.sgml:12
+msgid "ALTER FUNCTION"
+msgstr "ALTER FUNCTION"
+
+#. refentry/refmeta
+#: ref/alter_function.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_function.sgml:18
+msgid "<refname>ALTER FUNCTION</refname>"
+msgstr "<refname>ALTER FUNCTION</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_function.sgml:19
+msgid "change the definition of a function"
+msgstr "Modifier la définition d'une fonction"
+
+#. refentry/refsect1/title
+#: ref/alter_function.sgml:53
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:56
+msgid "<command>ALTER FUNCTION</command> changes the definition of a function."
+msgstr ""
+"<command>ALTER FUNCTION</command> modifie la définition d'une fonction."
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:61
+msgid ""
+"You must own the function to use <command>ALTER FUNCTION</command>. To change"
+" a function's schema, you must also have <literal>CREATE</literal> privilege "
+"on the new schema. To alter the owner, you must be able to <literal>SET "
+"ROLE</literal> to the new owning role, and that role must have "
+"<literal>CREATE</literal> privilege on the function's schema. (These "
+"restrictions enforce that altering the owner doesn't do anything you couldn't"
+" do by dropping and recreating the function. However, a superuser can alter "
+"ownership of any function anyway.)"
+msgstr ""
+"Seul le propriétaire de la fonction peut utiliser <command>ALTER "
+"FUNCTION</command>. Le droit <literal>CREATE</literal> sur le nouveau schéma "
+"est requis pour pouvoir changer le schéma de la fonction. Pour modifier le "
+"propriétaire, vous devez être capable d'utiliser <literal>SET ROLE</literal> "
+"vers le nouveau rôle propriétaire, et ce rôle doit avoir le droit "
+"<literal>CREATE</literal> sur le schéma de la fonction. Ces restrictions "
+"assurent que la modification du propriétaire n'a pas d'effets autres que ceux"
+" obtenus par la suppression et la re-création de la fonction&nbsp;; "
+"toutefois, un superutilisateur peut modifier le propriétaire de n'importe "
+"quelle fonction."
+
+#. refentry/refsect1/title
+#: ref/alter_function.sgml:73
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:77
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:80
+msgid ""
+"The name (optionally schema-qualified) of an existing function. If no "
+"argument list is specified, the name must be unique in its schema."
+msgstr ""
+"Le nom de la fonction (potentiellement qualifié du nom du schéma). Si aucune "
+"liste d'argument n'est spécifiée, le nom doit être unique dans son schéma."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:87
+msgid "<replaceable class=\"parameter\">argmode</replaceable>"
+msgstr "<replaceable class=\"parameter\">mode_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:91
+msgid ""
+"The mode of an argument: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal>, or <literal>VARIADIC</literal>. If omitted, the "
+"default is <literal>IN</literal>. Note that <command>ALTER FUNCTION</command>"
+" does not actually pay any attention to <literal>OUT</literal> arguments, "
+"since only the input arguments are needed to determine the function's "
+"identity. So it is sufficient to list the <literal>IN</literal>, "
+"<literal>INOUT</literal>, and <literal>VARIADIC</literal> arguments."
+msgstr ""
+"Le mode d'un argument&nbsp;: <literal>IN</literal>, <literal>OUT</literal>, "
+"<literal>INOUT</literal> ou <literal>VARIADIC</literal>. En cas d'omission, "
+"la valeur par défaut est <literal>IN</literal>. <command>ALTER "
+"FUNCTION</command> ne tient pas compte des arguments <literal>OUT</literal>, "
+"car seuls les arguments en entrée sont nécessaire pour déterminer l'identité "
+"de la fonction. Les arguments <literal>IN</literal>, <literal>INOUT</literal>"
+" et <literal>VARIADIC</literal> sont donc suffisants."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:104
+msgid "<replaceable class=\"parameter\">argname</replaceable>"
+msgstr "<replaceable class=\"parameter\">nom_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:108
+msgid ""
+"The name of an argument. Note that <command>ALTER FUNCTION</command> does not"
+" actually pay any attention to argument names, since only the argument data "
+"types are needed to determine the function's identity."
+msgstr ""
+"Le nom d'un argument. <command>ALTER FUNCTION</command> ne tient pas compte "
+"des noms des arguments, car seuls les types de données des arguments sont "
+"nécessaires pour déterminer l'identité d'une fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:117
+msgid "<replaceable class=\"parameter\">argtype</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_arg</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:121
+msgid ""
+"The data type(s) of the function's arguments (optionally schema-qualified), "
+"if any."
+msgstr ""
+"Le type de données d'un argument de la fonction (éventuellement qualifié du "
+"nom du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:128
+msgid "<replaceable class=\"parameter\">new_name</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:131
+msgid "The new name of the function."
+msgstr "Le nouveau nom de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:137
+msgid "<replaceable class=\"parameter\">new_owner</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_propriétaire</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:140
+msgid ""
+"The new owner of the function. Note that if the function is marked "
+"<literal>SECURITY DEFINER</literal>, it will subsequently execute as the new "
+"owner."
+msgstr ""
+"Le nouveau propriétaire de la fonction. Si cette fonction est marquée "
+"<literal>SECURITY DEFINER</literal>, elle s'exécute par la suite sous cette "
+"identité."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:148
+msgid "<replaceable class=\"parameter\">new_schema</replaceable>"
+msgstr "<replaceable class=\"parameter\">nouveau_schema</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:151
+msgid "The new schema for the function."
+msgstr "Le nouveau schéma de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:157
+msgid ""
+"<literal>DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">extension_name</replaceable></literal>"
+msgstr ""
+"<literal>DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">nom_extension</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:158
+msgid ""
+"<literal>NO DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">extension_name</replaceable></literal>"
+msgstr ""
+"<literal>NO DEPENDS ON EXTENSION <replaceable "
+"class=\"parameter\">nom_extension</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:161
+msgid ""
+"This form marks the function as dependent on the extension, or no longer "
+"dependent on that extension if <literal>NO</literal> is specified. A function"
+" that's marked as dependent on an extension is dropped when the extension is "
+"dropped, even if <literal>CASCADE</literal> is not specified. A function can "
+"depend upon multiple extensions, and will be dropped when any one of those "
+"extensions is dropped."
+msgstr ""
+"Cette clause marque la fonction comme dépendante de l'extension ou comme "
+"indépendante de l'extension si le mot-clé <literal>NO</literal> est ajouté. "
+"Une fonction dépendante d'une extension est supprimée quand l'extension est "
+"supprimée, même si la clause <literal>CASCADE</literal> n'est pas indiquée. "
+"Une fonction peut dépendre de plusieurs extensions, et est supprimé quand une"
+" de ces extensions est supprimée."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:172
+msgid "<literal>CALLED ON NULL INPUT</literal>"
+msgstr "<literal>CALLED ON NULL INPUT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:173
+msgid "<literal>RETURNS NULL ON NULL INPUT</literal>"
+msgstr "<literal>RETURNS NULL ON NULL INPUT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:174
+msgid "<literal>STRICT</literal>"
+msgstr "<literal>STRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:177
+msgid ""
+"<literal>CALLED ON NULL INPUT</literal> changes the function so that it will "
+"be invoked when some or all of its arguments are null. <literal>RETURNS NULL "
+"ON NULL INPUT</literal> or <literal>STRICT</literal> changes the function so "
+"that it is not invoked if any of its arguments are null; instead, a null "
+"result is assumed automatically. See <xref linkend=\"sql-createfunction\"/> "
+"for more information."
+msgstr ""
+"<literal>CALLED ON NULL INPUT</literal> modifie la fonction pour qu'elle "
+"puisse être appelée avec des arguments NULL. <literal>RETURNS NULL ON NULL "
+"INPUT</literal> et <literal>STRICT</literal> modifie la fonction pour qu'elle"
+" ne soit pas appelée si un des arguments est NULL&nbsp;; un résultat NULL est"
+" alors automatiquement déterminé. Voir <xref linkend=\"sql-createfunction\"/>"
+" pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:189
+msgid "<literal>IMMUTABLE</literal>"
+msgstr "<literal>IMMUTABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:190
+msgid "<literal>STABLE</literal>"
+msgstr "<literal>STABLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:191
+msgid "<literal>VOLATILE</literal>"
+msgstr "<literal>VOLATILE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:195
+msgid ""
+"Change the volatility of the function to the specified setting. See <xref "
+"linkend=\"sql-createfunction\"/> for details."
+msgstr ""
+"Modifie la volatilité de la fonction. Voir <xref linkend=\"sql-"
+"createfunction\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:202
+msgid "<literal><optional> EXTERNAL </optional> SECURITY INVOKER</literal>"
+msgstr "<literal><optional> EXTERNAL </optional> SECURITY INVOKER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:203
+msgid "<literal><optional> EXTERNAL </optional> SECURITY DEFINER</literal>"
+msgstr "<literal><optional> EXTERNAL </optional> SECURITY DEFINER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:207
+msgid ""
+"Change whether the function is a security definer or not. The key word "
+"<literal>EXTERNAL</literal> is ignored for SQL conformance. See <xref "
+"linkend=\"sql-createfunction\"/> for more information about this capability."
+msgstr ""
+"Précise si la fonction doit être appelée avec les droits de l'utilisateur qui"
+" l'a créée. Le mot clé <literal>EXTERNAL</literal>, ignoré, existe pour des "
+"raisons de compatibilité SQL. Voir <xref linkend=\"sql-createfunction\"/> "
+"pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:216
+msgid "<literal>PARALLEL</literal>"
+msgstr "<literal>PARALLEL</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:220
+msgid ""
+"Change whether the function is deemed safe for parallelism. See <xref "
+"linkend=\"sql-createfunction\"/> for details."
+msgstr ""
+"Indique si la fonction peut être exécutée en parallèle. Voir <xref "
+"linkend=\"sql-createfunction\"/> pour les détails."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:227
+msgid "<literal>LEAKPROOF</literal>"
+msgstr "<literal>LEAKPROOF</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:230
+msgid ""
+"Change whether the function is considered leakproof or not. See <xref "
+"linkend=\"sql-createfunction\"/> for more information about this capability."
+msgstr ""
+"Indique si la fonction doit être considérée comme étant étanche "
+"(<foreignphrase>leakproof</foreignphrase>). Voir <xref linkend=\"sql-"
+"createfunction\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:238
+msgid ""
+"<literal>COST</literal> <replaceable "
+"class=\"parameter\">execution_cost</replaceable>"
+msgstr ""
+"<literal>COST</literal> <replaceable "
+"class=\"parameter\">cout_execution</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:242
+msgid ""
+"Change the estimated execution cost of the function. See <xref linkend=\"sql-"
+"createfunction\"/> for more information."
+msgstr ""
+"Modifie l'estimation du coût d'exécution de la fonction. Voir <xref "
+"linkend=\"sql-createfunction\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:249
+msgid ""
+"<literal>ROWS</literal> <replaceable "
+"class=\"parameter\">result_rows</replaceable>"
+msgstr ""
+"<literal>ROWS</literal> <replaceable "
+"class=\"parameter\">nb_lignes_resultat</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:253
+msgid ""
+"Change the estimated number of rows returned by a set-returning function. See"
+" <xref linkend=\"sql-createfunction\"/> for more information."
+msgstr ""
+"Modifie l'estimation du nombre de lignes renvoyées par une fonction SRF. Voir"
+" <xref linkend=\"sql-createfunction\"/> pour plus d'informations."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:260
+msgid ""
+"<literal>SUPPORT</literal> <replaceable "
+"class=\"parameter\">support_function</replaceable>"
+msgstr ""
+"<literal>SUPPORT</literal> <replaceable "
+"class=\"parameter\">support_function</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:264
+msgid ""
+"Set or change the planner support function to use for this function. See "
+"<xref linkend=\"xfunc-optimization\"/> for details. You must be superuser to "
+"use this option."
+msgstr ""
+"Fournit une fonction de support de planification utilisable pour cette "
+"fonction. Voir <xref linkend=\"xfunc-optimization\"/> pour plus "
+"d'informations. Il faut être superutilisateur pour utiliser cette option."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:270
+msgid ""
+"This option cannot be used to remove the support function altogether, since "
+"it must name a new support function. Use <command>CREATE OR REPLACE "
+"FUNCTION</command> if you need to do that."
+msgstr ""
+"Cette option ne peut pas être utilisée pour supprimer la fonction de support,"
+" parce qu'elle doit indiquer une nouvelle fonction de support. Si vous avez "
+"besoin de faire cela, utilisez <command>CREATE OR REPLACE FUNCTION</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:278
+msgid "<replaceable>configuration_parameter</replaceable>"
+msgstr "<replaceable>paramètre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:279
+msgid "<replaceable>value</replaceable>"
+msgstr "<replaceable>valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:282
+msgid ""
+"Add or change the assignment to be made to a configuration parameter when the"
+" function is called. If <replaceable>value</replaceable> is "
+"<literal>DEFAULT</literal> or, equivalently, <literal>RESET</literal> is "
+"used, the function-local setting is removed, so that the function executes "
+"with the value present in its environment. Use <literal>RESET ALL</literal> "
+"to clear all function-local settings. <literal>SET FROM CURRENT</literal> "
+"saves the value of the parameter that is current when <command>ALTER "
+"FUNCTION</command> is executed as the value to be applied when the function "
+"is entered."
+msgstr ""
+"Ajoute ou modifie l'initialisation d'un paramètre de configuration lorsque la"
+" fonction est appelée. Si <replaceable>valeur</replaceable> est "
+"<literal>DEFAULT</literal> ou, de façon équivalente, si "
+"<literal>RESET</literal> est utilisé, le paramètre local de la fonction est "
+"supprimée pour que la fonction s'exécute avec la valeur par défaut du "
+"paramètre. Utiliser <literal>RESET ALL</literal> supprime tous les valeurs "
+"spécifiques des paramètres pour cette fonction. <literal>SET FROM "
+"CURRENT</literal> sauvegarde la valeur actuelle du paramètre quand "
+"<command>ALTER FUNCTION</command> est exécuté comme valeur à appliquer lors "
+"de l'exécution de la fonction."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:295
+msgid ""
+"See <xref linkend=\"sql-set\"/> and <xref linkend=\"runtime-config\"/> for "
+"more information about allowed parameter names and values."
+msgstr ""
+"Voir <xref linkend=\"sql-set\"/> et <xref linkend=\"runtime-config\"/> pour "
+"plus d'informations sur les noms de paramètres et valeurs autorisées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_function.sgml:303
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_function.sgml:307
+msgid "Ignored for conformance with the SQL standard."
+msgstr "Ignoré, présent pour des raisons de conformité avec le standard SQL."
+
+#. refentry/refsect1/title
+#: ref/alter_function.sgml:315
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:318
+msgid ""
+"To rename the function <literal>sqrt</literal> for type <type>integer</type> "
+"to <literal>square_root</literal>:"
+msgstr ""
+"Renommer la fonction <literal>sqrt</literal> pour le type "
+"<type>integer</type> en <literal>square_root</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:326
+msgid ""
+"To change the owner of the function <literal>sqrt</literal> for type "
+"<type>integer</type> to <literal>joe</literal>:"
+msgstr ""
+"Changer le propriétaire de la fonction <literal>sqrt</literal> pour le type "
+"<type>integer</type> en <literal>joe</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:334
+msgid ""
+"To change the schema of the function <literal>sqrt</literal> for type "
+"<type>integer</type> to <literal>maths</literal>:"
+msgstr ""
+"Modifier le schéma de la fonction <literal>sqrt</literal> du type "
+"<type>integer</type> par <literal>maths</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:342
+msgid ""
+"To mark the function <literal>sqrt</literal> for type <type>integer</type> as"
+" being dependent on the extension <literal>mathlib</literal>:"
+msgstr ""
+"Pour marquer la fonction <literal>sqrt</literal> du type <type>integer</type>"
+" comme dépendant de l'extension <literal>mathlib</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:351
+msgid "To adjust the search path that is automatically set for a function:"
+msgstr ""
+"Pour ajuster automatiquement le chemin de recherche des schémas pour une "
+"fonction&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:358
+msgid ""
+"To disable automatic setting of <varname>search_path</varname> for a "
+"function:"
+msgstr ""
+"Pour désactiver le paramètre <varname>search_path</varname> d'une "
+"fonction&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:362
+msgid ""
+"The function will now execute with whatever search path is used by its "
+"caller."
+msgstr ""
+"La fonction s'exécutera maintenant avec la valeur de la session pour cette "
+"variable."
+
+#. refentry/refsect1/title
+#: ref/alter_function.sgml:368
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_function.sgml:371
+msgid ""
+"This statement is partially compatible with the <command>ALTER "
+"FUNCTION</command> statement in the SQL standard. The standard allows more "
+"properties of a function to be modified, but does not provide the ability to "
+"rename a function, make a function a security definer, attach configuration "
+"parameter values to a function, or change the owner, schema, or volatility of"
+" a function. The standard also requires the <literal>RESTRICT</literal> key "
+"word, which is optional in <productname>PostgreSQL</productname>."
+msgstr ""
+"La compatibilité de cette instruction avec l'instruction <command>ALTER "
+"FUNCTION</command> du standard SQL est partielle. Le standard autorise la "
+"modification d'un plus grand nombre de propriétés d'une fonction mais ne "
+"laisse pas la possibilité de renommer une fonction, de placer le commutateur "
+"<literal>SECURITY DEFINER</literal> sur la fonction, d'y attacher des valeurs"
+" de paramètres ou d'en modifier le propriétaire, le schéma ou la volatilité. "
+"Le standard requiert le mot clé <literal>RESTRICT</literal>&nbsp;; il est "
+"optionnel avec <productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_function.sgml:383
+msgid "See Also"
+msgstr "Voir aussi"

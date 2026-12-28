@@ -1,0 +1,176 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 24 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/drop_opfamily.sgml:8 ref/drop_opfamily.sgml:12
+msgid "DROP OPERATOR FAMILY"
+msgstr "DROP OPERATOR FAMILY"
+
+#. refentry/refmeta
+#: ref/drop_opfamily.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/drop_opfamily.sgml:18
+msgid "<refname>DROP OPERATOR FAMILY</refname>"
+msgstr "<refname>DROP OPERATOR FAMILY</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/drop_opfamily.sgml:19
+msgid "remove an operator family"
+msgstr "Supprimer une famille d'opérateur"
+
+#. refentry/refsect1/title
+#: ref/drop_opfamily.sgml:29
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/drop_opfamily.sgml:32
+msgid ""
+"<command>DROP OPERATOR FAMILY</command> drops an existing operator family. To"
+" execute this command you must be the owner of the operator family."
+msgstr ""
+"<command>DROP OPERATOR FAMILY</command> supprime une famille d'opérateur "
+"existante. Pour exécuter cette commande, vous devez être le propriétaire de "
+"la famille d'opérateur."
+
+#. refentry/refsect1/para
+#: ref/drop_opfamily.sgml:37
+msgid ""
+"<command>DROP OPERATOR FAMILY</command> includes dropping any operator "
+"classes contained in the family, but it does not drop any of the operators or"
+" functions referenced by the family. If there are any indexes depending on "
+"operator classes within the family, you will need to specify "
+"<literal>CASCADE</literal> for the drop to complete."
+msgstr ""
+"<command>DROP OPERATOR FAMILY</command> inclut la suppression de toutes "
+"classes d'opérateurs contenues dans la famille, mais elle ne supprime pas les"
+" opérateurs et fonctions référencées par la famille. Si des index dépendent "
+"des classes d'opérateurs de la famille, vous devez ajouter "
+"<literal>CASCADE</literal> pour que la suppression réussisse."
+
+#. refentry/refsect1/title
+#: ref/drop_opfamily.sgml:46
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opfamily.sgml:51
+msgid "<literal>IF EXISTS</literal>"
+msgstr "<literal>IF EXISTS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opfamily.sgml:54
+msgid ""
+"Do not throw an error if the operator family does not exist. A notice is "
+"issued in this case."
+msgstr ""
+"Ne renvoie pas une erreur si la famille d'opérateur n'existe pas. Un message "
+"de niveau « NOTICE » est enregistré dans ce cas."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opfamily.sgml:61
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opfamily.sgml:64
+msgid "The name (optionally schema-qualified) of an existing operator family."
+msgstr "Le nom d'une famille d'opérateur (pouvant être qualifié du schéma)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opfamily.sgml:70
+msgid "<replaceable class=\"parameter\">index_method</replaceable>"
+msgstr "<replaceable class=\"parameter\">méthode_indexage</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opfamily.sgml:73
+msgid "The name of the index access method the operator family is for."
+msgstr ""
+"Le nom de la méthode d'accès à l'index associée à la famille d'opérateur."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opfamily.sgml:79
+msgid "<literal>CASCADE</literal>"
+msgstr "<literal>CASCADE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opfamily.sgml:82
+msgid ""
+"Automatically drop objects that depend on the operator family, and in turn "
+"all objects that depend on those objects (see <xref linkend=\"ddl-"
+"depend\"/>)."
+msgstr ""
+"Supprime automatiquement les objets dépendant de cette famille d'opérateur, "
+"ainsi que tous les objets dépendants de ces objets (voir <xref linkend=\"ddl-"
+"depend\"/>)."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/drop_opfamily.sgml:90
+msgid "<literal>RESTRICT</literal>"
+msgstr "<literal>RESTRICT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/drop_opfamily.sgml:93
+msgid ""
+"Refuse to drop the operator family if any objects depend on it. This is the "
+"default."
+msgstr ""
+"Refuse la suppression de la famille d'opérateur si des objets en dépendent. "
+"C'est la valeur par défaut."
+
+#. refentry/refsect1/title
+#: ref/drop_opfamily.sgml:102
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/drop_opfamily.sgml:105
+msgid "Remove the B-tree operator family <literal>float_ops</literal>:"
+msgstr ""
+"Supprimer la famille d'opérateur B-tree <literal>float_ops</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/drop_opfamily.sgml:111
+msgid ""
+"This command will not succeed if there are any existing indexes that use "
+"operator classes within the family. Add <literal>CASCADE</literal> to drop "
+"such indexes along with the operator family."
+msgstr ""
+"Cette commande échouera car il existe des index qui utilisent les classes "
+"d'opérateur de cette famille. Ajoutez <literal>CASCADE</literal> pour "
+"supprimer les index avec la famille d'opérateurs."
+
+#. refentry/refsect1/title
+#: ref/drop_opfamily.sgml:118
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/drop_opfamily.sgml:121
+msgid ""
+"There is no <command>DROP OPERATOR FAMILY</command> statement in the SQL "
+"standard."
+msgstr ""
+"Il n'existe pas d'instruction <command>DROP OPERATOR FAMILY</command> dans le"
+" standard SQL."
+
+#. refentry/refsect1/title
+#: ref/drop_opfamily.sgml:127
+msgid "See Also"
+msgstr "Voir aussi"

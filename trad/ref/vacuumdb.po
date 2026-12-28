@@ -1,0 +1,1043 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 2 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:178
+msgid ""
+"Print, but do not execute, the vacuum and analyze commands that would have "
+"been sent to the server."
+msgstr ""
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:419
+msgid ""
+"If no tables are specified with the <option>--table</option> option, "
+"<application>vacuumdb</application> will clean all regular tables and "
+"materialized views in the connected database. If <option>--analyze-"
+"only</option> or <option>--analyze-in-stages</option> is also specified, it "
+"will analyze all regular tables, partitioned tables, and materialized views "
+"(but not foreign tables)."
+msgstr ""
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 128 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/vacuumdb.sgml:8
+msgid "vacuumdb"
+msgstr "vacuumdb"
+
+#. refentry/refmeta/refentrytitle
+#: ref/vacuumdb.sgml:12
+msgid "<application>vacuumdb</application>"
+msgstr "<application>vacuumdb</application>"
+
+#. refentry/refmeta
+#: ref/vacuumdb.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/vacuumdb.sgml:18
+msgid "<refname>vacuumdb</refname>"
+msgstr "<refname>vacuumdb</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/vacuumdb.sgml:19
+msgid ""
+"garbage-collect and analyze a <productname>PostgreSQL</productname> database"
+msgstr ""
+"récupère l'espace inutilisé et, optionnellement, analyse une base de données "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:98
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:101
+msgid ""
+"<application>vacuumdb</application> is a utility for cleaning a "
+"<productname>PostgreSQL</productname> database. "
+"<application>vacuumdb</application> will also generate internal statistics "
+"used by the <productname>PostgreSQL</productname> query optimizer."
+msgstr ""
+"<application>vacuumdb</application> est un outil de nettoyage d'une base de "
+"données. <application>vacuumdb</application> peut également engendrer des "
+"statistiques internes utilisées par l'optimiseur de requêtes de "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:108
+msgid ""
+"<application>vacuumdb</application> is a wrapper around the SQL command <link"
+" linkend=\"sql-vacuum\"><command>VACUUM</command></link>. There is no "
+"effective difference between vacuuming and analyzing databases via this "
+"utility and via other methods for accessing the server."
+msgstr ""
+"<application>vacuumdb</application> est une surcouche de la commande <link "
+"linkend=\"sql-vacuum\"><command>VACUUM</command></link>. Il n'y a pas de "
+"différence réelle entre exécuter des VACUUM et des ANALYZE sur les bases de "
+"données via cet outil et via d'autres méthodes pour accéder au serveur."
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:119
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:122
+msgid ""
+"<application>vacuumdb</application> accepts the following command-line "
+"arguments:"
+msgstr ""
+"<application>vacuumdb</application> accepte les arguments suivants sur la "
+"ligne de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:125
+msgid "<option>-a</option>"
+msgstr "<option>-a</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:126
+msgid "<option>--all</option>"
+msgstr "<option>--all</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:129
+msgid "Vacuum all databases."
+msgstr "Nettoie toutes les bases de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:135
+msgid ""
+"<option>--buffer-usage-limit <replaceable "
+"class=\"parameter\">size</replaceable></option>"
+msgstr ""
+"<option>--buffer-usage-limit <replaceable "
+"class=\"parameter\">size</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:138
+msgid "Specifies the"
+msgstr "Précise la taille du cache ("
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para/glossterm
+#: ref/vacuumdb.sgml:139
+msgid "Buffer Access Strategy"
+msgstr "Buffer Access Strategy"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:140
+msgid ""
+"ring buffer size for a given invocation of "
+"<application>vacuumdb</application>. This size is used to calculate the "
+"number of shared buffers which will be reused as part of this strategy. See "
+"<xref linkend=\"sql-vacuum\"/>."
+msgstr ""
+"pour une évocation donnée de <application>vacuumdb</application>. Cette "
+"taille est utilisée pour calculer le nombre de blocs dans le cache disque de "
+"PostgreSQL qui seront réutilisés dans le cadre de cette stratégie. Voir <xref"
+" linkend=\"sql-vacuum\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:148
+msgid ""
+"<option><optional>-d</optional> <replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option><optional>-d</optional> <replaceable "
+"class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:149
+msgid ""
+"<option><optional>--dbname=</optional><replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option><optional>--dbname=</optional><replaceable "
+"class=\"parameter\">nom_base</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:152
+msgid ""
+"Specifies the name of the database to be cleaned or analyzed, when "
+"<option>-a</option>/<option>--all</option> is not used. If this is not "
+"specified, the database name is read from the environment variable "
+"<envar>PGDATABASE</envar>. If that is not set, the user name specified for "
+"the connection is used. The <replaceable>dbname</replaceable> can be a <link "
+"linkend=\"libpq-connstring\">connection string</link>. If so, connection "
+"string parameters will override any conflicting command line options."
+msgstr ""
+"Spécifie le nom de la base à nettoyer ou à analyser quand l'option "
+"<option>-a</option>/<option>--all</option> n'est pas utilisée. Si le nom de "
+"la base n'est pas fourni, il est lu à partir de la variable d'environnement "
+"<envar>PGDATABASE</envar>. Si elle n'est pas configurée, le nom de "
+"l'utilisateur pour la connexion est utilisé. Ce nom de base peut être "
+"remplacé par une <link linkend=\"libpq-connstring\">chaîne de "
+"connexion</link>. Dans ce cas, les paramètres de la chaîne de connexion "
+"surchargeront toutes les options en ligne de commande conflictuelles."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:166
+msgid "<option>--disable-page-skipping</option>"
+msgstr "<option>--disable-page-skipping</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:169
+msgid "Disable skipping pages based on the contents of the visibility map."
+msgstr ""
+"Désactive l'utilisation de la Visibility Map permettant d'ignorer certains "
+"blocs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:175
+msgid "<option>--dry-run</option>"
+msgstr "<option>--dry-run</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:185
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:186
+msgid "<option>--echo</option>"
+msgstr "<option>--echo</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:189
+msgid ""
+"Echo the commands that <application>vacuumdb</application> generates and "
+"sends to the server."
+msgstr ""
+"Affiche les commandes que <application>vacuumdb</application> engendre et "
+"envoie au serveur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:196
+msgid "<option>-f</option>"
+msgstr "<option>-f</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:197
+msgid "<option>--full</option>"
+msgstr "<option>--full</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:200
+msgid "Perform <quote>full</quote> vacuuming."
+msgstr "Exécute un nettoyage <quote>complet</quote>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:206
+msgid "<option>-F</option>"
+msgstr "<option>-F</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:207
+msgid "<option>--freeze</option>"
+msgstr "<option>--freeze</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:210
+msgid "Aggressively <quote>freeze</quote> tuples."
+msgstr "<quote>Gèle</quote> agressivement les lignes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:216
+msgid "<option>--force-index-cleanup</option>"
+msgstr "<option>--force-index-cleanup</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:219
+msgid "Always remove index entries pointing to dead tuples."
+msgstr "Supprime toujours les entrées d'index pointant vers des lignes mortes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:225
+msgid "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr "<option>-j <replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:226
+msgid ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+msgstr ""
+"<option>--jobs=<replaceable class=\"parameter\">njobs</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:229
+msgid ""
+"Execute the vacuum or analyze commands in parallel by running <replaceable "
+"class=\"parameter\">njobs</replaceable> commands simultaneously. This option "
+"may reduce the processing time but it also increases the load on the database"
+" server."
+msgstr ""
+"Exécute les commandes VACUUM et/ou ANALYZE en parallèle en plaçant "
+"<replaceable class=\"parameter\">njobs</replaceable> commandes simultanément."
+" Cette option réduit la durée du traitement tout en augmentant la charge sur "
+"le serveur de bases de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:235
+msgid ""
+"<application>vacuumdb</application> will open <replaceable "
+"class=\"parameter\">njobs</replaceable> connections to the database, so make "
+"sure your <xref linkend=\"guc-max-connections\"/> setting is high enough to "
+"accommodate all connections."
+msgstr ""
+"<application>vacuumdb</application> ouvrira <replaceable "
+"class=\"parameter\">njobs</replaceable> connexions sur la base de données, "
+"donc assurez-vous que votre configuration du paramètre <xref linkend=\"guc-"
+"max-connections\"/> est suffisamment élevée pour accepter toutes les "
+"connexions nécessaires."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:241
+msgid ""
+"Note that using this mode together with the <option>-f</option> "
+"(<literal>FULL</literal>) option might cause deadlock failures if certain "
+"system catalogs are processed in parallel."
+msgstr ""
+"Notez que l'utilisation de ce mode avec l'option <option>-f</option> "
+"(<literal>FULL</literal>) pourrait causer des échecs de type deadlock si "
+"certains catalogues systèmes sont traités en parallèle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:249
+msgid ""
+"<option>--min-mxid-age <replaceable "
+"class=\"parameter\">mxid_age</replaceable></option>"
+msgstr ""
+"<option>--min-mxid-age <replaceable "
+"class=\"parameter\">age_mxid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:252
+msgid ""
+"Only execute the vacuum or analyze commands on tables with a multixact ID age"
+" of at least <replaceable class=\"parameter\">mxid_age</replaceable>. This "
+"setting is useful for prioritizing tables to process to prevent multixact ID "
+"wraparound (see <xref linkend=\"vacuum-for-multixact-wraparound\"/>)."
+msgstr ""
+"Exécute les commandes VACUUM et ANALYZE sur les tables dont l'âge de "
+"l'identifiant multixact est d'au moins <replaceable "
+"class=\"parameter\">age_mxid</replaceable>. Cette option est utile pour "
+"prioriser les tables à traiter pour prévenir un bouclage des identifiants "
+"multixact (voir la <xref linkend=\"vacuum-for-multixact-wraparound\"/>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:259
+msgid ""
+"For the purposes of this option, the multixact ID age of a relation is the "
+"greatest of the ages of the main relation and its associated "
+"<acronym>TOAST</acronym> table, if one exists. Since the commands issued by "
+"<application>vacuumdb</application> will also process the "
+"<acronym>TOAST</acronym> table for the relation if necessary, it does not "
+"need to be considered separately."
+msgstr ""
+"Aux fins de cette option, l'âge de l'identifiant multixact d'une relation est"
+" le plus grand âge de la relation principale et de la relation "
+"<acronym>TOAST</acronym> associée si cette dernière existe. Comme les "
+"commandes exécutées par <application>vacuumdb</application> traitera aussi la"
+" table <acronym>TOAST</acronym> de la relation si nécessaire, il n'est pas "
+"nécessaire de la considérer séparément."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:270
+msgid ""
+"<option>--min-xid-age <replaceable "
+"class=\"parameter\">xid_age</replaceable></option>"
+msgstr ""
+"<option>--min-xid-age <replaceable "
+"class=\"parameter\">age_xid</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:273
+msgid ""
+"Only execute the vacuum or analyze commands on tables with a transaction ID "
+"age of at least <replaceable class=\"parameter\">xid_age</replaceable>. This "
+"setting is useful for prioritizing tables to process to prevent transaction "
+"ID wraparound (see <xref linkend=\"vacuum-for-wraparound\"/>)."
+msgstr ""
+"Exécute les commandes VACUUM et ANALYZE sur les tables dont l'âge de "
+"l'identifiant de transaction est d'au moins <replaceable "
+"class=\"parameter\">age_xid</replaceable>. Cette option est utile pour "
+"prioriser les tables à traiter pour prévenir un bouclage des identifiants de "
+"transaction (voir la <xref linkend=\"vacuum-for-multixact-wraparound\"/>)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:280
+msgid ""
+"For the purposes of this option, the transaction ID age of a relation is the "
+"greatest of the ages of the main relation and its associated "
+"<acronym>TOAST</acronym> table, if one exists. Since the commands issued by "
+"<application>vacuumdb</application> will also process the "
+"<acronym>TOAST</acronym> table for the relation if necessary, it does not "
+"need to be considered separately."
+msgstr ""
+"Aux fins de cette option, l'âge de l'identifiant de transaction d'une "
+"relation est le plus grand âge de la relation principale et de la relation "
+"<acronym>TOAST</acronym> associée si cette dernière existe. Comme les "
+"commandes exécutées par <application>vacuumdb</application> traitera aussi la"
+" table <acronym>TOAST</acronym> de la relation si nécessaire, il n'est pas "
+"nécessaire de la considérer séparément."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:291
+msgid "<option>--missing-stats-only</option>"
+msgstr "<option>--missing-stats-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:294
+msgid ""
+"Only analyze relations that are missing statistics for a column, index "
+"expression, or extended statistics object. When used with <option>--analyze-"
+"in-stages</option>, this option prevents <application>vacuumdb</application> "
+"from temporarily replacing existing statistics with ones generated with lower"
+" statistics targets, thus avoiding transiently worse query optimizer choices."
+msgstr ""
+"N'analyse que les relations qui ont des statistiques manquantes pour une "
+"colonne, une expression dans un index, ou un objet de statistique étendue. "
+"Quand elle est utilisée avec <option>--analyze-in-stages</option>, cette "
+"option empêche <application>vacuumdb</application> de remplacer "
+"temporairement les statistiques existantes avec celles générées avec des "
+"cibles statistiques plus basses, évitant de ce fait les pires choix de "
+"l'optimiseur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:302
+msgid ""
+"This option can only be used in conjunction with <option>--analyze-"
+"only</option> or <option>--analyze-in-stages</option>."
+msgstr ""
+"Cette option peut seulement être utilisée avec <option>--analyze-"
+"only</option> ou <option>--analyze-in-stages</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:306
+msgid ""
+"Note that <option>--missing-stats-only</option> requires "
+"<literal>SELECT</literal> privileges on <link linkend=\"catalog-pg-"
+"statistic\"><structname>pg_statistic</structname></link> and <link "
+"linkend=\"catalog-pg-statistic-ext-"
+"data\"><structname>pg_statistic_ext_data</structname></link>, which are "
+"restricted to superusers by default."
+msgstr ""
+"Notez que <option>--missing-stats-only</option> requiert le droit "
+"<literal>SELECT</literal> sur <link linkend=\"catalog-pg-"
+"statistic\"><structname>pg_statistic</structname></link> et <link "
+"linkend=\"catalog-pg-statistic-ext-"
+"data\"><structname>pg_statistic_ext_data</structname></link>, qui, par "
+"défaut, sont restreints aux superutilisateurs."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:317
+msgid "<option>-n <replaceable class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>-n <replaceable class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:318
+msgid ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:321
+msgid ""
+"Clean or analyze all tables in <replaceable "
+"class=\"parameter\">schema</replaceable> only. Multiple schemas can be "
+"vacuumed by writing multiple <option>-n</option> switches."
+msgstr ""
+"Nettoie ou analyse uniquement les tables du schéma <replaceable "
+"class=\"parameter\">schema</replaceable>. Plusieurs schémas peuvent être "
+"traités en même temps en écrivant plusieurs fois l'option "
+"<option>-n</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:329
+msgid "<option>-N <replaceable class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>-N <replaceable class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:330
+msgid ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">nom_schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:333
+msgid ""
+"Do not clean or analyze any tables in <replaceable "
+"class=\"parameter\">schema</replaceable>. Multiple schemas can be excluded by"
+" writing multiple <option>-N</option> switches."
+msgstr ""
+"Nettoie ou analyse toutes les tables sauf celles du schéma <replaceable "
+"class=\"parameter\">schema</replaceable>. Plusieurs schémas peuvent être "
+"ignorés en même temps en écrivant plusieurs fois l'option "
+"<option>-N</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:341
+msgid "<option>--no-index-cleanup</option>"
+msgstr "<option>--no-index-cleanup</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:344
+msgid "Do not remove index entries pointing to dead tuples."
+msgstr "Ne supprime pas les entrées d'index pointaint vers des lignes mortes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:350
+msgid "<option>--no-process-main</option>"
+msgstr "<option>--no-process-main</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:353
+msgid "Skip the main relation."
+msgstr "Ignore la relation principale."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:359
+msgid "<option>--no-process-toast</option>"
+msgstr "<option>--no-process-toast</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:362
+msgid "Skip the TOAST table associated with the table to vacuum, if any."
+msgstr ""
+"Ignore la table TOAST associée à la table en cours de traitement, s'il y en a"
+" une."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:368
+msgid "<option>--no-truncate</option>"
+msgstr "<option>--no-truncate</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:371
+msgid "Do not truncate empty pages at the end of the table."
+msgstr "Ne tronque pas les pages vides en fin de table."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:377
+msgid ""
+"<option>-P <replaceable "
+"class=\"parameter\">parallel_workers</replaceable></option>"
+msgstr ""
+"<option>-P <replaceable "
+"class=\"parameter\">workers_parallelisation</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:378
+msgid ""
+"<option>--parallel=<replaceable "
+"class=\"parameter\">parallel_workers</replaceable></option>"
+msgstr ""
+"<option>--parallel=<replaceable "
+"class=\"parameter\">workers_parallelisation</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:381
+msgid ""
+"Specify the number of parallel workers for <firstterm>parallel "
+"vacuum</firstterm>. This allows the vacuum to leverage multiple CPUs to "
+"process indexes. See <xref linkend=\"sql-vacuum\"/>."
+msgstr ""
+"Indique le nombre de workers de parallélisation pour un <firstterm>vacuum "
+"parallélisé</firstterm>. Ceci permet au vacuum d'utiliser plusieurs CPU pour "
+"traiter les index. Voir <xref linkend=\"sql-vacuum\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:389
+msgid "<option>-q</option>"
+msgstr "<option>-q</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:390
+msgid "<option>--quiet</option>"
+msgstr "<option>--quiet</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:393
+msgid "Do not display progress messages."
+msgstr "Aucun message de progression n'est affiché."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:399
+msgid "<option>--skip-locked</option>"
+msgstr "<option>--skip-locked</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:402
+msgid "Skip relations that cannot be immediately locked for processing."
+msgstr ""
+"Ignore les relations qui ne peuvent pas immédiatement être verrouillées pour "
+"être traitées."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:408
+msgid ""
+"<option>-t <replaceable class=\"parameter\">table</replaceable> [ "
+"(<replaceable class=\"parameter\">column</replaceable> [,...]) ]</option>"
+msgstr ""
+"<option>-t <replaceable class=\"parameter\">table</replaceable> [ "
+"(<replaceable class=\"parameter\">colonne</replaceable> [,...]) ]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:409
+msgid ""
+"<option>--table=<replaceable class=\"parameter\">table</replaceable> [ "
+"(<replaceable class=\"parameter\">column</replaceable> [,...]) ]</option>"
+msgstr ""
+"<option>--table=<replaceable class=\"parameter\">table</replaceable> [ "
+"(<replaceable class=\"parameter\">colonne</replaceable> [,...]) ]</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:412
+msgid ""
+"Clean or analyze <replaceable class=\"parameter\">table</replaceable> only. "
+"Column names can be specified only in conjunction with the "
+"<option>--analyze</option> or <option>--analyze-only</option> options. "
+"Multiple tables can be vacuumed by writing multiple <option>-t</option> "
+"switches."
+msgstr ""
+"Ne nettoie ou n'analyse que la table <replaceable "
+"class=\"parameter\">table</replaceable>. Des noms de colonnes peuvent être "
+"précisés en conjonction avec les options <option>--analyze</option> ou "
+"<option>--analyze-only</option>. Plusieurs tables peuvent être traitées par "
+"VACUUM en utilisant plusieurs fois l'option <option>-t</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/tip/para
+#: ref/vacuumdb.sgml:429
+msgid ""
+"If you specify columns, you probably have to escape the parentheses from the "
+"shell. (See examples below.)"
+msgstr ""
+"Lorsque des colonnes sont indiquées, il peut être nécessaire d'échapper les "
+"parenthèses. (Voir les exemples plus bas.)"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:437
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:438
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:441
+msgid "Print detailed information during processing."
+msgstr "Affiche des informations détaillées lors du traitement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:447
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:448
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:451
+msgid "Print the <application>vacuumdb</application> version and exit."
+msgstr ""
+"Affiche la version de <application>vacuumdb</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:457
+msgid "<option>-z</option>"
+msgstr "<option>-z</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:458
+msgid "<option>--analyze</option>"
+msgstr "<option>--analyze</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:461
+msgid "Also calculate statistics for use by the optimizer."
+msgstr "Calcule aussi les statistiques utilisées par le planificateur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:467
+msgid "<option>-Z</option>"
+msgstr "<option>-Z</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:468
+msgid "<option>--analyze-only</option>"
+msgstr "<option>--analyze-only</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:471
+msgid "Only calculate statistics for use by the optimizer (no vacuum)."
+msgstr ""
+"Calcule seulement les statistiques utilisées par le planificateur (donc pas "
+"de VACUUM)."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:477
+msgid "<option>--analyze-in-stages</option>"
+msgstr "<option>--analyze-in-stages</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:480
+msgid ""
+"Only calculate statistics for use by the optimizer (no vacuum), like "
+"<option>--analyze-only</option>. Run three stages of analyze; the first stage"
+" uses the lowest possible statistics target (see <xref linkend=\"guc-default-"
+"statistics-target\"/>) to produce usable statistics faster, and subsequent "
+"stages build the full statistics."
+msgstr ""
+"Calcule seulement les statistiques utilisées par le planificateur (donc pas "
+"de VACUUM), comme <option>--analyze-only</option>. Lance les trois phases "
+"d'analyse. La première phase utilise la cible de statistiques la plus basse "
+"possible (voir <xref linkend=\"guc-default-statistics-target\"/>) pour "
+"produire des statistiques utilisables le plus rapidement, et les phases "
+"suivantes construisent les statistiques complètes."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:489
+msgid ""
+"This option is only useful to analyze a database that currently has no "
+"statistics or has wholly incorrect ones, such as if it is newly populated "
+"from a restored dump or by <command>pg_upgrade</command>. Be aware that "
+"running with this option in a database with existing statistics may cause the"
+" query optimizer choices to become transiently worse due to the low "
+"statistics targets of the early stages."
+msgstr ""
+"Cette option est seulement utile pour analyser une base qui n'a actuellement "
+"pas de statistiques ou a des statistiques complètement faussées, comme c'est "
+"le cas d'une base toute nouvelle, restaurée à partir d'une sauvegarde ou par "
+"<command>pg_upgrade</command>. Soyez conscient qu'utiliser ces option dans "
+"une base ayant des statistiques existantes peut faire que les choix de "
+"l'optimiseur de statistiques deviennent temporairement pires à cause des "
+"cibles basses sur les statistiques pour la première phase."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:502
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:505
+msgid ""
+"Show help about <application>vacuumdb</application> command line arguments, "
+"and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>vacuumdb</application>, puis quitte."
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:515
+msgid ""
+"<application>vacuumdb</application> also accepts the following command-line "
+"arguments for connection parameters:"
+msgstr ""
+"<application>vacuumdb</application> accepte aussi les arguments suivants "
+"comme paramètres de connexion&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:519
+msgid "<option>-h <replaceable class=\"parameter\">host</replaceable></option>"
+msgstr "<option>-h <replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:520
+msgid "<option>--host=<replaceable class=\"parameter\">host</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable class=\"parameter\">hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:523
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket."
+msgstr ""
+"Le nom de la machine hôte sur laquelle le serveur fonctionne. Si la valeur "
+"commence par une barre oblique (slash), elle est utilisée comme répertoire du"
+" socket de domaine Unix."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:531
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:532
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:535
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections."
+msgstr ""
+"Le port TCP ou l'extension du fichier du socket local de domaine Unix sur "
+"lequel le serveur attend les connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:543
+msgid "<option>-U <replaceable class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>-U <replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:544
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:547
+msgid "User name to connect as."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:553
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:554
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:557
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:568
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:569
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:572
+msgid ""
+"Force <application>vacuumdb</application> to prompt for a password before "
+"connecting to a database."
+msgstr ""
+"Force <application>vacuumdb</application> à demander un mot de passe avant la"
+" connexion à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:577
+msgid ""
+"This option is never essential, since <application>vacuumdb</application> "
+"will automatically prompt for a password if the server demands password "
+"authentication. However, <application>vacuumdb</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais obligatoire car <application>vacuumdb</application>"
+" demandera automatiquement un mot de passe si le serveur exige une "
+"authentification par mot de passe. Néanmoins, "
+"<application>vacuumdb</application> perdra une tentative de connexion pour "
+"trouver que le serveur veut un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter la tentative de"
+" connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:589
+msgid ""
+"<option>--maintenance-db=<replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>--maintenance-db=<replaceable "
+"class=\"parameter\">nom_base_maintenance</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:592
+msgid ""
+"When the <option>-a</option>/<option>--all</option> is used, connect to this "
+"database to gather the list of databases to vacuum. If not specified, the "
+"<literal>postgres</literal> database will be used, or if that does not exist,"
+" <literal>template1</literal> will be used. This can be a <link "
+"linkend=\"libpq-connstring\">connection string</link>. If so, connection "
+"string parameters will override any conflicting command line options. Also, "
+"connection string parameters other than the database name itself will be re-"
+"used when connecting to other databases."
+msgstr ""
+"Quand l'option <option>-a</option>/<option>--all</option> est utilisée, il se"
+" connecte à cette base pour récupérer la liste des bases à traiter. Si cette "
+"option n'est pas ajoutée, la base <literal>postgres</literal> sera utilisée. "
+"Si cette base n'existe pas, la base <literal>template1</literal> sera "
+"utilisée. Le nom de la base peut être remplacé par une <link linkend=\"libpq-"
+"connstring\">chaîne de connexion</link>. Dans ce cas, les paramètres de la "
+"chaîne de connexion surchargeront les options en ligne de commande "
+"conflictuelles. De plus, les paramètres de la chaîne de connexion autres que "
+"le nom de la base lui-même seront réutilisés lors de la connexion aux autres "
+"bases."
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:610
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:614
+msgid "<envar>PGDATABASE</envar>"
+msgstr "<envar>PGDATABASE</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:615
+msgid "<envar>PGHOST</envar>"
+msgstr "<envar>PGHOST</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:616
+msgid "<envar>PGPORT</envar>"
+msgstr "<envar>PGPORT</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:617
+msgid "<envar>PGUSER</envar>"
+msgstr "<envar>PGUSER</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:621
+msgid "Default connection parameters"
+msgstr "Paramètres de connexion par défaut."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/vacuumdb.sgml:627
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/vacuumdb.sgml:630
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:639
+msgid ""
+"This utility, like most other <productname>PostgreSQL</productname> "
+"utilities, also uses the environment variables supported by "
+"<application>libpq</application> (see <xref linkend=\"libpq-envars\"/>)."
+msgstr ""
+"Cet utilitaire, comme la plupart des autres utilitaires "
+"<productname>PostgreSQL</productname>, utilise également les variables "
+"d'environnement supportées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:648
+msgid "Diagnostics"
+msgstr "Diagnostics"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:651
+msgid ""
+"In case of difficulty, see <xref linkend=\"sql-vacuum\"/> and <xref "
+"linkend=\"app-psql\"/> for discussions of potential problems and error "
+"messages. The database server must be running at the targeted host. Also, any"
+" default connection settings and environment variables used by the "
+"<application>libpq</application> front-end library will apply."
+msgstr ""
+"En cas de difficultés, il peut être utile de consulter <xref linkend=\"sql-"
+"vacuum\"/> et <xref linkend=\"app-psql\"/>, sections présentant les problèmes"
+" éventuels et les messages d'erreur."
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:663
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:666
+msgid "To clean the database <literal>test</literal>:"
+msgstr "Pour nettoyer la base de données <literal>test</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:673
+msgid ""
+"To clean and analyze for the optimizer a database named "
+"<literal>bigdb</literal>:"
+msgstr ""
+"Pour nettoyer et analyser une base de données nommée "
+"<literal>grossebase</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:681
+msgid ""
+"To clean a single table <literal>foo</literal> in a database named "
+"<literal>xyzzy</literal>, and analyze a single column <literal>bar</literal> "
+"of the table for the optimizer:"
+msgstr ""
+"Pour nettoyer la seule table <literal>foo</literal> dans une base de données "
+"nommée <literal>xyzzy</literal> et analyser la seule colonne "
+"<literal>bar</literal> de la table&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/vacuumdb.sgml:690
+msgid ""
+"To clean all tables in the <literal>foo</literal> and <literal>bar</literal> "
+"schemas in a database named <literal>xyzzy</literal>:"
+msgstr ""
+"Pour nettoyer toutes les tables des schémas <literal>foo</literal> et "
+"<literal>bar</literal> dans une base de données nommée "
+"<literal>xyzzy</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/vacuumdb.sgml:700
+msgid "See Also"
+msgstr "Voir aussi"

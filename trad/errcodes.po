@@ -1,0 +1,130 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 10 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. appendix/title
+#: errcodes.sgml:4 errcodes.sgml:66
+msgid "<productname>PostgreSQL</productname> Error Codes"
+msgstr "Codes d'erreur de <productname>PostgreSQL</productname>"
+
+#. appendix/indexterm/primary
+#: errcodes.sgml:7
+msgid "error codes"
+msgstr "codes d'erreur"
+
+#. appendix/indexterm/secondary
+#: errcodes.sgml:8
+msgid "list of"
+msgstr "liste de"
+
+#. appendix/para
+#: errcodes.sgml:12
+msgid ""
+"All messages emitted by the <productname>PostgreSQL</productname> server are "
+"assigned five-character error codes that follow the SQL standard's "
+"conventions for <quote>SQLSTATE</quote> codes. Applications that need to know"
+" which error condition has occurred should usually test the error code, "
+"rather than looking at the textual error message. The error codes are less "
+"likely to change across <productname>PostgreSQL</productname> releases, and "
+"also are not subject to change due to localization of error messages. Note "
+"that some, but not all, of the error codes produced by "
+"<productname>PostgreSQL</productname> are defined by the SQL standard; some "
+"additional error codes for conditions not defined by the standard have been "
+"invented or borrowed from other databases."
+msgstr ""
+"Tous les messages émis par le serveur <productname>PostgreSQL</productname> "
+"se voient affectés des codes d'erreur sur cinq caractères. Ces codes suivent "
+"les conventions du standard SQL pour les codes <quote>SQLSTATE</quote>."
+
+#. appendix/para
+#: errcodes.sgml:27
+msgid ""
+"According to the standard, the first two characters of an error code denote a"
+" class of errors, while the last three characters indicate a specific "
+"condition within that class. Thus, an application that does not recognize the"
+" specific error code might still be able to infer what to do from the error "
+"class."
+msgstr ""
+"Les applications qui souhaitent connaître la condition d'erreur survenue "
+"peuvent tester le code d'erreur plutôt que récupérer le message d'erreur "
+"textuel. Les codes d'erreur sont moins sujets à changement au fil des "
+"versions de <productname>PostgreSQL</productname> et ne dépendent pas de la "
+"localisation des messages d'erreur. Seuls certains codes d'erreur produits "
+"par <productname>PostgreSQL</productname> sont définis par le standard "
+"SQL&nbsp;; divers codes d'erreur supplémentaires, pour des conditions non "
+"définies par le standard, ont été inventés ou empruntés à d'autres bases de "
+"données."
+
+#. appendix/para
+#: errcodes.sgml:35
+msgid ""
+"<xref linkend=\"errcodes-table\"/> lists all the error codes defined in "
+"<productname>PostgreSQL</productname> &version;. (Some are not actually used "
+"at present, but are defined by the SQL standard.) The error classes are also "
+"shown. For each error class there is a <quote>standard</quote> error code "
+"having the last three characters <literal>000</literal>. This code is used "
+"only for error conditions that fall within the class but do not have any "
+"more-specific code assigned."
+msgstr ""
+"Comme le préconise le standard, les deux premiers caractères d'un code "
+"d'erreur définissent la classe d'erreurs, les trois derniers indiquent la "
+"condition spécifique à l'intérieur de cette classe. Ainsi, une application "
+"qui ne reconnaît pas le code d'erreur spécifique peut toujours agir en "
+"fonction de la classe de l'erreur."
+
+#. appendix/para
+#: errcodes.sgml:45
+msgid ""
+"The symbol shown in the column <quote>Condition Name</quote> is the condition"
+" name to use in <application>PL/pgSQL</application>. Condition names can be "
+"written in either upper or lower case. (Note that "
+"<application>PL/pgSQL</application> does not recognize warning, as opposed to"
+" error, condition names; those are classes 00, 01, and 02.)"
+msgstr ""
+"<xref linkend=\"errcodes-table\"/> liste tous les codes d'erreur définis dans"
+" <productname>PostgreSQL</productname> &version;. (Certains ne sont pas "
+"réellement utilisés mais sont définis par le standard SQL.) Les classes "
+"d'erreurs sont aussi affichées. Pour chaque classe d'erreur, il y a un code "
+"d'erreur <quote>standard</quote> dont les trois derniers caractères sont "
+"<literal>000</literal>. Ce code n'est utilisé que pour les conditions "
+"d'erreurs de cette classe qui ne possèdent pas de code plus spécifique."
+
+#. appendix/para
+#: errcodes.sgml:53
+msgid ""
+"For some types of errors, the server reports the name of a database object (a"
+" table, table column, data type, or constraint) associated with the error; "
+"for example, the name of the unique constraint that caused a "
+"<symbol>unique_violation</symbol> error. Such names are supplied in separate "
+"fields of the error report message so that applications need not try to "
+"extract them from the possibly-localized human-readable text of the message. "
+"As of <productname>PostgreSQL</productname> 9.3, complete coverage for this "
+"feature exists only for errors in SQLSTATE class 23 (integrity constraint "
+"violation), but this is likely to be expanded in future."
+msgstr ""
+"Les symboles affichés dans la colonne <quote>Nom de condition</quote> sont "
+"aussi le nom de la condition à utiliser dans "
+"<application>PL/pgSQL</application>. Les noms de conditions peuvent être "
+"écrits en minuscule ou en majuscule. Notez que "
+"<application>PL/pgSQL</application> ne fait pas la distinction entre "
+"avertissement et erreur au niveau des noms des conditions&nbsp;; il s'agit "
+"des classes 00, 01 et 02."
+
+#. appendix/table/tgroup/thead/row/entry
+#: errcodes.sgml:75
+msgid "Error Code"
+msgstr "Code erreur"
+
+#. appendix/table/tgroup/thead/row/entry
+#: errcodes.sgml:76
+msgid "Condition Name"
+msgstr "Nom de condition"

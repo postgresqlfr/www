@@ -1,0 +1,987 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 104 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: pgtrgm.sgml:4
+msgid "pg_trgm &mdash; support for similarity of text using trigram matching"
+msgstr ""
+"pg_trgm &mdash; support de la similarité de texte en utilisant la "
+"correspondance de trigrammes"
+
+#. sect1/indexterm/primary
+#: pgtrgm.sgml:8
+msgid "pg_trgm"
+msgstr "pg_trgm"
+
+#. sect1/para
+#: pgtrgm.sgml:12
+msgid ""
+"The <filename>pg_trgm</filename> module provides functions and operators for "
+"determining the similarity of alphanumeric text based on trigram matching, as"
+" well as index operator classes that support fast searching for similar "
+"strings."
+msgstr ""
+"Le module <filename>pg_trgm</filename> fournit des fonctions et opérateurs "
+"qui permettent de déterminer des similarités de textes alphanumériques en "
+"fonction de correspondances de trigrammes. Il fournit également des classes "
+"d'opérateurs accélérant les recherches de chaînes similaires."
+
+#. sect1/para
+#: pgtrgm.sgml:20
+msgid ""
+"This module is considered <quote>trusted</quote>, that is, it can be "
+"installed by non-superusers who have <literal>CREATE</literal> privilege on "
+"the current database."
+msgstr ""
+"Ce module est considéré comme <quote>trusted</quote>, ce qui signifie qu'il "
+"peut être installé par des utilisateurs simples (sans attribut "
+"<literal>SUPERUSER</literal>) et qui ont l'attribut <literal>CREATE</literal>"
+" sur la base de données courante."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:26
+msgid "Trigram (or Trigraph) Concepts"
+msgstr "Concepts du trigramme (ou trigraphe)"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:29
+msgid ""
+"A trigram is a group of three consecutive characters taken from a string. We "
+"can measure the similarity of two strings by counting the number of trigrams "
+"they share. This simple idea turns out to be very effective for measuring the"
+" similarity of words in many natural languages."
+msgstr ""
+"Un trigramme est un groupe de trois caractères consécutifs pris dans une "
+"chaîne. Nous pouvons mesurer la similarité de deux chaînes en comptant le "
+"nombre de trigrammes qu'elles partagent. Cette idée simple est très efficace "
+"pour mesurer la similarité des mots dans la plupart des langues."
+
+#. sect1/sect2/note/para
+#: pgtrgm.sgml:38
+msgid ""
+"<filename>pg_trgm</filename> ignores non-word characters (non-alphanumerics) "
+"when extracting trigrams from a string. Each word is considered to have two "
+"spaces prefixed and one space suffixed when determining the set of trigrams "
+"contained in the string. For example, the set of trigrams in the string "
+"<quote><literal>cat</literal></quote> is <quote><literal> "
+"c</literal></quote>, <quote><literal> ca</literal></quote>, "
+"<quote><literal>cat</literal></quote>, and <quote><literal>at "
+"</literal></quote>. The set of trigrams in the string "
+"<quote><literal>foo|bar</literal></quote> is <quote><literal> "
+"f</literal></quote>, <quote><literal> fo</literal></quote>, "
+"<quote><literal>foo</literal></quote>, <quote><literal>oo </literal></quote>,"
+" <quote><literal> b</literal></quote>, <quote><literal> ba</literal></quote>,"
+" <quote><literal>bar</literal></quote>, and <quote><literal>ar "
+"</literal></quote>."
+msgstr ""
+"<filename>pg_trgm</filename> ignore les caractères qui ne forment pas de mots"
+" (donc non alphanumériques) lors de l'extraction des trigrammes d'une chaîne "
+"de caractères. Chaque mot est considéré avoir deux espaces en préfixe et un "
+"espace en suffixe lors de la détermination de l'ensemble de trigrammes "
+"contenu dans la chaîne. Par exemple, l'ensemble des trigrammes dans la chaîne"
+" <quote><literal>cat</literal></quote> est <quote><literal> "
+"c</literal></quote>, <quote><literal> ca</literal></quote>, "
+"<quote><literal>cat</literal></quote> et <quote><literal>at "
+"</literal></quote>. L'ensemble de trigrammes dans la chaîne "
+"<quote><literal>foo|bar</literal></quote> est <quote><literal> "
+"f</literal></quote>, <quote><literal> fo</literal></quote>, "
+"<quote><literal>foo</literal></quote>, <quote><literal>oo </literal></quote>,"
+" <quote><literal> b</literal></quote>, <quote><literal> ba</literal></quote>,"
+" <quote><literal>bar</literal></quote> et <quote><literal>ar "
+"</literal></quote>."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:64
+msgid "Functions and Operators"
+msgstr "Fonctions et opérateurs"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:67
+msgid ""
+"The functions provided by the <filename>pg_trgm</filename> module are shown "
+"in <xref linkend=\"pgtrgm-func-table\"/>, the operators in <xref "
+"linkend=\"pgtrgm-op-table\"/>."
+msgstr ""
+"Les fonctions fournies par le module <filename>pg_trgm</filename> sont "
+"affichées dans <xref linkend=\"pgtrgm-func-table\"/> alors que les opérateurs"
+" sont indiqués dans <xref linkend=\"pgtrgm-op-table\"/>."
+
+#. sect1/sect2/table/title
+#: pgtrgm.sgml:73
+msgid "<filename>pg_trgm</filename> Functions"
+msgstr "Fonctions de <filename>pg_trgm</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgtrgm.sgml:78
+msgid "Function"
+msgstr "Fonction"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgtrgm.sgml:81 pgtrgm.sgml:236
+msgid "Description"
+msgstr "Description"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:89
+msgid "similarity"
+msgstr "similarity"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:90
+msgid ""
+"<function>similarity</function> ( <type>text</type>, <type>text</type> ) "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<function>similarity</function> ( <type>text</type>, <type>text</type> ) "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:94
+msgid ""
+"Returns a number that indicates how similar the two arguments are. The range "
+"of the result is zero (indicating that the two strings are completely "
+"dissimilar) to one (indicating that the two strings are identical)."
+msgstr ""
+"Renvoie un nombre indiquant la similarité des deux arguments. L'échelle du "
+"résultat va de zéro (indiquant que les deux chaînes sont complètement "
+"différentes) à un (indiquant que les deux chaînes sont identiques)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:103
+msgid "show_trgm"
+msgstr "show_trgm"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:104
+msgid ""
+"<function>show_trgm</function> ( <type>text</type> ) "
+"<returnvalue>text[]</returnvalue>"
+msgstr ""
+"<function>show_trgm</function> ( <type>text</type> ) "
+"<returnvalue>text[]</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:108
+msgid ""
+"Returns an array of all the trigrams in the given string. (In practice this "
+"is seldom useful except for debugging.)"
+msgstr ""
+"Renvoie un tableau de tous les trigrammes d'une chaîne donnée. (En pratique, "
+"ceci est peu utile, sauf pour le débogage.)"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:115
+msgid "word_similarity"
+msgstr "word_similarity"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:116
+msgid ""
+"<function>word_similarity</function> ( <type>text</type>, <type>text</type> )"
+" <returnvalue>real</returnvalue>"
+msgstr ""
+"<function>word_similarity</function> ( <type>text</type>, <type>text</type> )"
+" <returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:120
+msgid ""
+"Returns a number that indicates the greatest similarity between the set of "
+"trigrams in the first string and any continuous extent of an ordered set of "
+"trigrams in the second string. For details, see the explanation below."
+msgstr ""
+"Renvoie un nombre qui indique la plus grande similarité entre l'ensemble de "
+"trigrammes dans la première chaîne et toute étendue continue d'un ensemble "
+"trié de trigrammes dans la deuxième chaîne. Pour les détails, voir "
+"l'explication ci-dessous."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:129
+msgid "strict_word_similarity"
+msgstr "strict_word_similarity"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:130
+msgid ""
+"<function>strict_word_similarity</function> ( <type>text</type>, "
+"<type>text</type> ) <returnvalue>real</returnvalue>"
+msgstr ""
+"<function>strict_word_similarity</function> ( <type>text</type>, "
+"<type>text</type> ) <returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:134
+msgid ""
+"Same as <function>word_similarity</function>, but forces extent boundaries to"
+" match word boundaries. Since we don't have cross-word trigrams, this "
+"function actually returns greatest similarity between first string and any "
+"continuous extent of words of the second string."
+msgstr ""
+"Identique à <function>word_similarity(text, text)</function>, mais force à "
+"étendre les limites pour correspondre aux limites du mot. Comme nous n'avons "
+"pas de trigrammes sur plusieurs mots, cette fonction renvoie en fait la plus "
+"grande similarité entre la première chaîne et toute étendue continue de mots "
+"de la deuxième chaîne."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:144
+msgid "show_limit"
+msgstr "show_limit"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:145
+msgid "<function>show_limit</function> () <returnvalue>real</returnvalue>"
+msgstr "<function>show_limit</function> () <returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:149
+msgid ""
+"Returns the current similarity threshold used by the <literal>%</literal> "
+"operator. This sets the minimum similarity between two words for them to be "
+"considered similar enough to be misspellings of each other, for example. "
+"(<emphasis>Deprecated</emphasis>; instead use <command>SHOW</command> "
+"<varname>pg_trgm.similarity_threshold</varname>.)"
+msgstr ""
+"Renvoie la limite de similarité utilisée par l'opérateur "
+"<literal>%</literal>. Ceci configure la similarité minimale entre deux mots "
+"pour qu'ils soient considérés suffisamment proches pour être des fautes "
+"d'orthographe l'un de l'autre (<emphasis>obsolète</emphasis>&nbsp;; utilisez "
+"à la place <command>SHOW</command> "
+"<varname>pg_trgm.similarity_threshold</varname>.)."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para/indexterm/primary
+#: pgtrgm.sgml:160
+msgid "set_limit"
+msgstr "set_limit"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:161
+msgid ""
+"<function>set_limit</function> ( <type>real</type> ) "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<function>set_limit</function> ( <type>real</type> ) "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:165
+msgid ""
+"Sets the current similarity threshold that is used by the "
+"<literal>%</literal> operator. The threshold must be between 0 and 1 (default"
+" is 0.3). Returns the same value passed in. (<emphasis>Deprecated</emphasis>;"
+" instead use <command>SET</command> "
+"<varname>pg_trgm.similarity_threshold</varname>.)"
+msgstr ""
+"Configure la limite de similarité actuelle utilisée par l'opérateur "
+"<literal>%</literal>. La limite doit valoir entre 0 et 1 (le défaut est 0,3)."
+" (<emphasis>obsolète</emphasis>&nbsp;; utilisez à la place "
+"<command>SET</command> <varname>pg_trgm.similarity_threshold</varname>.)."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:177
+msgid "Consider the following example:"
+msgstr "Prenons l'exemple suivant&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:187
+msgid ""
+"In the first string, the set of trigrams is <literal>{\" w\",\" "
+"wo\",\"wor\",\"ord\",\"rd \"}</literal>. In the second string, the ordered "
+"set of trigrams is <literal>{\" t\",\" tw\",\"two\",\"wo \",\" w\",\" "
+"wo\",\"wor\",\"ord\",\"rds\",\"ds \"}</literal>. The most similar extent of "
+"an ordered set of trigrams in the second string is <literal>{\" w\",\" "
+"wo\",\"wor\",\"ord\"}</literal>, and the similarity is "
+"<literal>0.8</literal>."
+msgstr ""
+"Dans la première chaîne, l'ensemble de trigrammes est <literal>{\" w\",\" "
+"wo\",\"ord\",\"wor\",\"rd \"}</literal>. Dans la seconde chaîne, l'ensemble "
+"trié de trigrammes est <literal>{\" t\",\" tw\",\"two\",\"wo \",\" w\",\" "
+"wo\",\"wor\",\"ord\",\"rds\",\"ds \"}</literal>. L'étendue la plus similaire "
+"d'un ensemble trié de trigrammes dans la seconde chaîne est <literal>{\" "
+"w\",\" wo\",\"wor\",\"ord\"}</literal>, et la similarité est "
+"<literal>0.8</literal>."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:197
+msgid ""
+"This function returns a value that can be approximately understood as the "
+"greatest similarity between the first string and any substring of the second "
+"string. However, this function does not add padding to the boundaries of the "
+"extent. Thus, the number of additional characters present in the second "
+"string is not considered, except for the mismatched word boundaries."
+msgstr ""
+"Cette fonction renvoie une valeur qui peut être comprise approximativement "
+"comme la plus grande similarité entre la première chaîne et toute sous-chaîne"
+" de la deuxième chaîne. Néanmoins, cette fonction n'ajoute pas de remplissage"
+" aux limites de l'étendue. De ce fait, le nombre de caractères "
+"supplémentaires présents dans la deuxième chaîne n'est pas considéré, sauf "
+"pour les limites de mots sans correspondance."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:205
+msgid ""
+"At the same time, <function>strict_word_similarity</function> selects an "
+"extent of words in the second string. In the example above, "
+"<function>strict_word_similarity</function> would select the extent of a "
+"single word <literal>'words'</literal>, whose set of trigrams is <literal>{\""
+" w\",\" wo\",\"wor\",\"ord\",\"rds\",\"ds \"}</literal>."
+msgstr ""
+"En même temps, <function>strict_word_similarity</function> sélectionne une "
+"étendue de mots dans la deuxième chaîne. Dans l'exemple ci-dessus, "
+"<function>strict_word_similarity</function> sélectionnerait l'étendue d'un "
+"mot seul <literal>'words'</literal>, dont l'ensemble de trigrammes est "
+"<literal>{\" w\",\" wo\",\"wor\",\"ord\",\"rds\",\"ds\"}</literal>."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:221
+msgid ""
+"Thus, the <function>strict_word_similarity</function> function is useful for "
+"finding the similarity to whole words, while "
+"<function>word_similarity</function> is more suitable for finding the "
+"similarity for parts of words."
+msgstr ""
+"De ce fait, la fonction <function>strict_word_similarity</function> est utile"
+" pour trouver la similarité de mots entiers, alors que "
+"<function>word_similarity</function> est plus intéressant pour trouver la "
+"similarité de parties de mots."
+
+#. sect1/sect2/table/title
+#: pgtrgm.sgml:228
+msgid "<filename>pg_trgm</filename> Operators"
+msgstr "Opérateurs de <filename>pg_trgm</filename>"
+
+#. sect1/sect2/table/tgroup/thead/row/entry/para
+#: pgtrgm.sgml:233
+msgid "Operator"
+msgstr "Opérateur"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:244
+msgid ""
+"<type>text</type> <literal>%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:248
+msgid ""
+"Returns <literal>true</literal> if its arguments have a similarity that is "
+"greater than the current similarity threshold set by "
+"<varname>pg_trgm.similarity_threshold</varname>."
+msgstr ""
+"Renvoie <literal>true</literal> si les arguments ont une similarité "
+"supérieure à la limite configurée par "
+"<varname>pg_trgm.similarity_threshold</varname>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:256
+msgid ""
+"<type>text</type> <literal>&lt;%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:260
+msgid ""
+"Returns <literal>true</literal> if the similarity between the trigram set in "
+"the first argument and a continuous extent of an ordered trigram set in the "
+"second argument is greater than the current word similarity threshold set by "
+"<varname>pg_trgm.word_similarity_threshold</varname> parameter."
+msgstr ""
+"Renvoie <literal>true</literal> si la similarité entre l'ensemble de "
+"trigrammes du premier argument et une étendue continue d'un ensemble trié de "
+"trigrammes dans le second argument est plus grande que la limite de "
+"similarité actuelle, telle qu'elle est configurée avec le paramètre "
+"<varname>pg_trgm.word_similarity_threshold</varname>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:270
+msgid ""
+"<type>text</type> <literal>%&gt;</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>%&gt;</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:274
+msgid "Commutator of the <literal>&lt;%</literal> operator."
+msgstr "Inverse de l'opérateur <literal>&lt;&lt;%</literal>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:280
+msgid ""
+"<type>text</type> <literal>&lt;&lt;%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;&lt;%</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:284
+msgid ""
+"Returns <literal>true</literal> if its second argument has a continuous "
+"extent of an ordered trigram set that matches word boundaries, and its "
+"similarity to the trigram set of the first argument is greater than the "
+"current strict word similarity threshold set by the "
+"<varname>pg_trgm.strict_word_similarity_threshold</varname> parameter."
+msgstr ""
+"Renvoie <literal>true</literal> si son second argument possède une étendue "
+"continue d'un ensemble de trigrammes trié correspondant aux limites de mots, "
+"et que sa similarité avec l'ensemble de trigrammes du premier argument est "
+"plus grand que la limite de similarité stricte de mot strict courante, telle "
+"que configurée par le paramètre "
+"<varname>pg_trgm.strict_word_similarity_threshold</varname>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:294
+msgid ""
+"<type>text</type> <literal>%&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>%&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>boolean</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:298
+msgid "Commutator of the <literal>&lt;&lt;%</literal> operator."
+msgstr "Inverse de l'opérateur <literal>&lt;&lt;%</literal>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:304
+msgid ""
+"<type>text</type> <literal>&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:308
+msgid ""
+"Returns the <quote>distance</quote> between the arguments, that is one minus "
+"the <function>similarity()</function> value."
+msgstr ""
+"Retourne la <quote>distance</quote> entre les arguments, c'est-à-dire un "
+"moins la valeur de <function>similarity()</function>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:315
+msgid ""
+"<type>text</type> <literal>&lt;&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:319
+msgid ""
+"Returns the <quote>distance</quote> between the arguments, that is one minus "
+"the <function>word_similarity()</function> value."
+msgstr ""
+"Retourne la <quote>distance</quote> entre les arguments, c'est-à-dire un "
+"moins la valeur de <function>word_similarity()</function>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:326
+msgid ""
+"<type>text</type> <literal>&lt;-&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;-&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:330
+msgid "Commutator of the <literal>&lt;&lt;-&gt;</literal> operator."
+msgstr "Inverse de l'opérateur <literal>&lt;&lt;-&gt;</literal>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:336
+msgid ""
+"<type>text</type> <literal>&lt;&lt;&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;&lt;&lt;-&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:340
+msgid ""
+"Returns the <quote>distance</quote> between the arguments, that is one minus "
+"the <function>strict_word_similarity()</function> value."
+msgstr ""
+"Retourne la <quote>distance</quote> entre les arguments, c'est-à-dire un "
+"moins la valeur de <function>strict_word_similarity()</function>."
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:347
+msgid ""
+"<type>text</type> <literal>&lt;-&gt;&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+msgstr ""
+"<type>text</type> <literal>&lt;-&gt;&gt;&gt;</literal> <type>text</type> "
+"<returnvalue>real</returnvalue>"
+
+#. sect1/sect2/table/tgroup/tbody/row/entry/para
+#: pgtrgm.sgml:351
+msgid "Commutator of the <literal>&lt;&lt;&lt;-&gt;</literal> operator."
+msgstr "Inverse de l'opérateur <literal>&lt;&lt;&lt;-&gt;</literal>."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:360
+msgid "GUC Parameters"
+msgstr "Paramètres GUC"
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgtrgm.sgml:365
+msgid "<varname>pg_trgm.similarity_threshold</varname> (<type>real</type>)"
+msgstr "<varname>pg_trgm.similarity_threshold</varname> (<type>real</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgtrgm.sgml:367
+msgid "<varname>pg_trgm.similarity_threshold</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>pg_trgm.similarity_threshold</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgtrgm.sgml:372
+msgid ""
+"Sets the current similarity threshold that is used by the "
+"<literal>%</literal> operator. The threshold must be between 0 and 1 (default"
+" is 0.3)."
+msgstr ""
+"Configure la limite de similarité utilisée par l'opérateur "
+"<literal>%</literal>. La limite doit se situer entre 0 et 1 (la valeur par "
+"défaut est 0,3)."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgtrgm.sgml:379
+msgid ""
+"<varname>pg_trgm.word_similarity_threshold</varname> (<type>real</type>)"
+msgstr ""
+"<varname>pg_trgm.word_similarity_threshold</varname> (<type>real</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgtrgm.sgml:381
+msgid ""
+"<varname>pg_trgm.word_similarity_threshold</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration "
+"<varname>pg_trgm.word_similarity_threshold</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgtrgm.sgml:386
+msgid ""
+"Sets the current word similarity threshold that is used by the "
+"<literal>&lt;%</literal> and <literal>%&gt;</literal> operators. The "
+"threshold must be between 0 and 1 (default is 0.6)."
+msgstr ""
+"Configure la limite de similarité de mot utilisée par les opérateurs "
+"<literal>&lt;%</literal> et <literal>%&gt;</literal>. La limite doit être "
+"comprise entre 0 et 1 (la valeur par défaut est 0,6)."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: pgtrgm.sgml:394
+msgid ""
+"<varname>pg_trgm.strict_word_similarity_threshold</varname> "
+"(<type>real</type>)"
+msgstr ""
+"<varname>pg_trgm.strict_word_similarity_threshold</varname> "
+"(<type>real</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: pgtrgm.sgml:396
+msgid ""
+"<varname>pg_trgm.strict_word_similarity_threshold</varname> configuration "
+"parameter"
+msgstr ""
+"paramètre de configuration "
+"<varname>pg_trgm.strict_word_similarity_threshold</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: pgtrgm.sgml:401
+msgid ""
+"Sets the current strict word similarity threshold that is used by the "
+"<literal>&lt;&lt;%</literal> and <literal>%&gt;&gt;</literal> operators. The "
+"threshold must be between 0 and 1 (default is 0.5)."
+msgstr ""
+"Configure la limite de similarité de mot stricte utilisée par les opérateurs "
+"<literal>&lt;&lt;%</literal> et <literal>%&gt;&gt;</literal>. La limite doit "
+"être comprise entre 0 et 1 (la valeur par défaut est 0,5)."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:411
+msgid "Index Support"
+msgstr "Support des index"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:414
+msgid ""
+"The <filename>pg_trgm</filename> module provides GiST and GIN index operator "
+"classes that allow you to create an index over a text column for the purpose "
+"of very fast similarity searches. These index types support the above-"
+"described similarity operators, and additionally support trigram-based index "
+"searches for <literal>LIKE</literal>, <literal>ILIKE</literal>, "
+"<literal>~</literal>, <literal>~*</literal> and <literal>=</literal> queries."
+" The similarity comparisons are case-insensitive in a default build of "
+"<filename>pg_trgm</filename>. Inequality operators are not supported. Note "
+"that those indexes may not be as efficient as regular B-tree indexes for "
+"equality operator."
+msgstr ""
+"Le module <filename>pg_trgm</filename> fournit des classes d'opérateurs pour "
+"les index GiST et GIN qui vous permettent de créer un index sur une colonne "
+"de type text dans le but d'accélérer les recherches de similarité. Ces types "
+"d'index supportent les opérateurs de similarité décrits ci-dessus et "
+"supportent de plus les recherches basées sur des trigrammes pour les requêtes"
+" <literal>LIKE</literal>, <literal>ILIKE</literal>, <literal>~</literal>, "
+"<literal>~*</literal> et <literal>=</literal>. Les comparaisons de similarité"
+" ne sont pas sensibles à la casse dans une construction par défaut de "
+"<filename>pg_trgm</filename>. Les opérateurs d'inégalité ne sont pas "
+"supportés. Notez que ces index peuvent ne pas être aussi efficaces que les "
+"index B-Tree pour l'opérateur d'égalité."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:428
+msgid "Example:"
+msgstr "Exemple&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:434
+msgid "or"
+msgstr "ou&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:441
+msgid ""
+"<literal>gist_trgm_ops</literal> GiST opclass approximates a set of trigrams "
+"as a bitmap signature. Its optional integer parameter "
+"<literal>siglen</literal> determines the signature length in bytes. The "
+"default length is 12 bytes. Valid values of signature length are between 1 "
+"and 2024 bytes. Longer signatures lead to a more precise search (scanning a "
+"smaller fraction of the index and fewer heap pages), at the cost of a larger "
+"index."
+msgstr ""
+"L'opérateur de classe GiST <literal>gist_trgm_ops</literal> assimile un "
+"ensemble de trigrammes à une signature bitmap. Son paramètre entier optionnel"
+" <literal>siglen</literal> détermine la longueur de la signature en octets. "
+"La valeur par défaut est de 12 octets. Les valeurs valides vont de 1 à 2024 "
+"octets. Les signatures plus longues mènent à une recherche plus précise "
+"(parcourant une plus petite fraction de l'index et moins de pages de la "
+"table), au prix d'un index plus gros."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:451
+msgid "Example of creating such an index with a signature length of 32 bytes:"
+msgstr ""
+"Exemple de création d'un tel index avec une longueur de signature de 32 "
+"octets&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:458
+msgid ""
+"At this point, you will have an index on the <structfield>t</structfield> "
+"column that you can use for similarity searching. A typical query is"
+msgstr ""
+"À ce point, vous aurez un index sur la colonne <structfield>t</structfield> "
+"que vous pouvez utiliser pour une recherche de similarité. Une requête "
+"typique est&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:466
+msgid ""
+"This will return all values in the text column that are sufficiently similar "
+"to <replaceable>word</replaceable>, sorted from best match to worst. The "
+"index will be used to make this a fast operation even over very large data "
+"sets."
+msgstr ""
+"Ceci renverra toutes les valeurs dans la colonne texte suffisamment "
+"similaires à <replaceable>word</replaceable>, triées de la meilleure "
+"correspondance à la pire. L'index sera utilisé pour accélérer l'opération "
+"même sur un grand ensemble de données."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:473
+msgid "A variant of the above query is"
+msgstr "Une variante de la requête ci-dessus est"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:479
+msgid ""
+"This can be implemented quite efficiently by GiST indexes, but not by GIN "
+"indexes. It will usually beat the first formulation when only a small number "
+"of the closest matches is wanted."
+msgstr ""
+"Ceci peut être implémenté assez efficacement par des index GiST, mais pas par"
+" des index GIN. Cela battra généralement la première formulation quand on "
+"demande juste un petit nombre de correspondances proches."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:485
+msgid ""
+"Also you can use an index on the <structfield>t</structfield> column for word"
+" similarity or strict word similarity. Typical queries are:"
+msgstr ""
+"De plus, vous pouvez utiliser un index sur la colonne "
+"<structfield>t</structfield> pour la similarité, stricte ou pas, entre mots. "
+"Des requêtes typiques sont&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:493 pgtrgm.sgml:514
+msgid "and"
+msgstr "et"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:500
+msgid ""
+"This will return all values in the text column for which there is a "
+"continuous extent in the corresponding ordered trigram set that is "
+"sufficiently similar to the trigram set of <replaceable>word</replaceable>, "
+"sorted from best match to worst. The index will be used to make this a fast "
+"operation even over very large data sets."
+msgstr ""
+"Ceci renverra toutes les valeurs dans la colonne texte pour lesquelles il "
+"existe une étendue continue de l'ensemble ordonné de trigrammes suffisamment "
+"similaire à l'ensemble de trigrammes de <replaceable>word</replaceable>, trié"
+" de la meilleure correspondance à la pire. L'index sera utilisé pour "
+"accélérer l'opération, y compris sur de très gros ensembles de données."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:508
+msgid "Possible variants of the above queries are:"
+msgstr "Les variations possibles des requêtes ci-dessus sont&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:520
+msgid ""
+"This can be implemented quite efficiently by GiST indexes, but not by GIN "
+"indexes."
+msgstr ""
+"Ceci peut être implémenté assez efficacement par des index GiST, mais pas par"
+" des index GIN."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:526
+msgid ""
+"Beginning in <productname>PostgreSQL</productname> 9.1, these index types "
+"also support index searches for <literal>LIKE</literal> and "
+"<literal>ILIKE</literal>, for example"
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 9.1, ces types d'index "
+"supportent aussi les recherches d'index pour <literal>LIKE</literal> et "
+"<literal>ILIKE</literal>, par exemple"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:531
+msgid ""
+"The index search works by extracting trigrams from the search string and then"
+" looking these up in the index. The more trigrams in the search string, the "
+"more effective the index search is. Unlike B-tree based searches, the search "
+"string need not be left-anchored."
+msgstr ""
+"La recherche par index fonctionne par extraction des trigrammes à partir de "
+"la chaîne recherchée, puis en les recherchant dans l'index. Plus le nombre de"
+" trigrammes dans la recherche est important, plus efficace sera la recherche."
+" Contrairement à des recherches basées sur les B-tree, la chaîne de recherche"
+" n'a pas besoin d'un signe pourcentage sur le côté gauche."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:538
+msgid ""
+"Beginning in <productname>PostgreSQL</productname> 9.3, these index types "
+"also support index searches for regular-expression matches "
+"(<literal>~</literal> and <literal>~*</literal> operators), for example"
+msgstr ""
+"À partir de <productname>PostgreSQL</productname> 9.3, ces types d'index "
+"supportent aussi les recherches de correspondances d'expressions rationnelles"
+" (opérateurs <literal>~</literal> et <literal>~*</literal>). Par exemple"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:544
+msgid ""
+"The index search works by extracting trigrams from the regular expression and"
+" then looking these up in the index. The more trigrams that can be extracted "
+"from the regular expression, the more effective the index search is. Unlike "
+"B-tree based searches, the search string need not be left-anchored."
+msgstr ""
+"La recherche dans l'index fonctionne en extrayant les trigrammes de "
+"l'expression rationnelle, puis en les recherchant dans l'index. Plus il est "
+"possible d'extraire de trigrammes de l'expression rationnelle, plus la "
+"recherche dans l'index sera efficace. Contrairement à des recherches basées "
+"sur les B-tree, la chaîne de recherche n'a pas besoin d'un signe pourcentage "
+"sur le côté gauche."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:552
+msgid ""
+"For both <literal>LIKE</literal> and regular-expression searches, keep in "
+"mind that a pattern with no extractable trigrams will degenerate to a full-"
+"index scan."
+msgstr ""
+"Pour les recherches <literal>LIKE</literal> comme avec des expressions "
+"rationnelles, gardez en tête qu'un motif sans trigramme extractible "
+"dégénérera en parcours complet de l'index."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:558
+msgid ""
+"The choice between GiST and GIN indexing depends on the relative performance "
+"characteristics of GiST and GIN, which are discussed elsewhere."
+msgstr ""
+"Le choix d'un indexage GiST ou IN dépend des caractéristiques relatives de "
+"performance qui sont discutées ailleurs."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:564
+msgid "Text Search Integration"
+msgstr "Intégration à la recherche plein texte"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:567
+msgid ""
+"Trigram matching is a very useful tool when used in conjunction with a full "
+"text index. In particular it can help to recognize misspelled input words "
+"that will not be matched directly by the full text search mechanism."
+msgstr ""
+"La correspondance de trigrammes est un outil très utile lorsqu'il est utilisé"
+" en conjonction avec un index plein texte. En particulier, il peut aider à la"
+" reconnaissance des mots mal orthographiés, pour lesquels le mécanisme de "
+"recherche plein texte ne trouvera pas de correspondance."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:574
+msgid ""
+"The first step is to generate an auxiliary table containing all the unique "
+"words in the documents:"
+msgstr ""
+"La première étape est la génération d'une table auxiliaire contenant tous les"
+" mots uniques dans les documents&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:582
+msgid ""
+"where <structname>documents</structname> is a table that has a text field "
+"<structfield>bodytext</structfield> that we wish to search. The reason for "
+"using the <literal>simple</literal> configuration with the "
+"<function>to_tsvector</function> function, instead of using a language-"
+"specific configuration, is that we want a list of the original (unstemmed) "
+"words."
+msgstr ""
+"où <structname>documents</structname> est une table avec un champ texte "
+"<structfield>bodytext</structfield>, où nous voulons faire nos recherches. La"
+" raison de l'utilisation de la configuration <literal>simple</literal> dans "
+"la fonction <function>to_tsvector</function> est que nous voulons une liste "
+"des mots originaux (non réduits à leur racine), plutôt qu'une configuration "
+"spécifique à la langue."
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:590
+msgid "Next, create a trigram index on the word column:"
+msgstr "Ensuite, nous créons un index trigramme sur la colonne word&nbsp;:"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:596
+msgid ""
+"Now, a <command>SELECT</command> query similar to the previous example can be"
+" used to suggest spellings for misspelled words in user search terms. A "
+"useful extra test is to require that the selected words are also of similar "
+"length to the misspelled word."
+msgstr ""
+"Maintenant, une requête <command>SELECT</command>, similaire à l'exemple "
+"précédent, peut être utilisée pour suggérer des mots mal orthographiés dans "
+"la recherche de l'utilisateur. Un test utile supplémentaire est de demander "
+"aussi que les mots sélectionnés soient d'une longueur similaire au mot mal "
+"orthographié."
+
+#. sect1/sect2/note/para
+#: pgtrgm.sgml:604
+msgid ""
+"Since the <structname>words</structname> table has been generated as a "
+"separate, static table, it will need to be periodically regenerated so that "
+"it remains reasonably up-to-date with the document collection. Keeping it "
+"exactly current is usually unnecessary."
+msgstr ""
+"Comme la table <structname>words</structname> a été générée comme une table "
+"statique, séparée, il sera nécessaire de la régénérer périodiquement, afin "
+"qu'elle reste raisonnablement à jour avec la collection des documents. Il "
+"n'est pas nécessaire, généralement, qu'elle soit en permanence totalement à "
+"jour."
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:613
+msgid "References"
+msgstr "Référence"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:616
+msgid ""
+"GiST Development Site <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/\"></ulink>"
+msgstr ""
+"<ulink url=\"http://www.sai.msu.su/~megera/postgres/gist/\">Site de "
+"développement de GiST</ulink>"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:620
+msgid ""
+"Tsearch2 Development Site <ulink "
+"url=\"http://www.sai.msu.su/~megera/postgres/gist/tsearch/V2/\"></ulink>"
+msgstr ""
+"<ulink url=\"http://www.sai.msu.su/~megera/postgres/gist/tsearch/V2/\">Site "
+"de développement de TSearch2</ulink>"
+
+#. sect1/sect2/title
+#: pgtrgm.sgml:626
+msgid "Authors"
+msgstr "Auteurs"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:629
+msgid ""
+"Oleg Bartunov <email>oleg@sai.msu.su</email>, Moscow, Moscow University, "
+"Russia"
+msgstr ""
+"Oleg Bartunov <email>oleg@sai.msu.su</email>, Moscou, Université de Moscou, "
+"Russie"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:632
+msgid ""
+"Teodor Sigaev <email>teodor@sigaev.ru</email>, Moscow, Delta-Soft Ltd.,Russia"
+msgstr ""
+"Teodor Sigaev <email>teodor@sigaev.ru</email>, Moscou, Delta-Soft Ltd., "
+"Russie"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:635
+msgid ""
+"Alexander Korotkov <email>a.korotkov@postgrespro.ru</email>, Moscow, Postgres"
+" Professional, Russia"
+msgstr ""
+"Alexander Korotkov <email>a.korotkov@postgrespro.ru</email>, Moscou, Postgres"
+" Professional, Russie"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:638
+msgid "Documentation: Christopher Kings-Lynne"
+msgstr "Documentation&nbsp;: Christopher Kings-Lynne"
+
+#. sect1/sect2/para
+#: pgtrgm.sgml:641
+msgid "This module is sponsored by Delta-Soft Ltd., Moscow, Russia."
+msgstr "Ce module est sponsorisé par Delta-Soft Ltd., Moscou, Russie."

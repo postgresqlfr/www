@@ -1,0 +1,4127 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 3 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: syntax.sgml:167
+msgid ""
+"There is a second kind of identifier: the <firstterm>delimited "
+"identifier</firstterm> or <firstterm>quoted identifier</firstterm>. It is "
+"formed by enclosing an arbitrary sequence of characters in double-quotes "
+"(<literal>\"</literal>)."
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1605
+msgid "For example, in this query:"
+msgstr ""
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1848
+msgid ""
+"Here, <replaceable>expression</replaceable> represents any value expression "
+"that does not itself contain window function calls. Some non-aggregate "
+"functions allow a <literal>null treatment</literal> clause, described in "
+"<xref linkend=\"functions-window\"/>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 2 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1614
+#, fuzzy
+#| msgid ""
+#| "For example, <literal>count(*)</literal> yields the total number of input "
+#| "rows; <literal>count(f1)</literal> yields the number of input rows in which "
+#| "<literal>f1</literal> is non-null, since <function>count</function> ignores "
+#| "nulls; and <literal>count(distinct f1)</literal> yields the number of "
+#| "distinct non-null values of <literal>f1</literal>."
+msgid ""
+"<literal>total</literal> yields the total number of input rows; "
+"<literal>non_null</literal> yields the number of input rows in which "
+"<literal>f1</literal> is non-null, since <function>count</function> ignores "
+"nulls; and <literal>distinct</literal> yields the number of distinct non-null"
+" values of <literal>f1</literal>."
+msgstr ""
+"Par exemple, <literal>count(*)</literal> trouve le nombre total de lignes en "
+"entrée, alors que <literal>count(f1)</literal> récupère le nombre de lignes "
+"en entrée pour lesquelles <literal>f1</literal> n'est pas NULL. En effet, la "
+"fonction <function>count</function> ignore les valeurs NULL, mais "
+"<literal>count(distinct f1)</literal> retrouve le nombre de valeurs "
+"distinctes non NULL de <literal>f1</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2401
+#, fuzzy
+#| msgid ""
+#| "A row constructor can include the syntax "
+#| "<replaceable>rowvalue</replaceable><literal>.*</literal>, which will be "
+#| "expanded to a list of the elements of the row value, just as occurs when the "
+#| "<literal>.*</literal> syntax is used at the top level of a "
+#| "<command>SELECT</command> list (see <xref linkend=\"rowtypes-usage\"/>). For "
+#| "example, if table <literal>t</literal> has columns <literal>f1</literal> and "
+#| "<literal>f2</literal>, these are the same:"
+msgid ""
+"A row constructor can include the syntax "
+"<replaceable>rowvalue</replaceable><literal>.*</literal>, which will be "
+"expanded to a list of the elements of the row value, just as occurs when the "
+"<literal>.*</literal> syntax is used at the top level of a "
+"<command>SELECT</command> list (see <xref linkend=\"rowtypes-usage\"/>). For "
+"example, if table <structname>t</structname> has columns "
+"<structfield>f1</structfield> and <structfield>f2</structfield>, these are "
+"the same:"
+msgstr ""
+"Un constructeur de ligne peut inclure la syntaxe "
+"<replaceable>valeurligne</replaceable><literal>.*</literal>, qui sera étendue"
+" en une liste d'éléments de la valeur ligne, ce qui est le comportement "
+"habituel de la syntaxe <literal>.*</literal> utilisée au niveau haut d'une "
+"liste <command>SELECT</command> (voir <xref linkend=\"rowtypes-usage\"/>). "
+"Par exemple, si la table <literal>t</literal> a les colonnes "
+"<literal>f1</literal> et <literal>f2</literal>, ces deux requêtes sont "
+"identiques&nbsp;:"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 385 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. chapter/title
+#: syntax.sgml:4
+msgid "SQL Syntax"
+msgstr "Syntaxe SQL"
+
+#. chapter/indexterm/primary
+#: syntax.sgml:7 syntax.sgml:809 syntax.sgml:1156 syntax.sgml:1324
+msgid "syntax"
+msgstr "syntaxe"
+
+#. chapter/indexterm/secondary
+#: syntax.sgml:8
+msgid "SQL"
+msgstr "SQL"
+
+#. chapter/para
+#: syntax.sgml:12
+msgid ""
+"This chapter describes the syntax of SQL. It forms the foundation for "
+"understanding the following chapters which will go into detail about how SQL "
+"commands are applied to define and modify data."
+msgstr ""
+"Ce chapitre décrit la syntaxe de SQL. Il donne les fondements pour comprendre"
+" les chapitres suivants qui iront plus en détail sur la façon dont les "
+"commandes SQL sont appliquées pour définir et modifier des données."
+
+#. chapter/para
+#: syntax.sgml:18
+msgid ""
+"We also advise users who are already familiar with SQL to read this chapter "
+"carefully because it contains several rules and concepts that are implemented"
+" inconsistently among SQL databases or that are specific to "
+"<productname>PostgreSQL</productname>."
+msgstr ""
+"Nous avertissons aussi nos utilisateurs, déjà familiers avec le SQL, qu'ils "
+"doivent lire ce chapitre très attentivement, car il existe plusieurs règles "
+"et concepts implémentés différemment suivant les bases de données SQL ou "
+"spécifiques à <productname>PostgreSQL</productname>."
+
+#. chapter/sect1/title
+#: syntax.sgml:25
+msgid "Lexical Structure"
+msgstr "Structure lexicale"
+
+#. chapter/sect1/indexterm/primary
+#: syntax.sgml:28
+msgid "token"
+msgstr "token"
+
+#. chapter/sect1/para
+#: syntax.sgml:32
+msgid ""
+"SQL input consists of a sequence of <firstterm>commands</firstterm>. A "
+"command is composed of a sequence of <firstterm>tokens</firstterm>, "
+"terminated by a semicolon (<quote>;</quote>). The end of the input stream "
+"also terminates a command. Which tokens are valid depends on the syntax of "
+"the particular command."
+msgstr ""
+"Une entrée SQL consiste en une séquence de <firstterm>commandes</firstterm>. "
+"Une commande est composée d'une séquence de <firstterm>jetons</firstterm>, "
+"terminés par un point-virgule (<quote>;</quote>). La fin du flux en entrée "
+"termine aussi une commande. Les jetons valides dépendent de la syntaxe "
+"particulière de la commande."
+
+#. chapter/sect1/para
+#: syntax.sgml:41
+msgid ""
+"A token can be a <firstterm>key word</firstterm>, an "
+"<firstterm>identifier</firstterm>, a <firstterm>quoted "
+"identifier</firstterm>, a <firstterm>literal</firstterm> (or constant), or a "
+"special character symbol. Tokens are normally separated by whitespace (space,"
+" tab, newline), but need not be if there is no ambiguity (which is generally "
+"only the case if a special character is adjacent to some other token type)."
+msgstr ""
+"Un jeton peut être un <firstterm>mot-clé</firstterm>, un "
+"<firstterm>identificateur</firstterm>, un <firstterm>identificateur entre "
+"guillemets</firstterm>, une <firstterm>constante</firstterm> ou un symbole de"
+" caractère spécial. Les jetons sont normalement séparés par des espaces "
+"blancs (espace, tabulation, nouvelle ligne), mais n'ont pas besoin de l'être "
+"s'il n'y a pas d'ambiguïté (ce qui est seulement le cas si un caractère "
+"spécial est adjacent à des jetons d'autres types)."
+
+#. chapter/sect1/para
+#: syntax.sgml:51
+msgid "For example, the following is (syntactically) valid SQL input:"
+msgstr ""
+"Par exemple, ce qui suit est (syntaxiquement) valide pour une entrée "
+"SQL&nbsp;:"
+
+#. chapter/sect1/para
+#: syntax.sgml:57
+msgid ""
+"This is a sequence of three commands, one per line (although this is not "
+"required; more than one command can be on a line, and commands can usefully "
+"be split across lines)."
+msgstr ""
+"C'est une séquence de trois commandes, une par ligne (bien que cela ne soit "
+"pas requis&nbsp;, plusieurs commandes peuvent se trouver sur une même ligne "
+"et une commande peut se répartir sur plusieurs lignes)."
+
+#. chapter/sect1/para
+#: syntax.sgml:63
+msgid ""
+"Additionally, <firstterm>comments</firstterm> can occur in SQL input. They "
+"are not tokens, they are effectively equivalent to whitespace."
+msgstr ""
+"De plus, des <firstterm>commentaires</firstterm> peuvent se trouver dans "
+"l'entrée SQL. Ce ne sont pas des jetons, ils sont réellement équivalents à un"
+" espace blanc."
+
+#. chapter/sect1/para
+#: syntax.sgml:69
+msgid ""
+"The SQL syntax is not very consistent regarding what tokens identify commands"
+" and which are operands or parameters. The first few tokens are generally the"
+" command name, so in the above example we would usually speak of a "
+"<quote>SELECT</quote>, an <quote>UPDATE</quote>, and an <quote>INSERT</quote>"
+" command. But for instance the <command>UPDATE</command> command always "
+"requires a <token>SET</token> token to appear in a certain position, and this"
+" particular variation of <command>INSERT</command> also requires a "
+"<token>VALUES</token> in order to be complete. The precise syntax rules for "
+"each command are described in <xref linkend=\"reference\"/>."
+msgstr ""
+"La syntaxe SQL n'est pas très cohérente en ce qui concerne les jetons "
+"identificateurs des commandes, lesquels sont des opérandes ou des paramètres."
+" Les premiers jetons sont généralement le nom de la commande. Dans l'exemple "
+"ci-dessus, nous parlons d'une commande <quote>SELECT</quote>, d'une commande "
+"<quote>UPDATE</quote> et d'une commande <quote>INSERT</quote>. Mais en fait, "
+"la commande <command>UPDATE</command> requiert toujours un jeton "
+"<token>SET</token> apparaissant à une certaine position, et cette variante "
+"particulière d'<command>INSERT</command> requiert aussi un "
+"<token>VALUES</token> pour être complète. Les règles précises de syntaxe pour"
+" chaque commande sont décrites dans la <xref linkend=\"reference\"/>."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:82
+msgid "Identifiers and Key Words"
+msgstr "identificateurs et mots-clés"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:85 syntax.sgml:132
+msgid "identifier"
+msgstr "identificateur"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:86 syntax.sgml:91 syntax.sgml:96
+msgid "syntax of"
+msgstr "syntaxe de"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:90
+msgid "name"
+msgstr "nom"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:95
+msgid "key word"
+msgstr "mot-clé"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:100
+msgid ""
+"Tokens such as <token>SELECT</token>, <token>UPDATE</token>, or "
+"<token>VALUES</token> in the example above are examples of <firstterm>key "
+"words</firstterm>, that is, words that have a fixed meaning in the SQL "
+"language. The tokens <token>MY_TABLE</token> and <token>A</token> are "
+"examples of <firstterm>identifiers</firstterm>. They identify names of "
+"tables, columns, or other database objects, depending on the command they are"
+" used in. Therefore they are sometimes simply called <quote>names</quote>. "
+"Key words and identifiers have the same lexical structure, meaning that one "
+"cannot know whether a token is an identifier or a key word without knowing "
+"the language. A complete list of key words can be found in <xref "
+"linkend=\"sql-keywords-appendix\"/>."
+msgstr ""
+"Les jetons tels que <token>SELECT</token>, <token>UPDATE</token> ou "
+"<token>VALUES</token> dans l'exemple ci-dessus sont des exemples de "
+"<firstterm>mots-clés</firstterm>, c'est-à-dire des mots qui ont une "
+"signification dans le langage SQL. Les jetons <token>MA_TABLE</token> et "
+"<token>A</token> sont des exemples d'<firstterm>identificateurs</firstterm>. "
+"Ils identifient des noms de tables, colonnes ou d'autres objets de la base de"
+" données, suivant la commande qui a été utilisée. Du coup, ils sont quelques "
+"fois simplement nommées des <quote>noms</quote>. Les mots-clés et les "
+"identificateurs ont la même structure lexicale, signifiant que quelqu'un ne "
+"peut pas savoir si un jeton est un identificateur ou un mot-clé sans "
+"connaître le langage. Une liste complète des mots-clés est disponible dans "
+"l'<xref linkend=\"sql-keywords-appendix\"/>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:116
+msgid ""
+"SQL identifiers and key words must begin with a letter "
+"(<literal>a</literal>-<literal>z</literal>, but also letters with diacritical"
+" marks and non-Latin letters) or an underscore (<literal>_</literal>). "
+"Subsequent characters in an identifier or key word can be letters, "
+"underscores, digits (<literal>0</literal>-<literal>9</literal>), or dollar "
+"signs (<literal>$</literal>). Note that dollar signs are not allowed in "
+"identifiers according to the letter of the SQL standard, so their use might "
+"render applications less portable. The SQL standard will not define a key "
+"word that contains digits or starts or ends with an underscore, so "
+"identifiers of this form are safe against possible conflict with future "
+"extensions of the standard."
+msgstr ""
+"Les identificateurs et les mots-clés SQL doivent commencer avec une lettre "
+"(<literal>a</literal>-<literal>z</literal>, mais aussi des lettres de marques"
+" diacritiques différentes et des lettres non latines) ou un tiret bas "
+"(<literal>_</literal>). Les caractères suivants dans un identificateur ou "
+"dans un mot-clé peuvent être des lettres, des tirets bas, des chiffres "
+"(<literal>0</literal>-<literal>9</literal>) ou des signes dollar "
+"(<literal>$</literal>). Notez que les signes dollar ne sont pas autorisés en "
+"tant qu'identificateur d'après le standard SQL, donc leur utilisation "
+"pourrait rendre les applications moins portables. Le standard SQL ne définira"
+" pas un mot-clé contenant des chiffres ou commençant ou finissant par un "
+"tiret bas, donc les identificateurs de cette forme sont sûrs de ne pas entrer"
+" en conflit avec les futures extensions du standard."
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: syntax.sgml:132
+msgid "length"
+msgstr "longueur"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:133
+msgid ""
+"The system uses no more than <symbol>NAMEDATALEN</symbol>-1 bytes of an "
+"identifier; longer names can be written in commands, but they will be "
+"truncated. By default, <symbol>NAMEDATALEN</symbol> is 64 so the maximum "
+"identifier length is 63 bytes. If this limit is problematic, it can be raised"
+" by changing the <symbol>NAMEDATALEN</symbol> constant in "
+"<filename>src/include/pg_config_manual.h</filename>."
+msgstr ""
+"Le système utilise au plus <symbol>NAMEDATALEN</symbol>-1 octets d'un "
+"identificateur&nbsp;; les noms longs peuvent être écrits dans des commandes, "
+"mais ils seront tronqués. Par défaut, <symbol>NAMEDATALEN</symbol> vaut 64. "
+"Du coup, la taille maximale de l'identificateur est de 63 octets. Si cette "
+"limite est problématique, elle peut être élevée en modifiant "
+"<symbol>NAMEDATALEN</symbol> dans "
+"<filename>src/include/pg_config_manual.h</filename>."
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: syntax.sgml:144
+msgid "case sensitivity"
+msgstr "sensibilité à la casse"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: syntax.sgml:145
+msgid "of SQL commands"
+msgstr "des commandes SQL"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:147
+msgid "Key words and unquoted identifiers are case-insensitive. Therefore:"
+msgstr ""
+"Les mots-clés et les identificateurs sans guillemets doubles sont insensibles"
+" à la casse. Du coup&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:151
+msgid "can equivalently be written as:"
+msgstr "peut aussi s'écrire de cette façon&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:155
+msgid ""
+"A convention often used is to write key words in upper case and names in "
+"lower case, e.g.:"
+msgstr ""
+"Une convention couramment utilisée revient à écrire les mots-clés en "
+"majuscule et les noms en minuscule, c'est-à-dire&nbsp;:"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: syntax.sgml:164 syntax.sgml:303
+msgid "quotation marks"
+msgstr "marques de citation"
+
+#. chapter/sect1/sect2/para/indexterm/secondary
+#: syntax.sgml:165
+msgid "and identifiers"
+msgstr "et identificateurs"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:171
+msgid ""
+"A delimited identifier is always an identifier, never a key word. So "
+"<literal>\"select\"</literal> could be used to refer to a column or table "
+"named <quote>select</quote>, whereas an unquoted <literal>select</literal> "
+"would be taken as a key word and would therefore provoke a parse error when "
+"used where a table or column name is expected. The example can be written "
+"with quoted identifiers like this:"
+msgstr ""
+"Voici un deuxième type d'identificateur&nbsp;: l'<firstterm>identificateur "
+"délimité</firstterm> ou l'<firstterm>identificateur entre "
+"guillemets</firstterm>. Il est formé en englobant une séquence arbitraire de "
+"caractères entre des guillemets doubles (<literal>\"</literal>). Un "
+"identificateur délimité est toujours un identificateur, jamais un mot-clé. "
+"Donc, <literal>\"select\"</literal> pourrait être utilisé pour faire "
+"référence à une colonne ou à une table nommée <quote>select</quote>, alors "
+"qu'un <literal>select</literal> sans guillemets sera pris pour un mot-clé et,"
+" du coup, pourrait provoquer une erreur d'analyse lorsqu'il est utilisé alors"
+" qu'un nom de table ou de colonne est attendu. L'exemple peut être écrit avec"
+" des identificateurs entre guillemets comme ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:185
+msgid ""
+"Quoted identifiers can contain any character, except the character with code "
+"zero. (To include a double quote, write two double quotes.) This allows "
+"constructing table or column names that would otherwise not be possible, such"
+" as ones containing spaces or ampersands. The length limitation still "
+"applies."
+msgstr ""
+"Les identificateurs entre guillemets peuvent contenir tout caractère autre "
+"que celui de code 0. (Pour inclure un guillemet double, écrivez deux "
+"guillemets doubles.) Ceci permet la construction de noms de tables et de "
+"colonnes qui ne seraient pas possibles autrement, comme des noms contenant "
+"des espaces ou des arobases. La limitation de la longueur s'applique "
+"toujours."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:193
+msgid ""
+"Quoting an identifier also makes it case-sensitive, whereas unquoted names "
+"are always folded to lower case. For example, the identifiers "
+"<literal>FOO</literal>, <literal>foo</literal>, and "
+"<literal>\"foo\"</literal> are considered the same by "
+"<productname>PostgreSQL</productname>, but <literal>\"Foo\"</literal> and "
+"<literal>\"FOO\"</literal> are different from these three and each other. "
+"(The folding of unquoted names to lower case in "
+"<productname>PostgreSQL</productname> is incompatible with the SQL standard, "
+"which says that unquoted names should be folded to upper case. Thus, "
+"<literal>foo</literal> should be equivalent to <literal>\"FOO\"</literal> not"
+" <literal>\"foo\"</literal> according to the standard. If you want to write "
+"portable applications you are advised to always quote a particular name or "
+"never quote it.)"
+msgstr ""
+"Mettre entre guillemets un identifiant le rend sensible à la casse, alors que"
+" les noms sans guillemets sont toujours transformés en minuscule. Par "
+"exemple, les identifiants <literal>FOO</literal>, <literal>foo</literal> et "
+"<literal>\"foo\"</literal> sont considérés identiques par "
+"<productname>PostgreSQL</productname>, mais <literal>\"Foo\"</literal> et "
+"<literal>\"FOO\"</literal> sont différents des trois premiers et entre eux. "
+"(la mise en minuscule des noms sans guillemets dans "
+"<productname>PostgreSQL</productname> est incompatible avec le standard SQL, "
+"qui indique que les noms sans guillemets devraient être convertis en "
+"majuscule. De ce fait, <literal>foo</literal> devrait être équivalent à "
+"<literal>\"FOO\"</literal>, et non pas à <literal>\"foo\"</literal>, d'après "
+"le standard. Si vous voulez écrire des applications portables, il est "
+"conseillé de soit toujours mettre les noms entre guillemets, soit ne jamais "
+"les mettre entre guillemets.)"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:210 syntax.sgml:450
+msgid "Unicode escape"
+msgstr "échappement Unicode"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:211
+msgid "in identifiers"
+msgstr "dans les identificateurs"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:215
+msgid ""
+"A variant of quoted identifiers allows including escaped Unicode characters "
+"identified by their code points. This variant starts with "
+"<literal>U&amp;</literal> (upper or lower case U followed by ampersand) "
+"immediately before the opening double quote, without any spaces in between, "
+"for example <literal>U&amp;\"foo\"</literal>. (Note that this creates an "
+"ambiguity with the operator <literal>&amp;</literal>. Use spaces around the "
+"operator to avoid this problem.) Inside the quotes, Unicode characters can be"
+" specified in escaped form by writing a backslash followed by the four-digit "
+"hexadecimal code point number or alternatively a backslash followed by a plus"
+" sign followed by a six-digit hexadecimal code point number. For example, the"
+" identifier <literal>\"data\"</literal> could be written as"
+msgstr ""
+"Une variante des identificateurs entre guillemets permet d'inclure des "
+"caractères Unicode échappés en les identifiant par leur point de code. Cette "
+"variante commence par <literal>U&amp;</literal> (U en majuscule ou minuscule "
+"suivi par un « et commercial ») immédiatement suivis par un guillemet double "
+"d'ouverture, sans espace entre eux. Par exemple "
+"<literal>U&amp;\"foo\"</literal>. (Notez que c'est source d'ambiguïté avec "
+"l'opérateur <literal>&amp;</literal>. Utilisez les espaces autour de "
+"l'opérateur pour éviter ce problème.) À l'intérieur des guillemets, les "
+"caractères Unicode peuvent être indiqués dans une forme échappée en écrivant "
+"un antislash suivi par le code hexadécimal sur quatre chiffres ou, autre "
+"possibilité, un antislash suivi du signe plus suivi d'un code hexadécimal sur"
+" six chiffres. Par exemple, l'identificateur <literal>\"data\"</literal> peut"
+" être écrit ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:232 syntax.sgml:472
+msgid ""
+"The following less trivial example writes the Russian word "
+"<quote>slon</quote> (elephant) in Cyrillic letters:"
+msgstr ""
+"L'exemple suivant, moins trivial, écrit le mot russe <quote>slon</quote> "
+"(éléphant) en lettres cyrilliques&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:240 syntax.sgml:480
+msgid ""
+"If a different escape character than backslash is desired, it can be "
+"specified using the <literal>UESCAPE</literal>"
+msgstr ""
+"Si un caractère d'échappement autre que l'antislash est désiré, il peut être "
+"indiqué en utilisant la clause <literal>UESCAPE</literal>"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: syntax.sgml:242 syntax.sgml:482
+msgid "UESCAPE"
+msgstr "UESCAPE"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:243 syntax.sgml:483
+msgid "clause after the string, for example:"
+msgstr "après la chaîne. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:247
+msgid ""
+"The escape character can be any single character other than a hexadecimal "
+"digit, the plus sign, a single quote, a double quote, or a whitespace "
+"character. Note that the escape character is written in single quotes, not "
+"double quotes, after <literal>UESCAPE</literal>."
+msgstr ""
+"La chaîne d'échappement peut être tout caractère simple autre qu'un chiffre "
+"hexadécimal, le signe plus, un guillemet simple ou double, ou un espace "
+"blanc. Notez que le caractère d'échappement est écrit entre guillemets "
+"simples, pas entre guillemets doubles, après <literal>UESCAPE</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:255
+msgid ""
+"To include the escape character in the identifier literally, write it twice."
+msgstr ""
+"Pour inclure le caractère d'échappement dans l'identificateur sans "
+"interprétation, écrivez-le deux fois."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:260 syntax.sgml:498
+msgid ""
+"Either the 4-digit or the 6-digit escape form can be used to specify UTF-16 "
+"surrogate pairs to compose characters with code points larger than U+FFFF, "
+"although the availability of the 6-digit form technically makes this "
+"unnecessary. (Surrogate pairs are not stored directly, but are combined into "
+"a single code point.)"
+msgstr ""
+"La forme sur quatre chiffres et la forme sur six chiffres peuvent être "
+"utilisées pour indiquer des paires UTF-16, composant ainsi des caractères "
+"comprenant des points de code plus grands que U+FFFF (et ce, bien que la "
+"disponibilité de la forme sur six chiffres ne le nécessite pas "
+"techniquement). (Les paires de substitution ne sont pas stockées directement,"
+" mais sont combinées dans un point de code seul.)"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:269 syntax.sgml:507
+msgid ""
+"If the server encoding is not UTF-8, the Unicode code point identified by one"
+" of these escape sequences is converted to the actual server encoding; an "
+"error is reported if that's not possible."
+msgstr ""
+"Si l'encodage du serveur n'est pas UTF-8, le code Unicode identifié par une "
+"de ces séquences échappées est converti dans l'encodage actuel du "
+"serveur&nbsp;; une erreur est retournée quand la conversion n'est pas "
+"possible."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:277
+msgid "Constants"
+msgstr "Constantes"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:280 syntax.sgml:298 syntax.sgml:598 syntax.sgml:629
+#: syntax.sgml:745
+msgid "constant"
+msgstr "constante"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:284
+msgid ""
+"There are three kinds of <firstterm>implicitly-typed constants</firstterm> in"
+" <productname>PostgreSQL</productname>: strings, bit strings, and numbers. "
+"Constants can also be specified with explicit types, which can enable more "
+"accurate representation and more efficient handling by the system. These "
+"alternatives are discussed in the following subsections."
+msgstr ""
+"Il existe trois <firstterm>types implicites de constantes</firstterm> dans "
+"<productname>PostgreSQL</productname>&nbsp;: les chaînes, les chaînes de bits"
+" et les nombres. Les constantes peuvent aussi être spécifiées avec des types "
+"explicites, ce qui peut activer des représentations plus précises et gérées "
+"plus efficacement par le système. Les constantes implicites sont décrites ci-"
+"dessous&nbsp;; ces constantes sont discutées dans les sous-sections "
+"suivantes."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:294
+msgid "String Constants"
+msgstr "Constantes de chaînes"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:297
+msgid "character string"
+msgstr "Chaîne de caractères"
+
+#. chapter/sect1/sect2/sect3/para/indexterm/secondary
+#: syntax.sgml:304
+msgid "escaping"
+msgstr "échappement"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:306
+msgid ""
+"A string constant in SQL is an arbitrary sequence of characters bounded by "
+"single quotes (<literal>'</literal>), for example <literal>'This is a "
+"string'</literal>. To include a single-quote character within a string "
+"constant, write two adjacent single quotes, e.g., <literal>'Dianne''s "
+"horse'</literal>. Note that this is <emphasis>not</emphasis> the same as a "
+"double-quote character (<literal>\"</literal>)."
+msgstr ""
+"Une constante de type chaîne en SQL est une séquence arbitraire de caractères"
+" entourée par des guillemets simples (<literal>'</literal>), par exemple "
+"<literal>'Ceci est une chaîne'</literal>. Pour inclure un guillemet simple "
+"dans une chaîne constante, saisissez deux guillemets simples adjacents, par "
+"exemple <literal>'Le cheval d''Anne'</literal>. Notez que ce n'est "
+"<emphasis>pas</emphasis> identique à un guillemet double "
+"(<literal>\"</literal>)."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:317
+msgid ""
+"Two string constants that are only separated by whitespace <emphasis>with at "
+"least one newline</emphasis> are concatenated and effectively treated as if "
+"the string had been written as one constant. For example:"
+msgstr ""
+"Deux constantes de type chaîne séparées par un espace blanc <emphasis>avec au"
+" moins une nouvelle ligne</emphasis> sont concaténées et traitées réellement "
+"comme si la chaîne avait été écrite dans une constante. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:325
+msgid "is equivalent to:"
+msgstr "est équivalent à&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:329
+msgid "but:"
+msgstr "mais&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:333
+msgid ""
+"is not valid syntax. (This slightly bizarre behavior is specified by "
+"<acronym>SQL</acronym>; <productname>PostgreSQL</productname> is following "
+"the standard.)"
+msgstr ""
+"n'a pas une syntaxe valide (ce comportement légèrement bizarre est spécifié "
+"par le standard <acronym>SQL</acronym>&nbsp;; "
+"<productname>PostgreSQL</productname> suit le standard)."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:340
+msgid "String Constants with C-Style Escapes"
+msgstr "Constantes chaîne avec des échappements de style C"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:343
+msgid "escape string syntax"
+msgstr "syntaxe d'échappement de chaîne"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:346
+msgid "backslash escapes"
+msgstr "échappements d'antislash"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:350
+msgid ""
+"<productname>PostgreSQL</productname> also accepts <quote>escape</quote> "
+"string constants, which are an extension to the SQL standard. An escape "
+"string constant is specified by writing the letter <literal>E</literal> "
+"(upper or lower case) just before the opening single quote, e.g., "
+"<literal>E'foo'</literal>. (When continuing an escape string constant across "
+"lines, write <literal>E</literal> only before the first opening quote.) "
+"Within an escape string, a backslash character (<literal>\\</literal>) begins"
+" a C-like <firstterm>backslash escape</firstterm> sequence, in which the "
+"combination of backslash and following character(s) represent a special byte "
+"value, as shown in <xref linkend=\"sql-backslash-table\"/>."
+msgstr ""
+"<productname>PostgreSQL</productname> accepte aussi les constantes de chaîne "
+"utilisant des échappements qui sont une extension au standard SQL. Une "
+"constante de type chaîne d'échappement est indiquée en écrivant la lettre "
+"<literal>E</literal> (en majuscule ou minuscule) juste avant le guillemet "
+"d'ouverture, par exemple <literal>E'foo'</literal>. (Pour continuer une "
+"constante de ce type sur plusieurs lignes, écrire <literal>E</literal> "
+"seulement avant le premier guillemet d'ouverture.) À l'intérieur d'une chaîne"
+" d'échappement, un caractère antislash (<literal>\\</literal>) est géré comme"
+" une séquence d'<firstterm>échappement avec antislash</firstterm> du langage "
+"C. La combinaison d'antislash et du (ou des) caractère(s) suivant(s) "
+"représente une valeur spéciale, comme indiqué dans le <xref linkend=\"sql-"
+"backslash-table\"/>."
+
+#. chapter/sect1/sect2/sect3/table/title
+#: syntax.sgml:364
+msgid "Backslash Escape Sequences"
+msgstr "Séquences d'échappements avec antislash"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: syntax.sgml:368
+msgid "Backslash Escape Sequence"
+msgstr "Séquence d'échappement avec antislash"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/thead/row/entry
+#: syntax.sgml:369
+msgid "Interpretation"
+msgstr "Interprétation"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:375
+msgid "<literal>\\b</literal>"
+msgstr "<literal>\\b</literal>"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:376
+msgid "backspace"
+msgstr "suppression"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:379
+msgid "<literal>\\f</literal>"
+msgstr "<literal>\\f</literal>"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:380
+msgid "form feed"
+msgstr "retour en début de ligne"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:383
+msgid "<literal>\\n</literal>"
+msgstr "<literal>\\n</literal>"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:384
+msgid "newline"
+msgstr "saut de ligne"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:387
+msgid "<literal>\\r</literal>"
+msgstr "<literal>\\r</literal>"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:388
+msgid "carriage return"
+msgstr "saut de ligne"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:391
+msgid "<literal>\\t</literal>"
+msgstr "<literal>\\t</literal>"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:392
+msgid "tab"
+msgstr "tabulation"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:396
+msgid ""
+"<literal>\\<replaceable>o</replaceable></literal>, "
+"<literal>\\<replaceable>oo</replaceable></literal>, "
+"<literal>\\<replaceable>ooo</replaceable></literal> "
+"(<replaceable>o</replaceable> = 0&ndash;7)"
+msgstr ""
+"<literal>\\<replaceable>o</replaceable></literal>, "
+"<literal>\\<replaceable>oo</replaceable></literal>, "
+"<literal>\\<replaceable>ooo</replaceable></literal> "
+"(<replaceable>o</replaceable> = 0&ndash;7)"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:401
+msgid "octal byte value"
+msgstr "valeur octale"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:405
+msgid ""
+"<literal>\\x<replaceable>h</replaceable></literal>, "
+"<literal>\\x<replaceable>hh</replaceable></literal> "
+"(<replaceable>h</replaceable> = 0&ndash;9, A&ndash;F)"
+msgstr ""
+"<literal>\\x<replaceable>h</replaceable></literal>, "
+"<literal>\\x<replaceable>hh</replaceable></literal> "
+"(<replaceable>h</replaceable> = 0&ndash;9, A&ndash;F)"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:409
+msgid "hexadecimal byte value"
+msgstr "valeur hexadécimale"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:413
+msgid ""
+"<literal>\\u<replaceable>xxxx</replaceable></literal>, "
+"<literal>\\U<replaceable>xxxxxxxx</replaceable></literal> "
+"(<replaceable>x</replaceable> = 0&ndash;9, A&ndash;F)"
+msgstr ""
+"<literal>\\u<replaceable>xxxx</replaceable></literal>, "
+"<literal>\\U<replaceable>xxxxxxxx</replaceable></literal> "
+"(<replaceable>x</replaceable> = 0&ndash;9, A&ndash;F)"
+
+#. chapter/sect1/sect2/sect3/table/tgroup/tbody/row/entry
+#: syntax.sgml:417
+msgid "16 or 32-bit hexadecimal Unicode character value"
+msgstr "caractère Unicode hexadécimal sur 16 ou 32 bits"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:424
+msgid ""
+"Any other character following a backslash is taken literally. Thus, to "
+"include a backslash character, write two backslashes "
+"(<literal>\\\\</literal>). Also, a single quote can be included in an escape "
+"string by writing <literal>\\'</literal>, in addition to the normal way of "
+"<literal>''</literal>."
+msgstr ""
+"Tout autre caractère suivi d'un antislash est pris littéralement. Du coup, "
+"pour inclure un caractère antislash, écrivez deux antislashs "
+"(<literal>\\\\</literal>). De plus, un guillemet simple peut être inclus dans"
+" une chaîne d'échappement en écrivant <literal>\\'</literal>, en plus de la "
+"façon normale <literal>''</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:432
+msgid ""
+"It is your responsibility that the byte sequences you create, especially when"
+" using the octal or hexadecimal escapes, compose valid characters in the "
+"server character set encoding. A useful alternative is to use Unicode escapes"
+" or the alternative Unicode escape syntax, explained in <xref linkend=\"sql-"
+"syntax-strings-uescape\"/>; then the server will check that the character "
+"conversion is possible."
+msgstr ""
+"Il est de votre responsabilité que les séquences d'octets que vous créez, "
+"tout spécialement lorsque vous utilisez les échappements octaux et "
+"hexadécimaux, soient des caractères valides dans l'encodage du jeu de "
+"caractères du serveur. Une alternative utile est d'utiliser les échappements "
+"Unicode ou l'autre syntaxe d'échappement Unicode, expliqués dans la <xref "
+"linkend=\"sql-syntax-strings-uescape\"/>; ensuite le serveur vérifiera que la"
+" conversion de caractères est possible."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:442
+msgid "The character with the code zero cannot be in a string constant."
+msgstr ""
+"Le caractère de code zéro ne peut pas être placé dans une constante de type "
+"chaîne."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:447
+msgid "String Constants with Unicode Escapes"
+msgstr "Constantes de chaînes avec des échappements Unicode"
+
+#. chapter/sect1/sect2/sect3/indexterm/secondary
+#: syntax.sgml:451
+msgid "in string constants"
+msgstr "dans des constantes de chaîne"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:455
+msgid ""
+"<productname>PostgreSQL</productname> also supports another type of escape "
+"syntax for strings that allows specifying arbitrary Unicode characters by "
+"code point. A Unicode escape string constant starts with "
+"<literal>U&amp;</literal> (upper or lower case letter U followed by "
+"ampersand) immediately before the opening quote, without any spaces in "
+"between, for example <literal>U&amp;'foo'</literal>. (Note that this creates "
+"an ambiguity with the operator <literal>&amp;</literal>. Use spaces around "
+"the operator to avoid this problem.) Inside the quotes, Unicode characters "
+"can be specified in escaped form by writing a backslash followed by the four-"
+"digit hexadecimal code point number or alternatively a backslash followed by "
+"a plus sign followed by a six-digit hexadecimal code point number. For "
+"example, the string <literal>'data'</literal> could be written as"
+msgstr ""
+"<productname>PostgreSQL</productname> supporte aussi un autre type de syntaxe"
+" d'échappement pour les chaînes qui permettent d'indiquer des caractères "
+"Unicode arbitraires par code. Une constante de chaîne d'échappement Unicode "
+"commence avec <literal>U&amp;</literal> (U en majuscule ou minuscule suivi "
+"par un « et commercial ») immédiatement suivi par un guillemet double "
+"d'ouverture, sans espace entre eux. Par exemple "
+"<literal>U&amp;\"foo\"</literal>. (Notez que c'est source d'ambiguïté avec "
+"l'opérateur <literal>&amp;</literal>. Utilisez les espaces autour de "
+"l'opérateur pour éviter ce problème.) À l'intérieur des guillemets, les "
+"caractères Unicode peuvent être indiqués dans une forme échappée en écrivant "
+"un antislash suivi par le code hexadécimal sur quatre chiffres ou, autre "
+"possibilité, un antislash suivi du signe plus suivi d'un code hexadécimal sur"
+" six chiffres. Par exemple, l'identificateur <literal>'data'</literal> peut "
+"être écrit ainsi&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:487
+msgid ""
+"The escape character can be any single character other than a hexadecimal "
+"digit, the plus sign, a single quote, a double quote, or a whitespace "
+"character."
+msgstr ""
+"Le caractère d'échappement peut être tout caractère simple autre qu'un "
+"chiffre hexadécimal, le signe plus, un guillemet simple ou double, ou un "
+"espace blanc."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:493
+msgid ""
+"To include the escape character in the string literally, write it twice."
+msgstr ""
+"Pour inclure le caractère d'échappement dans la chaîne, écrivez-la deux fois."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:514
+msgid "Dollar-Quoted String Constants"
+msgstr "Constantes de chaînes avec guillemet dollar"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:517
+msgid "dollar quoting"
+msgstr "guillemet dollar"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:521
+msgid ""
+"While the standard syntax for specifying string constants is usually "
+"convenient, it can be difficult to understand when the desired string "
+"contains many single quotes, since each of those must be doubled. To allow "
+"more readable queries in such situations, "
+"<productname>PostgreSQL</productname> provides another way, called "
+"<quote>dollar quoting</quote>, to write string constants. A dollar-quoted "
+"string constant consists of a dollar sign (<literal>$</literal>), an optional"
+" <quote>tag</quote> of zero or more characters, another dollar sign, an "
+"arbitrary sequence of characters that makes up the string content, a dollar "
+"sign, the same tag that began this dollar quote, and a dollar sign. For "
+"example, here are two different ways to specify the string <quote>Dianne's "
+"horse</quote> using dollar quoting:"
+msgstr ""
+"Alors que la syntaxe standard pour la spécification des constantes de chaînes"
+" est généralement agréable, elle peut être difficile à comprendre quand la "
+"chaîne désirée contient un grand nombre de guillemets simples car chacun "
+"d'entre eux doit être doublé. Pour permettre la saisie de requêtes plus "
+"lisibles dans de telles situations, <productname>PostgreSQL</productname> "
+"fournit une autre façon, appelée <quote>guillemet dollar</quote>, pour écrire"
+" des constantes de chaînes. Une constante de chaîne avec guillemet dollar "
+"consiste en un signe dollar (<literal>$</literal>), une <quote>balise</quote>"
+" optionnelle de zéro ou plus de caractères, un autre signe dollar, une "
+"séquence arbitraire de caractères qui constitue le contenu de la chaîne, un "
+"signe dollar, la même balise et un signe dollar. Par exemple, voici deux "
+"façons de spécifier la chaîne <quote>Le cheval d'Anne</quote> en utilisant "
+"les guillemets dollar&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:539
+msgid ""
+"Notice that inside the dollar-quoted string, single quotes can be used "
+"without needing to be escaped. Indeed, no characters inside a dollar-quoted "
+"string are ever escaped: the string content is always written literally. "
+"Backslashes are not special, and neither are dollar signs, unless they are "
+"part of a sequence matching the opening tag."
+msgstr ""
+"Notez qu'à l'intérieur de la chaîne avec guillemet dollar, les guillemets "
+"simples peuvent être utilisés sans devoir être échappés. En fait, aucun "
+"caractère à l'intérieur d'une chaîne avec guillemet dollar n'a besoin d'être "
+"échappé&nbsp;: le contenu est toujours écrit littéralement. Les antislashs ne"
+" sont pas spéciaux, pas plus que les signes dollar, sauf s'ils font partie "
+"d'une séquence correspondant à la balise ouvrante."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:548
+msgid ""
+"It is possible to nest dollar-quoted string constants by choosing different "
+"tags at each nesting level. This is most commonly used in writing function "
+"definitions. For example:"
+msgstr ""
+"Il est possible d'imbriquer les constantes de chaînes avec guillemets dollar "
+"en utilisant différentes balises pour chaque niveau d'imbrication. Ceci est "
+"habituellement utilisé lors de l'écriture de définition de fonctions. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:558
+msgid ""
+"Here, the sequence <literal>$q$[\\t\\r\\n\\v\\\\]$q$</literal> represents a "
+"dollar-quoted literal string <literal>[\\t\\r\\n\\v\\\\]</literal>, which "
+"will be recognized when the function body is executed by "
+"<productname>PostgreSQL</productname>. But since the sequence does not match "
+"the outer dollar quoting delimiter <literal>$function$</literal>, it is just "
+"some more characters within the constant so far as the outer string is "
+"concerned."
+msgstr ""
+"Dans cet exemple, la séquence <literal>$q$[\\t\\r\\n\\v\\\\]$q$</literal> "
+"représente une chaîne constante avec guillemet dollar "
+"<literal>[\\t\\r\\n\\v\\\\]</literal>, qui sera reconnue quand le corps de la"
+" fonction est exécuté par <productname>PostgreSQL</productname>. Mais comme "
+"la séquence ne correspond pas au délimiteur <literal>$fonction$</literal>, il"
+" s'agit juste de quelques caractères à l'intérieur de la constante pour ce "
+"qu'en sait la chaîne externe."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:568
+msgid ""
+"The tag, if any, of a dollar-quoted string follows the same rules as an "
+"unquoted identifier, except that it cannot contain a dollar sign. Tags are "
+"case sensitive, so <literal>$tag$String content$tag$</literal> is correct, "
+"but <literal>$TAG$String content$tag$</literal> is not."
+msgstr ""
+"La balise d'une chaîne avec guillemets dollar, si elle existe, suit les mêmes"
+" règles qu'un identificateur sans guillemets, sauf qu'il ne peut pas contenir"
+" de signes dollar. Les balises sont sensibles à la casse, du coup "
+"<literal>$balise$Contenu de la chaîne$balise$</literal> est correct, mais "
+"<literal>$BALISE$Contenu de la chaîne$balise$</literal> ne l'est pas."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:575
+msgid ""
+"A dollar-quoted string that follows a keyword or identifier must be separated"
+" from it by whitespace; otherwise the dollar quoting delimiter would be taken"
+" as part of the preceding identifier."
+msgstr ""
+"Une chaîne avec guillemets dollar suivant un mot clé ou un identificateur "
+"doit en être séparée par un espace blanc&nbsp;; sinon, le délimiteur du "
+"guillemet dollar serait pris comme faisant partie de l'identificateur "
+"précédent."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:581
+msgid ""
+"Dollar quoting is not part of the SQL standard, but it is often a more "
+"convenient way to write complicated string literals than the standard-"
+"compliant single quote syntax. It is particularly useful when representing "
+"string constants inside other constants, as is often needed in procedural "
+"function definitions. With single-quote syntax, each backslash in the above "
+"example would have to be written as four backslashes, which would be reduced "
+"to two backslashes in parsing the original string constant, and then to one "
+"when the inner string constant is re-parsed during function execution."
+msgstr ""
+"Le guillemet dollar ne fait pas partie du standard SQL, mais c'est un moyen "
+"bien plus agréable pour écrire des chaînes constantes que d'utiliser la "
+"syntaxe des guillemets simples, bien que compatible avec le standard. Elle "
+"est particulièrement utile pour représenter des constantes de type chaîne à "
+"l'intérieur d'autres constantes, comme cela est souvent le cas avec les "
+"définitions de fonctions. Avec la syntaxe des guillemets simples, chaque "
+"antislash dans l'exemple précédent devrait avoir été écrit avec quatre "
+"antislashs, ce qui sera réduit à deux antislashs dans l'analyse de la "
+"constante originale, puis à un lorsque la constante interne est analysée de "
+"nouveau lors de l'exécution de la fonction."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:594
+msgid "Bit-String Constants"
+msgstr "Constantes de chaînes de bits"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:597
+msgid "bit string"
+msgstr "chaîne de bits"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:602
+msgid ""
+"Bit-string constants look like regular string constants with a "
+"<literal>B</literal> (upper or lower case) immediately before the opening "
+"quote (no intervening whitespace), e.g., <literal>B'1001'</literal>. The only"
+" characters allowed within bit-string constants are <literal>0</literal> and "
+"<literal>1</literal>."
+msgstr ""
+"Les constantes de chaînes de bits ressemblent aux constantes de chaînes "
+"standard avec un <literal>B</literal> (majuscule ou minuscule) juste avant le"
+" guillemet du début (sans espace blanc), c'est-à-dire "
+"<literal>B'1001'</literal>. Les seuls caractères autorisés dans les "
+"constantes de type chaîne de bits sont <literal>0</literal> et "
+"<literal>1</literal>."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:611
+msgid ""
+"Alternatively, bit-string constants can be specified in hexadecimal notation,"
+" using a leading <literal>X</literal> (upper or lower case), e.g., "
+"<literal>X'1FF'</literal>. This notation is equivalent to a bit-string "
+"constant with four binary digits for each hexadecimal digit."
+msgstr ""
+"Les constantes de chaînes de bits peuvent aussi être spécifiées en notation "
+"hexadécimale en utilisant un <literal>X</literal> avant (minuscule ou "
+"majuscule), c'est-à-dire <literal>X'1FF'</literal>. Cette notation est "
+"équivalente à une constante de chaîne de bits avec quatre chiffres binaires "
+"pour chaque chiffre hexadécimal."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:618
+msgid ""
+"Both forms of bit-string constant can be continued across lines in the same "
+"way as regular string constants. Dollar quoting cannot be used in a bit-"
+"string constant."
+msgstr ""
+"Les deux formes de constantes de chaînes de bits peuvent être continuées sur "
+"plusieurs lignes de la même façon que les constantes de chaînes habituelles. "
+"Le guillemet dollar ne peut pas être utilisé dans une constante de chaîne de "
+"bits."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:625
+msgid "Numeric Constants"
+msgstr "Constantes numériques"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:628
+msgid "number"
+msgstr "number"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:633
+msgid "Numeric constants are accepted in these general forms:"
+msgstr ""
+"Les constantes numériques sont acceptées dans ces formes générales&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:640
+msgid ""
+"where <replaceable>digits</replaceable> is one or more decimal digits (0 "
+"through 9). At least one digit must be before or after the decimal point, if "
+"one is used. At least one digit must follow the exponent marker "
+"(<literal>e</literal>), if one is present. There cannot be any spaces or "
+"other characters embedded in the constant, except for underscores, which can "
+"be used for visual grouping as described below. Note that any leading plus or"
+" minus sign is not actually considered part of the constant; it is an "
+"operator applied to the constant."
+msgstr ""
+"où <replaceable>chiffres</replaceable> est un ou plusieurs chiffres décimaux "
+"(de 0 à 9). Au moins un chiffre doit être avant ou après le point décimal, "
+"s'il est utilisé. Au moins un chiffre doit suivre l'indicateur "
+"d'exponentielle (<literal>e</literal>), s'il est présent. Il ne peut pas y "
+"avoir d'espaces ou d'autres caractères imbriqués dans la constante, sauf pour"
+" les tirets bas, qui peuvent être utilisé pour un groupement visuel comme "
+"indiqué ci-dessous. Notez que tout signe plus ou moins en avant n'est pas "
+"considéré comme faisant part de la constante&nbsp;; il est un opérateur "
+"appliqué à la constante."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:652
+msgid "These are some examples of valid numeric constants:"
+msgstr "Voici quelques exemples de constantes numériques valides&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:664
+msgid ""
+"Additionally, non-decimal integer constants are accepted in these forms:"
+msgstr ""
+"De plus, des constantes d'entiers non décimaux sont acceptées sous cette "
+"forme&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:670
+msgid ""
+"where <replaceable>hexdigits</replaceable> is one or more hexadecimal digits "
+"(0-9, A-F), <replaceable>octdigits</replaceable> is one or more octal digits "
+"(0-7), and <replaceable>bindigits</replaceable> is one or more binary digits "
+"(0 or 1). Hexadecimal digits and the radix prefixes can be in upper or lower "
+"case. Note that only integers can have non-decimal forms, not numbers with "
+"fractional parts."
+msgstr ""
+"où <replaceable>chiffreshex</replaceable> est un ou plusieurs chiffres "
+"hexadécimaux (0-9, A-F), <replaceable>chiffresoct</replaceable> est un ou "
+"plusieurs chiffres octaux, et <replaceable>chiffresbin</replaceable> est un "
+"ou plusieurs chiffres binaires (0 ou 1). Les chiffres hexadécimaux et les "
+"Hexadecimal digits and the préfixes de base peuvent être en minuscule ou en "
+"majuscule. Notez que seuls les entiers peuvent avoir des formes non "
+"décimales. Ce n'est pas le cas pour les nombres à virgule."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:679
+msgid "These are some examples of valid non-decimal integer constants:"
+msgstr "Voici quelques exemples d'entiers non décimaux valides&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:691
+msgid ""
+"For visual grouping, underscores can be inserted between digits. These have "
+"no further effect on the value of the constant. For example:"
+msgstr ""
+"Pour un groupement visuel, des tirets bas peuvent être insérés entre les "
+"chiffres. Ils n'ont pas d'effet sur la valeur de la constante. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:700
+msgid ""
+"Underscores are not allowed at the start or end of a numeric constant or a "
+"group of digits (that is, immediately before or after the decimal point or "
+"the exponent marker), and more than one underscore in a row is not allowed."
+msgstr ""
+"Les tirets bas ne sont pas autorisés au début ou à la fin d'une constante "
+"numérique ou d'un ensemble de chiffres (c'est-à-dire immédiatement avant ou "
+"après une constante numérique ou après le point décimal ou le marqueur "
+"d'exposant), et plus d'un tiret bas à la suite n'est pas autorisé."
+
+#. chapter/sect1/sect2/sect3/para/indexterm/primary
+#: syntax.sgml:707
+msgid "integer"
+msgstr "integer"
+
+#. chapter/sect1/sect2/sect3/para/indexterm/primary
+#: syntax.sgml:708
+msgid "bigint"
+msgstr "bigint"
+
+#. chapter/sect1/sect2/sect3/para/indexterm/primary
+#: syntax.sgml:709
+msgid "numeric"
+msgstr "numeric"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:710
+msgid ""
+"A numeric constant that contains neither a decimal point nor an exponent is "
+"initially presumed to be type <type>integer</type> if its value fits in type "
+"<type>integer</type> (32 bits); otherwise it is presumed to be type "
+"<type>bigint</type> if its value fits in type <type>bigint</type> (64 bits); "
+"otherwise it is taken to be type <type>numeric</type>. Constants that contain"
+" decimal points and/or exponents are always initially presumed to be type "
+"<type>numeric</type>."
+msgstr ""
+"Une constante numérique ne contenant ni un point décimal ni un exposant est "
+"tout d'abord présumée du type <type>integer</type> si sa valeur est contenue "
+"dans le type <type>integer</type> (32 bits)&nbsp;; sinon, il est présumé de "
+"type <type>bigint</type> si sa valeur entre dans un type <type>bigint</type> "
+"(64 bits)&nbsp;; sinon, il est pris pour un type <type>numeric</type>. Les "
+"constantes contenant des points décimaux et/ou des exposants sont toujours "
+"présumées de type <type>numeric</type>."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:721
+msgid ""
+"The initially assigned data type of a numeric constant is just a starting "
+"point for the type resolution algorithms. In most cases the constant will be "
+"automatically coerced to the most appropriate type depending on context. When"
+" necessary, you can force a numeric value to be interpreted as a specific "
+"data type by casting it."
+msgstr ""
+"Le type de données affecté initialement à une constante numérique est "
+"seulement un point de départ pour les algorithmes de résolution de types. "
+"Dans la plupart des cas, la constante sera automatiquement convertie dans le "
+"type le plus approprié suivant le contexte. Si nécessaire, vous pouvez forcer"
+" l'interprétation d'une valeur numérique sur un type de données spécifique en"
+" la convertissant."
+
+#. chapter/sect1/sect2/sect3/para/indexterm/primary
+#: syntax.sgml:726 syntax.sgml:2060 syntax.sgml:2064
+msgid "type cast"
+msgstr "conversion de type"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:727
+msgid ""
+"For example, you can force a numeric value to be treated as type "
+"<type>real</type> (<type>float4</type>) by writing:"
+msgstr ""
+"Par exemple, vous pouvez forcer une valeur numérique à être traitée comme un "
+"type <type>real</type> (<type>float4</type>) en écrivant&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:735
+msgid ""
+"These are actually just special cases of the general casting notations "
+"discussed next."
+msgstr ""
+"Ce sont en fait des cas spéciaux des notations de conversion générales "
+"discutées après."
+
+#. chapter/sect1/sect2/sect3/title
+#: syntax.sgml:741
+msgid "Constants of Other Types"
+msgstr "Constantes d'autres types"
+
+#. chapter/sect1/sect2/sect3/indexterm/primary
+#: syntax.sgml:744 syntax.sgml:2059
+msgid "data type"
+msgstr "Types de données"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:749
+msgid ""
+"A constant of an <emphasis>arbitrary</emphasis> type can be entered using any"
+" one of the following notations:"
+msgstr ""
+"Une constante de type arbitraire peut être saisie en utilisant une des "
+"notations suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:756
+msgid ""
+"The string constant's text is passed to the input conversion routine for the "
+"type called <replaceable>type</replaceable>. The result is a constant of the "
+"indicated type. The explicit type cast can be omitted if there is no "
+"ambiguity as to the type the constant must be (for example, when it is "
+"assigned directly to a table column), in which case it is automatically "
+"coerced."
+msgstr ""
+"Le texte de la chaîne constante est passé dans la routine de conversion pour "
+"le type appelé <replaceable>type</replaceable>. Le résultat est une constante"
+" du type indiqué. La conversion explicite de type peut être omise s'il n'y a "
+"pas d'ambiguïté sur le type de la constante (par exemple, lorsqu'elle est "
+"affectée directement à une colonne de la table), auquel cas elle est "
+"convertie automatiquement."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:765
+msgid ""
+"The string constant can be written using either regular SQL notation or "
+"dollar-quoting."
+msgstr ""
+"La constante chaîne peut être écrite en utilisant soit la notation SQL "
+"standard soit les guillemets dollar."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:770
+msgid ""
+"It is also possible to specify a type coercion using a function-like syntax:"
+msgstr ""
+"Il est aussi possible de spécifier une conversion de type en utilisant une "
+"syntaxe style fonction&nbsp;:"
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:775
+msgid ""
+"but not all type names can be used in this way; see <xref linkend=\"sql-"
+"syntax-type-casts\"/> for details."
+msgstr ""
+"mais tous les noms de type ne peuvent pas être utilisés ainsi&nbsp;; voir la "
+"<xref linkend=\"sql-syntax-type-casts\"/> pour plus de détails."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:780
+msgid ""
+"The <literal>::</literal>, <literal>CAST()</literal>, and function-call "
+"syntaxes can also be used to specify run-time type conversions of arbitrary "
+"expressions, as discussed in <xref linkend=\"sql-syntax-type-casts\"/>. To "
+"avoid syntactic ambiguity, the <literal><replaceable>type</replaceable> "
+"'<replaceable>string</replaceable>'</literal> syntax can only be used to "
+"specify the type of a simple literal constant. Another restriction on the "
+"<literal><replaceable>type</replaceable> "
+"'<replaceable>string</replaceable>'</literal> syntax is that it does not work"
+" for array types; use <literal>::</literal> or <literal>CAST()</literal> to "
+"specify the type of an array constant."
+msgstr ""
+"Les syntaxes <literal>::</literal>, <literal>CAST()</literal> et d'appels de "
+"fonctions sont aussi utilisables pour spécifier les conversions de type à "
+"l'exécution d'expressions arbitraires, comme discuté dans la <xref "
+"linkend=\"sql-syntax-type-casts\"/>. Pour éviter une ambiguïté syntaxique, la"
+" syntaxe <literal><replaceable>type</replaceable> "
+"'<replaceable>chaîne</replaceable>'</literal> peut seulement être utilisée "
+"pour spécifier le type d'une constante. Une autre restriction sur la syntaxe "
+"<literal><replaceable>type</replaceable> "
+"'<replaceable>chaîne</replaceable>'</literal> est qu'elle ne fonctionne pas "
+"pour les types de tableau&nbsp;; utilisez <literal>::</literal> ou "
+"<literal>CAST()</literal> pour spécifier le type d'une constante de type "
+"tableau."
+
+#. chapter/sect1/sect2/sect3/para
+#: syntax.sgml:793
+msgid ""
+"The <literal>CAST()</literal> syntax conforms to SQL. The "
+"<literal><replaceable>type</replaceable> "
+"'<replaceable>string</replaceable>'</literal> syntax is a generalization of "
+"the standard: SQL specifies this syntax only for a few data types, but "
+"<productname>PostgreSQL</productname> allows it for all types. The syntax "
+"with <literal>::</literal> is historical "
+"<productname>PostgreSQL</productname> usage, as is the function-call syntax."
+msgstr ""
+"La syntaxe de <literal>CAST()</literal> est conforme au standard SQL. La "
+"syntaxe <literal><replaceable>type</replaceable> "
+"'<replaceable>chaine</replaceable>'</literal> est une généralisation du "
+"standard&nbsp;: SQL spécifie cette syntaxe uniquement pour quelques types de "
+"données, mais <productname>PostgreSQL</productname> l'autorise pour tous les "
+"types. La syntaxe <literal>::</literal> est un usage historique dans "
+"<productname>PostgreSQL</productname>, comme l'est la syntaxe d'appel de "
+"fonction."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:805
+msgid "Operators"
+msgstr "Opérateurs"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:808 syntax.sgml:979 syntax.sgml:1459
+msgid "operator"
+msgstr "opérateur"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:813
+msgid ""
+"An operator name is a sequence of up to <symbol>NAMEDATALEN</symbol>-1 (63 by"
+" default) characters from the following list:"
+msgstr ""
+"Un nom d'opérateur est une séquence d'au plus <symbol>NAMEDATALEN</symbol>-1 "
+"(63 par défaut) caractères provenant de la liste suivante&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:819
+msgid "There are a few restrictions on operator names, however:"
+msgstr ""
+"Néanmoins, il existe quelques restrictions sur les noms d'opérateurs&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:823
+msgid ""
+"<literal>--</literal> and <literal>/*</literal> cannot appear anywhere in an "
+"operator name, since they will be taken as the start of a comment."
+msgstr ""
+"<literal>--</literal> et <literal>/*</literal> ne peuvent pas apparaître dans"
+" le nom d'un opérateur car ils sont pris pour le début d'un commentaire."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:831
+msgid ""
+"A multiple-character operator name cannot end in <literal>+</literal> or "
+"<literal>-</literal>, unless the name also contains at least one of these "
+"characters:"
+msgstr ""
+"Un nom d'opérateur à plusieurs caractères ne peut pas finir avec "
+"<literal>+</literal> ou <literal>-</literal>, sauf si le nom contient aussi "
+"un de ces caractères&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:836
+msgid ""
+"For example, <literal>@-</literal> is an allowed operator name, but "
+"<literal>*-</literal> is not. This restriction allows "
+"<productname>PostgreSQL</productname> to parse SQL-compliant queries without "
+"requiring spaces between tokens."
+msgstr ""
+"Par exemple, <literal>@-</literal> est un nom d'opérateur autorisé, mais "
+"<literal>*-</literal> ne l'est pas. Cette restriction permet à "
+"<productname>PostgreSQL</productname> d'analyser des requêtes compatibles "
+"avec SQL sans requérir des espaces entre les jetons."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:846
+msgid ""
+"When working with non-SQL-standard operator names, you will usually need to "
+"separate adjacent operators with spaces to avoid ambiguity. For example, if "
+"you have defined a prefix operator named <literal>@</literal>, you cannot "
+"write <literal>X*@Y</literal>; you must write <literal>X* @Y</literal> to "
+"ensure that <productname>PostgreSQL</productname> reads it as two operator "
+"names not one."
+msgstr ""
+"Lors d'un travail avec des noms d'opérateurs ne faisant pas partie du "
+"standard SQL, vous aurez habituellement besoin de séparer les opérateurs "
+"adjacents avec des espaces pour éviter toute ambiguïté. Par exemple, si vous "
+"avez défini un opérateur préfixe nommé <literal>@</literal>, vous ne pouvez "
+"pas écrire <literal>X*@Y</literal>&nbsp;; vous devez écrire <literal>X* "
+"@Y</literal> pour vous assurer que <productname>PostgreSQL</productname> le "
+"lit comme deux noms d'opérateurs, et non pas comme un seul."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:857
+msgid "Special Characters"
+msgstr "Caractères spéciaux"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:860
+msgid ""
+"Some characters that are not alphanumeric have a special meaning that is "
+"different from being an operator. Details on the usage can be found at the "
+"location where the respective syntax element is described. This section only "
+"exists to advise the existence and summarize the purposes of these "
+"characters."
+msgstr ""
+"Quelques caractères non alphanumériques ont une signification spéciale, "
+"différente de celle d'un opérateur. Les détails sur leur utilisation sont "
+"disponibles à l'endroit où l'élément de syntaxe respectif est décrit. Cette "
+"section existe seulement pour avertir de leur existence et pour résumer le "
+"but de ces caractères."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:869
+msgid ""
+"A dollar sign (<literal>$</literal>) followed by digits is used to represent "
+"a positional parameter in the body of a function definition or a prepared "
+"statement. In other contexts the dollar sign can be part of an identifier or "
+"a dollar-quoted string constant."
+msgstr ""
+"Un signe dollar (<literal>$</literal>) suivi de chiffres est utilisé pour "
+"représenter un paramètre de position dans le corps de la définition d'une "
+"fonction ou d'une instruction préparée. Dans d'autres contextes, le signe "
+"dollar pourrait faire partie d'un identificateur ou d'une constante de type "
+"chaîne utilisant le dollar comme guillemet."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:879
+msgid ""
+"Parentheses (<literal>()</literal>) have their usual meaning to group "
+"expressions and enforce precedence. In some cases parentheses are required as"
+" part of the fixed syntax of a particular SQL command."
+msgstr ""
+"Les parenthèses (<literal>()</literal>) ont leur signification habituelle "
+"pour grouper leurs expressions et renforcer la précédence. Dans certains cas,"
+" les parenthèses sont requises, car faisant partie de la syntaxe d'une "
+"commande SQL particulière."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:888
+msgid ""
+"Brackets (<literal>[]</literal>) are used to select the elements of an array."
+" See <xref linkend=\"arrays\"/> for more information on arrays."
+msgstr ""
+"Les crochets (<literal>[]</literal>) sont utilisés pour sélectionner les "
+"éléments d'un tableau. Voir la <xref linkend=\"arrays\"/> pour plus "
+"d'informations sur les tableaux."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:896
+msgid ""
+"Commas (<literal>,</literal>) are used in some syntactical constructs to "
+"separate the elements of a list."
+msgstr ""
+"Les virgules (<literal>,</literal>) sont utilisées dans quelques "
+"constructions syntaxiques pour séparer les éléments d'une liste."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:903
+msgid ""
+"The semicolon (<literal>;</literal>) terminates an SQL command. It cannot "
+"appear anywhere within a command, except within a string constant or quoted "
+"identifier."
+msgstr ""
+"Le point-virgule (<literal>;</literal>) termine une commande SQL. Il ne peut "
+"pas apparaître quelque part dans une commande, sauf à l'intérieur d'une "
+"constante de type chaîne ou d'un identificateur entre guillemets."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:911
+msgid ""
+"The colon (<literal>:</literal>) is used to select <quote>slices</quote> from"
+" arrays. (See <xref linkend=\"arrays\"/>.) In certain SQL dialects (such as "
+"Embedded SQL), the colon is used to prefix variable names."
+msgstr ""
+"Le caractère deux points (<literal>:</literal>) est utilisé pour sélectionner"
+" des <quote>morceaux</quote> de tableaux (voir la <xref "
+"linkend=\"arrays\"/>). Dans certains dialectes SQL (tel que le SQL embarqué),"
+" il est utilisé pour préfixer les noms de variables."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:920
+msgid ""
+"The asterisk (<literal>*</literal>) is used in some contexts to denote all "
+"the fields of a table row or composite value. It also has a special meaning "
+"when used as the argument of an aggregate function, namely that the aggregate"
+" does not require any explicit parameter."
+msgstr ""
+"L'astérisque (<literal>*</literal>) est utilisé dans certains contextes pour "
+"indiquer tous les champs de la ligne d'une table ou d'une valeur composite. "
+"Elle a aussi une signification spéciale lorsqu'elle est utilisée comme "
+"argument d'une fonction d'agrégat. Cela signifie que l'agrégat ne requiert "
+"pas de paramètre explicite."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:930
+msgid ""
+"The period (<literal>.</literal>) is used in numeric constants, and to "
+"separate schema, table, and column names."
+msgstr ""
+"Le point (<literal>.</literal>) est utilisé dans les constantes numériques et"
+" pour séparer les noms de schéma, table et colonne."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:940
+msgid "Comments"
+msgstr "Commentaires"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:943
+msgid "comment"
+msgstr "commentaire"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:944
+msgid "in SQL"
+msgstr "en SQL"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:948
+msgid ""
+"A comment is a sequence of characters beginning with double dashes and "
+"extending to the end of the line, e.g.:"
+msgstr ""
+"Un commentaire est une séquence de caractères commençant avec deux tirets et "
+"s'étendant jusqu'à la fin de la ligne, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:956
+msgid "Alternatively, C-style block comments can be used:"
+msgstr ""
+"Autrement, les blocs de commentaires style C peuvent être utilisés&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:962
+msgid ""
+"where the comment begins with <literal>/*</literal> and extends to the "
+"matching occurrence of <literal>*/</literal>. These block comments nest, as "
+"specified in the SQL standard but unlike C, so that one can comment out "
+"larger blocks of code that might contain existing block comments."
+msgstr ""
+"où le commentaire commence avec <literal>/*</literal> et s'étend jusqu'à "
+"l'occurrence de <literal>*/</literal>. Ces blocs de commentaires "
+"s'imbriquent, comme spécifié dans le standard SQL, mais pas comme dans le "
+"langage C. De ce fait, vous pouvez commenter des blocs importants de code "
+"pouvant contenir des blocs de commentaires déjà existants."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:970
+msgid ""
+"A comment is removed from the input stream before further syntax analysis and"
+" is effectively replaced by whitespace."
+msgstr ""
+"Un commentaire est supprimé du flux en entrée avant une analyse plus poussée "
+"de la syntaxe et est remplacé par un espace blanc."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:976
+msgid "Operator Precedence"
+msgstr "Précédence d'opérateurs"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:980
+msgid "precedence"
+msgstr "précédence"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:984
+msgid ""
+"<xref linkend=\"sql-precedence-table\"/> shows the precedence and "
+"associativity of the operators in <productname>PostgreSQL</productname>. Most"
+" operators have the same precedence and are left-associative. The precedence "
+"and associativity of the operators is hard-wired into the parser. Add "
+"parentheses if you want an expression with multiple operators to be parsed in"
+" some other way than what the precedence rules imply."
+msgstr ""
+"Le <xref linkend=\"sql-precedence-table\"/> affiche la précédence et "
+"l'associativité des opérateurs dans <productname>PostgreSQL</productname>. La"
+" plupart des opérateurs ont la même précédence et sont associatifs par la "
+"gauche. La précédence et l'associativité des opérateurs sont codées en dur "
+"dans l'analyseur. Ajoutez des parenthèses si vous voulez qu'une expression "
+"avec plusieurs opérateurs soit analysée d'une autre façon que celle que les "
+"règles de précédence auraient impliquées."
+
+#. chapter/sect1/sect2/table/title
+#: syntax.sgml:994
+msgid "Operator Precedence (highest to lowest)"
+msgstr "Précédence des opérateurs (du plus haut vers le plus bas)"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: syntax.sgml:1002
+msgid "Operator/Element"
+msgstr "Opérateur/Élément"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: syntax.sgml:1003
+msgid "Associativity"
+msgstr "Associativité"
+
+#. chapter/sect1/sect2/table/tgroup/thead/row/entry
+#: syntax.sgml:1004
+msgid "Description"
+msgstr "Description"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1011 syntax.sgml:1017 syntax.sgml:1023 syntax.sgml:1035
+#: syntax.sgml:1041 syntax.sgml:1047 syntax.sgml:1053 syntax.sgml:1059
+#: syntax.sgml:1065 syntax.sgml:1097 syntax.sgml:1103
+msgid "left"
+msgstr "left"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1012
+msgid "table/column name separator"
+msgstr "séparateur de noms de table et de colonne"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1018
+msgid "<productname>PostgreSQL</productname>-style typecast"
+msgstr "conversion de type, style <productname>PostgreSQL</productname>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1024
+msgid "array element selection"
+msgstr "sélection d'un élément d'un tableau"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1029 syntax.sgml:1091
+msgid "right"
+msgstr "right"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1030
+msgid "unary plus, unary minus"
+msgstr "plus unaire, moins unaire"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1034
+msgid "<token>COLLATE</token>"
+msgstr "<token>COLLATE</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1036
+msgid "collation selection"
+msgstr "sélection de collation"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1040
+msgid "<token>AT</token>"
+msgstr "<token>AT</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1042
+msgid "<literal>AT TIME ZONE</literal>, <literal>AT LOCAL</literal>"
+msgstr "<literal>AT TIME ZONE</literal>, <literal>AT LOCAL</literal>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1048
+msgid "exponentiation"
+msgstr "exposant"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1054
+msgid "multiplication, division, modulo"
+msgstr "multiplication, division, modulo"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1060
+msgid "addition, subtraction"
+msgstr "addition, soustraction"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1064
+msgid "(any other operator)"
+msgstr "(autres opérateurs)"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1066
+msgid "all other native and user-defined operators"
+msgstr "tout autre opérateur natif ou défini par l'utilisateur"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1070
+msgid ""
+"<token>BETWEEN</token> <token>IN</token> <token>LIKE</token> "
+"<token>ILIKE</token> <token>SIMILAR</token>"
+msgstr ""
+"<token>BETWEEN</token> <token>IN</token> <token>LIKE</token> "
+"<token>ILIKE</token> <token>SIMILAR</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1072
+msgid "range containment, set membership, string matching"
+msgstr "intervalle contenu, recherche d'appartenance, correspondance de chaîne"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1079
+msgid "comparison operators"
+msgstr "opérateurs de comparaison"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1083
+msgid "<token>IS</token> <token>ISNULL</token> <token>NOTNULL</token>"
+msgstr "<token>IS</token> <token>ISNULL</token> <token>NOTNULL</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1085
+msgid ""
+"<literal>IS TRUE</literal>, <literal>IS FALSE</literal>, <literal>IS "
+"NULL</literal>, <literal>IS DISTINCT FROM</literal>, etc."
+msgstr ""
+"<literal>IS TRUE</literal>, <literal>IS FALSE</literal>, <literal>IS "
+"NULL</literal>, <literal>IS DISTINCT FROM</literal>, etc"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1090
+msgid "<token>NOT</token>"
+msgstr "<token>NOT</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1092
+msgid "logical negation"
+msgstr "négation logique"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1096
+msgid "<token>AND</token>"
+msgstr "<token>AND</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1098
+msgid "logical conjunction"
+msgstr "conjonction logique"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1102
+msgid "<token>OR</token>"
+msgstr "<token>OR</token>"
+
+#. chapter/sect1/sect2/table/tgroup/tbody/row/entry
+#: syntax.sgml:1104
+msgid "logical disjunction"
+msgstr "disjonction logique"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1111
+msgid ""
+"Note that the operator precedence rules also apply to user-defined operators "
+"that have the same names as the built-in operators mentioned above. For "
+"example, if you define a <quote>+</quote> operator for some custom data type "
+"it will have the same precedence as the built-in <quote>+</quote> operator, "
+"no matter what yours does."
+msgstr ""
+"Notez que les règles de précédence des opérateurs s'appliquent aussi aux "
+"opérateurs définis par l'utilisateur qui ont le même nom que les opérateurs "
+"internes mentionnés ici. Par exemple, si vous définissez un opérateur "
+"<quote>+</quote> pour un type de données personnalisé, il aura la même "
+"précédence que l'opérateur interne <quote>+</quote>, peu importe ce que fait "
+"le vôtre."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1120
+msgid ""
+"When a schema-qualified operator name is used in the "
+"<literal>OPERATOR</literal> syntax, as for example in:"
+msgstr ""
+"Lorsqu'un nom d'opérateur qualifié par un schéma est utilisé dans la syntaxe "
+"<literal>OPERATOR</literal>, comme dans&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1125
+msgid ""
+"the <literal>OPERATOR</literal> construct is taken to have the default "
+"precedence shown in <xref linkend=\"sql-precedence-table\"/> for <quote>any "
+"other operator</quote>. This is true no matter which specific operator "
+"appears inside <literal>OPERATOR()</literal>."
+msgstr ""
+"la construction <literal>OPERATOR</literal> est prise pour avoir la "
+"précédence par défaut affichée dans le <xref linkend=\"sql-precedence-"
+"table\"/> pour les opérateurs <quote>autres</quote>. Ceci est vrai, quel que "
+"soit le nom spécifique de l'opérateur apparaissant à l'intérieur de "
+"<literal>OPERATOR()</literal>."
+
+#. chapter/sect1/sect2/note/para
+#: syntax.sgml:1133
+msgid ""
+"<productname>PostgreSQL</productname> versions before 9.5 used slightly "
+"different operator precedence rules. In particular, <token>&lt;=</token> "
+"<token>&gt;=</token> and <token>&lt;&gt;</token> used to be treated as "
+"generic operators; <literal>IS</literal> tests used to have higher priority; "
+"and <literal>NOT BETWEEN</literal> and related constructs acted "
+"inconsistently, being taken in some cases as having the precedence of "
+"<literal>NOT</literal> rather than <literal>BETWEEN</literal>. These rules "
+"were changed for better compliance with the SQL standard and to reduce "
+"confusion from inconsistent treatment of logically equivalent constructs. In "
+"most cases, these changes will result in no behavioral change, or perhaps in "
+"<quote>no such operator</quote> failures which can be resolved by adding "
+"parentheses. However there are corner cases in which a query might change "
+"behavior without any parsing error being reported."
+msgstr ""
+"Les versions de <productname>PostgreSQL</productname> antérieures à la 9.5 "
+"utilisaient des règles de précédence différentes pour les opérateurs. En "
+"particulier, <token>&lt;=</token> <token>&gt;=</token> et "
+"<token>&lt;&gt;</token> étaient traités comme des opérateurs "
+"génériques&nbsp;; les tests <literal>IS</literal> avaient une priorité "
+"supérieure&nbsp;; <literal>NOT BETWEEN</literal> et les constructions qui en "
+"découlent agissaient de façon incohérente, ayant dans certains cas la "
+"précédence de <literal>NOT</literal> plutôt que de "
+"<literal>BETWEEN</literal>. Ces règles étaient modifiées pour un meilleur "
+"accord avec le standard SQL et pour réduire la configuration d'un traitement "
+"incohérent de constructions équivalentes logiquement. Dans la plupart des "
+"cas, ces changements ne résulteront pas en un changement de comportement. Il "
+"peut arriver que des échecs du type <quote>opérateur inconnu</quote> "
+"surviennent, auquel cas un ajout de parenthèses devrait corriger le problème."
+" Néanmoins, il existe des cas particuliers où une requête pourrait voir son "
+"comportement changé sans qu'une erreur d'analyse soit renvoyée."
+
+#. chapter/sect1/title
+#: syntax.sgml:1152
+msgid "Value Expressions"
+msgstr "Expressions de valeurs"
+
+#. chapter/sect1/indexterm/primary
+#: syntax.sgml:1155 syntax.sgml:1165 syntax.sgml:2483
+msgid "expression"
+msgstr "expression"
+
+#. chapter/sect1/indexterm/primary
+#: syntax.sgml:1160
+msgid "value expression"
+msgstr "expression de valeur"
+
+#. chapter/sect1/indexterm/primary
+#: syntax.sgml:1164
+msgid "scalar"
+msgstr "scalaire"
+
+#. chapter/sect1/para
+#: syntax.sgml:1169
+msgid ""
+"Value expressions are used in a variety of contexts, such as in the target "
+"list of the <command>SELECT</command> command, as new column values in "
+"<command>INSERT</command> or <command>UPDATE</command>, or in search "
+"conditions in a number of commands. The result of a value expression is "
+"sometimes called a <firstterm>scalar</firstterm>, to distinguish it from the "
+"result of a table expression (which is a table). Value expressions are "
+"therefore also called <firstterm>scalar expressions</firstterm> (or even "
+"simply <firstterm>expressions</firstterm>). The expression syntax allows the "
+"calculation of values from primitive parts using arithmetic, logical, set, "
+"and other operations."
+msgstr ""
+"Les expressions de valeurs sont utilisées dans une grande variété de "
+"contextes, tels que dans la liste cible d'une commande "
+"<command>SELECT</command>, dans les nouvelles valeurs de colonnes d'une "
+"commande <command>INSERT</command> ou <command>UPDATE</command>, ou dans les "
+"conditions de recherche d'un certain nombre de commandes. Le résultat d'une "
+"expression de valeurs est quelquefois appelé <firstterm>scalaire</firstterm>,"
+" pour le distinguer du résultat d'une expression de table (qui est une "
+"table). Les expressions de valeurs sont aussi appelées des "
+"<firstterm>expressions scalaires</firstterm> (voire simplement des "
+"<firstterm>expressions</firstterm>). La syntaxe d'expression permet le calcul"
+" des valeurs à partir de morceaux primitifs en utilisant les opérations "
+"arithmétiques, logiques, d'ensemble et autres."
+
+#. chapter/sect1/para
+#: syntax.sgml:1183
+msgid "A value expression is one of the following:"
+msgstr "Une expression de valeur peut être&nbsp;:"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1188
+msgid "A constant or literal value"
+msgstr "une constante ou une valeur constante&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1194
+msgid "A column reference"
+msgstr "une référence de colonne&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1200
+msgid ""
+"A positional parameter reference, in the body of a function definition or "
+"prepared statement"
+msgstr ""
+"une référence de la position d'un paramètre, dans le corps d'une définition "
+"de fonction ou d'instruction préparée&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1207
+msgid "A subscripted expression"
+msgstr "une expression indicée&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1213
+msgid "A field selection expression"
+msgstr "une expression de sélection de champs&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1219
+msgid "An operator invocation"
+msgstr "un appel d'opérateur&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1225
+msgid "A function call"
+msgstr "un appel de fonction&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1231
+msgid "An aggregate expression"
+msgstr "une expression d'agrégat&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1237
+msgid "A window function call"
+msgstr "un appel de fonction de fenêtrage&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1243
+msgid "A type cast"
+msgstr "une conversion de type&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1249
+msgid "A collation expression"
+msgstr "une expression de collationnement&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1255
+msgid "A scalar subquery"
+msgstr "une sous-requête scalaire&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1261
+msgid "An array constructor"
+msgstr "un constructeur de tableau&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1267
+msgid "A row constructor"
+msgstr "un constructeur de ligne&nbsp;;"
+
+#. chapter/sect1/para/itemizedlist/listitem/para
+#: syntax.sgml:1273
+msgid ""
+"Another value expression in parentheses (used to group subexpressions and "
+"override precedence"
+msgstr ""
+"toute expression de valeur entre parenthèses, utile pour grouper des sous-"
+"expressions et surcharger la précédence."
+
+#. chapter/sect1/para/itemizedlist/listitem/para/indexterm/primary
+#: syntax.sgml:1275
+msgid "parenthesis"
+msgstr "parenthèses"
+
+#. chapter/sect1/para
+#: syntax.sgml:1282
+msgid ""
+"In addition to this list, there are a number of constructs that can be "
+"classified as an expression but do not follow any general syntax rules. These"
+" generally have the semantics of a function or operator and are explained in "
+"the appropriate location in <xref linkend=\"functions\"/>. An example is the "
+"<literal>IS NULL</literal> clause."
+msgstr ""
+"En plus de cette liste, il existe un certain nombre de constructions pouvant "
+"être classées comme une expression, mais ne suivant aucune règle de syntaxe "
+"générale. Elles ont généralement la sémantique d'une fonction ou d'un "
+"opérateur et sont expliquées au <xref linkend=\"functions\"/>. Un exemple est"
+" la clause <literal>IS NULL</literal>."
+
+#. chapter/sect1/para
+#: syntax.sgml:1291
+msgid ""
+"We have already discussed constants in <xref linkend=\"sql-syntax-"
+"constants\"/>. The following sections discuss the remaining options."
+msgstr ""
+"Nous avons déjà discuté des constantes dans la <xref linkend=\"sql-syntax-"
+"constants\"/>. Les sections suivantes discutent des options restantes."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1297
+msgid "Column References"
+msgstr "Références de colonnes"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1300
+msgid "column reference"
+msgstr "référence de colonne"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1304
+msgid "A column can be referenced in the form:"
+msgstr "Une colonne peut être référencée avec la forme&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1311
+msgid ""
+"<replaceable>correlation</replaceable> is the name of a table (possibly "
+"qualified with a schema name), or an alias for a table defined by means of a "
+"<literal>FROM</literal> clause. The correlation name and separating dot can "
+"be omitted if the column name is unique across all the tables being used in "
+"the current query. (See also <xref linkend=\"queries\"/>.)"
+msgstr ""
+"<replaceable>correlation</replaceable> est le nom d'une table (parfois "
+"qualifié par son nom de schéma) ou un alias d'une table définie au moyen de "
+"la clause <literal>FROM</literal>. Le nom de corrélation et le point de "
+"séparation peuvent être omis si le nom de colonne est unique dans les tables "
+"utilisées par la requête courante (voir aussi le <xref "
+"linkend=\"queries\"/>)."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1320
+msgid "Positional Parameters"
+msgstr "Paramètres de position"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1323
+msgid "parameter"
+msgstr "paramètre"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1332
+msgid ""
+"A positional parameter reference is used to indicate a value that is supplied"
+" externally to an SQL statement. Parameters are used in SQL function "
+"definitions and in prepared queries. Some client libraries also support "
+"specifying data values separately from the SQL command string, in which case "
+"parameters are used to refer to the out-of-line data values. The form of a "
+"parameter reference is:"
+msgstr ""
+"Un paramètre de position est utilisé pour indiquer une valeur fournie en "
+"externe par une instruction SQL. Les paramètres sont utilisés dans des "
+"définitions de fonction SQL et dans les requêtes préparées. Quelques "
+"bibliothèques clients supportent aussi la spécification de valeurs de données"
+" séparément de la chaîne de commandes SQL, auquel cas les paramètres sont "
+"utilisés pour référencer les valeurs de données en dehors. Le format d'une "
+"référence de paramètre est&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1345
+msgid ""
+"For example, consider the definition of a function, "
+"<function>dept</function>, as:"
+msgstr ""
+"Par exemple, considérez la définition d'une fonction&nbsp;: "
+"<function>dept</function>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1354
+msgid ""
+"Here the <literal>$1</literal> references the value of the first function "
+"argument whenever the function is invoked."
+msgstr ""
+"Dans cet exemple, <literal>$1</literal> référence la valeur du premier "
+"argument de la fonction à chaque appel de cette commande."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1360
+msgid "Subscripts"
+msgstr "Indices"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1363
+msgid "subscript"
+msgstr "indice"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1367
+msgid ""
+"If an expression yields a value of an array type, then a specific element of "
+"the array value can be extracted by writing"
+msgstr ""
+"Si une expression récupère une valeur de type tableau, alors un élément "
+"spécifique du tableau peut être extrait en écrivant&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1372
+msgid ""
+"or multiple adjacent elements (an <quote>array slice</quote>) can be "
+"extracted by writing"
+msgstr ""
+"Des éléments adjacents (un <quote>morceau de tableau</quote>) peuvent être "
+"extraits en écrivant&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1377
+msgid ""
+"(Here, the brackets <literal>[ ]</literal> are meant to appear literally.) "
+"Each <replaceable>subscript</replaceable> is itself an expression, which will"
+" be rounded to the nearest integer value."
+msgstr ""
+"Les crochets <literal>[ ]</literal> doivent apparaître réellement. Chaque "
+"<replaceable>indice</replaceable> est lui-même une expression, dont la valeur"
+" sera arrondie à la valeur entière la plus proche."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1383
+msgid ""
+"In general the array <replaceable>expression</replaceable> must be "
+"parenthesized, but the parentheses can be omitted when the expression to be "
+"subscripted is just a column reference or positional parameter. Also, "
+"multiple subscripts can be concatenated when the original array is "
+"multidimensional. For example:"
+msgstr ""
+"En général, l'<replaceable>expression</replaceable> de type tableau doit être"
+" entre parenthèses, mais ces dernières peuvent être omises lorsque "
+"l'expression utilisée comme indice est seulement une référence de colonne ou "
+"un paramètre de position. De plus, les indices multiples peuvent être "
+"concaténés lorsque le tableau original est multidimensionnel. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1397
+msgid ""
+"The parentheses in the last example are required. See <xref "
+"linkend=\"arrays\"/> for more about arrays."
+msgstr ""
+"Dans ce dernier exemple, les parenthèses sont requises. Voir la <xref "
+"linkend=\"arrays\"/> pour plus d'informations sur les tableaux."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1403
+msgid "Field Selection"
+msgstr "Sélection de champs"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1406
+msgid "field selection"
+msgstr "sélection de champs"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1410
+msgid ""
+"If an expression yields a value of a composite type (row type), then a "
+"specific field of the row can be extracted by writing"
+msgstr ""
+"Si une expression récupère une valeur de type composite (type row), alors un "
+"champ spécifique de la ligne est extrait en écrivant&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1418
+msgid ""
+"In general the row <replaceable>expression</replaceable> must be "
+"parenthesized, but the parentheses can be omitted when the expression to be "
+"selected from is just a table reference or positional parameter. For example:"
+msgstr ""
+"En général, l'<replaceable>expression</replaceable> de ligne doit être entre "
+"parenthèses, mais les parenthèses peuvent être omises lorsque l'expression à "
+"partir de laquelle se fait la sélection est seulement une référence de table "
+"ou un paramètre de position. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1429
+msgid ""
+"(Thus, a qualified column reference is actually just a special case of the "
+"field selection syntax.) An important special case is extracting a field from"
+" a table column that is of a composite type:"
+msgstr ""
+"En fait, une référence de colonne qualifiée est un cas spécial de syntaxe de "
+"sélection de champ. Un cas spécial important revient à extraire un champ de "
+"la colonne de type composite d'une table&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1438
+msgid ""
+"The parentheses are required here to show that "
+"<structfield>compositecol</structfield> is a column name not a table name, or"
+" that <structname>mytable</structname> is a table name not a schema name in "
+"the second case."
+msgstr ""
+"Les parenthèses sont requises ici pour montrer que "
+"<structfield>colcomposite</structfield> est un nom de colonne, et non pas un "
+"nom de table, ou que <structname>matable</structname> est un nom de table, "
+"pas un nom de schéma dans le deuxième cas."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1445
+msgid ""
+"You can ask for all fields of a composite value by writing "
+"<literal>.*</literal>:"
+msgstr ""
+"Vous pouvez demander tous les champs d'une valeur composite en écrivant "
+"<literal>.*</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1450
+msgid ""
+"This notation behaves differently depending on context; see <xref "
+"linkend=\"rowtypes-usage\"/> for details."
+msgstr ""
+"Cette syntaxe se comporte différemment suivant le contexte. Voir <xref "
+"linkend=\"rowtypes-usage\"/> pour plus de détails."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1456
+msgid "Operator Invocations"
+msgstr "Appels d'opérateurs"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:1460 syntax.sgml:1488 syntax.sgml:1543 syntax.sgml:1791
+msgid "invocation"
+msgstr "appel"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1464
+msgid "There are two possible syntaxes for an operator invocation:"
+msgstr "Il existe deux syntaxes possibles pour l'appel d'un opérateur&nbsp;:"
+
+#. chapter/sect1/sect2/para/simplelist/member
+#: syntax.sgml:1466
+msgid ""
+"<replaceable>expression</replaceable> <replaceable>operator</replaceable> "
+"<replaceable>expression</replaceable> (binary infix operator)"
+msgstr ""
+"<replaceable>expression</replaceable> <replaceable>opérateur</replaceable> "
+"<replaceable>expression</replaceable> (opérateur binaire préfixe)"
+
+#. chapter/sect1/sect2/para/simplelist/member
+#: syntax.sgml:1467
+msgid ""
+"<replaceable>operator</replaceable> <replaceable>expression</replaceable> "
+"(unary prefix operator)"
+msgstr ""
+"<replaceable>opérateur</replaceable> <replaceable>expression</replaceable> "
+"(opérateur unaire préfixe)"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1469
+msgid ""
+"where the <replaceable>operator</replaceable> token follows the syntax rules "
+"of <xref linkend=\"sql-syntax-operators\"/>, or is one of the key words "
+"<token>AND</token>, <token>OR</token>, and <token>NOT</token>, or is a "
+"qualified operator name in the form:"
+msgstr ""
+"où le jeton <replaceable>opérateur</replaceable> suit les règles de syntaxe "
+"de la <xref linkend=\"sql-syntax-operators\"/>, ou est un des mots-clés "
+"<token>AND</token>, <token>OR</token> et <token>NOT</token>, ou est un nom "
+"d'opérateur qualifié de la forme"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1476
+msgid ""
+"Which particular operators exist and whether they are unary or binary depends"
+" on what operators have been defined by the system or the user. <xref "
+"linkend=\"functions\"/> describes the built-in operators."
+msgstr ""
+"Le fait qu'opérateur particulier existe et qu'il soit unaire ou binaire "
+"dépend des opérateurs définis par le système ou l'utilisateur. Le <xref "
+"linkend=\"functions\"/> décrit les opérateurs internes."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1484
+msgid "Function Calls"
+msgstr "Appels de fonctions"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1487 syntax.sgml:2657 syntax.sgml:2692 syntax.sgml:2742
+msgid "function"
+msgstr "fonction"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1492
+msgid ""
+"The syntax for a function call is the name of a function (possibly qualified "
+"with a schema name), followed by its argument list enclosed in parentheses:"
+msgstr ""
+"La syntaxe pour un appel de fonction est le nom d'une fonction (qualifié ou "
+"non du nom du schéma) suivi par sa liste d'arguments entre parenthèses&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1502
+msgid "For example, the following computes the square root of 2:"
+msgstr "Par exemple, ce qui suit calcule la racine carrée de 2&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1509
+msgid ""
+"The list of built-in functions is in <xref linkend=\"functions\"/>. Other "
+"functions can be added by the user."
+msgstr ""
+"La liste des fonctions intégrées se trouve dans le <xref "
+"linkend=\"functions\"/>. D'autres fonctions pourraient être ajoutées par "
+"l'utilisateur."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1514
+msgid ""
+"When issuing queries in a database where some users mistrust other users, "
+"observe security precautions from <xref linkend=\"typeconv-func\"/> when "
+"writing function calls."
+msgstr ""
+"Lors de l'exécution de requêtes dans une base de données où certains "
+"utilisateurs ne font pas confiance aux autres utilisateurs, observez quelques"
+" mesures de sécurité disponibles dans <xref linkend=\"typeconv-func\"/> lors "
+"de l'appel de fonctions."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1520
+msgid ""
+"The arguments can optionally have names attached. See <xref linkend=\"sql-"
+"syntax-calling-funcs\"/> for details."
+msgstr ""
+"En option, les arguments peuvent avoir leur nom attaché. Voir la <xref "
+"linkend=\"sql-syntax-calling-funcs\"/> pour les détails."
+
+#. chapter/sect1/sect2/note/para
+#: syntax.sgml:1526
+msgid ""
+"A function that takes a single argument of composite type can optionally be "
+"called using field-selection syntax, and conversely field selection can be "
+"written in functional style. That is, the notations "
+"<literal>col(table)</literal> and <literal>table.col</literal> are "
+"interchangeable. This behavior is not SQL-standard but is provided in "
+"<productname>PostgreSQL</productname> because it allows use of functions to "
+"emulate <quote>computed fields</quote>. For more information see <xref "
+"linkend=\"rowtypes-usage\"/>."
+msgstr ""
+"Une fonction qui prend un seul argument de type composite peut aussi être "
+"appelée en utilisant la syntaxe de sélection de champ. Du coup, un champ peut"
+" être écrit dans le style fonctionnel. Cela signifie que les notations "
+"<literal>col(table)</literal> et <literal>table.col</literal> sont "
+"interchangeables. Ce comportement ne respecte pas le standard SQL, mais il "
+"est fourni dans <productname>PostgreSQL</productname>, car il permet "
+"l'utilisation de fonctions émulant les <quote>champs calculés</quote>. Pour "
+"plus d'informations, voir la <xref linkend=\"rowtypes-usage\"/>."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1539
+msgid "Aggregate Expressions"
+msgstr "Expressions d'agrégat"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1542
+msgid "aggregate function"
+msgstr "fonction d'agrégat"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1547
+msgid "ordered-set aggregate"
+msgstr "agrégat à ensemble trié"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1551
+msgid "WITHIN GROUP"
+msgstr "WITHIN GROUP"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1555
+msgid "FILTER"
+msgstr "FILTER"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1559
+msgid ""
+"An <firstterm>aggregate expression</firstterm> represents the application of "
+"an aggregate function across the rows selected by a query. An aggregate "
+"function reduces multiple inputs to a single output value, such as the sum or"
+" average of the inputs. The syntax of an aggregate expression is one of the "
+"following:"
+msgstr ""
+"Une <firstterm>expression d'agrégat</firstterm> représente l'application "
+"d'une fonction d'agrégat à travers les lignes sélectionnées par une requête. "
+"Une fonction d'agrégat réduit les nombres entrés en une seule valeur de "
+"sortie, comme la somme ou la moyenne des valeurs en entrée. La syntaxe d'une "
+"expression d'agrégat est une des suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1573
+msgid ""
+"where <replaceable>aggregate_name</replaceable> is a previously defined "
+"aggregate (possibly qualified with a schema name) and "
+"<replaceable>expression</replaceable> is any value expression that does not "
+"itself contain an aggregate expression or a window function call. The "
+"optional <replaceable>order_by_clause</replaceable> and "
+"<replaceable>filter_clause</replaceable> are described below."
+msgstr ""
+"où <replaceable>nom_agregat</replaceable> est un agrégat précédemment défini "
+"(parfois qualifié d'un nom de schéma), <replaceable>expression</replaceable> "
+"est toute expression de valeur qui ne contient pas elle-même une expression "
+"d'agrégat ou un appel à une fonction de fenêtrage. Les clauses optionnelles "
+"<replaceable>clause_order_by</replaceable> et "
+"<replaceable>clause_filtre</replaceable> sont décrites ci-dessous."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1583
+msgid ""
+"The first form of aggregate expression invokes the aggregate once for each "
+"input row. The second form is the same as the first, since "
+"<literal>ALL</literal> is the default. The third form invokes the aggregate "
+"once for each distinct value of the expression (or distinct set of values, "
+"for multiple expressions) found in the input rows. The fourth form invokes "
+"the aggregate once for each input row; since no particular input value is "
+"specified, it is generally only useful for the <function>count(*)</function> "
+"aggregate function. The last form is used with <firstterm>ordered-"
+"set</firstterm> aggregate functions, which are described below."
+msgstr ""
+"La première forme d'expression d'agrégat appelle l'agrégat une fois pour "
+"chaque ligne en entrée. La seconde forme est identique à la première, car "
+"<literal>ALL</literal> est une clause active par défaut. La troisième forme "
+"fait appel à l'agrégat une fois pour chaque valeur distincte de l'expression "
+"(ou ensemble distinct de valeurs, pour des expressions multiples) trouvée "
+"dans les lignes en entrée. La quatrième forme appelle l'agrégat une fois pour"
+" chaque ligne en entrée&nbsp;; comme aucune valeur particulière en entrée "
+"n'est spécifiée, c'est généralement utile pour la fonction d'agrégat "
+"<function>count(*)</function>. La dernière forme est utilisée avec les "
+"agrégats à <firstterm>ensemble trié</firstterm> qui sont décrits ci-dessous."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1598
+msgid ""
+"Most aggregate functions ignore null inputs, so that rows in which one or "
+"more of the expression(s) yield null are discarded. This can be assumed to be"
+" true, unless otherwise specified, for all built-in aggregates."
+msgstr ""
+"La plupart des fonctions d'agrégats ignorent les entrées NULL, pour que les "
+"lignes qui renvoient une ou plusieurs expressions NULL soient disqualifiées. "
+"Ceci peut être considéré comme vrai pour tous les agrégats internes sauf "
+"indication contraire."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1622
+msgid ""
+"Ordinarily, the input rows are fed to the aggregate function in an "
+"unspecified order. In many cases this does not matter; for example, "
+"<function>min</function> produces the same result no matter what order it "
+"receives the inputs in. However, some aggregate functions (such as "
+"<function>array_agg</function> and <function>string_agg</function>) produce "
+"results that depend on the ordering of the input rows. When using such an "
+"aggregate, the optional <replaceable>order_by_clause</replaceable> can be "
+"used to specify the desired ordering. The "
+"<replaceable>order_by_clause</replaceable> has the same syntax as for a "
+"query-level <literal>ORDER BY</literal> clause, as described in <xref "
+"linkend=\"queries-order\"/>, except that its expressions are always just "
+"expressions and cannot be output-column names or numbers. For example:"
+msgstr ""
+"D'habitude, les lignes en entrée sont passées à la fonction d'agrégat dans un"
+" ordre non spécifié. Dans la plupart des cas, cela n'a pas d'importance. Par "
+"exemple, <function>min</function> donne le même résultat quel que soit "
+"l'ordre dans lequel il reçoit les données. Néanmoins, certaines fonctions "
+"d'agrégat (telles que <function>array_agg</function> et "
+"<function>string_agg</function>) donnent un résultat dépendant de l'ordre des"
+" lignes en entrée. Lors de l'utilisation de ce type d'agrégat, la clause "
+"<replaceable>clause_order_by</replaceable> peut être utilisée pour préciser "
+"l'ordre de tri désiré. La clause <replaceable>clause_order_by</replaceable> a"
+" la même syntaxe que la clause <literal>ORDER BY</literal> d'une requête, qui"
+" est décrite dans la <xref linkend=\"queries-order\"/>, sauf que ses "
+"expressions sont toujours des expressions simples et ne peuvent pas être des "
+"noms de colonne en sortie ou des numéros. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1641
+msgid ""
+"Since <type>jsonb</type> only keeps the last matching key, ordering of its "
+"keys can be significant:"
+msgstr ""
+"Comme <type>jsonb</type> conserve seulement la dernière clé correspondante, "
+"l'ordre des clés peut avoir une importance&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1653
+msgid ""
+"When dealing with multiple-argument aggregate functions, note that the "
+"<literal>ORDER BY</literal> clause goes after all the aggregate arguments. "
+"For example, write this:"
+msgstr ""
+"Lors de l'utilisation de fonctions d'agrégat à plusieurs arguments, la clause"
+" <literal>ORDER BY</literal> arrive après tous les arguments de l'agrégat. "
+"Par exemple, il faut écrire ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1659
+msgid "not this:"
+msgstr "et non pas ceci&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1663
+msgid ""
+"The latter is syntactically valid, but it represents a call of a single-"
+"argument aggregate function with two <literal>ORDER BY</literal> keys (the "
+"second one being rather useless since it's a constant)."
+msgstr ""
+"Ce dernier exemple est syntaxiquement correct, mais il concerne un appel à "
+"une fonction d'agrégat à un seul argument avec deux clés pour le "
+"<literal>ORDER BY</literal> (le deuxième étant inutile, car il est constant)."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1669
+msgid ""
+"If <literal>DISTINCT</literal> is specified with an "
+"<replaceable>order_by_clause</replaceable>, <literal>ORDER BY</literal> "
+"expressions can only reference columns in the <literal>DISTINCT</literal> "
+"list. For example:"
+msgstr ""
+"Si <literal>DISTINCT</literal> est indiqué avec une clause "
+"<replaceable>clause_order_by</replaceable>, les expressions de "
+"l'<literal>ORDER BY</literal> peuvent seulement référencer les colonnes dans "
+"la liste <literal>DISTINCT</literal>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1683
+msgid ""
+"Placing <literal>ORDER BY</literal> within the aggregate's regular argument "
+"list, as described so far, is used when ordering the input rows for general-"
+"purpose and statistical aggregates, for which ordering is optional. There is "
+"a subclass of aggregate functions called <firstterm>ordered-set "
+"aggregates</firstterm> for which an "
+"<replaceable>order_by_clause</replaceable> is <emphasis>required</emphasis>, "
+"usually because the aggregate's computation is only sensible in terms of a "
+"specific ordering of its input rows. Typical examples of ordered-set "
+"aggregates include rank and percentile calculations. For an ordered-set "
+"aggregate, the <replaceable>order_by_clause</replaceable> is written inside "
+"<literal>WITHIN GROUP (...)</literal>, as shown in the final syntax "
+"alternative above. The expressions in the "
+"<replaceable>order_by_clause</replaceable> are evaluated once per input row "
+"just like regular aggregate arguments, sorted as per the "
+"<replaceable>order_by_clause</replaceable>'s requirements, and fed to the "
+"aggregate function as input arguments. (This is unlike the case for a "
+"non-<literal>WITHIN GROUP</literal> "
+"<replaceable>order_by_clause</replaceable>, which is not treated as "
+"argument(s) to the aggregate function.) The argument expressions preceding "
+"<literal>WITHIN GROUP</literal>, if any, are called <firstterm>direct "
+"arguments</firstterm> to distinguish them from the <firstterm>aggregated "
+"arguments</firstterm> listed in the "
+"<replaceable>order_by_clause</replaceable>. Unlike regular aggregate "
+"arguments, direct arguments are evaluated only once per aggregate call, not "
+"once per input row. This means that they can contain variables only if those "
+"variables are grouped by <literal>GROUP BY</literal>; this restriction is the"
+" same as if the direct arguments were not inside an aggregate expression at "
+"all. Direct arguments are typically used for things like percentile "
+"fractions, which only make sense as a single value per aggregation "
+"calculation. The direct argument list can be empty; in this case, write just "
+"<literal>()</literal> not <literal>(*)</literal>. "
+"(<productname>PostgreSQL</productname> will actually accept either spelling, "
+"but only the first way conforms to the SQL standard.)"
+msgstr ""
+"Placer la clause <literal>ORDER BY</literal> dans la liste des arguments "
+"standards de l'agrégat, comme décrit jusqu'ici, est utilisé pour un agrégat "
+"de type général et statistique pour lequel le tri est optionnel. Il existe "
+"une sous-classe de fonctions d'agrégat appelée <firstterm>agrégat d'ensemble "
+"trié</firstterm> pour laquelle la clause "
+"<replaceable>clause_order_by</replaceable> est <emphasis>requise</emphasis>, "
+"habituellement parce que le calcul de l'agrégat est seulement sensible à "
+"l'ordre des lignes en entrée. Des exemples typiques d'agrégat avec ensemble "
+"trié incluent les calculs de rang et de pourcentage. Pour un agrégat "
+"d'ensemble trié, la clause <replaceable>clause_order_by</replaceable> est "
+"écrite à l'intérieur de <literal>WITHIN GROUP (...)</literal>, comme indiqué "
+"dans la syntaxe alternative finale. Les expressions dans "
+"<replaceable>clause_order_by</replaceable> sont évaluées une fois par ligne "
+"en entrée, comme n'importe quel argument d'un agrégat, une fois triées "
+"suivant la clause <replaceable>clause_order_by</replaceable>, et envoyées à "
+"la fonction en tant qu'arguments en entrée. (Ceci est contraire au cas de la "
+"clause <replaceable>clause_order_by</replaceable> en dehors d'un "
+"<literal>WITHIN GROUP</literal> , qui n'est pas traité comme argument de la "
+"fonction d'agrégat.) Les expressions d'argument précédant <literal>WITHIN "
+"GROUP</literal>, s'il y en a, sont appelées des <firstterm>arguments "
+"directs</firstterm> pour les distinguer des <firstterm>arguments "
+"agrégés</firstterm> listés dans <replaceable>clause_order_by</replaceable>. "
+"Contrairement aux arguments normaux d'agrégats, les arguments directs sont "
+"évalués seulement une fois par appel d'agrégat et non pas une fois par ligne "
+"en entrée. Cela signifie qu'ils peuvent contenir des variables seulement si "
+"ces variables sont regroupées par <literal>GROUP BY</literal>&nbsp;; cette "
+"restriction équivaut à des arguments directs qui ne seraient pas dans une "
+"expression d'agrégat. Les arguments directs sont typiquement utilisés pour "
+"des fractions de pourcentage, qui n'ont de sens qu'en tant que valeur "
+"singulière par calcul d'agrégat. La liste d'arguments directs peut être "
+"vide&nbsp;; dans ce cas, écrivez simplement <literal>()</literal>, et non pas"
+" <literal>(*)</literal>. (<productname>PostgreSQL</productname> accepte "
+"actuellement les deux écritures, mais seule la première est conforme au "
+"standard SQL.)"
+
+#. chapter/sect1/sect2/para/indexterm/primary
+#: syntax.sgml:1720
+msgid "median"
+msgstr "médian"
+
+#. chapter/sect1/sect2/para/indexterm/seealso
+#: syntax.sgml:1721
+msgid "percentile"
+msgstr "percentile"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1723
+msgid "An example of an ordered-set aggregate call is:"
+msgstr "Voici un exemple d'appel d'agrégat à ensemble trié&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1732
+msgid ""
+"which obtains the 50th percentile, or median, value of the "
+"<structfield>income</structfield> column from table "
+"<structname>households</structname>. Here, <literal>0.5</literal> is a direct"
+" argument; it would make no sense for the percentile fraction to be a value "
+"varying across rows."
+msgstr ""
+"qui obtient le 50e pourcentage ou le médian des valeurs de la colonne "
+"<structfield>revenu</structfield> de la table "
+"<structname>proprietes</structname>. Ici, <literal>0.5</literal> est un "
+"argument direct&nbsp;; cela n'aurait pas de sens si la fraction de "
+"pourcentage était une valeur variant suivant les lignes."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1739
+msgid ""
+"If <literal>FILTER</literal> is specified, then only the input rows for which"
+" the <replaceable>filter_clause</replaceable> evaluates to true are fed to "
+"the aggregate function; other rows are discarded. For example:"
+msgstr ""
+"Si la clause <literal>FILTER</literal> est spécifiée, alors seules les lignes"
+" en entrée pour lesquelles <replaceable>filter_clause</replaceable> est vraie"
+" sont envoyées à la fonction d'agrégat&nbsp;; les autres lignes sont "
+"ignorées. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1756
+msgid ""
+"The predefined aggregate functions are described in <xref "
+"linkend=\"functions-aggregate\"/>. Other aggregate functions can be added by "
+"the user."
+msgstr ""
+"Les fonctions d'agrégat prédéfinies sont décrites dans la <xref "
+"linkend=\"functions-aggregate\"/>. D'autres fonctions d'agrégat pourraient "
+"être ajoutées par l'utilisateur."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1762
+msgid ""
+"An aggregate expression can only appear in the result list or "
+"<literal>HAVING</literal> clause of a <command>SELECT</command> command. It "
+"is forbidden in other clauses, such as <literal>WHERE</literal>, because "
+"those clauses are logically evaluated before the results of aggregates are "
+"formed."
+msgstr ""
+"Une expression d'agrégat peut seulement apparaître dans la liste de résultats"
+" ou dans la clause <literal>HAVING</literal> d'une commande "
+"<command>SELECT</command>. Elle est interdite dans d'autres clauses, telles "
+"que <literal>WHERE</literal>, parce que ces clauses sont logiquement évaluées"
+" avant que les résultats des agrégats ne soient calculés."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1770
+msgid ""
+"When an aggregate expression appears in a subquery (see <xref linkend=\"sql-"
+"syntax-scalar-subqueries\"/> and <xref linkend=\"functions-subquery\"/>), the"
+" aggregate is normally evaluated over the rows of the subquery. But an "
+"exception occurs if the aggregate's arguments (and "
+"<replaceable>filter_clause</replaceable> if any) contain only outer-level "
+"variables: the aggregate then belongs to the nearest such outer level, and is"
+" evaluated over the rows of that query. The aggregate expression as a whole "
+"is then an outer reference for the subquery it appears in, and acts as a "
+"constant over any one evaluation of that subquery. The restriction about "
+"appearing only in the result list or <literal>HAVING</literal> clause applies"
+" with respect to the query level that the aggregate belongs to."
+msgstr ""
+"Lorsqu'une expression d'agrégat apparaît dans une sous-requête (voir la <xref"
+" linkend=\"sql-syntax-scalar-subqueries\"/> et la <xref linkend=\"functions-"
+"subquery\"/>), l'agrégat est normalement évalué sur les lignes de la sous-"
+"requête. Cependant, une exception survient si les arguments de l'agrégat (et "
+"<replaceable>clause_filtre</replaceable> si fourni) contiennent seulement des"
+" niveaux externes de variables&nbsp;: ensuite, l'agrégat appartient au niveau"
+" externe le plus proche et est évalué sur les lignes de cette requête. "
+"L'expression de l'agrégat est une référence externe pour la sous-requête dans"
+" laquelle il apparaît et agit comme une constante sur toute évaluation de "
+"cette requête. La restriction apparaissant seulement dans la liste de "
+"résultats ou dans la clause <literal>HAVING</literal> s'applique avec respect"
+" du niveau de requête auquel appartient l'agrégat."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:1787
+msgid "Window Function Calls"
+msgstr "Appels de fonction de fenêtrage"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1790
+msgid "window function"
+msgstr "fonction de fenêtrage"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:1795
+msgid "OVER clause"
+msgstr "clause OVER"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1799
+msgid ""
+"A <firstterm>window function call</firstterm> represents the application of "
+"an aggregate-like function over some portion of the rows selected by a query."
+" Unlike non-window aggregate calls, this is not tied to grouping of the "
+"selected rows into a single output row &mdash; each row remains separate in "
+"the query output. However the window function has access to all the rows that"
+" would be part of the current row's group according to the grouping "
+"specification (<literal>PARTITION BY</literal> list) of the window function "
+"call. The syntax of a window function call is one of the following:"
+msgstr ""
+"Un <firstterm>appel de fonction de fenêtrage</firstterm> représente "
+"l'application d'une fonction de type agrégat sur une portion des lignes "
+"sélectionnées par une requête. Contrairement aux appels de fonction d'agrégat"
+" standard, ce n'est pas lié au groupement des lignes sélectionnées en une "
+"seule ligne résultat &mdash; chaque ligne reste séparée dans les résultats. "
+"Néanmoins, la fonction de fenêtrage a accès à toutes les lignes qui font "
+"partie du groupe de la ligne courante d'après la spécification du groupe "
+"(liste <literal>PARTITION BY</literal>) de l'appel de la fonction de "
+"fenêtrage. La syntaxe d'un appel de fonction de fenêtrage est une des "
+"suivantes&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1815
+msgid ""
+"where <replaceable class=\"parameter\">window_definition</replaceable> has "
+"the syntax"
+msgstr ""
+"où <replaceable class=\"parameter\">définition_fenêtrage</replaceable> a "
+"comme syntaxe&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1823
+msgid ""
+"The optional <replaceable class=\"parameter\">frame_clause</replaceable> can "
+"be one of"
+msgstr ""
+"et la clause <replaceable class=\"parameter\">clause_portée</replaceable> "
+"optionnelle fait partie de&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1829
+msgid ""
+"where <replaceable>frame_start</replaceable> and "
+"<replaceable>frame_end</replaceable> can be one of"
+msgstr ""
+"où <replaceable>début_frame</replaceable> et "
+"<replaceable>fin_frame</replaceable> peuvent valoir"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1838
+msgid "and <replaceable>frame_exclusion</replaceable> can be one of"
+msgstr "et <replaceable>exclusion_portée</replaceable> peut valoir"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1855
+msgid ""
+"<replaceable>window_name</replaceable> is a reference to a named window "
+"specification defined in the query's <literal>WINDOW</literal> clause. "
+"Alternatively, a full <replaceable>window_definition</replaceable> can be "
+"given within parentheses, using the same syntax as for defining a named "
+"window in the <literal>WINDOW</literal> clause; see the <xref linkend=\"sql-"
+"select\"/> reference page for details. It's worth pointing out that "
+"<literal>OVER wname</literal> is not exactly equivalent to <literal>OVER "
+"(wname ...)</literal>; the latter implies copying and modifying the window "
+"definition, and will be rejected if the referenced window specification "
+"includes a frame clause."
+msgstr ""
+"<replaceable>nom_fenêtrage</replaceable> est une référence à la spécification"
+" d'une fenêtre nommée, définie dans la clause <literal>WINDOW</literal> de la"
+" requête. Les spécifications de fenêtres nommées sont habituellement "
+"référencées avec <literal>OVER</literal> "
+"<replaceable>nom_fenêtrage</replaceable>, mais il est aussi possible d'écrire"
+" un nom de fenêtre entre parenthèses, puis de fournir en option une clause de"
+" tri et/ou une clause de portée (la fenêtre référencée ne doit pas avoir ces "
+"clauses si elles sont fournies ici). Cette dernière syntaxe suit les mêmes "
+"règles que la modification d'un nom de fenêtre existant dans une clause "
+"<literal>WINDOW</literal>&nbsp;; voir la page de référence de <xref "
+"linkend=\"sql-select\"/> pour les détails."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1868
+msgid ""
+"The <literal>PARTITION BY</literal> clause groups the rows of the query into "
+"<firstterm>partitions</firstterm>, which are processed separately by the "
+"window function. <literal>PARTITION BY</literal> works similarly to a query-"
+"level <literal>GROUP BY</literal> clause, except that its expressions are "
+"always just expressions and cannot be output-column names or numbers. Without"
+" <literal>PARTITION BY</literal>, all rows produced by the query are treated "
+"as a single partition. The <literal>ORDER BY</literal> clause determines the "
+"order in which the rows of a partition are processed by the window function. "
+"It works similarly to a query-level <literal>ORDER BY</literal> clause, but "
+"likewise cannot use output-column names or numbers. Without <literal>ORDER "
+"BY</literal>, rows are processed in an unspecified order."
+msgstr ""
+"La clause <literal>PARTITION BY</literal> groupe les lignes de la requête en "
+"<firstterm>partitions</firstterm>, qui sont traitées séparément par la "
+"fonction de fenêtrage. <literal>PARTITION BY</literal> fonctionne de la même "
+"façon qu'une clause <literal>GROUP BY</literal> au niveau de la requête, sauf"
+" que ses expressions sont toujours des expressions et ne peuvent pas être des"
+" noms ou des numéros de colonnes en sortie. Sans <literal>PARTITION "
+"BY</literal>, toutes les lignes produites par la requête sont traitées comme "
+"une seule partition. La clause <literal>ORDER BY</literal> détermine l'ordre "
+"dans lequel les lignes d'une partition sont traitées par la fonction de "
+"fenêtrage. Cela fonctionne de la même façon que la clause <literal>ORDER "
+"BY</literal> d'une requête, mais ne peut pas non plus utiliser les noms ou "
+"les numéros des colonnes en sortie. Sans <literal>ORDER BY</literal>, les "
+"lignes sont traitées dans n'importe quel ordre."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1883
+msgid ""
+"The <replaceable class=\"parameter\">frame_clause</replaceable> specifies the"
+" set of rows constituting the <firstterm>window frame</firstterm>, which is a"
+" subset of the current partition, for those window functions that act on the "
+"frame instead of the whole partition. The set of rows in the frame can vary "
+"depending on which row is the current row. The frame can be specified in "
+"<literal>RANGE</literal>, <literal>ROWS</literal> or "
+"<literal>GROUPS</literal> mode; in each case, it runs from the "
+"<replaceable>frame_start</replaceable> to the "
+"<replaceable>frame_end</replaceable>. If <replaceable>frame_end</replaceable>"
+" is omitted, the end defaults to <literal>CURRENT ROW</literal>."
+msgstr ""
+"La clause <replaceable class=\"parameter\">clause_portée</replaceable> "
+"indique l'ensemble de lignes constituant la <firstterm>portée de la "
+"fenêtre</firstterm>, qui est un sous-ensemble de la partition en cours, pour "
+"les fonctions de fenêtrage qui agissent sur ce sous-ensemble plutôt que sur "
+"la partition entière. L'ensemble de lignes dans la portée peut varier suivant"
+" la ligne courante. Le sous-ensemble peut être spécifié avec le mode "
+"<literal>RANGE</literal>, avec le mode <literal>ROWS</literal> ou avec le "
+"mode <literal>GROUPS</literal>. Dans les deux cas, il s'exécute de "
+"<replaceable>début_portée</replaceable> à "
+"<replaceable>fin_portée</replaceable>. Si "
+"<replaceable>fin_portée</replaceable> est omis, la fin vaut par défaut "
+"<literal>CURRENT ROW</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1897
+msgid ""
+"A <replaceable>frame_start</replaceable> of <literal>UNBOUNDED "
+"PRECEDING</literal> means that the frame starts with the first row of the "
+"partition, and similarly a <replaceable>frame_end</replaceable> of "
+"<literal>UNBOUNDED FOLLOWING</literal> means that the frame ends with the "
+"last row of the partition."
+msgstr ""
+"Un <replaceable>début_portée</replaceable> à <literal>UNBOUNDED "
+"PRECEDING</literal> signifie que le sous-ensemble commence avec la première "
+"ligne de la partition. De la même façon, un "
+"<replaceable>fin_portée</replaceable> à <literal>UNBOUNDED "
+"FOLLOWING</literal> signifie que le sous-ensemble se termine avec la dernière"
+" ligne de la partition."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1904
+msgid ""
+"In <literal>RANGE</literal> or <literal>GROUPS</literal> mode, a "
+"<replaceable>frame_start</replaceable> of <literal>CURRENT ROW</literal> "
+"means the frame starts with the current row's first "
+"<firstterm>peer</firstterm> row (a row that the window's <literal>ORDER "
+"BY</literal> clause sorts as equivalent to the current row), while a "
+"<replaceable>frame_end</replaceable> of <literal>CURRENT ROW</literal> means "
+"the frame ends with the current row's last peer row. In "
+"<literal>ROWS</literal> mode, <literal>CURRENT ROW</literal> simply means the"
+" current row."
+msgstr ""
+"Dans les modes <literal>RANGE</literal> et <literal>GROUPS</literal>, un "
+"<replaceable>début_portée</replaceable> à <literal>CURRENT ROW</literal> "
+"signifie que le sous-ensemble commence avec la ligne suivant la ligne "
+"courante (une ligne que la clause <literal>ORDER BY</literal> de la fenêtre "
+"considère comme équivalente à la ligne courante), alors qu'un "
+"<replaceable>fin_portée</replaceable> à <literal>CURRENT ROW</literal> "
+"signifie que le sous-ensemble se termine avec la dernière ligne homologue de "
+"la ligne en cours. Dans le mode <literal>ROWS</literal>, <literal>CURRENT "
+"ROW</literal> signifie simplement la ligne courante."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1917
+msgid ""
+"In the <replaceable>offset</replaceable> <literal>PRECEDING</literal> and "
+"<replaceable>offset</replaceable> <literal>FOLLOWING</literal> frame options,"
+" the <replaceable>offset</replaceable> must be an expression not containing "
+"any variables, aggregate functions, or window functions. The meaning of the "
+"<replaceable>offset</replaceable> depends on the frame mode:"
+msgstr ""
+"Dans les options de portée, <replaceable>offset</replaceable> de "
+"<literal>PRECEDING</literal> et <replaceable>offset</replaceable> de "
+"<literal>FOLLOWING</literal>, le <replaceable>offset</replaceable> doit être "
+"une expression ne contenant ni variables, ni fonctions d'agrégat, ni "
+"fonctions de fenêtrage. La signification de <replaceable>offset</replaceable>"
+" dépend du mode de porté&nbsp;:"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:1926
+msgid ""
+"In <literal>ROWS</literal> mode, the <replaceable>offset</replaceable> must "
+"yield a non-null, non-negative integer, and the option means that the frame "
+"starts or ends the specified number of rows before or after the current row."
+msgstr ""
+"Dans le mode <literal>ROWS</literal>, <replaceable>offset</replaceable> doit "
+"renvoyer un entier non négatif non NULL, et l'option signifie que la portée "
+"commence ou finit au nombre spécifié de lignes avant ou après la ligne "
+"courante."
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:1934
+msgid ""
+"In <literal>GROUPS</literal> mode, the <replaceable>offset</replaceable> "
+"again must yield a non-null, non-negative integer, and the option means that "
+"the frame starts or ends the specified number of <firstterm>peer "
+"groups</firstterm> before or after the current row's peer group, where a peer"
+" group is a set of rows that are equivalent in the <literal>ORDER "
+"BY</literal> ordering. (There must be an <literal>ORDER BY</literal> clause "
+"in the window definition to use <literal>GROUPS</literal> mode.)"
+msgstr ""
+"Dans le mode <literal>GROUPS</literal>, <replaceable>offset</replaceable> "
+"doit de nouveau renvoyer un entier non négatif non NULL, et l'option signifie"
+" que la portée commence ou finit au nombre spécifié de <firstterm>groupes de "
+"lignes équivalentes</firstterm> avant ou après le groupe de la ligne "
+"courante, et où un groupe de lignes équivalentes est un ensemble de lignes "
+"équivalentes dans le tri <literal>ORDER BY</literal>. (Il doit y avoir une "
+"clause <literal>ORDER BY</literal> dans la définition de la fenêtre pour "
+"utiliser le mode <literal>GROUPS</literal>.)"
+
+#. chapter/sect1/sect2/para/itemizedlist/listitem/para
+#: syntax.sgml:1946
+msgid ""
+"In <literal>RANGE</literal> mode, these options require that the "
+"<literal>ORDER BY</literal> clause specify exactly one column. The "
+"<replaceable>offset</replaceable> specifies the maximum difference between "
+"the value of that column in the current row and its value in preceding or "
+"following rows of the frame. The data type of the "
+"<replaceable>offset</replaceable> expression varies depending on the data "
+"type of the ordering column. For numeric ordering columns it is typically of "
+"the same type as the ordering column, but for datetime ordering columns it is"
+" an <type>interval</type>. For example, if the ordering column is of type "
+"<type>date</type> or <type>timestamp</type>, one could write <literal>RANGE "
+"BETWEEN '1 day' PRECEDING AND '10 days' FOLLOWING</literal>. The "
+"<replaceable>offset</replaceable> is still required to be non-null and non-"
+"negative, though the meaning of <quote>non-negative</quote> depends on its "
+"data type."
+msgstr ""
+"Dans le mode <literal>RANGE</literal>, ces options requièrent que la clause "
+"<literal>ORDER BY</literal> spécifient exactement une colonne. "
+"<replaceable>offset</replaceable> indique la différence maximale entre la "
+"valeur de cette colonne dans la ligne courante et sa valeur dans les lignes "
+"précédentes et suivantes de la portée. Le type de données de l'expression "
+"<replaceable>offset</replaceable> varie suivant le type de données de la "
+"colonne triée. Pour les colonnes ordonnées numériques, il s'agit "
+"habituellement du même type que la colonne ordonnée. Mais pour les colonnes "
+"ordonnées de type date/heure, il s'agit d'un <type>interval</type>. Par "
+"exemple, si la colonne ordonnée est de type <type>date</type> ou "
+"<type>timestamp</type>, on pourrait écrire <literal>RANGE BETWEEN '1 day' "
+"PRECEDING AND '10 days' FOLLOWING</literal>. "
+"<replaceable>offset</replaceable> est toujours requis pour être non NULL et "
+"non négatif, bien que la signification de <quote>non négatif</quote> dépend "
+"de son type de données."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1964
+msgid ""
+"In any case, the distance to the end of the frame is limited by the distance "
+"to the end of the partition, so that for rows near the partition ends the "
+"frame might contain fewer rows than elsewhere."
+msgstr ""
+"Dans tous les cas, la distance jusqu'à la fin de la portée est limitée par la"
+" distance jusqu'à la fin de la partition, pour que les lignes proche de la "
+"fin de la partition, la portée puisse contenir moins de lignes qu'ailleurs."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1970
+msgid ""
+"Notice that in both <literal>ROWS</literal> and <literal>GROUPS</literal> "
+"mode, <literal>0 PRECEDING</literal> and <literal>0 FOLLOWING</literal> are "
+"equivalent to <literal>CURRENT ROW</literal>. This normally holds in "
+"<literal>RANGE</literal> mode as well, for an appropriate data-type-specific "
+"meaning of <quote>zero</quote>."
+msgstr ""
+"Notez que dans les deux modes <literal>ROWS</literal> et "
+"<literal>GROUPS</literal>, <literal>0 PRECEDING</literal> et <literal>0 "
+"FOLLOWING</literal> sont équivalents à <literal>CURRENT ROW</literal>. Le "
+"mode <literal>RANGE</literal> en fait aussi partie habituellement, pour une "
+"signification appropriée de <quote>zéro</quote> pour le type de données "
+"spécifique."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1978
+msgid ""
+"The <replaceable>frame_exclusion</replaceable> option allows rows around the "
+"current row to be excluded from the frame, even if they would be included "
+"according to the frame start and frame end options. <literal>EXCLUDE CURRENT "
+"ROW</literal> excludes the current row from the frame. <literal>EXCLUDE "
+"GROUP</literal> excludes the current row and its ordering peers from the "
+"frame. <literal>EXCLUDE TIES</literal> excludes any peers of the current row "
+"from the frame, but not the current row itself. <literal>EXCLUDE NO "
+"OTHERS</literal> simply specifies explicitly the default behavior of not "
+"excluding the current row or its peers."
+msgstr ""
+"L'option <replaceable>exclusion_portée</replaceable> autorise les lignes "
+"autour de la ligne courante d'être exclues de la portée, même si elles "
+"devraient être includes d'après les options de début et de fin de portée. "
+"<literal>EXCLUDE CURRENT ROW</literal> exclut la ligne courante de la portée."
+" <literal>EXCLUDE GROUP</literal> exclut la ligne courante et ses équivalents"
+" de tri à partir de la portée. <literal>EXCLUDE TIES</literal> exclut tout "
+"équivalent de la ligne courante à partir de la portée, mais pas la ligne "
+"courante elle-même. <literal>EXCLUDE NO OTHERS</literal> indique seulement "
+"explicitement le comportement par défaut qui est de ne pas exclure la ligne "
+"courante et ses équivalents."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:1992
+msgid ""
+"The default framing option is <literal>RANGE UNBOUNDED PRECEDING</literal>, "
+"which is the same as <literal>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT "
+"ROW</literal>. With <literal>ORDER BY</literal>, this sets the frame to be "
+"all rows from the partition start up through the current row's last "
+"<literal>ORDER BY</literal> peer. Without <literal>ORDER BY</literal>, this "
+"means all rows of the partition are included in the window frame, since all "
+"rows become peers of the current row."
+msgstr ""
+"L'option par défaut est <literal>RANGE UNBOUNDED PRECEDING</literal>, ce qui "
+"est identique à <literal>RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT "
+"ROW</literal>. Avec <literal>ORDER BY</literal>, ceci configure le sous-"
+"ensemble pour contenir toutes les lignes de la partition à partir de la ligne"
+" courante. Sans <literal>ORDER BY</literal>, toutes les lignes de la "
+"partition sont incluses dans le sous-ensemble de la fenêtre, car toutes les "
+"lignes deviennent voisines de la ligne en cours."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2002
+msgid ""
+"Restrictions are that <replaceable>frame_start</replaceable> cannot be "
+"<literal>UNBOUNDED FOLLOWING</literal>, <replaceable>frame_end</replaceable> "
+"cannot be <literal>UNBOUNDED PRECEDING</literal>, and the "
+"<replaceable>frame_end</replaceable> choice cannot appear earlier in the "
+"above list of <replaceable>frame_start</replaceable> and "
+"<replaceable>frame_end</replaceable> options than the "
+"<replaceable>frame_start</replaceable> choice does &mdash; for example "
+"<literal>RANGE BETWEEN CURRENT ROW AND <replaceable>offset</replaceable> "
+"PRECEDING</literal> is not allowed. But, for example, <literal>ROWS BETWEEN 7"
+" PRECEDING AND 8 PRECEDING</literal> is allowed, even though it would never "
+"select any rows."
+msgstr ""
+"Les restrictions sont que <replaceable>début_portée</replaceable> ne peut pas"
+" valoir <literal>UNBOUNDED FOLLOWING</literal>, "
+"<replaceable>fin_portée</replaceable> ne peut pas valoir <literal>UNBOUNDED "
+"PRECEDING</literal>, et le choix de <replaceable>fin_portée</replaceable> ne "
+"peut pas apparaître avant la liste ci-dessus des options "
+"<replaceable>début_portée</replaceable> et "
+"<replaceable>fin_portée</replaceable> que le choix de "
+"<replaceable>frame_start</replaceable> &mdash; par exemple, <literal>RANGE "
+"BETWEEN CURRENT ROW AND <replaceable>valeur</replaceable> PRECEDING</literal>"
+" n'est pas autorisé. Par exemple, <literal>ROWS BETWEEN 7 PRECEDING AND 8 "
+"PRECEDING</literal> est autorisé, même s'il ne sélectionnera aucune ligne."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2017
+msgid ""
+"If <literal>FILTER</literal> is specified, then only the input rows for which"
+" the <replaceable>filter_clause</replaceable> evaluates to true are fed to "
+"the window function; other rows are discarded. Only window functions that are"
+" aggregates accept a <literal>FILTER</literal> clause."
+msgstr ""
+"Si <literal>FILTER</literal> est indiqué, seules les lignes en entrée pour "
+"lesquelles <replaceable>clause_filtre</replaceable> est vrai sont envoyées à "
+"la fonction de fenêtrage. Les autres lignes sont simplement ignorées. Seules "
+"les fonctions de fenêtrage qui sont des agrégats acceptent une clause "
+"<literal>FILTER</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2025
+msgid ""
+"The built-in window functions are described in <xref linkend=\"functions-"
+"window-table\"/>. Other window functions can be added by the user. Also, any "
+"built-in or user-defined general-purpose or statistical aggregate can be used"
+" as a window function. (Ordered-set and hypothetical-set aggregates cannot "
+"presently be used as window functions.)"
+msgstr ""
+"Les fonctions de fenêtrage internes sont décrites dans la <xref "
+"linkend=\"functions-window-table\"/>. D'autres fonctions de fenêtrage peuvent"
+" être ajoutées par l'utilisateur. De plus, toute fonction d'agrégat de type "
+"général ou statistique peut être utilisée comme fonction de fenêtrage. "
+"Néanmoins, les agrégats d'ensemble trié et d'ensemble hypothétique ne peuvent"
+" pas être utilisés actuellement comme des fonctions de fenêtrage."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2033
+msgid ""
+"The syntaxes using <literal>*</literal> are used for calling parameter-less "
+"aggregate functions as window functions, for example <literal>count(*) OVER "
+"(PARTITION BY x ORDER BY y)</literal>. The asterisk (<literal>*</literal>) is"
+" customarily not used for window-specific functions. Window-specific "
+"functions do not allow <literal>DISTINCT</literal> or <literal>ORDER "
+"BY</literal> to be used within the function argument list."
+msgstr ""
+"Les syntaxes utilisant <literal>*</literal> sont utilisées pour appeler des "
+"fonctions d'agrégats sans paramètres en tant que fonctions de fenêtrage. Par "
+"exemple&nbsp;: <literal>count(*) OVER (PARTITION BY x ORDER BY y)</literal>. "
+"Le symbole <literal>*</literal> n'est habituellement pas utilisé pour les "
+"fonctions de fenêtrage. Les fonctions de fenêtrage n'autorisent pas "
+"l'utilisation de <literal>DISTINCT</literal> ou <literal>ORDER BY</literal> "
+"dans la liste des arguments de la fonction."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2043
+msgid ""
+"Window function calls are permitted only in the <literal>SELECT</literal> "
+"list and the <literal>ORDER BY</literal> clause of the query."
+msgstr ""
+"Les appels de fonctions de fenêtrage sont autorisés seulement dans la liste "
+"<literal>SELECT</literal> et dans la clause <literal>ORDER BY</literal> de la"
+" requête."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2048
+msgid ""
+"More information about window functions can be found in <xref "
+"linkend=\"tutorial-window\"/>, <xref linkend=\"functions-window\"/>, and "
+"<xref linkend=\"queries-window\"/>."
+msgstr ""
+"Il existe plus d'informations sur les fonctions de fenêtrages dans la <xref "
+"linkend=\"tutorial-window\"/>, dans la <xref linkend=\"functions-window\"/> "
+"et dans la <xref linkend=\"queries-window\"/>."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2056
+msgid "Type Casts"
+msgstr "Conversions de type"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2072
+msgid ""
+"A type cast specifies a conversion from one data type to another. "
+"<productname>PostgreSQL</productname> accepts two equivalent syntaxes for "
+"type casts:"
+msgstr ""
+"Une conversion de type spécifie une conversion à partir d'un type de données "
+"vers un autre. <productname>PostgreSQL</productname> accepte deux syntaxes "
+"équivalentes pour les conversions de type&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2079
+msgid ""
+"The <literal>CAST</literal> syntax conforms to SQL; the syntax with "
+"<literal>::</literal> is historical <productname>PostgreSQL</productname> "
+"usage."
+msgstr ""
+"La syntaxe <literal>CAST</literal> est conforme à SQL&nbsp;; la syntaxe avec "
+"<literal>::</literal> est historique dans "
+"<productname>PostgreSQL</productname>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2085
+msgid ""
+"When a cast is applied to a value expression of a known type, it represents a"
+" run-time type conversion. The cast will succeed only if a suitable type "
+"conversion operation has been defined. Notice that this is subtly different "
+"from the use of casts with constants, as shown in <xref linkend=\"sql-syntax-"
+"constants-generic\"/>. A cast applied to an unadorned string literal "
+"represents the initial assignment of a type to a literal constant value, and "
+"so it will succeed for any type (if the contents of the string literal are "
+"acceptable input syntax for the data type)."
+msgstr ""
+"Lorsqu'une conversion est appliquée à une expression de valeur pour un type "
+"connu, il représente une conversion de type à l'exécution. Cette conversion "
+"réussira seulement si une opération convenable de conversion de type a été "
+"définie. Notez que ceci est subtilement différent de l'utilisation de "
+"conversion avec des constantes, comme indiqué dans la <xref linkend=\"sql-"
+"syntax-constants-generic\"/>. Une conversion appliquée à une chaîne constante"
+" représente l'affectation initiale d'un type pour une valeur constante, et "
+"donc cela réussira pour tout type (si le contenu de la chaîne constante est "
+"une syntaxe acceptée en entrée pour le type de donnée)."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2097
+msgid ""
+"An explicit type cast can usually be omitted if there is no ambiguity as to "
+"the type that a value expression must produce (for example, when it is "
+"assigned to a table column); the system will automatically apply a type cast "
+"in such cases. However, automatic casting is only done for casts that are "
+"marked <quote>OK to apply implicitly</quote> in the system catalogs. Other "
+"casts must be invoked with explicit casting syntax. This restriction is "
+"intended to prevent surprising conversions from being applied silently."
+msgstr ""
+"Une conversion de type explicite pourrait être habituellement omise s'il n'y "
+"a pas d'ambiguïté sur le type qu'une expression de valeur pourrait produire "
+"(par exemple, lorsqu'elle est affectée à une colonne de table)&nbsp;; le "
+"système appliquera automatiquement une conversion de type dans de tels cas. "
+"Néanmoins, la conversion automatique est réalisée seulement pour les "
+"conversions marquées <quote>OK pour application implicite</quote> dans les "
+"catalogues système. D'autres conversions peuvent être appelées avec la "
+"syntaxe de conversion explicite. Cette restriction a pour but d'empêcher "
+"l'exécution silencieuse de conversions surprenantes."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2108
+msgid ""
+"It is also possible to specify a type cast using a function-like syntax:"
+msgstr ""
+"Il est aussi possible de spécifier une conversion de type en utilisant une "
+"syntaxe de type fonction&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2113
+msgid ""
+"However, this only works for types whose names are also valid as function "
+"names. For example, <literal>double precision</literal> cannot be used this "
+"way, but the equivalent <literal>float8</literal> can. Also, the names "
+"<literal>interval</literal>, <literal>time</literal>, and "
+"<literal>timestamp</literal> can only be used in this fashion if they are "
+"double-quoted, because of syntactic conflicts. Therefore, the use of the "
+"function-like cast syntax leads to inconsistencies and should probably be "
+"avoided."
+msgstr ""
+"Néanmoins, ceci fonctionne seulement pour les types dont les noms sont aussi "
+"valides en tant que noms de fonctions. Par exemple, <literal>double "
+"precision</literal> ne peut pas être utilisé de cette façon, mais son "
+"équivalent <literal>float8</literal> le peut. De même, les noms "
+"<literal>interval</literal>, <literal>time</literal> et "
+"<literal>timestamp</literal> peuvent seulement être utilisés de cette façon "
+"s'ils sont entre des guillemets doubles, à cause des conflits de syntaxe. Du "
+"coup, l'utilisation de la syntaxe de conversion du style fonction amène à des"
+" incohérences et devrait probablement être évitée."
+
+#. chapter/sect1/sect2/note/para
+#: syntax.sgml:2125
+msgid ""
+"The function-like syntax is in fact just a function call. When one of the two"
+" standard cast syntaxes is used to do a run-time conversion, it will "
+"internally invoke a registered function to perform the conversion. By "
+"convention, these conversion functions have the same name as their output "
+"type, and thus the <quote>function-like syntax</quote> is nothing more than a"
+" direct invocation of the underlying conversion function. Obviously, this is "
+"not something that a portable application should rely on. For further details"
+" see <xref linkend=\"sql-createcast\"/>."
+msgstr ""
+"La syntaxe par fonction est en fait seulement un appel de fonction. Quand un "
+"des deux standards de syntaxe de conversion est utilisé pour faire une "
+"conversion à l'exécution, elle appellera en interne une fonction enregistrée "
+"pour réaliser la conversion. Par convention, ces fonctions de conversion ont "
+"le même nom que leur type de sortie et, du coup, la syntaxe par fonction "
+"n'est rien de plus qu'un appel direct à la fonction de conversion sous-"
+"jacente. Évidemment, une application portable ne devrait pas s'y fier. Pour "
+"plus d'informations, voir la page de manuel de <xref linkend=\"sql-"
+"createcast\"/>."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2139
+msgid "Collation Expressions"
+msgstr "Expressions de collationnement"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2142
+msgid "COLLATE"
+msgstr "COLLATE"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2146
+msgid ""
+"The <literal>COLLATE</literal> clause overrides the collation of an "
+"expression. It is appended to the expression it applies to:"
+msgstr ""
+"La clause <literal>COLLATE</literal> surcharge le collationnement d'une "
+"expression. Elle est ajoutée à l'expression à laquelle elle s'applique&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2151
+msgid ""
+"where <replaceable>collation</replaceable> is a possibly schema-qualified "
+"identifier. The <literal>COLLATE</literal> clause binds tighter than "
+"operators; parentheses can be used when necessary."
+msgstr ""
+"où <replaceable>collationnement</replaceable> est un identificateur pouvant "
+"être qualifié par son schéma. La clause <literal>COLLATE</literal> a priorité"
+" par rapport aux opérateurs&nbsp;; des parenthèses peuvent être utilisées si "
+"nécessaire."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2158
+msgid ""
+"If no collation is explicitly specified, the database system either derives a"
+" collation from the columns involved in the expression, or it defaults to the"
+" default collation of the database if no column is involved in the "
+"expression."
+msgstr ""
+"Si aucun collationnement n'est spécifiquement indiqué, le système de bases de"
+" données déduit cette information du collationnement des colonnes impliquées "
+"dans l'expression. Si aucune colonne ne se trouve dans l'expression, il "
+"utilise le collationnement par défaut de la base de données."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2165
+msgid ""
+"The two common uses of the <literal>COLLATE</literal> clause are overriding "
+"the sort order in an <literal>ORDER BY</literal> clause, for example:"
+msgstr ""
+"Les deux utilisations principales de la clause <literal>COLLATE</literal> "
+"sont la surcharge de l'ordre de tri dans une clause <literal>ORDER "
+"BY</literal>, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2171
+msgid ""
+"and overriding the collation of a function or operator call that has locale-"
+"sensitive results, for example:"
+msgstr ""
+"et la surcharge du collationnement d'une fonction ou d'un opérateur qui "
+"produit un résultat sensible à la locale, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2176
+msgid ""
+"Note that in the latter case the <literal>COLLATE</literal> clause is "
+"attached to an input argument of the operator we wish to affect. It doesn't "
+"matter which argument of the operator or function call the "
+"<literal>COLLATE</literal> clause is attached to, because the collation that "
+"is applied by the operator or function is derived by considering all "
+"arguments, and an explicit <literal>COLLATE</literal> clause will override "
+"the collations of all other arguments. (Attaching non-matching "
+"<literal>COLLATE</literal> clauses to more than one argument, however, is an "
+"error. For more details see <xref linkend=\"collation\"/>.) Thus, this gives "
+"the same result as the previous example:"
+msgstr ""
+"Notez que, dans le dernier cas, la clause <literal>COLLATE</literal> est "
+"attachée à l'argument en entrée de l'opérateur. Peu importe l'argument de "
+"l'opérateur ou de la fonction qui a la clause <literal>COLLATE</literal>, "
+"parce que le collationnement appliqué à l'opérateur ou à la fonction est "
+"dérivé en considérant tous les arguments, et une clause "
+"<literal>COLLATE</literal> explicite surchargera les collationnements des "
+"autres arguments. (Attacher des clauses <literal>COLLATE</literal> "
+"différentes sur les arguments aboutit à une erreur. Pour plus de détails, "
+"voir la <xref linkend=\"collation\"/>.) Du coup, ceci donne le même résultat "
+"que l'exemple précédent&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2189
+msgid "But this is an error:"
+msgstr "Mais ceci n'est pas valide&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2193
+msgid ""
+"because it attempts to apply a collation to the result of the "
+"<literal>&gt;</literal> operator, which is of the non-collatable data type "
+"<type>boolean</type>."
+msgstr ""
+"car cette requête cherche à appliquer un collationnement au résultat de "
+"l'opérateur <literal>&gt;</literal>, qui est du type <type>boolean</type>, "
+"type non sujet au collationnement."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2200
+msgid "Scalar Subqueries"
+msgstr "Sous-requêtes scalaires"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2203
+msgid "subquery"
+msgstr "subquery"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2207
+msgid ""
+"A scalar subquery is an ordinary <command>SELECT</command> query in "
+"parentheses that returns exactly one row with one column. (See <xref "
+"linkend=\"queries\"/> for information about writing queries.) The "
+"<command>SELECT</command> query is executed and the single returned value is "
+"used in the surrounding value expression. It is an error to use a query that "
+"returns more than one row or more than one column as a scalar subquery. (But "
+"if, during a particular execution, the subquery returns no rows, there is no "
+"error; the scalar result is taken to be null.) The subquery can refer to "
+"variables from the surrounding query, which will act as constants during any "
+"one evaluation of the subquery. See also <xref linkend=\"functions-"
+"subquery\"/> for other expressions involving subqueries."
+msgstr ""
+"Une sous-requête scalaire est une requête <command>SELECT</command> ordinaire"
+" entre parenthèses renvoyant exactement une ligne avec une colonne (voir le "
+"<xref linkend=\"queries\"/> pour plus d'informations sur l'écriture des "
+"requêtes). La requête <command>SELECT</command> est exécutée et la seule "
+"valeur renvoyée est utilisée dans l'expression de valeur englobante. C'est "
+"une erreur d'utiliser une requête qui renvoie plus d'une ligne ou plus d'une "
+"colonne comme requête scalaire. Mais si, lors d'une exécution particulière, "
+"la sous-requête ne renvoie pas de lignes, alors il n'y a pas d'erreur&nbsp;; "
+"le résultat scalaire est supposé NULL. La sous-requête peut référencer des "
+"variables de la requête englobante, qui agiront comme des constantes durant "
+"toute évaluation de la sous-requête. Voir aussi la <xref linkend=\"functions-"
+"subquery\"/> pour d'autres expressions impliquant des sous-requêtes."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2222
+msgid ""
+"For example, the following finds the largest city population in each state:"
+msgstr ""
+"Par exemple, ce qui suit trouve la ville disposant de la population la plus "
+"importante dans chaque état&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2232
+msgid "Array Constructors"
+msgstr "Constructeurs de tableaux"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2235
+msgid "array"
+msgstr "tableau"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:2236 syntax.sgml:2374 syntax.sgml:2379
+msgid "constructor"
+msgstr "constructeur"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2240
+msgid "ARRAY"
+msgstr "ARRAY"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2244
+msgid ""
+"An array constructor is an expression that builds an array value using values"
+" for its member elements. A simple array constructor consists of the key word"
+" <literal>ARRAY</literal>, a left square bracket <literal>[</literal>, a list"
+" of expressions (separated by commas) for the array element values, and "
+"finally a right square bracket <literal>]</literal>. For example:"
+msgstr ""
+"Un constructeur de tableau est une expression qui construit une valeur de "
+"tableau à partir de la valeur de ses membres. Un constructeur de tableau "
+"simple utilise le mot-clé <literal>ARRAY</literal>, un crochet ouvrant "
+"<literal>[</literal>, une liste d'expressions (séparées par des virgules) "
+"pour les valeurs des éléments du tableau et finalement un crochet fermant "
+"<literal>]</literal>. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2258
+msgid ""
+"By default, the array element type is the common type of the member "
+"expressions, determined using the same rules as for <literal>UNION</literal> "
+"or <literal>CASE</literal> constructs (see <xref linkend=\"typeconv-union-"
+"case\"/>). You can override this by explicitly casting the array constructor "
+"to the desired type, for example:"
+msgstr ""
+"Par défaut, le type d'élément du tableau est le type commun des expressions "
+"des membres, déterminé en utilisant les mêmes règles que pour les "
+"constructions <literal>UNION</literal> ou <literal>CASE</literal> (voir la "
+"<xref linkend=\"typeconv-union-case\"/>). Vous pouvez surcharger ceci en "
+"convertissant explicitement le constructeur de tableau vers le type désiré. "
+"Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2271
+msgid ""
+"This has the same effect as casting each expression to the array element type"
+" individually. For more on casting, see <xref linkend=\"sql-syntax-type-"
+"casts\"/>."
+msgstr ""
+"Ceci a le même effet que la conversion de chaque expression vers le type "
+"d'élément du tableau individuellement. Pour plus d'informations sur les "
+"conversions, voir la <xref linkend=\"sql-syntax-type-casts\"/>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2277
+msgid ""
+"Multidimensional array values can be built by nesting array constructors. In "
+"the inner constructors, the key word <literal>ARRAY</literal> can be omitted."
+" For example, these produce the same result:"
+msgstr ""
+"Les valeurs de tableaux multidimensionnels peuvent être construites par des "
+"constructeurs de tableaux imbriqués. Pour les constructeurs internes, le mot-"
+"clé <literal>ARRAY</literal> peut être omis. Par exemple, ces expressions "
+"produisent le même résultat&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2296
+msgid ""
+"Since multidimensional arrays must be rectangular, inner constructors at the "
+"same level must produce sub-arrays of identical dimensions. Any cast applied "
+"to the outer <literal>ARRAY</literal> constructor propagates automatically to"
+" all the inner constructors."
+msgstr ""
+"Comme les tableaux multidimensionnels doivent être rectangulaires, les "
+"constructeurs internes du même niveau doivent produire des sous-tableaux de "
+"dimensions identiques. Toute conversion appliquée au constructeur "
+"<literal>ARRAY</literal> externe se propage automatiquement à tous les "
+"constructeurs internes."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2303
+msgid ""
+"Multidimensional array constructor elements can be anything yielding an array"
+" of the proper kind, not only a sub-<literal>ARRAY</literal> construct. For "
+"example:"
+msgstr ""
+"Les éléments d'un constructeur de tableau multidimensionnel peuvent être tout"
+" ce qui récupère un tableau du bon type, pas seulement une construction d'un "
+"tableau imbriqué. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2320
+msgid ""
+"You can construct an empty array, but since it's impossible to have an array "
+"with no type, you must explicitly cast your empty array to the desired type. "
+"For example:"
+msgstr ""
+"Vous pouvez construire un tableau vide, mais comme il est impossible d'avoir "
+"un tableau sans type, vous devez convertir explicitement votre tableau vide "
+"dans le type désiré. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2333
+msgid ""
+"It is also possible to construct an array from the results of a subquery. In "
+"this form, the array constructor is written with the key word "
+"<literal>ARRAY</literal> followed by a parenthesized (not bracketed) "
+"subquery. For example:"
+msgstr ""
+"Il est aussi possible de construire un tableau à partir des résultats d'une "
+"sous-requête. Avec cette forme, le constructeur de tableau est écrit avec le "
+"mot-clé <literal>ARRAY</literal> suivi par une sous-requête entre parenthèses"
+" (et non pas des crochets). Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2350
+msgid ""
+"The subquery must return a single column. If the subquery's output column is "
+"of a non-array type, the resulting one-dimensional array will have an element"
+" for each row in the subquery result, with an element type matching that of "
+"the subquery's output column. If the subquery's output column is of an array "
+"type, the result will be an array of the same type but one higher dimension; "
+"in this case all the subquery rows must yield arrays of identical "
+"dimensionality, else the result would not be rectangular."
+msgstr ""
+"La sous-requête doit renvoyer une seule colonne. Si la sortie de la sous- "
+"requête n'est pas de type tableau, le tableau à une dimension résultant aura "
+"un élément pour chaque ligne dans le résultat de la sous-requête, avec un "
+"type élément correspondant à celui de la colonne en sortie de la sous- "
+"requête. Si la colonne en sortie de la sous-requête est de type tableau, le "
+"résultat sera un tableau du même type, mais avec une dimension "
+"supplémentaire&nbsp;; dans ce cas, toutes les lignes de la sous-requête "
+"doivent renvoyer des tableaux de dimension identique (dans le cas contraire, "
+"le résultat ne serait pas rectangulaire)."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2362
+msgid ""
+"The subscripts of an array value built with <literal>ARRAY</literal> always "
+"begin with one. For more information about arrays, see <xref "
+"linkend=\"arrays\"/>."
+msgstr ""
+"Les indices d'un tableau construit avec <literal>ARRAY</literal> commencent "
+"toujours à un. Pour plus d'informations sur les tableaux, voir la <xref "
+"linkend=\"arrays\"/>."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2370
+msgid "Row Constructors"
+msgstr "Constructeurs de lignes"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2373
+msgid "composite type"
+msgstr "type composé"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2378
+msgid "row type"
+msgstr "type de ligne"
+
+#. chapter/sect1/sect2/indexterm/primary
+#: syntax.sgml:2383
+msgid "ROW"
+msgstr "ROW"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2387
+msgid ""
+"A row constructor is an expression that builds a row value (also called a "
+"composite value) using values for its member fields. A row constructor "
+"consists of the key word <literal>ROW</literal>, a left parenthesis, zero or "
+"more expressions (separated by commas) for the row field values, and finally "
+"a right parenthesis. For example:"
+msgstr ""
+"Un constructeur de ligne est une expression qui construit une valeur de ligne"
+" (aussi appelée une valeur composite) à partir des valeurs de ses membres. Un"
+" constructeur de ligne consiste en un mot-clé <literal>ROW</literal>, une "
+"parenthèse gauche, zéro ou une ou plus d'une expression (séparées par des "
+"virgules) pour les valeurs des champs de la ligne, et enfin une parenthèse "
+"droite. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2396
+msgid ""
+"The key word <literal>ROW</literal> is optional when there is more than one "
+"expression in the list."
+msgstr ""
+"Le mot-clé <literal>ROW</literal> est optionnel lorsqu'il y a plus d'une "
+"expression dans la liste."
+
+#. chapter/sect1/sect2/note/para
+#: syntax.sgml:2416
+msgid ""
+"Before <productname>PostgreSQL</productname> 8.2, the <literal>.*</literal> "
+"syntax was not expanded in row constructors, so that writing "
+"<literal>ROW(t.*, 42)</literal> created a two-field row whose first field was"
+" another row value. The new behavior is usually more useful. If you need the "
+"old behavior of nested row values, write the inner row value without "
+"<literal>.*</literal>, for instance <literal>ROW(t, 42)</literal>."
+msgstr ""
+"Avant <productname>PostgreSQL</productname> 8.2, la syntaxe "
+"<literal>.*</literal> n'était pas étendue dans les constructeurs de lignes. "
+"De ce fait, <literal>ROW(t.*, 42)</literal> créait une ligne à deux champs "
+"dont le premier était une autre valeur de ligne. Le nouveau comportement est "
+"généralement plus utile. Si vous avez besoin de l'ancien comportement de "
+"valeurs de ligne imbriquées, écrivez la valeur de ligne interne sans "
+"<literal>.*</literal>, par exemple <literal>ROW(t, 42)</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2427
+msgid ""
+"By default, the value created by a <literal>ROW</literal> expression is of an"
+" anonymous record type. If necessary, it can be cast to a named composite "
+"type &mdash; either the row type of a table, or a composite type created with"
+" <command>CREATE TYPE AS</command>. An explicit cast might be needed to avoid"
+" ambiguity. For example:"
+msgstr ""
+"Par défaut, la valeur créée par une expression <literal>ROW</literal> est "
+"d'un type d'enregistrement anonyme. Si nécessaire, il peut être converti en "
+"un type composite nommé &mdash; soit le type de ligne d'une table, soit un "
+"type composite créé avec <command>CREATE TYPE AS</command>. Une conversion "
+"explicite pourrait être nécessaire pour éviter toute ambiguïté. Par "
+"exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2467
+msgid ""
+"Row constructors can be used to build composite values to be stored in a "
+"composite-type table column, or to be passed to a function that accepts a "
+"composite parameter. Also, it is possible to test rows using the standard "
+"comparison operators as described in <xref linkend=\"functions-"
+"comparison\"/>, to compare one row against another as described in <xref "
+"linkend=\"functions-comparisons\"/>, and to use them in connection with "
+"subqueries, as discussed in <xref linkend=\"functions-subquery\"/>."
+msgstr ""
+"Les constructeurs de lignes peuvent être utilisés pour construire des valeurs"
+" composites à stocker dans une colonne de table de type composite ou pour "
+"être passés à une fonction qui accepte un paramètre composite. De plus, il "
+"est possible de tester les lignes en utilisant les opérateurs standards de "
+"comparaison comme décrit dans <xref linkend=\"functions-comparison\"/>, pour "
+"comparer une ligne avec une autre comme décrit dans <xref "
+"linkend=\"functions-comparisons\"/>, et pour les utiliser en relation avec "
+"des sous-requêtes comme discuté dans <xref linkend=\"functions-subquery\"/>,"
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2480
+msgid "Expression Evaluation Rules"
+msgstr "Règles d'évaluation des expressions"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:2484
+msgid "order of evaluation"
+msgstr "ordre d'évaluation"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2488
+msgid ""
+"The order of evaluation of subexpressions is not defined. In particular, the "
+"inputs of an operator or function are not necessarily evaluated left-to-right"
+" or in any other fixed order."
+msgstr ""
+"L'ordre d'évaluation des sous-expressions n'est pas défini. En particulier, "
+"les entrées d'un opérateur ou d'une fonction ne sont pas obligatoirement "
+"évaluées de la gauche vers la droite ou dans un autre ordre fixé."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2494
+msgid ""
+"Furthermore, if the result of an expression can be determined by evaluating "
+"only some parts of it, then other subexpressions might not be evaluated at "
+"all. For instance, if one wrote:"
+msgstr ""
+"De plus, si le résultat d'une expression peut être déterminé par l'évaluation"
+" de certaines parties de celle-ci, alors d'autres sous-expressions devraient "
+"ne pas être évaluées du tout. Par exemple, si vous écrivez&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2500
+msgid ""
+"then <literal>somefunc()</literal> would (probably) not be called at all. The"
+" same would be the case if one wrote:"
+msgstr ""
+"alors <literal>une_fonction()</literal> pourrait (probablement) ne pas être "
+"appelée du tout. Pareil dans le cas suivant&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2505
+msgid ""
+"Note that this is not the same as the left-to-right <quote>short-"
+"circuiting</quote> of Boolean operators that is found in some programming "
+"languages."
+msgstr ""
+"Notez que ceci n'est pas identique au <quote>court-circuitage</quote> de "
+"gauche à droite des opérateurs booléens utilisé par certains langages de "
+"programmation."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2511
+msgid ""
+"As a consequence, it is unwise to use functions with side effects as part of "
+"complex expressions. It is particularly dangerous to rely on side effects or "
+"evaluation order in <literal>WHERE</literal> and <literal>HAVING</literal> "
+"clauses, since those clauses are extensively reprocessed as part of "
+"developing an execution plan. Boolean expressions "
+"(<literal>AND</literal>/<literal>OR</literal>/<literal>NOT</literal> "
+"combinations) in those clauses can be reorganized in any manner allowed by "
+"the laws of Boolean algebra."
+msgstr ""
+"En conséquence, il est déconseillé d'utiliser des fonctions ayant des effets "
+"de bord dans une partie des expressions complexes. Il est particulièrement "
+"dangereux de se fier aux effets de bord ou à l'ordre d'évaluation dans les "
+"clauses <literal>WHERE</literal> et <literal>HAVING</literal>, car ces "
+"clauses sont reproduites de nombreuses fois lors du développement du plan "
+"d'exécution. Les expressions booléennes (combinaisons "
+"<literal>AND</literal>/<literal>OR</literal>/<literal>NOT</literal>) dans ces"
+" clauses pourraient être réorganisées d'une autre façon autorisée dans "
+"l'algèbre booléenne."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2521
+msgid ""
+"When it is essential to force evaluation order, a <literal>CASE</literal> "
+"construct (see <xref linkend=\"functions-conditional\"/>) can be used. For "
+"example, this is an untrustworthy way of trying to avoid division by zero in "
+"a <literal>WHERE</literal> clause:"
+msgstr ""
+"Quand il est essentiel de forcer l'ordre d'évaluation, une construction "
+"<literal>CASE</literal> (voir la <xref linkend=\"functions-conditional\"/>) "
+"peut être utilisée. Voici un exemple qui ne garantit pas qu'une division par "
+"zéro ne soit pas faite dans une clause <literal>WHERE</literal>&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2528
+msgid "But this is safe:"
+msgstr "Mais ceci est sûr&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2532
+msgid ""
+"A <literal>CASE</literal> construct used in this fashion will defeat "
+"optimization attempts, so it should only be done when necessary. (In this "
+"particular example, it would be better to sidestep the problem by writing "
+"<literal>y &gt; 1.5*x</literal> instead.)"
+msgstr ""
+"Une construction <literal>CASE</literal> utilisée de cette façon déjouera les"
+" tentatives d'optimisation, donc cela ne sera à faire que si c'est nécessaire"
+" (dans cet exemple particulier, il serait sans doute mieux de contourner le "
+"problème en écrivant <literal>y &gt; 1.5*x</literal>)."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2539
+msgid ""
+"<literal>CASE</literal> is not a cure-all for such issues, however. One "
+"limitation of the technique illustrated above is that it does not prevent "
+"early evaluation of constant subexpressions. As described in <xref "
+"linkend=\"xfunc-volatility\"/>, functions and operators marked "
+"<literal>IMMUTABLE</literal> can be evaluated when the query is planned "
+"rather than when it is executed. Thus for example"
+msgstr ""
+"Néanmoins, <literal>CASE</literal> n'est pas un remède à tout. Une limitation"
+" à la technique illustrée ci-dessus est qu'elle n'empêche pas l'évaluation en"
+" avance des sous-expressions constantes. Comme décrit dans <xref "
+"linkend=\"xfunc-volatility\"/>, les fonctions et les opérateurs marqués "
+"<literal>IMMUTABLE</literal> peuvent être évalués quand la requête est "
+"planifiée plutôt que quand elle est exécutée. Donc, par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2548
+msgid ""
+"is likely to result in a division-by-zero failure due to the planner trying "
+"to simplify the constant subexpression, even if every row in the table has "
+"<literal>x &gt; 0</literal> so that the <literal>ELSE</literal> arm would "
+"never be entered at run time."
+msgstr ""
+"va produire comme résultat un échec pour division par zéro, car le "
+"planificateur a essayé de simplifier la sous-expression constante, même si "
+"chaque ligne de la table a <literal>x &gt; 0</literal> de façon à ce que la "
+"condition <literal>ELSE</literal> ne soit jamais exécutée."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2555
+msgid ""
+"While that particular example might seem silly, related cases that don't "
+"obviously involve constants can occur in queries executed within functions, "
+"since the values of function arguments and local variables can be inserted "
+"into queries as constants for planning purposes. Within "
+"<application>PL/pgSQL</application> functions, for example, using an "
+"<literal>IF</literal>-<literal>THEN</literal>-<literal>ELSE</literal> "
+"statement to protect a risky computation is much safer than just nesting it "
+"in a <literal>CASE</literal> expression."
+msgstr ""
+"Bien que cet exemple particulier puisse sembler stupide, il existe de "
+"nombreux cas moins évidents, n'impliquant pas de constantes, mais plutôt des "
+"requêtes exécutées par des fonctions, quand les valeurs des arguments des "
+"fonctions et de variables locales peuvent être insérées dans les requêtes en "
+"tant que constantes toujours dans le but de la planification. À l'intérieur "
+"de fonctions <application>PL/pgSQL</application>, par exemple, utiliser une "
+"instruction <literal>IF</literal>-<literal>THEN</literal>- "
+"<literal>ELSE</literal> pour protéger un calcul risqué est beaucoup plus sûr "
+"qu'une expression <literal>CASE</literal>."
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2566
+msgid ""
+"Another limitation of the same kind is that a <literal>CASE</literal> cannot "
+"prevent evaluation of an aggregate expression contained within it, because "
+"aggregate expressions are computed before other expressions in a "
+"<literal>SELECT</literal> list or <literal>HAVING</literal> clause are "
+"considered. For example, the following query can cause a division-by-zero "
+"error despite seemingly having protected against it:"
+msgstr ""
+"Une autre limitation de cette technique est qu'une expression "
+"<literal>CASE</literal> ne peut pas empêcher l'évaluation d'une expression "
+"d'agrégat contenue dans cette expression, car les expressions d'agrégat sont "
+"calculées avant les expressions <quote>scalaires</quote> dans une liste "
+"<literal>SELECT</literal> ou dans une clause <literal>HAVING</literal>. Par "
+"exemple, la requête suivante peut provoquer une erreur de division par zéro "
+"bien qu'elle semble protégée contre ce type d'erreurs&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2578
+msgid ""
+"The <function>min()</function> and <function>avg()</function> aggregates are "
+"computed concurrently over all the input rows, so if any row has "
+"<structfield>employees</structfield> equal to zero, the division-by-zero "
+"error will occur before there is any opportunity to test the result of "
+"<function>min()</function>. Instead, use a <literal>WHERE</literal> or "
+"<literal>FILTER</literal> clause to prevent problematic input rows from "
+"reaching an aggregate function in the first place."
+msgstr ""
+"Les agrégats <function>min()</function> et <function>avg()</function> sont "
+"calculés en même temps avec toutes les lignes en entrée, donc si une ligne a "
+"une valeur 0 pour la colonne <structfield>employees</structfield>, l'erreur "
+"de division par zéro surviendra avant d'avoir pu tester le résultat de "
+"<function>min()</function>. Il est préférable d'utiliser une clause "
+"<literal>WHERE</literal> ou une clause <literal>FILTER</literal> pour "
+"empêcher les lignes problématiques en entrée d'atteindre la fonction "
+"d'agrégat."
+
+#. chapter/sect1/title
+#: syntax.sgml:2590
+msgid "Calling Functions"
+msgstr "Fonctions appelantes"
+
+#. chapter/sect1/indexterm/primary
+#: syntax.sgml:2593
+msgid "notation"
+msgstr "notation"
+
+#. chapter/sect1/indexterm/secondary
+#: syntax.sgml:2594
+msgid "functions"
+msgstr "fonctions"
+
+#. chapter/sect1/para
+#: syntax.sgml:2598
+msgid ""
+"<productname>PostgreSQL</productname> allows functions that have named "
+"parameters to be called using either <firstterm>positional</firstterm> or "
+"<firstterm>named</firstterm> notation. Named notation is especially useful "
+"for functions that have a large number of parameters, since it makes the "
+"associations between parameters and actual arguments more explicit and "
+"reliable. In positional notation, a function call is written with its "
+"argument values in the same order as they are defined in the function "
+"declaration. In named notation, the arguments are matched to the function "
+"parameters by name and can be written in any order. For each notation, also "
+"consider the effect of function argument types, documented in <xref "
+"linkend=\"typeconv-func\"/>."
+msgstr ""
+"<productname>PostgreSQL</productname> permet aux fonctions qui ont des "
+"paramètres nommés d'être appelées en utilisant soit la notation par "
+"<firstterm>position</firstterm> soit la notation par "
+"<firstterm>nom</firstterm>. La notation par nom est particulièrement utile "
+"pour les fonctions qui ont un grand nombre de paramètres, car elle rend "
+"l'association entre paramètre et argument plus explicite et fiable. Dans la "
+"notation par position, un appel de fonction précise les valeurs en argument "
+"dans le même ordre que ce qui a été défini à la création de la fonction. Dans"
+" la notation nommée, les arguments sont précisés par leur nom et peuvent du "
+"coup être intégrés dans n'importe quel ordre. Pour chaque notation, "
+"considérez aussi l'effet des types d'argument de la fonction, documenté dans "
+"<xref linkend=\"typeconv-func\"/>."
+
+#. chapter/sect1/para
+#: syntax.sgml:2613
+msgid ""
+"In either notation, parameters that have default values given in the function"
+" declaration need not be written in the call at all. But this is particularly"
+" useful in named notation, since any combination of parameters can be "
+"omitted; while in positional notation parameters can only be omitted from "
+"right to left."
+msgstr ""
+"Quel que soit la notation, les paramètres qui ont des valeurs par défaut dans"
+" leur déclaration n'ont pas besoin d'être précisés dans l'appel. Ceci est "
+"particulièrement utile dans la notation nommée, car toute combinaison de "
+"paramètre peut être omise, alors que dans la notation par position, les "
+"paramètres peuvent seulement être omis de la droite vers la gauche."
+
+#. chapter/sect1/para
+#: syntax.sgml:2621
+msgid ""
+"<productname>PostgreSQL</productname> also supports "
+"<firstterm>mixed</firstterm> notation, which combines positional and named "
+"notation. In this case, positional parameters are written first and named "
+"parameters appear after them."
+msgstr ""
+"<productname>PostgreSQL</productname> supporte aussi la notation "
+"<firstterm>mixée</firstterm>. Elle combine la notation par position avec la "
+"notation par nom. Dans ce cas, les paramètres de position sont écrits en "
+"premier, les paramètres nommés apparaissent après."
+
+#. chapter/sect1/para
+#: syntax.sgml:2628
+msgid ""
+"The following examples will illustrate the usage of all three notations, "
+"using the following function definition:"
+msgstr ""
+"Les exemples suivants illustrent l'utilisation des trois notations, en "
+"utilisant la définition de fonction suivante&nbsp;:"
+
+#. chapter/sect1/para
+#: syntax.sgml:2642
+msgid ""
+"Function <function>concat_lower_or_upper</function> has two mandatory "
+"parameters, <literal>a</literal> and <literal>b</literal>. Additionally there"
+" is one optional parameter <literal>uppercase</literal> which defaults to "
+"<literal>false</literal>. The <literal>a</literal> and <literal>b</literal> "
+"inputs will be concatenated, and forced to either upper or lower case "
+"depending on the <literal>uppercase</literal> parameter. The remaining "
+"details of this function definition are not important here (see <xref "
+"linkend=\"extend\"/> for more information)."
+msgstr ""
+"La fonction <function>assemble_min_ou_maj</function> a deux paramètres "
+"obligatoires, <literal>a</literal> et <literal>b</literal>. Il existe en plus"
+" un paramètre optionnel, <literal>majuscule</literal>, qui vaut par défaut "
+"<literal>false</literal>. Les arguments <literal>a</literal> et "
+"<literal>b</literal> seront concaténés et forcés soit en majuscule soit en "
+"minuscule suivant la valeur du paramètre <literal>majuscule</literal>. Les "
+"détails restants ne sont pas importants ici (voir le <xref "
+"linkend=\"extend\"/> pour plus d'informations)."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2654
+msgid "Using Positional Notation"
+msgstr "En utilisant la notation par position"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:2658
+msgid "positional notation"
+msgstr "notation par position"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2662
+msgid ""
+"Positional notation is the traditional mechanism for passing arguments to "
+"functions in <productname>PostgreSQL</productname>. An example is:"
+msgstr ""
+"La notation par position est le mécanisme traditionnel pour passer des "
+"arguments aux fonctions avec <productname>PostgreSQL</productname>. En voici "
+"un exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2671
+msgid ""
+"All arguments are specified in order. The result is upper case since "
+"<literal>uppercase</literal> is specified as <literal>true</literal>. Another"
+" example is:"
+msgstr ""
+"Tous les arguments sont indiqués dans l'ordre. Le résultat est en majuscule, "
+"car l'argument <literal>majuscule</literal> est indiqué à "
+"<literal>true</literal>. Voici un autre exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2681
+msgid ""
+"Here, the <literal>uppercase</literal> parameter is omitted, so it receives "
+"its default value of <literal>false</literal>, resulting in lower case "
+"output. In positional notation, arguments can be omitted from right to left "
+"so long as they have defaults."
+msgstr ""
+"Ici, le paramètre <literal>majuscule</literal> est omis, donc il récupère la "
+"valeur par défaut, soit <literal>false</literal>, ce qui a pour résultat une "
+"sortie en minuscule. Dans la notation par position, les arguments peuvent "
+"être omis de la droite à la gauche à partir du moment où ils ont des valeurs "
+"par défaut."
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2689
+msgid "Using Named Notation"
+msgstr "En utilisant la notation par nom"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:2693
+msgid "named notation"
+msgstr "notation par nom"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2697
+msgid ""
+"In named notation, each argument's name is specified using "
+"<literal>=&gt;</literal> to separate it from the argument expression. For "
+"example:"
+msgstr ""
+"Dans la notation par nom, chaque nom d'argument est précisé en utilisant "
+"<literal>=&gt;</literal> pour le séparer de l'expression de la valeur de "
+"l'argument. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2707
+msgid ""
+"Again, the argument <literal>uppercase</literal> was omitted so it is set to "
+"<literal>false</literal> implicitly. One advantage of using named notation is"
+" that the arguments may be specified in any order, for example:"
+msgstr ""
+"Encore une fois, l'argument <literal>majuscule</literal> a été omis, donc il "
+"dispose de sa valeur par défaut, <literal>false</literal>, implicitement. Un "
+"avantage à utiliser la notation par nom est que les arguments peuvent être "
+"saisis dans n'importe quel ordre. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2727
+msgid "An older syntax based on \":=\" is supported for backward compatibility:"
+msgstr ""
+"Une syntaxe plus ancienne basée sur « := » est supportée pour des raisons de "
+"compatibilité ascendante&nbsp;:"
+
+#. chapter/sect1/sect2/title
+#: syntax.sgml:2739
+msgid "Using Mixed Notation"
+msgstr "En utilisant la notation mixée"
+
+#. chapter/sect1/sect2/indexterm/secondary
+#: syntax.sgml:2743
+msgid "mixed notation"
+msgstr "notation mixée"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2747
+msgid ""
+"The mixed notation combines positional and named notation. However, as "
+"already mentioned, named arguments cannot precede positional arguments. For "
+"example:"
+msgstr ""
+"La notation mixée combine les notations par position et par nom. Néanmoins, "
+"comme cela a déjà été expliqué, les arguments par nom ne peuvent pas précéder"
+" les arguments par position. Par exemple&nbsp;:"
+
+#. chapter/sect1/sect2/para
+#: syntax.sgml:2757
+msgid ""
+"In the above query, the arguments <literal>a</literal> and "
+"<literal>b</literal> are specified positionally, while "
+"<literal>uppercase</literal> is specified by name. In this example, that adds"
+" little except documentation. With a more complex function having numerous "
+"parameters that have default values, named or mixed notation can save a great"
+" deal of writing and reduce chances for error."
+msgstr ""
+"Dans la requête ci-dessus, les arguments <literal>a</literal> et "
+"<literal>b</literal> sont précisés par leur position alors que "
+"<literal>majuscule</literal> est indiqué par son nom. Dans cet exemple, cela "
+"n'apporte pas grand-chose, sauf pour une documentation de la fonction. Avec "
+"une fonction plus complexe, comprenant de nombreux paramètres avec des "
+"valeurs par défaut, les notations par nom et mixées améliorent l'écriture des"
+" appels de fonction et permettent de réduire les risques d'erreurs."
+
+#. chapter/sect1/sect2/note/para
+#: syntax.sgml:2767
+msgid ""
+"Named and mixed call notations currently cannot be used when calling an "
+"aggregate function (but they do work when an aggregate function is used as a "
+"window function)."
+msgstr ""
+"Les notations par appel nommé ou mixe ne peuvent pas être utilisées lors de "
+"l'appel d'une fonction d'agrégat (mais elles fonctionnent quand une fonction "
+"d'agrégat est utilisée en tant que fonction de fenêtrage)."

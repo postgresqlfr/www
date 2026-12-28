@@ -1,0 +1,428 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:252
+msgid ""
+"The target cluster must have the same major version as "
+"<application>pg_checksums</application>."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 3 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:39
+#, fuzzy
+#| msgid ""
+#| "<application>pg_checksums</application> checks, enables or disables data "
+#| "checksums in a <productname>PostgreSQL</productname> cluster. The server must"
+#| " be shut down cleanly before running <application>pg_checksums</application>."
+#| " When verifying checksums, the exit status is zero if there are no checksum "
+#| "errors, and nonzero if at least one checksum failure is detected. When "
+#| "enabling or disabling checksums, the exit status is nonzero if the operation "
+#| "failed."
+msgid ""
+"<application>pg_checksums</application> checks, enables or disables data "
+"checksums in a <productname>PostgreSQL</productname> cluster. The server must"
+" be shut down cleanly before running <application>pg_checksums</application>."
+" See <xref linkend=\"checksums\"/> for further details on data checksums. "
+"When verifying checksums, the exit status is zero if there are no checksum "
+"errors, and nonzero if at least one checksum failure is detected. When "
+"enabling or disabling checksums, the exit status is nonzero if the operation "
+"failed."
+msgstr ""
+"<application>pg_checksums</application> vérifie, active ou désactive les "
+"sommes de contrôle des fichiers de données d'une instance "
+"<productname>PostgreSQL</productname>. Le serveur doit être arrêté proprement"
+" avant d'exécuter <application>pg_checksums</application>. Lors de la "
+"vérification des sommes de contrôle, le code de retour vaut zéro s'il n'y a "
+"pas d'erreur et différent de zéro s'il y a au moins une erreur détectée. Lors"
+" de l'activation ou de la désactivation des sommes de contrôle, le code de "
+"retour est différent de zéro si l'opération a échoué."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:65
+#, fuzzy
+#| msgid "<option>-D <replaceable>directory</replaceable></option>"
+msgid "<option>-D <replaceable>datadir</replaceable></option>"
+msgstr "<option>-D <replaceable>REPERTOIRE</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:66
+#, fuzzy
+#| msgid "<option>--pgdata=<replaceable>directory</replaceable></option>"
+msgid "<option>--pgdata=<replaceable>datadir</replaceable></option>"
+msgstr "<option>--pgdata=<replaceable>REPERTOIRE</replaceable></option>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 49 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_checksums.sgml:8
+msgid "pg_checksums"
+msgstr "pg_checksums"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_checksums.sgml:12
+msgid "<application>pg_checksums</application>"
+msgstr "<application>pg_checksums</application>"
+
+#. refentry/refmeta
+#: ref/pg_checksums.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_checksums.sgml:18
+msgid "<refname>pg_checksums</refname>"
+msgstr "<refname>pg_checksums</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_checksums.sgml:19
+msgid ""
+"enable, disable or check data checksums in a "
+"<productname>PostgreSQL</productname> database cluster"
+msgstr ""
+"Active, désactive ou vérifie les sommes de contrôle des fichiers de données "
+"d'une instance <productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_checksums.sgml:37
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:50
+msgid ""
+"When verifying checksums, every file in the cluster is scanned. When enabling"
+" checksums, each relation file block with a changed checksum is rewritten in-"
+"place. Disabling checksums only updates the file "
+"<filename>pg_control</filename>."
+msgstr ""
+"Lors de la vérification des sommes de contrôle, chaque fichier de l'instance "
+"est parcouru. Lors de l'activation des sommes de contrôle, chaque bloc des "
+"fichiers de l'instance dont le checksum a changé est réécrit. La "
+"désactivation des sommes de contrôle ne fait que mettre à jour le fichier "
+"<filename>pg_control</filename>."
+
+#. refentry/refsect1/title
+#: ref/pg_checksums.sgml:58
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:61
+msgid "The following command-line options are available:"
+msgstr "Les options suivantes sont disponibles en ligne de commande&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:69
+msgid "Specifies the directory where the database cluster is stored."
+msgstr "Spécifie le répertoire où l'instance de base de données est hébergée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:75
+msgid "<option>-c</option>"
+msgstr "<option>-c</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:76
+msgid "<option>--check</option>"
+msgstr "<option>--check</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:79
+msgid ""
+"Checks checksums. This is the default mode if nothing else is specified."
+msgstr ""
+"Vérifie les sommes de contrôle. Il s'agit du mode par défaut si rien d'autre "
+"n'est spécifié."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:86
+msgid "<option>-d</option>"
+msgstr "<option>-d</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:87
+msgid "<option>--disable</option>"
+msgstr "<option>--disable</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:90
+msgid "Disables checksums."
+msgstr "Désactive les sommes de contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:96
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:97
+msgid "<option>--enable</option>"
+msgstr "<option>--enable</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:100
+msgid "Enables checksums."
+msgstr "Active les sommes de contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:106
+msgid "<option>-f <replaceable>filenode</replaceable></option>"
+msgstr "<option>-f <replaceable>filenode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:107
+msgid "<option>--filenode=<replaceable>filenode</replaceable></option>"
+msgstr "<option>--filenode=<replaceable>filenode</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:110
+msgid ""
+"Only validate checksums in the relation with filenode "
+"<replaceable>filenode</replaceable>."
+msgstr ""
+"Ne valide les sommes de contrôle que pour la relation ayant le nom de fichier"
+" <replaceable>filenode</replaceable>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:117
+msgid "<option>-N</option>"
+msgstr "<option>-N</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:118
+msgid "<option>--no-sync</option>"
+msgstr "<option>--no-sync</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:121
+msgid ""
+"By default, <command>pg_checksums</command> will wait for all files to be "
+"written safely to disk. This option causes <command>pg_checksums</command> to"
+" return without waiting, which is faster, but means that a subsequent "
+"operating system crash can leave the updated data directory corrupt. "
+"Generally, this option is useful for testing but should not be used on a "
+"production installation. This option has no effect when using "
+"<literal>--check</literal>."
+msgstr ""
+"Par défaut, <command>pg_checksums</command> va attendre que tous les fichiers"
+" soient écrits proprement sur disque. Cette option force "
+"<command>pg_checksums</command> à rendre la main sans attendre, ce qui est "
+"plus rapide, mais signifie qu'un arrêt impropre du système d'exploitation "
+"laissera le répertoire de données ciblé dans un état corrompu. Généralement, "
+"cette option est utile pour des tests mais ne devrait pas être utilisée sur "
+"une installation de production. Cette option n'a pas d'effet lorsque "
+"<literal>--check</literal> est utilisée."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:133
+msgid "<option>-P</option>"
+msgstr "<option>-P</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:134
+msgid "<option>--progress</option>"
+msgstr "<option>--progress</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:137
+msgid ""
+"Enable progress reporting. Turning this on will deliver a progress report "
+"while checking or enabling checksums."
+msgstr ""
+"Active le suivi de la progression. Activer cette option produira un rapport "
+"de progression lors des phases de vérification ou d'activation des sommes de "
+"contrôle."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:144
+msgid "<option>--sync-method=<replaceable>method</replaceable></option>"
+msgstr "<option>--sync-method=<replaceable>method</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:147
+msgid ""
+"When set to <literal>fsync</literal>, which is the default, "
+"<command>pg_checksums</command> will recursively open and synchronize all "
+"files in the data directory. The search for files will follow symbolic links "
+"for the WAL directory and each configured tablespace."
+msgstr ""
+"Quand il est initialisé à <literal>fsync</literal>, qui est la valeur par "
+"défaut, <command>pg_checksums</command> va ouvrir récursivement tous les "
+"fichiers du répertoire de données et les synchroniser sur disque. La "
+"recherche des fichiers suivra les liens symboliques pour le répertoire des "
+"journaux de transactions et chaque tablespace configuré."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:153
+msgid ""
+"On Linux, <literal>syncfs</literal> may be used instead to ask the operating "
+"system to synchronize the whole file systems that contain the data directory,"
+" the WAL files, and each tablespace. See <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> for information about the caveats to be aware of when using "
+"<literal>syncfs</literal>."
+msgstr ""
+"Sur Linux, <literal>syncfs</literal> peut être utilisé à la place pour "
+"demander au système d'exploitation de synchroniser les systèmes de fichiers "
+"complets qui contiennent le répertoire des données, les journaux de "
+"transactions et chaque tablespace. Voir <xref linkend=\"guc-recovery-init-"
+"sync-method\"/> pour plus d'informations sur les points importants à "
+"connaître lors de l'utilisation de <literal>syncfs</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:160
+msgid "This option has no effect when <option>--no-sync</option> is used."
+msgstr ""
+"Cette option n'a aucun effet quand <option>--no-sync</option> est utilisé."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:166
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:167
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:170
+msgid "Enable verbose output. Lists all checked files."
+msgstr "Active l'affichage verbeux. Affichera tous les fichiers vérifiés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:176
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:177
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:180
+msgid "Print the <application>pg_checksums</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_checksums</application> puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:187
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:190
+msgid ""
+"Show help about <application>pg_checksums</application> command line "
+"arguments, and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_checksums</application> puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_checksums.sgml:200
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:204
+msgid "<envar>PGDATA</envar>"
+msgstr "<envar>PGDATA</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:208
+msgid ""
+"Specifies the directory where the database cluster is stored; can be "
+"overridden using the <option>-D</option> option."
+msgstr ""
+"Indique le répertoire de stockage de l'instance de bases de données&nbsp;; "
+"peut être surchargé avec l'option <option>-D</option>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/pg_checksums.sgml:215
+msgid "<envar>PG_COLOR</envar>"
+msgstr "<envar>PG_COLOR</envar>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/pg_checksums.sgml:218
+msgid ""
+"Specifies whether to use color in diagnostic messages. Possible values are "
+"<literal>always</literal>, <literal>auto</literal> and "
+"<literal>never</literal>."
+msgstr ""
+"Spécifie s'il faut utiliser de la couleur dans les messages de diagnostic. "
+"Les valeurs possibles sont <literal>always</literal>, "
+"<literal>auto</literal>, <literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_checksums.sgml:228
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:230
+msgid ""
+"Enabling checksums in a large cluster can potentially take a long time. "
+"During this operation, the cluster or other programs that write to the data "
+"directory must not be started or else data loss may occur."
+msgstr ""
+"Activer les sommes de contrôle sur une grosse instance peut potentiellement "
+"prendre un long moment. Pendant cette opération, l'instance ou tout autre "
+"programme écrivant dans le répertoire des données ne peuvent pas être actifs."
+" Dans le cas contraire, des pertes de données pourraient se produire."
+
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:235
+msgid ""
+"When using a replication setup with tools which perform direct copies of "
+"relation file blocks (for example <xref linkend=\"app-pgrewind\"/>), enabling"
+" or disabling checksums can lead to page corruptions in the shape of "
+"incorrect checksums if the operation is not done consistently across all "
+"nodes. When enabling or disabling checksums in a replication setup, it is "
+"thus recommended to stop all the clusters before switching them all "
+"consistently. Destroying all standbys, performing the operation on the "
+"primary and finally recreating the standbys from scratch is also safe."
+msgstr ""
+"Lors de l'utilisation de la réplication avec des outils qui copient "
+"directement les blocs des fichiers des relations (par exemple <xref "
+"linkend=\"app-pgrewind\"/>), l'activation ou la désactivation des sommes de "
+"contrôle peut mener à des corruptions de pages sous la forme de sommes de "
+"contrôle incorrectes si l'opération n'est pas menée de manière cohérente sur "
+"l'ensemble des nœuds. Lors de l'activation ou de la désactivation des sommes "
+"de contrôle dans un environnement répliqué, il est donc recommandé d'arrêter "
+"toutes les instances avant de les transformer une à une. Détruire toutes les "
+"instances secondaires, effectuant l'opération sur l'instance principale pour "
+"finalement recréer les secondaires de zéro est également considéré comme sûr."
+
+#. refentry/refsect1/para
+#: ref/pg_checksums.sgml:246
+msgid ""
+"If <application>pg_checksums</application> is aborted or killed while "
+"enabling or disabling checksums, the cluster's data checksum configuration "
+"remains unchanged, and <application>pg_checksums</application> can be re-run "
+"to perform the same operation."
+msgstr ""
+"Si <application>pg_checksums</application> est annulé ou tué lors de "
+"l'activation ou de la désactivation des sommes de contrôle, la configuration "
+"des sommes de contrôle des fichiers de l'instance reste inchangée, et "
+"<application>pg_checksums</application> peut être relancé pour effectuer à "
+"nouveau la même opération."

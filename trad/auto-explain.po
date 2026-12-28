@@ -1,0 +1,577 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:277
+msgid ""
+"Loadable modules can extend the <literal>EXPLAIN</literal> command with "
+"additional options that affect the output format. Such options can also be "
+"specified here. The value of this parameter is a comma-separated list of "
+"options, each of which is an option name followed optionally by an associated"
+" value. The module that provides the <literal>EXPLAIN</literal> option, such "
+"as <link linkend=\"pgplanadvice\"><literal>pg_plan_advice</literal></link> or"
+" <link linkend=\"pgoverexplain\"><literal>pg_overexplain</literal></link>, "
+"should be loaded before this parameter is set. Only superusers can change "
+"this setting."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 5 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:133
+#, fuzzy
+#| msgid "<varname>auto_explain.log_wal</varname> (<type>boolean</type>)"
+msgid "<varname>auto_explain.log_io</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_wal</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:135
+#, fuzzy
+#| msgid ""
+#| "<varname>auto_explain.log_wal</varname> configuration parameter"
+msgid "<varname>auto_explain.log_io</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_wal</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:140
+#, fuzzy
+#| msgid ""
+#| "<varname>auto_explain.log_buffers</varname> controls whether buffer usage "
+#| "statistics are printed when an execution plan is logged; it's equivalent to "
+#| "the <literal>BUFFERS</literal> option of <command>EXPLAIN</command>. This "
+#| "parameter has no effect unless <varname>auto_explain.log_analyze</varname> is"
+#| " enabled. This parameter is off by default. Only superusers can change this "
+#| "setting."
+msgid ""
+"<varname>auto_explain.log_io</varname> controls whether I/O usage statistics "
+"are printed when an execution plan is logged; it's equivalent to the "
+"<literal>IO</literal> option of <command>EXPLAIN</command>. This parameter "
+"has no effect unless <varname>auto_explain.log_analyze</varname> is enabled. "
+"This parameter is off by default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_buffers</varname> contrôle l'affichage des "
+"statistiques d'utilisation du cache disque de PostgreSQL dans la trace d'un "
+"plan d'exécution&nbsp;; il s'agit de l'équivalent de l'option "
+"<literal>BUFFERS</literal> de la commande <command>EXPLAIN</command>. Ce "
+"paramètre n'a pas d'effet tant que "
+"<varname>auto_explain.log_analyze</varname> n'est pas activé. Il est "
+"désactivé par défaut."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:270
+#, fuzzy
+#| msgid ""
+#| "<varname>auto_explain.log_min_duration</varname> (<type>integer</type>)"
+msgid ""
+"<varname>auto_explain.log_extension_options</varname> (<type>string</type>)"
+msgstr ""
+"<varname>auto_explain.log_min_duration</varname> (<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:272
+#, fuzzy
+#| msgid ""
+#| "<varname>auto_explain.log_min_duration</varname> configuration parameter"
+msgid ""
+"<varname>auto_explain.log_extension_options</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>auto_explain.log_min_duration</varname>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 52 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. sect1/title
+#: auto-explain.sgml:4
+msgid "auto_explain &mdash; log execution plans of slow queries"
+msgstr "auto_explain"
+
+#. sect1/indexterm/primary
+#: auto-explain.sgml:7
+msgid "auto_explain"
+msgstr "auto_explain &mdash; trace les plans d'exécutions des requêtes lentes"
+
+#. sect1/para
+#: auto-explain.sgml:11
+msgid ""
+"The <filename>auto_explain</filename> module provides a means for logging "
+"execution plans of slow statements automatically, without having to run <xref"
+" linkend=\"sql-explain\"/> by hand. This is especially helpful for tracking "
+"down un-optimized queries in large applications."
+msgstr ""
+"Le module <filename>auto_explain</filename> fournit un moyen de tracer les "
+"plans d'exécution des requêtes lentes automatiquement, sans qu'il soit "
+"nécessaire de lancer <xref linkend=\"sql-explain\"/> manuellement. C'est "
+"particulièrement utile pour repérer les requêtes non optimisées sur de "
+"grosses applications."
+
+#. sect1/para
+#: auto-explain.sgml:19
+msgid ""
+"The module provides no SQL-accessible functions. To use it, simply load it "
+"into the server. You can load it into an individual session:"
+msgstr ""
+"Le module ne fournit pas de fonctions accessibles par SQL. Pour l'utiliser, "
+"il suffit de le charger sur le serveur. Il peut être chargé dans une session "
+"individuelle&nbsp;:"
+
+#. sect1/para
+#: auto-explain.sgml:26
+msgid ""
+"(You must be superuser to do that.) More typical usage is to preload it into "
+"some or all sessions by including <literal>auto_explain</literal> in <xref "
+"linkend=\"guc-session-preload-libraries\"/> or <xref linkend=\"guc-shared-"
+"preload-libraries\"/> in <filename>postgresql.conf</filename>. Then you can "
+"track unexpectedly slow queries no matter when they happen. Of course there "
+"is a price in overhead for that."
+msgstr ""
+"(Seul le superutilisateur peut le faire.) Une utilisation plus commune est de"
+" le précharger dans certaines ou toutes les sessions, en incluant "
+"<literal>auto_explain</literal> dans <xref linkend=\"guc-session-preload-"
+"libraries\"/> ou dans <xref linkend=\"guc-shared-preload-libraries\"/> dans "
+"le fichier <filename>postgresql.conf</filename>. Il est alors possible de "
+"récupérer les requêtes lentes non prévues, quel que soit le moment où elles "
+"se produisent. Évidemment, il y a un prix à payer pour cela."
+
+#. sect1/sect2/title
+#: auto-explain.sgml:36
+msgid "Configuration Parameters"
+msgstr "Paramètres de configuration"
+
+#. sect1/sect2/para
+#: auto-explain.sgml:39
+msgid ""
+"There are several configuration parameters that control the behavior of "
+"<filename>auto_explain</filename>. Note that the default behavior is to do "
+"nothing, so you must set at least "
+"<varname>auto_explain.log_min_duration</varname> if you want any results."
+msgstr ""
+"Plusieurs paramètres de configuration contrôlent le comportement "
+"d'<filename>auto_explain</filename>. Le comportement par défaut est de ne "
+"rien faire. Il est donc nécessaire de préciser au minimum "
+"<varname>auto_explain.log_min_duration</varname> pour obtenir un résultat."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:48
+msgid "<varname>auto_explain.log_min_duration</varname> (<type>integer</type>)"
+msgstr ""
+"<varname>auto_explain.log_min_duration</varname> (<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:50
+msgid ""
+"<varname>auto_explain.log_min_duration</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>auto_explain.log_min_duration</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:55
+msgid ""
+"<varname>auto_explain.log_min_duration</varname> is the minimum statement "
+"execution time, in milliseconds, that will cause the statement's plan to be "
+"logged. Setting this to <literal>0</literal> logs all plans. "
+"<literal>-1</literal> (the default) disables logging of plans. For example, "
+"if you set it to <literal>250ms</literal> then all statements that run 250ms "
+"or longer will be logged. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_min_duration</varname> est la durée minimale "
+"d'exécution d'une requête (en millisecondes) à partir de laquelle le plan "
+"d'exécution sera tracé. La positionner à <literal>0</literal> trace tous les "
+"plans. <literal>-1</literal> (la valeur par défaut) désactive l'écriture des "
+"plans. Par exemple, si vous la positionnez à <literal>250ms</literal>, tous "
+"les ordres qui durent 250&nbsp;ms ou plus seront tracés. Seuls les "
+"superutilisateurs peuvent modifier ce paramétrage."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:68
+msgid ""
+"<varname>auto_explain.log_parameter_max_length</varname> "
+"(<type>integer</type>)"
+msgstr ""
+"<varname>auto_explain.log_parameter_max_length</varname> "
+"(<type>integer</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:70
+msgid ""
+"<varname>auto_explain.log_parameter_max_length</varname> configuration "
+"parameter"
+msgstr ""
+"<varname>auto_explain.log_parameter_max_length</varname> configuration "
+"parameter"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:75
+msgid ""
+"<varname>auto_explain.log_parameter_max_length</varname> controls the logging"
+" of query parameter values. A value of <literal>-1</literal> (the default) "
+"logs the parameter values in full. <literal>0</literal> disables logging of "
+"parameter values. A value greater than zero truncates each parameter value to"
+" that many bytes. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_parameter_max_length</varname> contrôle la trace "
+"des valeurs des paramètres de la requête. Une valeur de <literal>-1</literal>"
+" (correspondant à la valeur par défaut) trace les valeurs en complet. "
+"<literal>0</literal> désactive la trace des valeurs des paramètres. Une "
+"valeur supérieure à zéro tronque chaque valeur de paramètre de ce nombre "
+"d'octets. Seuls les superutilisateurs peuvent modifier ce paramétrage."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:87
+msgid "<varname>auto_explain.log_analyze</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_analyze</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:89
+msgid "<varname>auto_explain.log_analyze</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_analyze</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:94
+msgid ""
+"<varname>auto_explain.log_analyze</varname> causes <command>EXPLAIN "
+"ANALYZE</command> output, rather than just <command>EXPLAIN</command> output,"
+" to be printed when an execution plan is logged. This parameter is off by "
+"default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_analyze</varname> entraîne l'écriture du résultat "
+"de <command>EXPLAIN ANALYZE</command>, à la place du résultat de "
+"<command>EXPLAIN</command>, lorsqu'un plan d'exécution est tracé. Ce "
+"paramètre est désactivé par défaut. Seuls les superutilisateurs peuvent "
+"modifier ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/listitem/note/para
+#: auto-explain.sgml:101
+msgid ""
+"When this parameter is on, per-plan-node timing occurs for all statements "
+"executed, whether or not they run long enough to actually get logged. This "
+"can have an extremely negative impact on performance. Turning off "
+"<varname>auto_explain.log_timing</varname> ameliorates the performance cost, "
+"at the price of obtaining less information."
+msgstr ""
+"Lorsque ce paramètre est activé, un chronométrage par nœud du plan est "
+"calculé pour tous les ordres exécutés, qu'ils durent suffisamment longtemps "
+"pour être réellement tracés, ou non. Ceci peut avoir des conséquences très "
+"négatives sur les performances. Désactiver "
+"<varname>auto_explain.log_timing</varname> améliore les performances au prix "
+"d'une diminution des informations."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:113
+msgid "<varname>auto_explain.log_buffers</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_buffers</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:115
+msgid "<varname>auto_explain.log_buffers</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_buffers</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:120
+msgid ""
+"<varname>auto_explain.log_buffers</varname> controls whether buffer usage "
+"statistics are printed when an execution plan is logged; it's equivalent to "
+"the <literal>BUFFERS</literal> option of <command>EXPLAIN</command>. This "
+"parameter has no effect unless <varname>auto_explain.log_analyze</varname> is"
+" enabled. This parameter is off by default. Only superusers can change this "
+"setting."
+msgstr ""
+"<varname>auto_explain.log_buffers</varname> contrôle l'affichage des "
+"statistiques d'utilisation du cache disque de PostgreSQL dans la trace d'un "
+"plan d'exécution&nbsp;; il s'agit de l'équivalent de l'option "
+"<literal>BUFFERS</literal> de la commande <command>EXPLAIN</command>. Ce "
+"paramètre n'a pas d'effet tant que "
+"<varname>auto_explain.log_analyze</varname> n'est pas activé. Il est "
+"désactivé par défaut."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:153
+msgid "<varname>auto_explain.log_wal</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_wal</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:155
+msgid "<varname>auto_explain.log_wal</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_wal</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:160
+msgid ""
+"<varname>auto_explain.log_wal</varname> controls whether WAL usage statistics"
+" are printed when an execution plan is logged; it's equivalent to the "
+"<literal>WAL</literal> option of <command>EXPLAIN</command>. This parameter "
+"has no effect unless <varname>auto_explain.log_analyze</varname> is enabled. "
+"This parameter is off by default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_wal</varname> contrôle l'affichage des statistiques"
+" d'utilisation des journaux de transaction lorsqu'un plan d'exécution est "
+"tracé&nbsp;; il s'agit de l'équivalent de l'option <literal>WAL</literal> "
+"pour la commande <command>EXPLAIN</command>. Ce paramètre n'a pas d'effet "
+"tant que <varname>auto_explain.log_analyze</varname> n'est pas activé. Ce "
+"paramètre est désactivé par défaut. Seuls les superutilisateurs peuvent "
+"modifier la valeur de ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:173
+msgid "<varname>auto_explain.log_timing</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_timing</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:175
+msgid "<varname>auto_explain.log_timing</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_timing</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:180
+msgid ""
+"<varname>auto_explain.log_timing</varname> controls whether per-node timing "
+"information is printed when an execution plan is logged; it's equivalent to "
+"the <literal>TIMING</literal> option of <command>EXPLAIN</command>. The "
+"overhead of repeatedly reading the system clock can slow down queries "
+"significantly on some systems, so it may be useful to set this parameter to "
+"off when only actual row counts, and not exact times, are needed. This "
+"parameter has no effect unless <varname>auto_explain.log_analyze</varname> is"
+" enabled. This parameter is on by default. Only superusers can change this "
+"setting."
+msgstr ""
+"<varname>auto_explain.log_timing</varname> contrôle l'affichage du "
+"chronométrage de chaque nœud lorsqu'un plan d'exécution est tracé&nbsp;; il "
+"s'agit de l'équivalent de l'option <literal>TIMING</literal> pour la commande"
+" <command>EXPLAIN</command>. La surcharge occasionnée par la lecture répétée "
+"de l'horloge système peut ralentir significativement l'exécution des requêtes"
+" sur certains systèmes. De ce fait, il peut être utile de désactiver ce "
+"paramètre quand seul le nombre de lignes exacts importe. Ce paramètre n'a pas"
+" d'effet tant que <varname>auto_explain.log_analyze</varname> n'est pas "
+"activé. Il est désactivé par défaut. Seuls les superutilisateurs peuvent "
+"modifier la valeur de ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:197
+msgid "<varname>auto_explain.log_triggers</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_triggers</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:199
+msgid "<varname>auto_explain.log_triggers</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration <varname>auto_explain.log_triggers</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:204
+msgid ""
+"<varname>auto_explain.log_triggers</varname> causes trigger execution "
+"statistics to be included when an execution plan is logged. This parameter "
+"has no effect unless <varname>auto_explain.log_analyze</varname> is enabled. "
+"This parameter is off by default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_triggers</varname> entraîne la prise en compte des "
+"statistiques d'exécution des triggers quand un plan d'exécution est tracé. Ce"
+" paramètre n'a pas d'effet tant que "
+"<varname>auto_explain.log_analyze</varname> n'est pas activé. Il est "
+"désactivé par défaut. Seuls les superutilisateurs peuvent modifier la valeur "
+"de ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:216
+msgid "<varname>auto_explain.log_verbose</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_verbose</varname> (<type>enum</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:218
+msgid "<varname>auto_explain.log_verbose</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_verbose</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:223
+msgid ""
+"<varname>auto_explain.log_verbose</varname> controls whether verbose details "
+"are printed when an execution plan is logged; it's equivalent to the "
+"<literal>VERBOSE</literal> option of <command>EXPLAIN</command>. This "
+"parameter is off by default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_verbose</varname> contrôle l'affichage des détails "
+"quand un plan d'exécution est tracé&nbsp;; il s'agit de l'équivalent de "
+"l'option <literal>VERBOSE</literal> pour la commande "
+"<command>EXPLAIN</command>. Ce paramètre est désactivé par défaut."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:234
+msgid "<varname>auto_explain.log_settings</varname> (<type>boolean</type>)"
+msgstr "<varname>auto_explain.log_settings</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:236
+msgid "<varname>auto_explain.log_settings</varname> configuration parameter"
+msgstr "<varname>auto_explain.log_settings</varname> configuration parameter"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:241
+msgid ""
+"<varname>auto_explain.log_settings</varname> controls whether information "
+"about modified configuration options is printed when an execution plan is "
+"logged. Only options affecting query planning with value different from the "
+"built-in default value are included in the output. This parameter is off by "
+"default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_settings</varname> contrôle quelles informations "
+"sont affichées à propos des options de configuration modifiées au moment où "
+"le plan est tracé. Ne sont incluses dans la sortie que les options impactant "
+"la planification de requêtes avec des valeurs différentes des défauts "
+"intégrés à PostgreSQL. Ce paramètre est désactivé par défaut. Seuls les "
+"superutilisateurs peuvent le changer."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:252
+msgid "<varname>auto_explain.log_format</varname> (<type>enum</type>)"
+msgstr "<varname>auto_explain.log_format</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:254
+msgid "<varname>auto_explain.log_format</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.log_format</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:259
+msgid ""
+"<varname>auto_explain.log_format</varname> selects the "
+"<command>EXPLAIN</command> output format to be used. The allowed values are "
+"<literal>text</literal>, <literal>xml</literal>, <literal>json</literal>, and"
+" <literal>yaml</literal>. The default is text. Only superusers can change "
+"this setting."
+msgstr ""
+"<varname>auto_explain.log_format</varname> sélectionne le format de sortie "
+"utilisé par la commande <command>EXPLAIN</command>. Les valeurs autorisées "
+"sont <literal>text</literal>, <literal>xml</literal>, <literal>json</literal>"
+" et <literal>yaml</literal>. Le format par défaut est le texte brut."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:293
+msgid "<varname>auto_explain.log_level</varname> (<type>enum</type>)"
+msgstr "<varname>auto_explain.log_level</varname> (<type>enum</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:295
+msgid "<varname>auto_explain.log_level</varname> configuration parameter"
+msgstr "<varname>auto_explain.log_level</varname> configuration parameter"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:300
+msgid ""
+"<varname>auto_explain.log_level</varname> selects the log level at which "
+"auto_explain will log the query plan. Valid values are "
+"<literal>DEBUG5</literal>, <literal>DEBUG4</literal>, "
+"<literal>DEBUG3</literal>, <literal>DEBUG2</literal>, "
+"<literal>DEBUG1</literal>, <literal>INFO</literal>, "
+"<literal>NOTICE</literal>, <literal>WARNING</literal>, and "
+"<literal>LOG</literal>. The default is <literal>LOG</literal>. Only "
+"superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_level</varname> sélectionne le niveau de trace à "
+"partir duquel auto_explain va tracer le plan. Les valeurs valides sont "
+"<literal>DEBUG5</literal>, <literal>DEBUG4</literal>, "
+"<literal>DEBUG3</literal>, <literal>DEBUG2</literal>, "
+"<literal>DEBUG1</literal>, <literal>INFO</literal>, "
+"<literal>NOTICE</literal>, <literal>WARNING</literal>, et "
+"<literal>LOG</literal>. Le défaut est <literal>LOG</literal>. Seuls les "
+"superutilisateurs peuvent changer ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:314
+msgid ""
+"<varname>auto_explain.log_nested_statements</varname> (<type>boolean</type>)"
+msgstr ""
+"<varname>auto_explain.log_nested_statements</varname> (<type>boolean</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:316
+msgid ""
+"<varname>auto_explain.log_nested_statements</varname> configuration parameter"
+msgstr ""
+"paramètre de configuration "
+"<varname>auto_explain.log_nested_statements</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:321
+msgid ""
+"<varname>auto_explain.log_nested_statements</varname> causes nested "
+"statements (statements executed inside a function) to be considered for "
+"logging. When it is off, only top-level query plans are logged. This "
+"parameter is off by default. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.log_nested_statements</varname> entraîne la prise en "
+"compte des ordres imbriqués (les requêtes exécutées dans une fonction) dans "
+"la trace. Quand il est désactivé, seuls les plans d'exécution de plus haut "
+"niveau sont tracés. Ce paramètre est désactivé par défaut. Seuls les "
+"superutilisateurs peuvent modifier ce paramètre."
+
+#. sect1/sect2/variablelist/varlistentry/term
+#: auto-explain.sgml:331
+msgid "<varname>auto_explain.sample_rate</varname> (<type>real</type>)"
+msgstr "<varname>auto_explain.sample_rate</varname> (<type>real</type>)"
+
+#. sect1/sect2/variablelist/varlistentry/term/indexterm/primary
+#: auto-explain.sgml:333
+msgid "<varname>auto_explain.sample_rate</varname> configuration parameter"
+msgstr "paramètre de configuration <varname>auto_explain.sample_rate</varname>"
+
+#. sect1/sect2/variablelist/varlistentry/listitem/para
+#: auto-explain.sgml:338
+msgid ""
+"<varname>auto_explain.sample_rate</varname> causes auto_explain to only "
+"explain a fraction of the statements in each session. The default is 1, "
+"meaning explain all the queries. In case of nested statements, either all "
+"will be explained or none. Only superusers can change this setting."
+msgstr ""
+"<varname>auto_explain.sample_rate</varname> force auto_explain à tracer le "
+"plan d'exécution que d'une fraction des requêtes de chaque session. La valeur"
+" par défaut est de 1, autrement dit toutes les requêtes. Dans le cas de "
+"requêtes imbriquées, soit toutes se voient tracées leur plan, soit aucune. "
+"Seuls les superutilisateurs peuvent modifier ce paramètre."
+
+#. sect1/sect2/para
+#: auto-explain.sgml:348
+msgid ""
+"In ordinary usage, these parameters are set in "
+"<filename>postgresql.conf</filename>, although superusers can alter them on-"
+"the-fly within their own sessions. Typical usage might be:"
+msgstr ""
+"D'ordinaire, ces paramètres sont configurés dans le fichier "
+"<filename>postgresql.conf</filename> mais les superutilisateurs peuvent les "
+"modifier en ligne pour leur propres sessions. Voici un exemple typique "
+"d'utilisation&nbsp;:"
+
+#. sect1/sect2/title
+#: auto-explain.sgml:363
+msgid "Example"
+msgstr "Exemple"
+
+#. sect1/sect2/para
+#: auto-explain.sgml:375
+msgid "This might produce log output such as:"
+msgstr ""
+"Ceci devrait produire un résultat de ce style dans les journaux "
+"applicatifs&nbsp;:"
+
+#. sect1/sect2/title
+#: auto-explain.sgml:395
+msgid "Author"
+msgstr "Auteur"
+
+#. sect1/sect2/para
+#: auto-explain.sgml:398
+msgid "Takahiro Itagaki <email>itagaki.takahiro@oss.ntt.co.jp</email>"
+msgstr "Takahiro Itagaki <email>itagaki.takahiro@oss.ntt.co.jp</email>"

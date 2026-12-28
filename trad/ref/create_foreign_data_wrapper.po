@@ -1,0 +1,295 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 1. TRADUCTIONS MANQUANTES : 1 passages
+# Passages jamais traduits : écrire la traduction dans msgstr.
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:107
+msgid ""
+"<replaceable class=\"parameter\">connection_function</replaceable> is the "
+"name of a previously registered function that will be called to generate the "
+"postgres connection string when a foreign server is used as part of <xref "
+"linkend=\"sql-createsubscription\"/>. If no connection function or "
+"<literal>NO CONNECTION</literal> is specified, then servers using this "
+"foreign data wrapper cannot be used for <literal>CREATE "
+"SUBSCRIPTION</literal>. The connection function must take three arguments: "
+"one of type <type>oid</type> for the user, one of type <type>oid</type> for "
+"the server, and an unused third argument of type <type>internal</type> (which"
+" prevents calling the function in other contexts)."
+msgstr ""
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 1 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_data_wrapper.sgml:104
+#, fuzzy
+#| msgid ""
+#| "<literal>HANDLER <replaceable "
+#| "class=\"parameter\">handler_function</replaceable></literal>"
+msgid ""
+"<literal>CONNECTION <replaceable "
+"class=\"parameter\">connection_function</replaceable></literal>"
+msgstr ""
+"<literal>HANDLER <replaceable "
+"class=\"parameter\">fonction_handler</replaceable></literal>"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 28 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_foreign_data_wrapper.sgml:8
+#: ref/create_foreign_data_wrapper.sgml:12
+msgid "CREATE FOREIGN DATA WRAPPER"
+msgstr "CREATE FOREIGN DATA WRAPPER"
+
+#. refentry/refmeta
+#: ref/create_foreign_data_wrapper.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_foreign_data_wrapper.sgml:18
+msgid "<refname>CREATE FOREIGN DATA WRAPPER</refname>"
+msgstr "<refname>CREATE FOREIGN DATA WRAPPER</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_foreign_data_wrapper.sgml:19
+msgid "define a new foreign-data wrapper"
+msgstr "définit un nouveau wrapper de données distantes"
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:33
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:36
+msgid ""
+"<command>CREATE FOREIGN DATA WRAPPER</command> creates a new foreign-data "
+"wrapper. The user who defines a foreign-data wrapper becomes its owner."
+msgstr ""
+"<command>CREATE FOREIGN DATA WRAPPER</command> crée un nouveau wrapper de "
+"données distantes. L'utilisateur qui définit un wrapper de données distantes "
+"devient son propriétaire."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:42
+msgid "The foreign-data wrapper name must be unique within the database."
+msgstr ""
+"Le nom du wrapper de données distantes doit être unique dans la base de "
+"données."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:46
+msgid "Only superusers can create foreign-data wrappers."
+msgstr ""
+"Seuls les superutilisateurs peuvent créer des wrappers de données distantes."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:51
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_data_wrapper.sgml:55
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:58
+msgid "The name of the foreign-data wrapper to be created."
+msgstr "Le nom du wrapper de données distantes à créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_data_wrapper.sgml:64
+msgid ""
+"<literal>HANDLER <replaceable "
+"class=\"parameter\">handler_function</replaceable></literal>"
+msgstr ""
+"<literal>HANDLER <replaceable "
+"class=\"parameter\">fonction_handler</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:66
+msgid ""
+"<replaceable class=\"parameter\">handler_function</replaceable> is the name "
+"of a previously registered function that will be called to retrieve the "
+"execution functions for foreign tables. The handler function must take no "
+"arguments, and its return type must be <type>fdw_handler</type>."
+msgstr ""
+"<replaceable class=\"parameter\">fonction_handler</replaceable> est le nom "
+"d'une fonction enregistrée précédemment qui sera appelée pour récupérer les "
+"fonctions d'exécution pour les tables distantes. La fonction de gestion ne "
+"prend pas d'arguments et son code retour doit être <type>fdw_handler</type>."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:74
+msgid ""
+"It is possible to create a foreign-data wrapper with no handler function, but"
+" foreign tables using such a wrapper can only be declared, not accessed."
+msgstr ""
+"Il est possible de créer un wrapper de données distantes sans fonction de "
+"gestion mais les tables distantes utilisant un tel wrapper peuvent seulement "
+"être déclarées mais pas utilisées."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_data_wrapper.sgml:82
+msgid ""
+"<literal>VALIDATOR <replaceable "
+"class=\"parameter\">validator_function</replaceable></literal>"
+msgstr ""
+"<literal>VALIDATOR <replaceable "
+"class=\"parameter\">fonction_validation</replaceable></literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:84
+msgid ""
+"<replaceable class=\"parameter\">validator_function</replaceable> is the name"
+" of a previously registered function that will be called to check the generic"
+" options given to the foreign-data wrapper, as well as options for foreign "
+"servers, user mappings and foreign tables using the foreign-data wrapper. If "
+"no validator function or <literal>NO VALIDATOR</literal> is specified, then "
+"options will not be checked at creation time. (Foreign-data wrappers will "
+"possibly ignore or reject invalid option specifications at run time, "
+"depending on the implementation.) The validator function must take two "
+"arguments: one of type <type>text[]</type>, which will contain the array of "
+"options as stored in the system catalogs, and one of type <type>oid</type>, "
+"which will be the OID of the system catalog containing the options. The "
+"return type is ignored; the function should report invalid options using the "
+"<function>ereport(ERROR)</function> function."
+msgstr ""
+"<replaceable class=\"parameter\">fonction_validation</replaceable> est le nom"
+" d'une fonction déjà enregistrée qui sera appelée pour vérifier les options "
+"génériques passées au wrapper de données distantes, ainsi que les options "
+"fournies au serveur distant, aux correspondances d'utilisateurs "
+"(<foreignphrase>user mappings</foreignphrase>) et aux tables distantes "
+"utilisant le wrapper de données distantes. Si aucune fonction de validation "
+"n'est spécifiée ou si <literal>NO VALIDATOR</literal> est spécifié, alors les"
+" options ne seront pas vérifiées au moment de la création. (Il est possible "
+"que les wrappers de données distantes ignorent ou rejettent des "
+"spécifications d'options invalides à l'exécution, en fonction de "
+"l'implémentation) La fonction de validation doit prendre deux "
+"arguments&nbsp;: l'un du type <type>text[]</type>, qui contiendra le tableau "
+"d'options, tel qu'il est stocké dans les catalogues systèmes, et l'autre de "
+"type <type>oid</type>, qui sera l'OID du catalogue système contenant les "
+"options. Le type de retour est inconnu&nbsp;; la fonction doit rapporter les "
+"options invalides grâce à la fonction <function>ereport(ERROR)</function>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_foreign_data_wrapper.sgml:123
+msgid ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">value</replaceable>' [, ... ] )</literal>"
+msgstr ""
+"<literal>OPTIONS ( <replaceable class=\"parameter\">option</replaceable> "
+"'<replaceable class=\"parameter\">valeur</replaceable>' [, ... ] )</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_foreign_data_wrapper.sgml:126
+msgid ""
+"This clause specifies options for the new foreign-data wrapper. The allowed "
+"option names and values are specific to each foreign data wrapper and are "
+"validated using the foreign-data wrapper's validator function. Option names "
+"must be unique."
+msgstr ""
+"Cette clause spécifie les options pour le nouveau wrapper de données "
+"distantes. Les noms et valeurs d'options autorisés sont spécifiques à chaque "
+"wrapper de données distantes. Ils sont validés par la fonction de validation "
+"du wrapper de données distantes. Les noms des options doivent être uniques."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:137
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:140
+msgid ""
+"<productname>PostgreSQL</productname>'s foreign-data functionality is still "
+"under active development. Optimization of queries is primitive (and mostly "
+"left to the wrapper, too). Thus, there is considerable room for future "
+"performance improvements."
+msgstr ""
+"La fonctionnalité de données distantes de "
+"<productname>PostgreSQL</productname> est toujours en développement actif. "
+"L'optimisation des requêtes est basique (et plutôt laissé aux bons soins du "
+"wrapper). Du coup, il existe certainement beaucoup de possibilités en terme "
+"d'amélioration des performances."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:148
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:151
+msgid "Create a useless foreign-data wrapper <literal>dummy</literal>:"
+msgstr "Créer un wrapper de données distantes <literal>bidon</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:158
+msgid ""
+"Create a foreign-data wrapper <literal>file</literal> with handler function "
+"<literal>file_fdw_handler</literal>:"
+msgstr ""
+"Créer un wrapper de données distantes <literal>file</literal> avec la "
+"fonction de validation <literal>file_fdw_validator</literal>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:166
+msgid ""
+"Create a foreign-data wrapper <literal>mywrapper</literal> with some options:"
+msgstr ""
+"Créer un wrapper de données distantes <literal>monwrapper</literal> avec des "
+"options&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:175
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:178
+msgid ""
+"<command>CREATE FOREIGN DATA WRAPPER</command> conforms to ISO/IEC 9075-9 "
+"(SQL/MED), with the exception that the <literal>HANDLER</literal> and "
+"<literal>VALIDATOR</literal> clauses are extensions and the standard clauses "
+"<literal>LIBRARY</literal> and <literal>LANGUAGE</literal> are not "
+"implemented in <productname>PostgreSQL</productname>."
+msgstr ""
+"<command>CREATE FOREIGN DATA WRAPPER</command> est conforme à la norme "
+"ISO/IEC 9075-9 (SQL/MED), à l'exception des clauses "
+"<literal>HANDLER</literal> et <literal>VALIDATOR</literal> qui sont des "
+"extensions, et des clauses <literal>LIBRARY</literal> et "
+"<literal>LANGUAGE</literal> qui ne sont pas implémentées dans "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/create_foreign_data_wrapper.sgml:186
+msgid ""
+"Note, however, that the SQL/MED functionality as a whole is not yet "
+"conforming."
+msgstr ""
+"Notez, cependant, que la fonctionnalité SQL/MED n'est pas encore conforme "
+"dans son ensemble."
+
+#. refentry/refsect1/title
+#: ref/create_foreign_data_wrapper.sgml:192
+msgid "See Also"
+msgstr "Voir aussi"

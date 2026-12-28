@@ -1,0 +1,155 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 20 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/create_access_method.sgml:8 ref/create_access_method.sgml:12
+msgid "CREATE ACCESS METHOD"
+msgstr "CREATE ACCESS METHOD"
+
+#. refentry/refmeta
+#: ref/create_access_method.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/create_access_method.sgml:18
+msgid "<refname>CREATE ACCESS METHOD</refname>"
+msgstr "<refname>CREATE ACCESS METHOD</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/create_access_method.sgml:19
+msgid "define a new access method"
+msgstr "Définir une nouvelle méthode d'accès"
+
+#. refentry/refsect1/title
+#: ref/create_access_method.sgml:31
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/create_access_method.sgml:34
+msgid "<command>CREATE ACCESS METHOD</command> creates a new access method."
+msgstr ""
+"<command>CREATE ACCESS METHOD</command> crée une nouvelle méthode d'accès."
+
+#. refentry/refsect1/para
+#: ref/create_access_method.sgml:38
+msgid "The access method name must be unique within the database."
+msgstr ""
+"Le nom de la méthode d'accès doit être unique au sein de la base de données."
+
+#. refentry/refsect1/para
+#: ref/create_access_method.sgml:42
+msgid "Only superusers can define new access methods."
+msgstr ""
+"Seuls les superutilisateurs peuvent définir de nouvelles méthodes d'accès."
+
+#. refentry/refsect1/title
+#: ref/create_access_method.sgml:47
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_access_method.sgml:51
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_access_method.sgml:54
+msgid "The name of the access method to be created."
+msgstr "Le nom de la méthode d'accès à créer."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_access_method.sgml:60
+msgid "<replaceable class=\"parameter\">access_method_type</replaceable>"
+msgstr "<replaceable class=\"parameter\">type_methode_access</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_access_method.sgml:63
+msgid ""
+"This clause specifies the type of access method to define. Only "
+"<literal>TABLE</literal> and <literal>INDEX</literal> are supported at "
+"present."
+msgstr ""
+"Cette clause spécifie le type de méthode d'accès à définir. Les types "
+"<literal>TABLE</literal> et <literal>INDEX</literal> sont les seuls possibles"
+" pour l'instant."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/create_access_method.sgml:71
+msgid "<replaceable class=\"parameter\">handler_function</replaceable>"
+msgstr "<replaceable class=\"parameter\">fonction_handler</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/create_access_method.sgml:74
+msgid ""
+"<replaceable class=\"parameter\">handler_function</replaceable> is the name "
+"(possibly schema-qualified) of a previously registered function that "
+"represents the access method. The handler function must be declared to take a"
+" single argument of type <type>internal</type>, and its return type depends "
+"on the type of access method; for <literal>TABLE</literal> access methods, it"
+" must be <type>table_am_handler</type> and for <literal>INDEX</literal> "
+"access methods, it must be <type>index_am_handler</type>. The C-level API "
+"that the handler function must implement varies depending on the type of "
+"access method. The table access method API is described in <xref "
+"linkend=\"tableam\"/> and the index access method API is described in <xref "
+"linkend=\"indexam\"/>."
+msgstr ""
+"<replaceable class=\"parameter\">fonction_handler</replaceable> est le nom "
+"d'une fonction existante (potentiellement qualité par le nom du schéma) "
+"représentant la méthode d'accès. La fonction gestionnaire doit être déclarée "
+"comme prenant un seul argument de type <type>internal</type>, et son type de "
+"données en retour dépend du type de la méthode d'accès&nbsp;; pour les "
+"méthodes d'accès <literal>TABLE</literal>, cela doit être "
+"<type>table_am_handler</type> et pour les méthodes d'accès "
+"<literal>INDEX</literal>, cela doit être <type>index_am_handler</type>. L'API"
+" niveau C que la fonction gestionnaire doit implémenter varie suivant le type"
+" de méthode d'accès. L'API de la méthode d'accès pour les tables est décrite "
+"dans <xref linkend=\"tableam\"/> et l'API de la méthode d'accès pour les "
+"index est décrite dans <xref linkend=\"indexam\"/>."
+
+#. refentry/refsect1/title
+#: ref/create_access_method.sgml:93
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/create_access_method.sgml:96
+msgid ""
+"Create an index access method <literal>heptree</literal> with handler "
+"function <literal>heptree_handler</literal>:"
+msgstr ""
+"Créer une méthode d'accès d'index <literal>heptree</literal> avec une "
+"fonction handler <literal>heptree_handler</literal>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/create_access_method.sgml:104
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/create_access_method.sgml:107
+msgid ""
+"<command>CREATE ACCESS METHOD</command> is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"<command>CREATE ACCESS METHOD</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/create_access_method.sgml:113
+msgid "See Also"
+msgstr "Voir aussi"

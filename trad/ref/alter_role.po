@@ -1,0 +1,565 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 65 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/alter_role.sgml:8 ref/alter_role.sgml:12
+msgid "ALTER ROLE"
+msgstr "ALTER ROLE"
+
+#. refentry/refmeta
+#: ref/alter_role.sgml:13
+msgid ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Language Statements</refmiscinfo>"
+msgstr ""
+"<manvolnum>7</manvolnum> <refmiscinfo>SQL - Instructions du "
+"langage</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/alter_role.sgml:18
+msgid "<refname>ALTER ROLE</refname>"
+msgstr "<refname>ALTER ROLE</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/alter_role.sgml:19
+msgid "change a database role"
+msgstr "Modifier un rôle de base de données"
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:56
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:59
+msgid ""
+"<command>ALTER ROLE</command> changes the attributes of a "
+"<productname>PostgreSQL</productname> role."
+msgstr ""
+"<command>ALTER ROLE</command> modifie les propriétés d'un rôle "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:64
+msgid ""
+"The first variant of this command listed in the synopsis can change many of "
+"the role attributes that can be specified in <link linkend=\"sql-"
+"createrole\"><command>CREATE ROLE</command></link>. (All the possible "
+"attributes are covered, except that there are no options for adding or "
+"removing memberships; use <link linkend=\"sql-"
+"grant\"><command>GRANT</command></link> and <link linkend=\"sql-"
+"revoke\"><command>REVOKE</command></link> for that.) Attributes not mentioned"
+" in the command retain their previous settings. Database superusers can "
+"change any of these settings for any role, except for changing the "
+"<literal>SUPERUSER</literal> property for the"
+msgstr ""
+"La première variante listée dans le synopsis permet de modifier la plupart "
+"des attributs de rôle spécifiables dans la commande <link linkend=\"sql-"
+"createrole\"><command>CREATE ROLE</command></link>. (Tous les attributs "
+"possibles sont couverts, à l'exception de la gestion des appartenances&nbsp;;"
+" <link linkend=\"sql-grant\"><command>GRANT</command></link> et <link "
+"linkend=\"sql-revoke\"><command>REVOKE</command></link> sont utilisés pour "
+"cela.) Les attributs qui ne sont pas mentionnés dans la commande conservent "
+"leur paramétrage précédent. Tous ces attributs peuvent être modifiés par les "
+"superutilisateurs de base de données, saif l'attribut "
+"<literal>SUPERUSER</literal> pour le"
+
+#. refentry/refsect1/para/glossterm
+#: ref/alter_role.sgml:74
+msgid "bootstrap superuser"
+msgstr ""
+"superutilisateur de démarrage (<foreignphrase>bootstrap</foreignphrase>"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:74
+msgid ""
+". Non-superuser roles having <literal>CREATEROLE</literal> privilege can "
+"change most of these properties, but only for non-superuser and non-"
+"replication roles for which they have been granted <literal>ADMIN "
+"OPTION</literal>. Non-superusers cannot change the "
+"<literal>SUPERUSER</literal> property and can change the "
+"<literal>CREATEDB</literal>, <literal>REPLICATION</literal>, and "
+"<literal>BYPASSRLS</literal> properties only if they possess the "
+"corresponding property themselves. Ordinary roles can only change their own "
+"password."
+msgstr ""
+". Les rôles qui ne sont pas superutilisateur et qui ont l'attribut "
+"<literal>CREATEROLE</literal> peuvent modifier la plupart de ces propriétés, "
+"mais seulement pour les rôles qui n'ont pas les attributs SUPERUSER et "
+"REPLICATION sur lesquels ils ont le droit <literal>ADMIN OPTION</literal>. "
+"Les utilisateurs standards ne peuvent pas modifier l'attribut "
+"<literal>SUPERUSER</literal> et peuvent modifier les attributs "
+"<literal>CREATEDB</literal>, <literal>REPLICATION</literal> et "
+"<literal>BYPASSRLS</literal> seulement s'ils possèdent eux-mêmes l'attribut "
+"correspondant. Les rôles ordinaires ne peuvent modifier que leur mot de "
+"passe."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:87
+msgid ""
+"The second variant changes the name of the role. Database superusers can "
+"rename any role. Roles having <literal>CREATEROLE</literal> privilege can "
+"rename non-superuser roles for which they have been granted <literal>ADMIN "
+"OPTION</literal>. The current session user cannot be renamed. (Connect as a "
+"different user if you need to do that.) Because "
+"<literal>MD5</literal>-encrypted passwords use the role name as cryptographic"
+" salt, renaming a role clears its password if the password is "
+"<literal>MD5</literal>-encrypted."
+msgstr ""
+"La deuxième variante permet de modifier le nom du rôle. Les superutilisateurs"
+" peuvent renommer n'importe quel rôle. Les rôles disposant de l'attribut "
+"<literal>CREATEROLE</literal> peuvent renommer tout rôle qui n'est pas "
+"superutilisateur et pour lequel ils ont le droit <literal>ADMIN "
+"OPTION</literal>. L'utilisateur de la session en cours ne peut pas être "
+"renommé. (On se connectera sous un autre utilisateur pour cela.) Comme les "
+"mots de passe chiffrés par <literal>MD5</literal> utilisent le nom du rôle "
+"comme sel de chiffrement, renommer un rôle efface son mot de passe si ce "
+"dernier est chiffré avec <literal>MD5</literal>."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:99
+msgid ""
+"The remaining variants change a role's session default for a configuration "
+"variable, either for all databases or, when the <literal>IN "
+"DATABASE</literal> clause is specified, only for sessions in the named "
+"database. If <literal>ALL</literal> is specified instead of a role name, this"
+" changes the setting for all roles. Using <literal>ALL</literal> with "
+"<literal>IN DATABASE</literal> is effectively the same as using the command "
+"<literal>ALTER DATABASE ... SET ...</literal>."
+msgstr ""
+"Les autres variantes modifient la valeur par défaut d'une variable de "
+"configuration de session pour un rôle, soit pour toutes les bases soit, quand"
+" la clause <literal>IN DATABASE</literal> est spécifiée, uniquement pour les "
+"sessions dans la base nommée. Si <literal>ALL</literal> est indiqué à la "
+"place d'un nom de rôle, ceci modifie le paramétrage de tous les rôles. "
+"Utiliser <literal>ALL</literal> avec <literal>IN DATABASE</literal> est en "
+"effet identique à utiliser la commande <literal>ALTER DATABASE ... SET "
+"...</literal>."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:109
+msgid ""
+"Whenever the role subsequently starts a new session, the specified value "
+"becomes the session default, overriding whatever setting is present in "
+"<filename>postgresql.conf</filename> or has been received from the "
+"<command>postgres</command> command line. This only happens at login time; "
+"executing <link linkend=\"sql-set-role\"><command>SET ROLE</command></link> "
+"or <link linkend=\"sql-set-session-authorization\"><command>SET SESSION "
+"AUTHORIZATION</command></link> does not cause new configuration values to be "
+"set. Settings set for all databases are overridden by database-specific "
+"settings attached to a role. Settings for specific databases or specific "
+"roles override settings for all roles."
+msgstr ""
+"Quand le rôle lance une nouvelle session après cela, la valeur spécifiée "
+"devient la valeur par défaut de la session, surchargeant tout paramétrage "
+"présent dans <filename>postgresql.conf</filename> ou provenant de la ligne de"
+" commande de <command>postgres</command>. Ceci arrive seulement lors de la "
+"connexion&nbsp;; exécuter <link linkend=\"sql-set-role\"><command>SET "
+"ROLE</command></link> ou <link linkend=\"sql-set-session-"
+"authorization\"><command>SET SESSION AUTHORIZATION</command></link> ne cause "
+"pas la configuration de nouvelles valeurs pour les paramètres. L'ensemble des"
+" paramètres pour toutes les bases est surchargé par les paramètres "
+"spécifiques à cette base attachés à un rôle. La configuration pour une base "
+"de données spécifique ou pour un rôle spécifique surcharge la configuration "
+"pour tous les rôles."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:123
+msgid ""
+"Superusers can change anyone's session defaults. Roles having "
+"<literal>CREATEROLE</literal> privilege can change defaults for non-superuser"
+" roles for which they have been granted <literal>ADMIN OPTION</literal>. "
+"Ordinary roles can only set defaults for themselves. Certain configuration "
+"variables cannot be set this way, or can only be set if a superuser issues "
+"the command. Only superusers can change a setting for all roles in all "
+"databases."
+msgstr ""
+"Les superutilisateurs peuvent modifier les valeurs de session de n'importe "
+"quel utilisateur. Les rôles disposant de l'attribut "
+"<literal>CREATEROLE</literal> peuvent modifier les valeurs par défaut pour "
+"les rôles ordinaires (non superutilisateurs et non réplication) pour lesquels"
+" ils ont l'option <literal>ADMIN OPTION</literal>. Les rôles standards "
+"peuvent seulement configurer des valeurs par défaut pour eux-mêmes. Certaines"
+" variables ne peuvent être configurées de cette façon ou seulement par un "
+"superutilisateur. Seuls les superutilisateurs peuvent modifier un paramétrage"
+" pour tous les rôles dans toutes les bases de données."
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:134
+msgid "Parameters"
+msgstr "Paramètres"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:138
+msgid "<replaceable class=\"parameter\">name</replaceable>"
+msgstr "<replaceable class=\"parameter\">name</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:141
+msgid "The name of the role whose attributes are to be altered."
+msgstr "Le nom du rôle dont les attributs sont modifiés."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:147
+msgid "<literal>CURRENT_ROLE</literal>"
+msgstr "<literal>CURRENT_ROLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:148
+msgid "<literal>CURRENT_USER</literal>"
+msgstr "<literal>CURRENT_USER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:151
+msgid "Alter the current user instead of an explicitly identified role."
+msgstr ""
+"Modifie l'utilisateur actuel au lieu d'un rôle identifié explicitement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:157
+msgid "<literal>SESSION_USER</literal>"
+msgstr "<literal>SESSION_USER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:160
+msgid ""
+"Alter the current session user instead of an explicitly identified role."
+msgstr ""
+"Modifie l'utilisateur de la session courante au lieu d'un rôle identifié "
+"explicitement."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:167
+msgid "<literal>SUPERUSER</literal>"
+msgstr "<literal>SUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:168
+msgid "<literal>NOSUPERUSER</literal>"
+msgstr "<literal>SUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:169
+msgid "<literal>CREATEDB</literal>"
+msgstr "<literal>NOSUPERUSER</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:170
+msgid "<literal>NOCREATEDB</literal>"
+msgstr "<literal>CREATEDB</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:171
+msgid "<literal>CREATEROLE</literal>"
+msgstr "<literal>NOCREATEDB</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:172
+msgid "<literal>NOCREATEROLE</literal>"
+msgstr "<literal>CREATEROLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:173
+msgid "<literal>INHERIT</literal>"
+msgstr "<literal>NOCREATEROLE</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:174
+msgid "<literal>NOINHERIT</literal>"
+msgstr "<literal>INHERIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:175
+msgid "<literal>LOGIN</literal>"
+msgstr "<literal>NOINHERIT</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:176
+msgid "<literal>NOLOGIN</literal>"
+msgstr "<literal>LOGIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:177
+msgid "<literal>REPLICATION</literal>"
+msgstr "<literal>NOLOGIN</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:178
+msgid "<literal>NOREPLICATION</literal>"
+msgstr "<literal>REPLICATION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:179
+msgid "<literal>BYPASSRLS</literal>"
+msgstr "<literal>NOREPLICATION</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:180
+msgid "<literal>NOBYPASSRLS</literal>"
+msgstr "<literal>BYPASSRLS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:181
+msgid ""
+"<literal>CONNECTION LIMIT</literal> <replaceable "
+"class=\"parameter\">connlimit</replaceable>"
+msgstr "<literal>NOBYPASSRLS</literal>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:182
+msgid ""
+"[ <literal>ENCRYPTED</literal> ] <literal>PASSWORD</literal> '<replaceable "
+"class=\"parameter\">password</replaceable>'"
+msgstr ""
+"<literal>CONNECTION LIMIT</literal> <replaceable "
+"class=\"parameter\">limite_connexion</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:183
+msgid "<literal>PASSWORD NULL</literal>"
+msgstr ""
+"[ <literal>ENCRYPTED</literal> ] <literal>PASSWORD</literal> <replaceable "
+"class=\"parameter\">mot_de_passe</replaceable> | PASSWORD NULL"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:184
+msgid ""
+"<literal>VALID UNTIL</literal> '<replaceable "
+"class=\"parameter\">timestamp</replaceable>'"
+msgstr ""
+"<literal>VALID UNTIL</literal> '<replaceable "
+"class=\"parameter\">dateheure</replaceable>'"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:187
+msgid ""
+"These clauses alter attributes originally set by <link linkend=\"sql-"
+"createrole\"><command>CREATE ROLE</command></link>. For more information, see"
+" the <command>CREATE ROLE</command> reference page."
+msgstr ""
+"Ces clauses modifient les attributs originairement configurés par <link "
+"linkend=\"sql-createrole\"><command>CREATE ROLE</command></link>. Pour plus "
+"d'informations, voir la page de référence <command>CREATE ROLE</command>."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:195
+msgid "<replaceable>new_name</replaceable>"
+msgstr "<replaceable>nouveau_nom</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:198
+msgid "The new name of the role."
+msgstr "Le nouveau nom du rôle."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:204
+msgid "<replaceable>database_name</replaceable>"
+msgstr "<replaceable>nom_base</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:207
+msgid "The name of the database the configuration variable should be set in."
+msgstr "Le nom d'une base où se fera la configuration de la variable."
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:213
+msgid "<replaceable>configuration_parameter</replaceable>"
+msgstr "<replaceable>paramètre</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/term
+#: ref/alter_role.sgml:214
+msgid "<replaceable>value</replaceable>"
+msgstr "<replaceable>valeur</replaceable>"
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:217
+msgid ""
+"Set this role's session default for the specified configuration parameter to "
+"the given value. If <replaceable>value</replaceable> is "
+"<literal>DEFAULT</literal> or, equivalently, <literal>RESET</literal> is "
+"used, the role-specific variable setting is removed, so the role will inherit"
+" the system-wide default setting in new sessions. Use <literal>RESET "
+"ALL</literal> to clear all role-specific settings. <literal>SET FROM "
+"CURRENT</literal> saves the session's current value of the parameter as the "
+"role-specific value. If <literal>IN DATABASE</literal> is specified, the "
+"configuration parameter is set or removed for the given role and database "
+"only."
+msgstr ""
+"Positionne la valeur de session par défaut à "
+"<replaceable>valeur</replaceable> pour le paramètre de configuration "
+"<replaceable>paramètre</replaceable>. Si <literal>DEFAULT</literal> est donné"
+" pour <replaceable>valeur</replaceable> ou, de façon équivalente, si "
+"<literal>RESET</literal> est utilisé, le positionnement spécifique de la "
+"variable pour le rôle est supprimé. De cette façon, le rôle hérite de la "
+"valeur système par défaut pour les nouvelles sessions. <literal>RESET "
+"ALL</literal> est utilisé pour supprimer tous les paramétrages du rôle. "
+"<literal>SET FROM CURRENT</literal> sauvegarde la valeur de la session de ce "
+"paramètre en tant que valeur du rôle. Si <literal>IN DATABASE</literal> est "
+"précisé, le paramètre de configuration est initialisé ou supprimé seulement "
+"pour le rôle et la base indiqués."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:231
+msgid ""
+"Role-specific variable settings take effect only at login; <link "
+"linkend=\"sql-set-role\"><command>SET ROLE</command></link> and <link "
+"linkend=\"sql-set-session-authorization\"><command>SET SESSION "
+"AUTHORIZATION</command></link> do not process role-specific variable "
+"settings."
+msgstr ""
+"Les paramètres spécifiques au rôle ne prennent effet qu'à la connexion&nbsp;;"
+" <link linkend=\"sql-set-role\"><command>SET ROLE</command></link> et <link "
+"linkend=\"sql-set-session-authorization\"><command>SET SESSION "
+"AUTHORIZATION</command></link> ne traitent pas les paramètres de rôles."
+
+#. refentry/refsect1/variablelist/varlistentry/listitem/para
+#: ref/alter_role.sgml:238
+msgid ""
+"See <xref linkend=\"sql-set\"/> and <xref linkend=\"runtime-config\"/> for "
+"more information about allowed parameter names and values."
+msgstr ""
+"Voir <xref linkend=\"sql-set\"/> et <xref linkend=\"runtime-config\"/> pour "
+"plus d'informations sur les noms de paramètres et valeurs autorisées."
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:248
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:251
+msgid ""
+"Use <link linkend=\"sql-createrole\"><command>CREATE ROLE</command></link> to"
+" add new roles, and <link linkend=\"sql-droprole\"><command>DROP "
+"ROLE</command></link> to remove a role."
+msgstr ""
+"<link linkend=\"sql-createrole\"><command>CREATE ROLE</command></link> est "
+"utilisé pour ajouter de nouveaux rôles et <link linkend=\"sql-"
+"droprole\"><command>DROP ROLE</command></link> pour les supprimer."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:256
+msgid ""
+"<command>ALTER ROLE</command> cannot change a role's memberships. Use <link "
+"linkend=\"sql-grant\"><command>GRANT</command></link> and <link "
+"linkend=\"sql-revoke\"><command>REVOKE</command></link> to do that."
+msgstr ""
+"<command>ALTER ROLE</command> ne peut pas modifier les appartenances à un "
+"rôle. <link linkend=\"sql-grant\"><command>GRANT</command></link> et <link "
+"linkend=\"sql-revoke\"><command>REVOKE</command></link> sont conçus pour "
+"cela."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:263
+msgid ""
+"Caution must be exercised when specifying an unencrypted password with this "
+"command. The password will be transmitted to the server in cleartext, and it "
+"might also be logged in the client's command history or the server log. <xref"
+" linkend=\"app-psql\"/> contains a command <command>\\password</command> that"
+" can be used to change a role's password without exposing the cleartext "
+"password."
+msgstr ""
+"Faites attention lorsque vous précisez un mot de passe non chiffré avec cette"
+" commande. Le mot de passe sera transmis en clair au serveur. Il pourrait se "
+"trouver tracer dans l'historique des commandes du client et dans les traces "
+"du serveur. <xref linkend=\"app-psql\"/> contient une commande "
+"<command>\\password</command> qui peut être utilisé pour changer le mot de "
+"passe d'un rôle sans exposer le mot de passe en clair."
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:273
+msgid ""
+"It is also possible to tie a session default to a specific database rather "
+"than to a role; see <xref linkend=\"sql-alterdatabase\"/>. If there is a "
+"conflict, database-role-specific settings override role-specific ones, which "
+"in turn override database-specific ones."
+msgstr ""
+"Il est également possible de lier une valeur de session par défaut à une base"
+" de données plutôt qu'à un rôle&nbsp;; voir <xref linkend=\"sql-"
+"alterdatabase\"/>. S'il y a un conflit, les paramètres spécifiques à la paire"
+" base de données/rôle surchargent ceux spécifiques au rôle, qui eux-même "
+"surchargent ceux spécifiques à la base de données."
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:282
+msgid "Examples"
+msgstr "Exemples"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:285
+msgid "Change a role's password:"
+msgstr "Modifier le mot de passe d'un rôle&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:293
+msgid "Remove a role's password:"
+msgstr "Supprimer le mot de passe d'un rôle&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:301
+msgid ""
+"Change a password expiration date, specifying that the password should expire"
+" at midday on 4th May 2015 using the time zone which is one hour ahead of "
+"<acronym>UTC</acronym>:"
+msgstr ""
+"Modifier la date d'expiration d'un mot de passe, en spécifiant que le mot de "
+"passe doit expirer à midi le 4 mai 2015 fuseau horaire <acronym>UTC</acronym>"
+" plus 1 heure&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:310
+msgid "Make a password valid forever:"
+msgstr "Créer un mot de passe toujours valide&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:317
+msgid "Give a role the ability to manage other roles and create new databases:"
+msgstr ""
+"Donner à un rôle la capacité de créer d'autres rôles et de nouvelles bases de"
+" données&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:325
+msgid ""
+"Give a role a non-default setting of the <xref linkend=\"guc-maintenance-"
+"work-mem\"/> parameter:"
+msgstr ""
+"Donner à un rôle une valeur différente de celle par défaut pour le paramètre "
+"<xref linkend=\"guc-maintenance-work-mem\"/>&nbsp;:"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:334
+msgid ""
+"Give a role a non-default, database-specific setting of the <xref "
+"linkend=\"guc-client-min-messages\"/> parameter:"
+msgstr ""
+"Donner à un rôle une configuration différente, spécifique à une base de "
+"données, du paramètre <xref linkend=\"guc-client-min-messages\"/>&nbsp;:"
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:343
+msgid "Compatibility"
+msgstr "Compatibilité"
+
+#. refentry/refsect1/para
+#: ref/alter_role.sgml:346
+msgid ""
+"The <command>ALTER ROLE</command> statement is a "
+"<productname>PostgreSQL</productname> extension."
+msgstr ""
+"L'instruction <command>ALTER ROLE</command> est une extension "
+"<productname>PostgreSQL</productname>."
+
+#. refentry/refsect1/title
+#: ref/alter_role.sgml:352
+msgid "See Also"
+msgstr "Voir aussi"

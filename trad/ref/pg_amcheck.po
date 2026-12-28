@@ -1,0 +1,1229 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PostgreSQL 19\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# ======================================================================
+# 2. TRADUCTIONS À RELIRE (fuzzy) : 4 passages
+# Traduction reprise d'une version précédente, mais le texte anglais a
+# changé depuis. La ligne « #| msgid » montre l'ancien texte anglais :
+# comparer avec msgid, corriger msgstr, puis supprimer la ligne « #, fuzzy ».
+# ======================================================================
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:44
+#, fuzzy
+#| msgid ""
+#| "Only ordinary and toast table relations, materialized views, sequences, and "
+#| "btree indexes are currently supported. Other relation types are silently "
+#| "skipped."
+msgid ""
+"Only ordinary and TOAST table relations, materialized views, sequences, and "
+"btree indexes are currently supported. Other relation types are silently "
+"skipped."
+msgstr ""
+"Seuls les relations de tables ordinaires et de tables TOAST, les vues "
+"matérialisées, les séquences et les index BTree sont actuellement acceptés. "
+"Les autres types de relation sont silencieusement ignorés."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:279
+#, fuzzy
+#| msgid ""
+#| "By default, if a table is checked, its toast table, if any, will also be "
+#| "checked, even if it is not explicitly selected by an option such as "
+#| "<literal>--table</literal> or <literal>--relation</literal>. This option "
+#| "suppresses that behavior."
+msgid ""
+"By default, if a table is checked, its TOAST table, if any, will also be "
+"checked, even if it is not explicitly selected by an option such as "
+"<literal>--table</literal> or <literal>--relation</literal>. This option "
+"suppresses that behavior."
+msgstr ""
+"Par défaut, si une table est vérifiée, sa table TOAST sera aussi vérifiée, "
+"même si elle n'est pas explicitement sélectionnée par une option telle que "
+"<literal>--table</literal> ou <literal>--relation</literal>. Cette option "
+"désactive ce comportement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:309
+#, fuzzy
+#| msgid ""
+#| "By default, whenever a toast pointer is encountered in a table, a lookup is "
+#| "performed to ensure that it references apparently-valid entries in the toast "
+#| "table. These checks can be quite slow, and this option can be used to skip "
+#| "them."
+msgid ""
+"By default, whenever a TOAST pointer is encountered in a table, a lookup is "
+"performed to ensure that it references apparently-valid entries in the TOAST "
+"table. These checks can be quite slow, and this option can be used to skip "
+"them."
+msgstr ""
+"Par défaut, quand un pointeur TOAST est rencontré sur une table, une "
+"recherche est réalisée pour s'assurer qu'elle référence toujours des entrés "
+"apparemment valides dans la table TOAST. Ces vérifications peuvent être assez"
+" lentes, et cette option peut être utilisée pour ne pas les faire."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:368
+#, fuzzy
+#| msgid ""
+#| "End checking at the specified block number. An error will occur if the table "
+#| "relation being checked has fewer than this number of blocks. This option does"
+#| " not apply to indexes, and is probably only useful when checking a single "
+#| "table relation. If both a regular table and a toast table are checked, this "
+#| "option will apply to both, but higher-numbered toast blocks may still be "
+#| "accessed while validating toast pointers, unless that is suppressed using "
+#| "<option>--exclude-toast-pointers</option>."
+msgid ""
+"End checking at the specified block number. An error will occur if the table "
+"relation being checked has fewer than this number of blocks. This option does"
+" not apply to indexes, and is probably only useful when checking a single "
+"table relation. If both a regular table and a TOAST table are checked, this "
+"option will apply to both, but higher-numbered TOAST blocks may still be "
+"accessed while validating TOAST pointers, unless that is suppressed using "
+"<option>--exclude-toast-pointers</option>."
+msgstr ""
+"Termine la vérification au numéro de bloc mentionné. Une erreur surviendra si"
+" la table en cours de vérification a moins de blocs que ce numéro. Cette "
+"option ne s'applique pas aux index et est probablement uniquement utile lors "
+"de la vérification d'une seule table. Si une table normale et une table TOAST"
+" sont vérifiées, cette option s'appliquera aux deux mais des blocs supérieurs"
+" du TOAST pourraient être accédés pour valider les pointeurs des valeurs "
+"TOAST, sauf si cela est désactivé avec l'option <option>--exclude-toast-"
+"pointers</option>."
+
+# ======================================================================
+# 3. TRADUCTIONS TERMINÉES : 131 passages
+# Rien à faire, sauf pour corriger une traduction.
+# ======================================================================
+#. refentry/indexterm/primary
+#: ref/pg_amcheck.sgml:8
+msgid "pg_amcheck"
+msgstr "pg_amcheck"
+
+#. refentry/refmeta/refentrytitle
+#: ref/pg_amcheck.sgml:12
+msgid "<application>pg_amcheck</application>"
+msgstr "<application>pg_amcheck</application>"
+
+#. refentry/refmeta
+#: ref/pg_amcheck.sgml:13
+msgid "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+msgstr "<manvolnum>1</manvolnum> <refmiscinfo>Application</refmiscinfo>"
+
+#. refentry/refnamediv
+#: ref/pg_amcheck.sgml:18
+msgid "<refname>pg_amcheck</refname>"
+msgstr "<refname>pg_amcheck</refname>"
+
+#. refentry/refnamediv/refpurpose
+#: ref/pg_amcheck.sgml:19
+msgid ""
+"checks for corruption in one or more <productname>PostgreSQL</productname> "
+"databases"
+msgstr ""
+"vérifie la corruption d'une ou plusieurs bases de données "
+"<productname>PostgreSQL</productname>"
+
+#. refentry/refsect1/title
+#: ref/pg_amcheck.sgml:32
+msgid "Description"
+msgstr "Description"
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:35
+msgid ""
+"<application>pg_amcheck</application> supports running <xref "
+"linkend=\"amcheck\"/>'s corruption checking functions against one or more "
+"databases, with options to select which schemas, tables and indexes to check,"
+" which kinds of checking to perform, and whether to perform the checks in "
+"parallel, and if so, the number of parallel connections to establish and use."
+msgstr ""
+"<application>pg_amcheck</application> exécute les fonctions de vérification "
+"de corruption fournies par <xref linkend=\"amcheck\"/> sur une ou plusieurs "
+"bases de données, avec des options pour sélectionner schémas, tables et index"
+" à vérifier, et s'il faut réaliser les tests en parallèle et, si oui, le "
+"nombre de connexions parallélisées à établir et utiliser."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:50
+msgid ""
+"If <literal>dbname</literal> is specified, it should be the name of a single "
+"database to check, and no other database selection options should be present."
+" Otherwise, if any database selection options are present, all matching "
+"databases will be checked. If no such options are present, the default "
+"database will be checked. Database selection options include "
+"<option>--all</option>, <option>--database</option> and <option>--exclude-"
+"database</option>. They also include <option>--relation</option>, "
+"<option>--exclude-relation</option>, <option>--table</option>, "
+"<option>--exclude-table</option>, <option>--index</option>, and "
+"<option>--exclude-index</option>, but only when such options are used with a "
+"three-part pattern (e.g. <option>mydb*.myschema*.myrel*</option>). Finally, "
+"they include <option>--schema</option> and <option>--exclude-schema</option> "
+"when such options are used with a two-part pattern (e.g. "
+"<option>mydb*.myschema*</option>)."
+msgstr ""
+"Si <literal>nom_base</literal> est précisé, elle devra correspondre au nom "
+"d'une base à vérifier, et aucune autre option de sélection de base ne devra "
+"être présente. Sinon, toutes les bases correspondantes seront vérifiées. Si "
+"aucune de ces options n'est présente, la base de données par défaut sera "
+"vérifiée. Les options de sélection de bases incluent <option>--all</option>, "
+"<option>--database</option> et <option>--exclude-database</option>. Elles "
+"incluent aussi <option>--relation</option>, <option>--exclude-"
+"relation</option>, <option>--table</option>, <option>--exclude-"
+"table</option>, <option>--index</option> et <option>--exclude-index</option>,"
+" mais seulement quand de telles options sont utilisées avec un motif en trois"
+" parties(par exemple, <option>mabase*.monschema*.marelation*</option>). "
+"Enfin, elles incluent <option>--schema</option> et <option>--exclude-"
+"schema</option> quand ces options sont utilisées avec un motif en deux "
+"parties(par exemple, <option>mabase*.monschema*</option>)."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:68
+msgid ""
+"<replaceable>dbname</replaceable> can also be a <link linkend=\"libpq-"
+"connstring\">connection string</link>."
+msgstr ""
+"<replaceable>nom_base</replaceable> peut aussi être remplacé par une <link "
+"linkend=\"libpq-connstring\">chaîne de connexion</link>."
+
+#. refentry/refsect1/title
+#: ref/pg_amcheck.sgml:74
+msgid "Options"
+msgstr "Options"
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:77
+msgid "The following command-line options control what is checked:"
+msgstr ""
+"Les lignes de commande suivante contrôlent ce qui doit être vérifié&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:81
+msgid "<option>-a</option>"
+msgstr "<option>-a</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:82
+msgid "<option>--all</option>"
+msgstr "<option>--all</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:85
+msgid ""
+"Check all databases, except for any excluded via <option>--exclude-"
+"database</option>."
+msgstr ""
+"Vérifie toutes les bases de données, sauf celles exclues avec "
+"<option>--exclude-database</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:92
+msgid "<option>-d <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-d <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:93
+msgid ""
+"<option>--database=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--database=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:96
+msgid ""
+"Check databases matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>, "
+"except for any excluded by <option>--exclude-database</option>. This option "
+"can be specified more than once."
+msgstr ""
+"Vérifie les bases de données correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link>, "
+"indiqué en dehors de celles exclues par l'option <option>--exclude-"
+"database</option>. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:105
+msgid "<option>-D <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-D <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:106
+msgid ""
+"<option>--exclude-database=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-database=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:109
+msgid ""
+"Exclude databases matching the given <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>. "
+"This option can be specified more than once."
+msgstr ""
+"Exclut les bases de données correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:117
+msgid "<option>-i <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-i <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:118
+msgid ""
+"<option>--index=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--index=<replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:121
+msgid ""
+"Check indexes matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>, "
+"unless they are otherwise excluded. This option can be specified more than "
+"once."
+msgstr ""
+"Vérifie les index correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué, sauf s'ils sont exclus d'une autre façon. Cette option peut être "
+"utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:127
+msgid ""
+"This is similar to the <option>--relation</option> option, except that it "
+"applies only to indexes, not to other relation types."
+msgstr ""
+"Ceci est similaire à l'option <option>--relation</option>, sauf qu'il "
+"s'applique seulement aux index, et non pas aux autres types de relation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:134
+msgid "<option>-I <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-I <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:135
+msgid ""
+"<option>--exclude-index=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-index=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:138
+msgid ""
+"Exclude indexes matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>. "
+"This option can be specified more than once."
+msgstr ""
+"Exclut les index correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:143
+msgid ""
+"This is similar to the <option>--exclude-relation</option> option, except "
+"that it applies only to indexes, not other relation types."
+msgstr ""
+"Ceci est similaire à l'option <option>--exclude-relation</option>, sauf qu'il"
+" s'applique seulement aux index, et non pas aux autres types de relation."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:150
+msgid "<option>-r <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-r <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:151
+msgid ""
+"<option>--relation=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--relation=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:154
+msgid ""
+"Check relations matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>, "
+"unless they are otherwise excluded. This option can be specified more than "
+"once."
+msgstr ""
+"Vérifie les relations correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué, sauf si elles sont exclues autrement. Cette option peut être "
+"utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:160
+msgid ""
+"Patterns may be unqualified, e.g. <literal>myrel*</literal>, or they may be "
+"schema-qualified, e.g. <literal>myschema*.myrel*</literal> or database-"
+"qualified and schema-qualified, e.g. "
+"<literal>mydb*.myschema*.myrel*</literal>. A database-qualified pattern will "
+"add matching databases to the list of databases to be checked."
+msgstr ""
+"Les motifs peuvent être sans qualification de schéma, par exemple "
+"<literal>marelation*</literal>, ou ils peuvent avoir une qualification comme "
+"<literal>monschema*.marelation*</literal> ou une qualification de base et de "
+"schéma, par exemple <literal>mabase*.monschema*.marelation*</literal>. Un "
+"motif avec une qualification de base ajoutera la correspondance de bases à la"
+" liste des bases de données à vérifier."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:171
+msgid "<option>-R <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-R <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:172
+msgid ""
+"<option>--exclude-relation=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-relation=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:175
+msgid ""
+"Exclude relations matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>. "
+"This option can be specified more than once."
+msgstr ""
+"Exclut les relations correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:180
+msgid ""
+"As with <option>--relation</option>, the <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link> may "
+"be unqualified, schema-qualified, or database- and schema-qualified."
+msgstr ""
+"Comme avec <option>--relation</option>, le <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> peut "
+"être sans qualification, qualité du schéma, qualifié du schéma et de la base."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:188
+msgid "<option>-s <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-s <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:189
+msgid ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--schema=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:192
+msgid ""
+"Check tables and indexes in schemas matching the specified <link "
+"linkend=\"app-psql-patterns\"><replaceable "
+"class=\"parameter\">pattern</replaceable></link>, unless they are otherwise "
+"excluded. This option can be specified more than once."
+msgstr ""
+"Vérifie les tables et indexes des schémas correspondant au <link "
+"linkend=\"app-psql-patterns\"><replaceable "
+"class=\"parameter\">motif</replaceable></link> indiqué, sauf s'ils sont "
+"exclus autrement. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:197
+msgid ""
+"To select only tables in schemas matching a particular pattern, consider "
+"using something like <literal>--table=SCHEMAPAT.* --no-dependent-"
+"indexes</literal>. To select only indexes, consider using something like "
+"<literal>--index=SCHEMAPAT.*</literal>."
+msgstr ""
+"Pour sélectionner seulement les tables dans les schémas correspondant à un "
+"motif particulier, considérez l'utilisation de quelque chose comme "
+"<literal>--table=MOTIFSCHEMA.* --no-dependent-indexes</literal>. Pour "
+"sélectionner seulement les index, considérez l'utilisation de quelque chose "
+"comme <literal>--index=MOTIFSCHEMA.*</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:204
+msgid ""
+"A schema pattern may be database-qualified. For example, you may write "
+"<literal>--schema=mydb*.myschema*</literal> to select schemas matching "
+"<literal>myschema*</literal> in databases matching <literal>mydb*</literal>."
+msgstr ""
+"Un motif de schémas pourrait être qualifié du nom de base. Par exemple, vous "
+"pourriez écrire <literal>--schema=mabase*.monschema*</literal> pour "
+"sélectionner les schémas correspondant à <literal>monschema*</literal> dans "
+"les bases de données correspondant à <literal>mabase*</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:213
+msgid "<option>-S <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-S <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:214
+msgid ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-schema=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:217
+msgid ""
+"Exclude tables and indexes in schemas matching the specified <link "
+"linkend=\"app-psql-patterns\"><replaceable "
+"class=\"parameter\">pattern</replaceable></link>. This option can be "
+"specified more than once."
+msgstr ""
+"Exclut les tables et index dans les schémas correspondant au <link "
+"linkend=\"app-psql-patterns\"><replaceable "
+"class=\"parameter\">motif</replaceable></link> indiqué. Cette option peut "
+"être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:222
+msgid ""
+"As with <option>--schema</option>, the pattern may be database-qualified."
+msgstr ""
+"Comme avec <option>--schema</option>, le motif peut être qualifié du nom de "
+"la base."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:229
+msgid "<option>-t <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-t <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:230
+msgid ""
+"<option>--table=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--table=<replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:233
+msgid ""
+"Check tables matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>, "
+"unless they are otherwise excluded. This option can be specified more than "
+"once."
+msgstr ""
+"Vérifie les tables correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué, sauf si elles sont exclues autrement. Cette option peut être "
+"utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:239
+msgid ""
+"This is similar to the <option>--relation</option> option, except that it "
+"applies only to tables, materialized views, and sequences, not to indexes."
+msgstr ""
+"Ceci est similaire à l'option <option>--relation</option>, sauf qu'elle "
+"s'applique seulement aux tables, vues matérialisées et séquences, et non pas "
+"aux index."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:247
+msgid "<option>-T <replaceable class=\"parameter\">pattern</replaceable></option>"
+msgstr "<option>-T <replaceable class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:248
+msgid ""
+"<option>--exclude-table=<replaceable "
+"class=\"parameter\">pattern</replaceable></option>"
+msgstr ""
+"<option>--exclude-table=<replaceable "
+"class=\"parameter\">motif</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:251
+msgid ""
+"Exclude tables matching the specified <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">pattern</replaceable></link>. "
+"This option can be specified more than once."
+msgstr ""
+"Exclut les tables correspondant au <link linkend=\"app-psql-"
+"patterns\"><replaceable class=\"parameter\">motif</replaceable></link> "
+"indiqué. Cette option peut être utilisée plus d'une fois."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:256
+msgid ""
+"This is similar to the <option>--exclude-relation</option> option, except "
+"that it applies only to tables, materialized views, and sequences, not to "
+"indexes."
+msgstr ""
+"Ceci est similaire à l'option <option>--exclude-relation</option>, sauf "
+"qu'elle s'applique seulement aux tables, vues matérialisées et séquences, et "
+"non pas aux index."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:264
+msgid "<option>--no-dependent-indexes</option>"
+msgstr "<option>--no-dependent-indexes</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:267
+msgid ""
+"By default, if a table is checked, any btree indexes of that table will also "
+"be checked, even if they are not explicitly selected by an option such as "
+"<literal>--index</literal> or <literal>--relation</literal>. This option "
+"suppresses that behavior."
+msgstr ""
+"Par défaut, si une table est vérifiée, tout index btree de cette table est "
+"lui-aussi vérifié, même s'ils ne sont pas explicitement sélectionnés par une "
+"option telle que <literal>--index</literal> ou <literal>--relation</literal>."
+" Cette option désactive ce comportement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:276
+msgid "<option>--no-dependent-toast</option>"
+msgstr "<option>--no-dependent-toast</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:288
+msgid "<option>--no-strict-names</option>"
+msgstr "<option>--no-strict-names</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:291
+msgid ""
+"By default, if an argument to <literal>--database</literal>, "
+"<literal>--table</literal>, <literal>--index</literal>, or "
+"<literal>--relation</literal> matches no objects, it is a fatal error. This "
+"option downgrades that error to a warning."
+msgstr ""
+"Par défaut, si un argument de <literal>--database</literal>, "
+"<literal>--table</literal>, <literal>--index</literal> ou "
+"<literal>--relation</literal> ne correspond à aucun objet, ceci est traité "
+"comme une erreur fatale. Cette option diminue le niveau de l'erreur à un "
+"simple message d'avertissement."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:302
+msgid "The following command-line options control checking of tables:"
+msgstr ""
+"Les options en ligne de commande suivantes contrôlent la vérification des "
+"tables&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:306
+msgid "<option>--exclude-toast-pointers</option>"
+msgstr "<option>--exclude-toast-pointers</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:318
+msgid "<option>--on-error-stop</option>"
+msgstr "<option>--on-error-stop</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:321
+msgid ""
+"After reporting all corruptions on the first page of a table where corruption"
+" is found, stop processing that table relation and move on to the next table "
+"or index."
+msgstr ""
+"Après avoir affiché toutes les corruptions du premier bloc d'une table om une"
+" corruption a été trouvé, arrête le traitement de cette table et continue "
+"avec la prochaine table ou le prochain index."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:326
+msgid ""
+"Note that index checking always stops after the first corrupt page. This "
+"option only has meaning relative to table relations."
+msgstr ""
+"Notez que cette vérification des index s'arrête toujours après le premier "
+"bloc corrompu. Cette option a seulement les tables pour cible."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:333
+msgid ""
+"<option>--skip=<replaceable class=\"parameter\">option</replaceable></option>"
+msgstr ""
+"<option>--skip=<replaceable class=\"parameter\">option</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:336
+msgid ""
+"If <literal>all-frozen</literal> is given, table corruption checks will skip "
+"over pages in all tables that are marked as all frozen."
+msgstr ""
+"Si <literal>all-frozen</literal> est indiqué, les vérifications de corruption"
+" de table ignoreront les blocs des tables marqués comme gelés entièrement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:340
+msgid ""
+"If <literal>all-visible</literal> is given, table corruption checks will skip"
+" over pages in all tables that are marked as all visible."
+msgstr ""
+"Si <literal>all-visible</literal> est indiqué, les vérifications de "
+"corruption de table ignoreront les blocs des tables marqués comme visibles "
+"entièrement."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:344
+msgid ""
+"By default, no pages are skipped. This can be specified as "
+"<literal>none</literal>, but since this is the default, it need not be "
+"mentioned."
+msgstr ""
+"Par défaut, aucun bloc n'est ignoré. Ceci peut être indiqué avec "
+"<literal>none</literal> mais comme il s'agit de la valeur par défaut, il "
+"n'est pas nécessaire de le mentionner."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:352
+msgid ""
+"<option>--startblock=<replaceable "
+"class=\"parameter\">block</replaceable></option>"
+msgstr ""
+"<option>--startblock=<replaceable "
+"class=\"parameter\">bloc</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:355
+msgid ""
+"Start checking at the specified block number. An error will occur if the "
+"table relation being checked has fewer than this number of blocks. This "
+"option does not apply to indexes, and is probably only useful when checking a"
+" single table relation. See <literal>--endblock</literal> for further "
+"caveats."
+msgstr ""
+"Commence la vérification au numéro de bloc mentionné. Une erreur surviendra "
+"si la table en cours de vérification a moins de blocs que ce numéro. Cette "
+"option ne s'applique pas aux index et est probablement uniquement utile lors "
+"de la vérification d'une seule table. Voir <literal>--endblock</literal> pour"
+" d'autres mises en garde."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:365
+msgid ""
+"<option>--endblock=<replaceable "
+"class=\"parameter\">block</replaceable></option>"
+msgstr ""
+"<option>--endblock=<replaceable "
+"class=\"parameter\">bloc</replaceable></option>"
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:383
+msgid "The following command-line options control checking of B-tree indexes:"
+msgstr ""
+"Les options en ligne de commande suivantes contrôlent la vérification des "
+"index B-tree&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:387
+msgid "<option>--checkunique</option>"
+msgstr "<option>--checkunique</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:390
+msgid ""
+"For each index with unique constraint checked, verify that no more than one "
+"among duplicate entries is visible in the index using <xref "
+"linkend=\"amcheck\"/>'s <option>checkunique</option> option."
+msgstr ""
+"Pour chaque index vérifié avec une contrainte d'unicité, vérifie que pas plus"
+" d'une entrée parmi les entrées dupliquées n'est visible dans un index "
+"utilisant l'option <option>checkunique</option> de <xref "
+"linkend=\"amcheck\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:398
+msgid "<option>--heapallindexed</option>"
+msgstr "<option>--heapallindexed</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:401
+msgid ""
+"For each index checked, verify the presence of all heap tuples as index "
+"tuples in the index using <xref linkend=\"amcheck\"/>'s "
+"<option>heapallindexed</option> option."
+msgstr ""
+"Pour chaque index vérifié, vérifie la présence de toutes les lignes de la "
+"table comme enregistrements dans l'index en utilisant l'option "
+"<option>heapallindexed</option> d'<xref linkend=\"amcheck\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:409
+msgid "<option>--parent-check</option>"
+msgstr "<option>--parent-check</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:412
+msgid ""
+"For each btree index checked, use <xref linkend=\"amcheck\"/>'s "
+"<function>bt_index_parent_check</function> function, which performs "
+"additional checks of parent/child relationships during index checking."
+msgstr ""
+"Pour chaque index btree vérifié, utilisez la fonction "
+"<function>bt_index_parent_check</function> d' <xref linkend=\"amcheck\"/>, "
+"qui réalise des vérifications supplémentaires des relations parent/enfant "
+"lors de la vérification de l'index."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:417
+msgid ""
+"The default is to use <application>amcheck</application>'s "
+"<function>bt_index_check</function> function, but note that use of the "
+"<option>--rootdescend</option> option implicitly selects "
+"<function>bt_index_parent_check</function>."
+msgstr ""
+"Le comportement par défaut est d'utiliser la fonction "
+"<function>bt_index_check</function> d'<application>amcheck</application>, "
+"mais notez que l'utilisation de l'option <option>--rootdescend</option> "
+"sélectionne implicitement <function>bt_index_parent_check</function>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:426
+msgid "<option>--rootdescend</option>"
+msgstr "<option>--rootdescend</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:429
+msgid ""
+"For each index checked, re-find tuples on the leaf level by performing a new "
+"search from the root page for each tuple using <xref linkend=\"amcheck\"/>'s "
+"<option>rootdescend</option> option."
+msgstr ""
+"Pour chaque index vérifié, retrouve les lignes au niveau feuille en réalisant"
+" une nouvelle recherche du bloc racine pour chaque ligne en utilisant "
+"l'option <option>rootdescend</option> d'<xref linkend=\"amcheck\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:434
+msgid ""
+"Use of this option implicitly also selects the <option>--parent-"
+"check</option> option."
+msgstr ""
+"Utiliser cette option implicitement sélectionne aussi l'option "
+"<option>--parent-check</option>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:438
+msgid ""
+"This form of verification was originally written to help in the development "
+"of btree index features. It may be of limited use or even of no use in "
+"helping detect the kinds of corruption that occur in practice. It may also "
+"cause corruption checking to take considerably longer and consume "
+"considerably more resources on the server."
+msgstr ""
+"Cette forme de vérification a été écrit à l'origine pour aider au "
+"développement des fonctionnalités de l'index btree. Elle sera d'utilisation "
+"limitée, voire inutile, pour aider à la détection de corruptions survenant "
+"réellement. Elle pourrait aussi faire que la vérification de corruption "
+"prenne beaucoup plus de temps et consomme beaucoup plus de ressources sur le "
+"serveur."
+
+#. refentry/refsect1/warning/para
+#: ref/pg_amcheck.sgml:451
+msgid ""
+"The extra checks performed against B-tree indexes when the <option>--parent-"
+"check</option> option or the <option>--rootdescend</option> option is "
+"specified require relatively strong relation-level locks. These checks are "
+"the only checks that will block concurrent data modification from "
+"<command>INSERT</command>, <command>UPDATE</command>, and "
+"<command>DELETE</command> commands."
+msgstr ""
+"Les vérifications supplémentaires réalisées avec les index B-tree quand "
+"l'option <option>--parent-check</option> ou l'option "
+"<option>--rootdescend</option> sont spécifiées nécessitent des verrous "
+"relativement fort sur les relations. Ce sont les seules vérifications qui "
+"bloquent les modifications concurrentes de données par les commandes "
+"<command>INSERT</command>, <command>UPDATE</command> et "
+"<command>DELETE</command>."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:462
+msgid ""
+"The following command-line options control the connection to the server:"
+msgstr ""
+"Les options en ligne de commande suivantes contrôlent la connexion au "
+"serveur&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:466
+msgid "<option>-h <replaceable class=\"parameter\">hostname</replaceable></option>"
+msgstr ""
+"<option>-h <replaceable class=\"parameter\">nom_hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:467
+msgid ""
+"<option>--host=<replaceable "
+"class=\"parameter\">hostname</replaceable></option>"
+msgstr ""
+"<option>--host=<replaceable "
+"class=\"parameter\">nom_hôte</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:470
+msgid ""
+"Specifies the host name of the machine on which the server is running. If the"
+" value begins with a slash, it is used as the directory for the Unix domain "
+"socket."
+msgstr ""
+"Le nom de la machine hôte sur laquelle le serveur fonctionne. Si la valeur "
+"commence par une barre oblique (slash), elle est utilisée comme répertoire du"
+" socket de domaine Unix."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:478
+msgid "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+msgstr "<option>-p <replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:479
+msgid "<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+msgstr ""
+"<option>--port=<replaceable class=\"parameter\">port</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:482
+msgid ""
+"Specifies the TCP port or local Unix domain socket file extension on which "
+"the server is listening for connections."
+msgstr ""
+"Le port TCP ou l'extension du fichier du socket local de domaine Unix sur "
+"lequel le serveur attend les connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:489
+msgid "<option>-U</option>"
+msgstr "<option>-U</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:490
+msgid ""
+"<option>--username=<replaceable "
+"class=\"parameter\">username</replaceable></option>"
+msgstr ""
+"<option>--username=<replaceable "
+"class=\"parameter\">nom_utilisateur</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:493
+msgid "User name to connect as."
+msgstr "Le nom de l'utilisateur utilisé pour la connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:499
+msgid "<option>-w</option>"
+msgstr "<option>-w</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:500
+msgid "<option>--no-password</option>"
+msgstr "<option>--no-password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:503
+msgid ""
+"Never issue a password prompt. If the server requires password authentication"
+" and a password is not available by other means such as a "
+"<filename>.pgpass</filename> file, the connection attempt will fail. This "
+"option can be useful in batch jobs and scripts where no user is present to "
+"enter a password."
+msgstr ""
+"Ne demande jamais un mot de passe. Si le serveur en réclame un pour "
+"l'authentification et qu'un mot de passe n'est pas disponible d'une autre "
+"façon (par exemple avec le fichier <filename>.pgpass</filename>), la "
+"tentative de connexion échouera. Cette option peut être utile pour les "
+"scripts où aucun utilisateur n'est présent pour saisir un mot de passe."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:513
+msgid "<option>-W</option>"
+msgstr "<option>-W</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:514
+msgid "<option>--password</option>"
+msgstr "<option>--password</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:517
+msgid ""
+"Force <application>pg_amcheck</application> to prompt for a password before "
+"connecting to a database."
+msgstr ""
+"Force <application>pg_amcheck</application> à demander un mot de passe avant "
+"la connexion à une base de données."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:521
+msgid ""
+"This option is never essential, since <application>pg_amcheck</application> "
+"will automatically prompt for a password if the server demands password "
+"authentication. However, <application>pg_amcheck</application> will waste a "
+"connection attempt finding out that the server wants a password. In some "
+"cases it is worth typing <option>-W</option> to avoid the extra connection "
+"attempt."
+msgstr ""
+"Cette option n'est jamais obligatoire car "
+"<application>pg_amcheck</application> demandera automatiquement un mot de "
+"passe si le serveur exige une authentification par mot de passe. Néanmoins, "
+"<application>pg_amcheck</application> perdra une tentative de connexion pour "
+"trouver que le serveur veut un mot de passe. Dans certains cas, il est "
+"préférable d'ajouter l'option <option>-W</option> pour éviter la tentative de"
+" connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:532
+msgid ""
+"<option>--maintenance-db=<replaceable "
+"class=\"parameter\">dbname</replaceable></option>"
+msgstr ""
+"<option>--maintenance-db=<replaceable "
+"class=\"parameter\">nom_base_maintenance</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:535
+msgid ""
+"Specifies a database or <link linkend=\"libpq-connstring\">connection "
+"string</link> to be used to discover the list of databases to be checked. If "
+"neither <option>--all</option> nor any option including a database pattern is"
+" used, no such connection is required and this option does nothing. "
+"Otherwise, any connection string parameters other than the database name "
+"which are included in the value for this option will also be used when "
+"connecting to the databases being checked. If this option is omitted, the "
+"default is <literal>postgres</literal> or, if that fails, "
+"<literal>template1</literal>."
+msgstr ""
+"Indique le nom de la base ou une <link linkend=\"libpq-connstring\">chaîne de"
+" connexion</link> à utiliser pour récupérer la liste des bases à vérifier. Si"
+" ni <option>--all</option> ni d'autres options incluant un motif de nom de "
+"bases de données n'est utilisé, cette connexion n'est pas nécessaire et cette"
+" option ne fera rien. Sinon, tous les paramètres de la chaîne de connexion "
+"autre que le nom de le base, qui sont inclus dans la valeur pour cette "
+"option, seront aussi utilisés pour se connecter aux bases de données à "
+"vérifier. Si cette option est omise, la valeur par défaut est "
+"<literal>postgres</literal> ou, en cas d'échec, <literal>template1</literal>."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:553
+msgid "Other options are also available:"
+msgstr "D'autres options sont aussi disponibles&nbsp;:"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:557
+msgid "<option>-e</option>"
+msgstr "<option>-e</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:558
+msgid "<option>--echo</option>"
+msgstr "<option>--echo</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:561
+msgid "Echo to stdout all SQL sent to the server."
+msgstr ""
+"Afficher sur la sortie standard toutes les requêtes SQL envoyées au serveur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:567
+msgid "<option>-j <replaceable class=\"parameter\">num</replaceable></option>"
+msgstr "<option>-j <replaceable class=\"parameter\">nombre</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:568
+msgid "<option>--jobs=<replaceable class=\"parameter\">num</replaceable></option>"
+msgstr ""
+"<option>--jobs=<replaceable class=\"parameter\">nombre</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:571
+msgid ""
+"Use <replaceable>num</replaceable> concurrent connections to the server, or "
+"one per object to be checked, whichever is less."
+msgstr ""
+"Utilise <replaceable>nombre</replaceable> connexions concurrentes au serveur "
+"ou une par objet à vérifier, suivant ce qui fera le moins de connexions."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:575
+msgid "The default is to use a single connection."
+msgstr "Par défaut, utilise une seule connexion."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:581
+msgid "<option>-P</option>"
+msgstr "<option>-P</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:582
+msgid "<option>--progress</option>"
+msgstr "<option>--progress</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:585
+msgid ""
+"Show progress information. Progress information includes the number of "
+"relations for which checking has been completed, and the total size of those "
+"relations. It also includes the total number of relations that will "
+"eventually be checked, and the estimated size of those relations."
+msgstr ""
+"Affiche des informations de progression. Ces dernières inclient le nombre de "
+"relations pour lesquelles la vérification est terminée, et la taille totale "
+"de ces relations. Elles incluent aussi le nombre total de relations qui "
+"devront être vérifiées et la taille estimée de ces relations."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:595
+msgid "<option>-v</option>"
+msgstr "<option>-v</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:596
+msgid "<option>--verbose</option>"
+msgstr "<option>--verbose</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:599
+msgid ""
+"Print more messages. In particular, this will print a message for each "
+"relation being checked, and will increase the level of detail shown for "
+"server errors."
+msgstr ""
+"Affiche plus de messages. En particulier, cela affichera un message pour "
+"chaque relation en cours de vérification, et cela accroitera le niveau de "
+"détails utilisé pour les erreurs du serveur."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:607
+msgid "<option>-V</option>"
+msgstr "<option>-V</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:608
+msgid "<option>--version</option>"
+msgstr "<option>--version</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:611
+msgid "Print the <application>pg_amcheck</application> version and exit."
+msgstr ""
+"Affiche la version de <application>pg_amcheck</application>, puis quitte."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:617
+msgid "<option>--install-missing</option>"
+msgstr "<option>--install-missing</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:618
+msgid ""
+"<option>--install-missing=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+msgstr ""
+"<option>--install-missing=<replaceable "
+"class=\"parameter\">schema</replaceable></option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:621
+msgid ""
+"Install any missing extensions that are required to check the database(s). If"
+" not yet installed, each extension's objects will be installed into the given"
+" <replaceable class=\"parameter\">schema</replaceable>, or if not specified "
+"into schema <literal>pg_catalog</literal>."
+msgstr ""
+"Installe toute extension manquante requise pour vérifier les bases de "
+"données. S'ils ne sont pas encore installés, les objets de chaque extension "
+"seront installés dans le schéma <replaceable "
+"class=\"parameter\">schema</replaceable>. S'il n'est pas spécifié, ils iront "
+"dans le schéma <literal>pg_catalog</literal>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:628
+msgid "At present, the only required extension is <xref linkend=\"amcheck\"/>."
+msgstr "Actuellement, la seule extension requise est <xref linkend=\"amcheck\"/>."
+
+#. refentry/refsect1/para/variablelist/varlistentry/term
+#: ref/pg_amcheck.sgml:635
+msgid "<option>--help</option>"
+msgstr "<option>--help</option>"
+
+#. refentry/refsect1/para/variablelist/varlistentry/listitem/para
+#: ref/pg_amcheck.sgml:638
+msgid ""
+"Show help about <application>pg_amcheck</application> command line arguments,"
+" and exit."
+msgstr ""
+"Affiche l'aide sur les arguments en ligne de commande de "
+"<application>pg_amcheck</application>, puis quitte."
+
+#. refentry/refsect1/title
+#: ref/pg_amcheck.sgml:648
+msgid "Environment"
+msgstr "Environnement"
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:651
+msgid ""
+"<command>pg_amcheck</command>, like most other "
+"<productname>PostgreSQL</productname> utilities, also uses the environment "
+"variables supported by <application>libpq</application> (see <xref "
+"linkend=\"libpq-envars\"/>)."
+msgstr ""
+"<command>pg_amcheck</command>, comme la plupart des outils de la distribution"
+" <productname>PostgreSQL</productname>, utilise aussi les variables "
+"d'environnement acceptées par <application>libpq</application> (voir <xref "
+"linkend=\"libpq-envars\"/>)."
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:658
+msgid ""
+"The environment variable <envar>PG_COLOR</envar> specifies whether to use "
+"color in diagnostic messages. Possible values are <literal>always</literal>, "
+"<literal>auto</literal> and <literal>never</literal>."
+msgstr ""
+"La variable d'environnement <envar>PG_COLOR</envar> indique s'il faut "
+"utiliser la couleur dans les messages de diagnostic. Les valeurs possibles "
+"sont <literal>always</literal>, <literal>auto</literal> et "
+"<literal>never</literal>."
+
+#. refentry/refsect1/title
+#: ref/pg_amcheck.sgml:666
+msgid "Notes"
+msgstr "Notes"
+
+#. refentry/refsect1/para
+#: ref/pg_amcheck.sgml:669
+msgid ""
+"<application>pg_amcheck</application> is designed to work with "
+"<productname>PostgreSQL</productname> 14.0 and later."
+msgstr ""
+"<application>pg_amcheck</application> est conçu pour fonctionner avec "
+"<productname>PostgreSQL</productname> 14.0 et ultérieur."
+
+#. refentry/refsect1/title
+#: ref/pg_amcheck.sgml:675
+msgid "See Also"
+msgstr "Voir aussi"
