@@ -14,7 +14,7 @@ msgstr ""
 #. sect1/title
 #: appendix-obsolete-auth-radius.sgml:7
 msgid "RADIUS Authentication Removed"
-msgstr ""
+msgstr "Authentification RADIUS supprimée"
 
 #. sect1/para
 #: appendix-obsolete-auth-radius.sgml:14
@@ -24,6 +24,9 @@ msgid ""
 " on the PostgreSQL <ulink "
 "url=\"https://wiki.postgresql.org/wiki/RADIUS\">wiki</ulink>."
 msgstr ""
+"PostgreSQL 18 et les versions antérieures supportaient le protocole d'authentification RADIUS."
+"Des informations sur les manières alternatives de configurer le support de RADIUS sont disponibles"
+" sur le <ulink url=\"https://wiki.postgresql.org/wiki/RADIUS\">wiki</ulink> de PostgreSQL."
 
 # ======================================================================
 # 3. TRADUCTIONS TERMINÉES : 1 passages
