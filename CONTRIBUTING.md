@@ -9,6 +9,8 @@ Pré-requis
 Pour contribuer, les prérequis sont assez simples, il vous faut:
 
 * git
+* make
+* gettext
 * [uv](https://docs.astral.sh/uv/getting-started/installation/)
 
 uv installe automatiquement Zensical et les autres dépendances déclarées

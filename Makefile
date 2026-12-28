@@ -49,6 +49,11 @@ trad-import: $(PGDOCS_DIR) $(TRAD_DIR)/postgres-18 trad-tools #: créer les fich
 trad-sort: #: trier les fichiers trad/*.po (manquantes, fuzzy, terminées), à lancer de temps en temps
 	uv run scripts/build/trad_po.py sort $(TRAD_FILES)
 
+TRAD_BASE?=
+trad-lint: #: vérifier les fichiers trad/*.po (XML, liens, entités) ; TRAD_BASE=origin/main pour ne voir que les changements
+	@if command -v msgfmt >/dev/null; then for f in $$(find trad -name '*.po'); do msgfmt --check-format -o /dev/null $$f || exit 1; done; else echo 'msgfmt absent (paquet gettext) : contrôle syntaxique ignoré'; fi
+	uv run scripts/build/trad_lint.py $(if $(TRAD_BASE),--base $(TRAD_BASE)) $(TRAD_FILES)
+
 trad: trad-tools #: construire la doc traduite dans src/docs/19
 	uv run scripts/build/trad_build.py $(TRAD_FILES)
 
@@ -56,7 +61,7 @@ trad: trad-tools #: construire la doc traduite dans src/docs/19
 ## Site
 ## 
 
-.PHONY: site serve planete versions trad trad-import trad-sort trad-tools
+.PHONY: site serve planete versions trad trad-import trad-lint trad-sort trad-tools
 site: planete versions trad
 	uv run zensical build
 

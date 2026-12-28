@@ -1,0 +1,38 @@
+---
+name: Vérifier les traductions
+
+"on":
+  pull_request:
+    paths:
+      - "trad/**.po"
+
+permissions:
+  contents: read
+
+jobs:
+  trad-lint:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # pour comparer avec la branche cible
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v3
+
+      - name: Install gettext
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gettext
+
+      - name: Lint PO files modified by the PR
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          files=$(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- 'trad/*.po' 'trad/**/*.po')
+          echo "$files"
+          [ -z "$files" ] && exit 0
+          for f in $files; do msgfmt --check-format -o /dev/null "$f"; done
+          uv run scripts/build/trad_lint.py --base "$BASE" $files
