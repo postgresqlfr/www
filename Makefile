@@ -17,31 +17,12 @@ $(PGDOCS_DIR): #: cloner le dépôt de la traduction de gleu
 TRAD_DIR=_docs_fr
 TRAD_FILES?=--all
 PG_URL?=https://github.com/postgres/postgres.git
-DOCBOOK_XSL_URL?=https://github.com/docbook/xslt10-stylesheets/releases/download/release%2F1.79.2/docbook-xsl-nons-1.79.2.zip
-DOCBOOK_DTD_URL?=https://archive.docbook.org/xml/4.5/docbook-xml-4.5.zip
 
 $(TRAD_DIR)/postgres-%: #: sources SGML de la branche REL_<version>_STABLE
 	git clone --depth=1 --branch REL_$*_STABLE --filter=blob:none --sparse $(PG_URL) $@
 	git -C $@ sparse-checkout set doc/src/sgml src/backend/catalog src/backend/utils/activity src/include/parser
 
-$(TRAD_DIR)/docbook-xsl: #: feuilles de style DocBook
-	@mkdir -p $(TRAD_DIR)
-	curl -sSL -o $(TRAD_DIR)/docbook-xsl.zip $(DOCBOOK_XSL_URL)
-	unzip -q -d $(TRAD_DIR) $(TRAD_DIR)/docbook-xsl.zip
-	mv $(TRAD_DIR)/docbook-xsl-nons-1.79.2 $@
-	rm $(TRAD_DIR)/docbook-xsl.zip
-
-$(TRAD_DIR)/dtd: #: DTD DocBook 4.5
-	@mkdir -p $@
-	curl -sSL -o $(TRAD_DIR)/dtd.zip $(DOCBOOK_DTD_URL)
-	unzip -q -d $@ $(TRAD_DIR)/dtd.zip
-	rm $(TRAD_DIR)/dtd.zip
-
-$(TRAD_DIR)/catalog.xml: scripts/build/trad/catalog.xml
-	@mkdir -p $(TRAD_DIR)
-	cp $< $@
-
-trad-tools: $(TRAD_DIR)/postgres-19 $(TRAD_DIR)/docbook-xsl $(TRAD_DIR)/dtd $(TRAD_DIR)/catalog.xml
+trad-tools: $(TRAD_DIR)/postgres-19
 
 trad-import: $(PGDOCS_DIR) $(TRAD_DIR)/postgres-18 trad-tools #: créer les fichiers trad/*.po manquants (tous les fichiers sgml)
 	uv run scripts/import/trad_import.py --all

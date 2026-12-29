@@ -80,6 +80,10 @@ pas de partie toute seule : un mainteneur lance de temps en temps `make trad-sor
 pour retrier les fichiers. Ce tri n'est pas fait par `make trad`, pour que le
 build ne modifie pas les fichiers versionnés.
 
+La conversion en HTML utilise la bibliothèque python `lxml` (installée par uv).
+Les feuilles de style DocBook XSL 1.79.2 et la DTD DocBook XML 4.5 sont copiées
+dans `scripts/build/trad/` (voir le fichier `README.md` de ce dossier).
+
 ## Vérification des fichiers PO
 
 Chaque pull request qui modifie `trad/*.po` déclenche le workflow
