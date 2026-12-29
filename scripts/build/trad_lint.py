@@ -3,7 +3,7 @@
 Pour chaque entrée traduite (non fuzzy), le msgstr doit :
   - être du XML bien formé (une fois enveloppé dans une balise racine) ;
   - garder les mêmes attributs linkend, id et endterm que le msgid
-    (sinon lien mort ou erreur xsltproc) ;
+    (sinon lien mort ou erreur XSLT) ;
   - garder les entités du msgid (&version;, ...) ; en ajouter est permis
     (&nbsp; de la typographie française, par exemple).
 

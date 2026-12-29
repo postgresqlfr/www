@@ -18,6 +18,7 @@ import sys
 from pathlib import Path
 
 import polib
+from lxml import etree
 
 import gleu_html
 from trad_po import (CURRENT, EDIT_URL, LEAF, WORK, page_owners, po_names, po_path, read,
@@ -121,13 +122,19 @@ def html_pages(src, name, rootid=None):
     if html.exists():
         shutil.rmtree(html)
     html.mkdir(parents=True)
-    env = dict(os.environ, XML_CATALOG_FILES=str((WORK / "catalog.xml").resolve()))
-    root = ["--stringparam", "rootid", rootid] if rootid else []
-    subprocess.run(
-        ["xsltproc", "--nonet", "--path", ".", "--stringparam", "pg.version", CURRENT,
-         "--stringparam", "base.dir", f"{html.resolve()}/", *root,
-         "stylesheet.xsl", "postgres.sgml"],
-        cwd=src, env=env, check=True, stdout=subprocess.DEVNULL)
+    # The catalog maps the DocBook URLs to the copies stored next to it.
+    os.environ["XML_CATALOG_FILES"] = str(STYLESHEETS / "catalog.xml")
+    parser = etree.XMLParser(load_dtd=True, attribute_defaults=True, resolve_entities=True,
+                             no_network=True, strip_cdata=True)
+    params = {"pg.version": CURRENT, "base.dir": f"{html.resolve()}/"}
+    if rootid:
+        params["rootid"] = rootid
+    transform = etree.XSLT(etree.parse(str(src.resolve() / "stylesheet.xsl"), parser))
+    # The stylesheets write the pages themselves, in base.dir.
+    transform(etree.parse(str(src.resolve() / "postgres.sgml"), parser),
+              **{name: etree.XSLT.strparam(value) for name, value in params.items()})
+    for message in transform.error_log:
+        print(f"trad: {message.message}", file=sys.stderr)
     return {p.name: read(p) for p in sorted(html.glob("*.html"))}
 
 
@@ -282,7 +289,7 @@ def main():
         return 2
     try:
         do_build(names, everything)
-    except (OSError, ValueError, subprocess.CalledProcessError) as exc:
+    except (OSError, ValueError, subprocess.CalledProcessError, etree.LxmlError) as exc:
         print(f"trad: {exc}", file=sys.stderr)
         return 1
     return 0

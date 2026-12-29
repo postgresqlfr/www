@@ -5,6 +5,7 @@ description = "Site de la communauté francophone de PostgreSQL (postgresql.fr)"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "lxml>=6.2.1",
     "polib>=1.2.0",
     "zensical>=0.1.8",
 ]
