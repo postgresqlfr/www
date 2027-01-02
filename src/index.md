@@ -76,7 +76,7 @@ hero:
     * [Lille](https://www.meetup.com/fr-fr/meetup-postgresql-lille/)
     * [Lyon](https://www.meetup.com/postgresql-lyon-user-group/)
     * [Paris](https://www.meetup.com/postgresql-user-group-paris/)
-    * [Toulouse](https://www.meetup.com/fr-fr/postgresql-toulouse/)
+    * [Toulouse](https://www.meetup.com/postgres-toulouse/)
 
 </div>
 
