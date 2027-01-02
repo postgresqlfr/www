@@ -616,6 +616,7 @@ html .md-footer-meta.md-typeset a:not(:focus, :hover) {
 
 .md-typeset .admonition-title .twemoji {
   margin-right: 0.3em;
+  vertical-align: calc((1cap - 1.125em) / 2);
 }
 
 /* ---------------------------------------------------------------- Jumbotron */
